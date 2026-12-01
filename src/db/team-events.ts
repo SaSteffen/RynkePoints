@@ -1,5 +1,6 @@
 import type { TourEvent } from "../badges/evaluate";
 import type { Attendance, EventKind } from "../rynke/team-events";
+import type { Tour } from "../rynke/tour";
 import { idsJson } from "../strava/id";
 import { SHARED_RIDER_IDS } from "./consents";
 
@@ -25,6 +26,9 @@ export interface TeamEventRow {
 	kind: EventKind;
 	event_date: string;
 	name: string | null;
+	/** A tour day's stage, set by an administrator (feature 051); else null. */
+	stage_town: string | null;
+	stage_km: number | null;
 }
 
 /** An event with its change record, for the organiser pages. */
@@ -97,6 +101,28 @@ export function listTourEventsStatement(db: D1Database) {
 	);
 }
 
+/**
+ * The `tour_de_paris` events on the tour's dates with their stage and whether
+ * `viewer` is recorded at each (`TourDayRow`, feature 051). `stagesOf` keeps the
+ * lowest `event_id` of a date.
+ */
+export function tourDaysStatement(
+	db: D1Database,
+	tour: Tour,
+	viewer: string | null = null,
+) {
+	return db
+		.prepare(
+			`SELECT e.event_id, e.event_date, e.stage_town, e.stage_km,
+				EXISTS (SELECT 1 FROM attendances a
+					WHERE a.event_id = e.event_id AND a.athlete_id = ?3) AS attended
+			FROM team_events e
+			WHERE e.kind = 'tour_de_paris' AND e.event_date BETWEEN ?1 AND ?2
+			ORDER BY e.event_date, e.event_id`,
+		)
+		.bind(tour.first, tour.last, viewer);
+}
+
 export interface TourEventRow {
 	event_id: number;
 	event_date: string;
@@ -126,8 +152,8 @@ export function listTourRidersStatement(db: D1Database, seasonStart: string) {
 export function readTeamEventStatement(db: D1Database, eventId: number) {
 	return db
 		.prepare(
-			`SELECT e.event_id, e.kind, e.event_date, e.name, e.changed_at,
-				o.first_name AS changed_by_name
+			`SELECT e.event_id, e.kind, e.event_date, e.name, e.stage_town,
+				e.stage_km, e.changed_at, o.first_name AS changed_by_name
 			FROM team_events e ${CHANGED_BY}
 			WHERE e.event_id = ?`,
 		)
@@ -142,8 +168,8 @@ export function readTeamEventStatement(db: D1Database, eventId: number) {
 export function listTeamEventsStatement(db: D1Database, seasonStart: string) {
 	return db
 		.prepare(
-			`SELECT e.event_id, e.kind, e.event_date, e.name, e.changed_at,
-				o.first_name AS changed_by_name,
+			`SELECT e.event_id, e.kind, e.event_date, e.name, e.stage_town,
+				e.stage_km, e.changed_at, o.first_name AS changed_by_name,
 				(SELECT COUNT(*) FROM attendances a WHERE a.event_id = e.event_id)
 					AS attendees
 			FROM team_events e ${CHANGED_BY}
