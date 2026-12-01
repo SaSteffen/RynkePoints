@@ -1415,13 +1415,16 @@ export const fi: Catalog = {
 	"admin.riders.connected": "Yhdistetty",
 	"admin.riders.checked": "Jäsenyys tarkistettu viimeksi",
 	"admin.riders.import": "Tuonti",
-	"admin.riders.import.pending": "Käynnissä",
+	"admin.riders.import.waiting": "Odottaa alkua",
 	"admin.riders.import.running": "Käynnissä",
+	"admin.riders.import.stuck": "Jumissa",
 	"admin.riders.import.done": "Valmis",
 	"admin.riders.remove": "Poista",
 	"admin.riders.guests.heading": "Vieraat",
 	"admin.riders.guest": "Vieras",
 	"admin.riders.attention.import": "Tuonti on vielä käynnissä",
+	"admin.riders.attention.importStuck":
+		"Tuonti jumissa – uusi yhdistäminen käynnistää sen uudelleen",
 	"admin.riders.guest.since": "Yhdistetty {date}",
 	"admin.riders.guests.note":
 		"Vieraat eivät saa täällä roolia; Muuta näyttää heidän yhteytensä ja Poista.",

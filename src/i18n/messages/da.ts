@@ -1406,13 +1406,16 @@ export const da: Catalog = {
 	"admin.riders.connected": "Forbundet den",
 	"admin.riders.checked": "Medlemskab sidst tjekket",
 	"admin.riders.import": "Import",
-	"admin.riders.import.pending": "Kører stadig",
-	"admin.riders.import.running": "Kører stadig",
+	"admin.riders.import.waiting": "Venter på start",
+	"admin.riders.import.running": "Kører",
+	"admin.riders.import.stuck": "Sidder fast",
 	"admin.riders.import.done": "Færdig",
 	"admin.riders.remove": "Fjern",
 	"admin.riders.guests.heading": "Gæster",
 	"admin.riders.guest": "Gæst",
 	"admin.riders.attention.import": "Import kører stadig",
+	"admin.riders.attention.importStuck":
+		"Import sidder fast – forbind igen for at genstarte den",
 	"admin.riders.guest.since": "Forbundet den {date}",
 	"admin.riders.guests.note":
 		"Gæster får ingen rolle her; Ændr viser deres forbindelse og Fjern.",

@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { seasonStartEpoch } from "../../src/config";
 import { upsertActivity } from "../../src/db/activities";
 import { getRider } from "../../src/db/riders";
+import { storeWork } from "../../src/db/strava-work";
 import { toActivityRecord } from "../../src/strava/activity";
 import { approve, SCOPES_ALL, SCOPES_SHARED } from "../support/callback";
 import { makeCtx, resetDb, seedRider, type TestCtx } from "../support/ctx";
@@ -81,6 +82,45 @@ describe("reconnect scope changes", () => {
 				startedAt: NOW,
 			},
 		]);
+	});
+
+	it.each(["pending", "running"] as const)(
+		"restarts a %s import that has nothing waiting",
+		async (importStatus) => {
+			await seedRider(ctx, { scopeReadAll: true, importStatus });
+
+			await approve(ctx, fake, ATHLETE_A, SCOPES_ALL);
+
+			expect(await getRider(env.DB, ATHLETE_A)).toMatchObject({
+				importStatus: "pending",
+			});
+			expect(ctx.queue.sent.map((m) => m.body)).toEqual([
+				{
+					kind: "import-page",
+					athleteId: ATHLETE_A,
+					page: 1,
+					after: seasonStartEpoch("2026-01-01") - 86_400,
+					startedAt: NOW,
+				},
+			]);
+		},
+	);
+
+	it("leaves an import alone while a page of it waits", async () => {
+		await seedRider(ctx, { scopeReadAll: true, importStatus: "running" });
+		await storeWork(
+			env.DB,
+			{ kind: "import-page", athleteId: ATHLETE_A, page: 1, after: NOW },
+			1,
+			NOW,
+		);
+
+		await approve(ctx, fake, ATHLETE_A, SCOPES_ALL);
+
+		expect(await getRider(env.DB, ATHLETE_A)).toMatchObject({
+			importStatus: "running",
+		});
+		expect(ctx.queue.sent).toEqual([]);
 	});
 
 	it("changes nothing else when the scopes stay the same", async () => {
