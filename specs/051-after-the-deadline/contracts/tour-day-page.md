@@ -8,7 +8,7 @@ Same page, same attendance section. The edit form is replaced (German shown):
 
 ```html
 <h2>Etappe 2 · Tour de Paris</h2>
-<dl class="tour-day-facts"><dt>Datum</dt><dd>Montag, 05.07.2027</dd><dt>Art</dt><dd>Tour de Paris</dd></dl>
+<dl class="tour-day-facts"><dt>Datum</dt><dd>Sonntag, 04.07.2027</dd><dt>Art</dt><dd>Tour de Paris</dd></dl>
 <p class="tour-day-lock">Die Tour-Tage dieser Saison stehen fest: …</p>
 <!-- admin -->
 <form method="post" action="/organiser/events/{id}/stage" class="organiser-form">

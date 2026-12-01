@@ -10,8 +10,8 @@
 
 All three empty: the team has no tour. Checks (research R7): all or none set; deadline <
 `TOUR_START_DATE` ≤ `TOUR_END_DATE` ≤ season end; a team with a tour lists `tour_de_paris` in
-`eventKinds`. Values: production `hamburg` and `europe` `""` for now; `sandbox-hamburg` and fake
-mode the sample tour (research R12).
+`eventKinds`. Values: `hamburg` and `sandbox-hamburg` `"2027-07-03"`, `"2027-07-10"`,
+`"Hamburg"`; `europe` and `sandbox-europe` `""` (research R7).
 
 ```ts
 // src/rynke/tour.ts

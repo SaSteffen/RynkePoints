@@ -112,9 +112,10 @@ the 03:17 run records the results; the box then simply leaves the goal sentence 
 
 **Decision**: Three new Wrangler vars in every team block, next to the season dates:
 `TOUR_START_DATE`, `TOUR_END_DATE` (`YYYY-MM-DD`) and `TOUR_START_TOWN`; all three `""` means the
-team has no tour. `config.ts` reads them into `tourOf(env): Tour | null`. Production Hamburg and
-Europe get `""` until Hamburg's dates are fixed; `sandbox-hamburg`, fake mode (`scripts/dev.mjs`,
-`test:e2e:server`) and the test env get the sample tour (R12).
+team has no tour. `config.ts` reads them into `tourOf(env): Tour | null`. Hamburg's block and
+`sandbox-hamburg` get Hamburg's tour, `"2027-07-03"`, `"2027-07-10"`, `"Hamburg"`; Europe's blocks
+get `""`. Fake mode, the e2e server and the tests run on the `hamburg` block, so they get the same
+tour with no override (R12).
 
 The team settings check (`scripts/team-check.mjs`) gets `tourProblems(vars, team)`: all three set or
 all three empty; dates real days; first day after the deadline, last day on or before the season
@@ -190,8 +191,8 @@ The organiser list, the Termine page and the album show a tour day's derived nam
 
 ## R12. Sample tour in fake mode
 
-**Decision**: The sample tour is 4–11 July of the season's second year (the dates the samples use
-today), from Hamburg: Bremen, Osnabrück, Arnheim, Antwerpen, Lille, Compiègne, Paris, Paris (day 8
+**Decision**: The sample tour is Hamburg's real tour, 3–10 July 2027, from Hamburg (the samples'
+tour events move one day earlier, from 4–11 July). Sample towns: Bremen, Osnabrück, Arnheim, Antwerpen, Lille, Compiègne, Paris, Paris (day 8
 a 40 km city tour), with example km summing to the spec's shape. `teams/hamburg/samples.ts` keeps its
 attendees per day and sets `stageTown`/`stageKm` instead of `name`; the dev seed runs R8's step
 first, then fills them. Hamburg's pages snapshot changes only where the tour days' names show

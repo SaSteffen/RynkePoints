@@ -3,13 +3,13 @@
 ## Vars
 
 Every team block in `wrangler.jsonc` (sandboxes too) sets `TOUR_START_DATE`, `TOUR_END_DATE` and
-`TOUR_START_TOWN`, beside the season dates. `""` in all three: no tour.
+`TOUR_START_TOWN`, beside the season dates. `""` in all three: no tour. Hamburg (and `sandbox-hamburg`):
 
 ```jsonc
 // Changing them is a deploy. One tour per season, after the deadline (feature 051).
-"TOUR_START_DATE": "",
-"TOUR_END_DATE": "",
-"TOUR_START_TOWN": "",
+"TOUR_START_DATE": "2027-07-03",
+"TOUR_END_DATE": "2027-07-10",
+"TOUR_START_TOWN": "Hamburg",
 ```
 
 `pnpm types` regenerates `worker-configuration.d.ts`; `config.ts` lists the three.

@@ -75,8 +75,8 @@ Terms:
   where it started (a city tour of Paris after arriving a day early).
 - Q: What do the km count to? → A: Every day's km, city tours included, up to the Velodrom:
   "1.244 km bis zum Velodrom".
-- Q: When does the card show? → A: From seven days before the first stage until the season ends
-  on 31 August, at the top of the Team page.
+- Q: When does the card show? → A: From seven days before the first stage (but not before the
+  day after the deadline) until the season ends on 31 August, at the top of the Team page.
 - Q: Rider counts or the km of all riders together? → A: Neither. Not everyone on the tour uses
   the app, so such numbers would be wrong.
 - Q: Europe? → A: No tour for now: Europe's data holds none, so it has no tour days and no card.
@@ -86,6 +86,8 @@ Terms:
 - Q: Do rides after the deadline count in the km figures? → A: Yes, everywhere km, rides and
   elevation are shown (Team chart and ranking, You page ride figures, organiser ride figures), as
   rides before the window do.
+- Q: When is Hamburg's tour? → A: 3 to 10 July 2027, from Hamburg. It is in Hamburg's team data
+  from this feature's release; the card shows from 1 July, the day after the deadline.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -190,36 +192,37 @@ the first day it shows, the third tour day and the day after the last.
 
 **Acceptance Scenarios**:
 
-1. **Given** Hamburg's tour from 10 to 17 July 2027 with every day's town and km set, **When** a
-   rider opens Team on 2 July, **Then** there is no card.
-2. **Given** 3 July, **Then** the card "Auf nach Paris" shows at the top of the Team page, above
-   the Training/Team switch, in both views: the coin at Hamburg with "Start 10.07.", the figures
-   "1.244 km bis zum Velodrom", "8 Etappen · 10.–17.07." and "in 7 Tagen · geht's los", and the
+1. **Given** Hamburg's tour from 3 to 10 July 2027 with every day's town and km set, **When** a
+   rider opens Team on 30 June, the deadline day, **Then** there is no card.
+2. **Given** 1 July, **Then** the card "Auf nach Paris" shows at the top of the Team page, above
+   the Training/Team switch, in both views: the coin at Hamburg with "Start 03.07.", the figures
+   "1.244 km bis zum Velodrom", "8 Etappen · 03.–10.07." and "in 2 Tagen · geht's los", and the
    eight stages with day number, name, date and km, none ticked.
-3. **Given** 12 July, the third tour day, **Then** the card "Auf dem Weg nach Paris" shows the
+3. **Given** 5 July, the third tour day, **Then** the card "Auf dem Weg nach Paris" shows the
    coin after the second stage with "300 km", stages 1 and 2 ticked, stage 3 highlighted as
    "heute", and the figures "300 km gefahren", "944 km noch bis zum Velodrom" and "Tag 3 von 8 ·
    heute 131 km".
-4. **Given** 18 July, **Then** the card "Angekommen in Paris" shows the whole road done, every
-   stage ticked, and the figures "1.244 km bis zum Velodrom", "8 Etappen · 10.–17.07." and
-   "17.07. angekommen".
+4. **Given** 11 July, **Then** the card "Angekommen in Paris" shows the whole road done, every
+   stage ticked, and the figures "1.244 km bis zum Velodrom", "8 Etappen · 03.–10.07." and
+   "10.07. angekommen".
 5. **Given** 31 August, **Then** the card still shows; on 1 September it is gone.
 6. **Given** any day, **Then** the card shows no number of riders and no km summed over riders.
-7. **Given** a rider recorded at the tour days of 10 and 11 July, **When** they open Team on
-   12 July, **Then** the card says "Du warst an 2 Tagen dabei: 300 km." with a link to their tour
+7. **Given** a rider recorded at the tour days of 3 and 4 July, **When** they open Team on
+   5 July, **Then** the card says "Du warst an 2 Tagen dabei: 300 km." with a link to their tour
    badges; before the tour it asks them to say on the Termine tab which days they ride.
 8. **Given** a Europe rider on any day, **Then** there is no card.
-9. **Given** the tour arrives in Paris on 16 July and 17 July is a city tour with the town
+9. **Given** the tour arrives in Paris on 9 July and 10 July is a city tour with the town
    "Paris" and 40 km, **Then** stage 8 is named "Paris", "bis zum Velodrom" counts its 40 km too,
-   and the card says "Angekommen in Paris" from 18 July.
+   and the card says "Angekommen in Paris" from 11 July.
+10. **Given** a tour whose first day is 20 July, **Then** the card shows from 13 July, seven days
+    before, and not on 12 July.
 
 ---
 
 ### User Story 5 - Admins set the stages; the tour days are there by themselves (Priority: P2)
 
-The tour's first and last day and its start town are in Hamburg's team data, released once they
-are fixed. From
-then on there is one tour day per date on the Termine tab, and nobody creates, moves or deletes
+The tour's first and last day and its start town are in Hamburg's team data (3 to 10 July 2027,
+from Hamburg), released with this feature. From then on there is one tour day per date on the Termine tab, and nobody creates, moves or deletes
 them. An admin sets each day's town and km on the tour day's page (where organisers edit an event
 and record who rode), whenever the route is known or changes. Organisers record who rode, as for
 any team event.
@@ -236,8 +239,8 @@ wrong way round; in fake mode, open Termine, then set towns and km as an admin a
    31 August, whose last day is before its first, that has no start town, or a team with a tour
    whose event kinds lack "Tour de Paris", **When** the team settings are checked, **Then** the
    check fails naming the problem.
-2. **Given** Hamburg's tour from 10 to 17 July 2027, **When** anyone opens Termine, **Then** it
-   lists eight "Tour de Paris" days, 10 to 17 July, and riders can say which ones they ride.
+2. **Given** Hamburg's tour from 3 to 10 July 2027, **When** anyone opens Termine, **Then** it
+   lists eight "Tour de Paris" days, 3 to 10 July, and riders can say which ones they ride.
 3. **Given** the same tour, **When** an organiser creates an event, **Then** "Tour de Paris" is not
    among the kinds they can pick, and a tour day can't be moved or deleted.
 4. **Given** an admin, **When** they open a tour day's page, **Then** they see its date and kind
@@ -267,10 +270,10 @@ quotes.
 
 **Acceptance Scenarios**:
 
-1. **Given** 12 July 2027, a tour day, **When** a Hamburg rider opens Team, **Then** the quote is
+1. **Given** 5 July 2027, a tour day, **When** a Hamburg rider opens Team, **Then** the quote is
    one of Hamburg's tour quotes, as "Morgens Startaufstellung, abends Nudeln. Dazwischen
    Kilometer."
-2. **Given** 9 or 18 July, **Then** the quote comes from the usual set.
+2. **Given** 2 or 11 July, **Then** the quote comes from the usual set.
 3. **Given** a Europe rider in July, **Then** they never see a tour quote.
 
 ### Edge Cases
@@ -351,8 +354,8 @@ quotes.
 **Road to Paris**
 
 - **FR-013**: A team's data MUST be able to hold the season's tour: its first and its last day
-  and its start town. Hamburg's tour for the 2026/27 season is added in a release once these are
-  fixed (assumed 10–17 July 2027, from Hamburg). Europe has none.
+  and its start town. Hamburg's tour for the 2026/27 season is 3 to 10 July 2027, from Hamburg,
+  set in the release of this feature. Europe has none.
 - **FR-014**: The team settings check MUST refuse a tour whose first day is on or before the
   deadline, whose last day is after the season end, whose last day is before its first, or that
   has no start town.
@@ -443,15 +446,15 @@ quotes.
   track, or missing Rynke.
 - **SC-004**: A Hamburg rider can tell from the Team page, in under 10 seconds, which stage the
   team is on and how far it is to the Velodrom, on every day of tour week.
-- **SC-005**: The card shows on exactly the days from seven days before the first stage to
-  31 August, and never for a team without a tour.
+- **SC-005**: The card shows on exactly the days from seven days before the first stage (but
+  not before the day after the deadline) to 31 August, and never for a team without a tour.
 - **SC-006**: 100% of quotes shown on tour days are tour quotes, and 0% on other days.
 
 ## Assumptions
 
 - The tour is after the deadline; a tour before it is refused (FR-014).
-- The figures in this spec (8 stages, 10–17 July 2027, 1,244 km) are examples; the real dates come
-  in a release, the real towns and km from an admin.
+- Hamburg's tour dates (3 to 10 July 2027) are real; the towns and km in this spec (8 stages,
+  1,244 km) are examples, the real ones come from an admin.
 - The card's start is the tour's start town from its team data ("Hamburg"); its end is the
   Velodrom in Paris for every team.
 - "Admin" is the role of feature "roles"; organisers who are not admins can't change towns or km.

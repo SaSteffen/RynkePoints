@@ -83,10 +83,9 @@ specs/051-after-the-deadline/
 ### Source Code (repository root)
 
 ```text
-wrangler.jsonc                       # TOUR_* vars in every block (R7)
+wrangler.jsonc                       # TOUR_* vars in every block, Hamburg's tour 3–10 July (R7)
 worker-configuration.d.ts            # pnpm types
 scripts/team-check.mjs               # tourProblems (R7)
-scripts/dev.mjs, package.json        # sample tour vars for fake mode and e2e (R12)
 migrations/0044_tour_stages.sql      # stage_town, stage_km (R10)
 
 src/config.ts                        # the three vars
@@ -106,7 +105,7 @@ src/db/
 src/content/types.ts                 # PhraseSet.tour (R13)
 src/content/phrases/common.en.ts     # tour: []
 teams/hamburg/phrases.de.ts          # tour quotes
-teams/hamburg/samples.ts             # sample tour towns and km (R12)
+teams/hamburg/samples.ts             # sample tour days 3–10 July, towns and km (R12)
 dev/                                 # seed runs the tour-day step
 src/work/scheduled.ts                # daily tour-day step (R8)
 src/http/

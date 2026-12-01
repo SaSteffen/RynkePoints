@@ -26,11 +26,11 @@ the quote, the team total and the Training/Team switch, in both views.
 <section class="card rtp" aria-labelledby="rtp-title">
   <div class="rtp-main">
     <h2 class="rtp-title" id="rtp-title">Auf nach Paris</h2>
-    <svg class="peloton-road rtp-road" role="img" aria-label="…">…</svg>  <!-- start town → Velodrom, a stop per stage end but the last, the team coin after the last done stage, label km done or "Start 10.07." -->
+    <svg class="peloton-road rtp-road" role="img" aria-label="…">…</svg>  <!-- start town → Velodrom, a stop per stage end but the last, the team coin after the last done stage, label km done or "Start 03.07." -->
     <div class="rtp-figures">…three .rtp-figure…</div>
   </div>
   <ol class="rtp-stages">
-    <li class="rtp-stage done|today"><span class="rtp-day">Tag 3<span>heute</span></span><span class="rtp-name">Osnabrück – Arnheim<small>12.07.</small></span><span class="rtp-km">131 km</span><span class="rtp-check">…</span></li>
+    <li class="rtp-stage done|today"><span class="rtp-day">Tag 3<span>heute</span></span><span class="rtp-name">Osnabrück – Arnheim<small>05.07.</small></span><span class="rtp-km">131 km</span><span class="rtp-check">…</span></li>
   </ol>
   <p class="rtp-you">Du warst an 2 Tagen dabei: 300 km. <a href="/badges#tour_de_paris">…</a></p>
 </section>
