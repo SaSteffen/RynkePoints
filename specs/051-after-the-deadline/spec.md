@@ -41,14 +41,15 @@ Terms:
 - **After the deadline**: the days after the deadline up to and including 31 August.
 - **Post-deadline ride**: a ride after the deadline that meets every other rule. It would count if
   the window were still open.
-- **Tour**: a team's ride to Paris in a season, from its first day to its last, both set in the
-  team's data. The dates are fixed long before; nothing else about the tour is in the team's data.
+- **Tour**: a team's ride to Paris in a season, from its first day to its last, starting from its
+  start town; all three set in the team's data. They are fixed long before; nothing else about the
+  tour is in the team's data.
 - **Tour week**: the days from the tour's first day to its last, both included.
 - **Tour day**: as in feature "season rollover", a team event of the kind "Tour de Paris" at which
   riders are recorded. From this feature on there is exactly one per date of the tour, and it
   exists by itself: nobody creates, moves or deletes it.
 - **Stage**: what a tour day rides: the town where it ends and its distance in km, both set by an
-  admin in the app. Its name is built from the towns: the town it starts from (the team's home
+  admin in the app. Its name is built from the towns: the town it starts from (the tour's start
   town or the previous day's town), a dash, and its own town ("Hamburg – Bremen"); a day ending in
   the town it started from is named by that town alone ("Paris").
 - **Velodrom**: where the tour ends in Paris, at the end of the tour's last day.
@@ -64,8 +65,8 @@ Terms:
   opens: the peloton fades, the place and the list fade when Rynke is picked, the weekly chart
   counts km, the ranking starts on km, and the team total says it shows the result as at the
   deadline.
-- Q: Where do the stages come from? → A: Only the tour's first and last day are team data; the
-  dates are set in stone. Everything else is derived and starts with defaults: one tour day per
+- Q: Where do the stages come from? → A: Only the tour's first and last day and its start town
+  are team data; they are set in stone. Everything else is derived and starts with defaults: one tour day per
   date exists by itself, and an admin sets each day's town and km in the app. Nothing about the
   stages is measured from Strava.
 - Q: Stages and tour days exist side by side; which one wins? → A: Neither: they are one thing. A
@@ -214,7 +215,8 @@ the first day it shows, the third tour day and the day after the last.
 
 ### User Story 5 - Admins set the stages; the tour days are there by themselves (Priority: P2)
 
-The tour's first and last day are in Hamburg's team data, released once the dates are fixed. From
+The tour's first and last day and its start town are in Hamburg's team data, released once they
+are fixed. From
 then on there is one tour day per date on the Termine tab, and nobody creates, moves or deletes
 them. An admin sets each day's town and km on the tour day's page (where organisers edit an event
 and record who rode), whenever the route is known or changes. Organisers record who rode, as for
@@ -229,8 +231,8 @@ wrong way round; in fake mode, open Termine, then set towns and km as an admin a
 **Acceptance Scenarios**:
 
 1. **Given** a tour whose first day is on or before the deadline, whose last day is after
-   31 August, or whose last day is before its first, **When** the team settings are checked,
-   **Then** the check fails naming the dates.
+   31 August, whose last day is before its first, or that has no start town, **When** the team
+   settings are checked, **Then** the check fails naming the problem.
 2. **Given** Hamburg's tour from 10 to 17 July 2027, **When** anyone opens Termine, **Then** it
    lists eight "Tour de Paris" days, 10 to 17 July, and riders can say which ones they ride.
 3. **Given** the same tour, **When** an organiser creates an event, **Then** "Tour de Paris" is not
@@ -342,11 +344,12 @@ quotes.
 
 **Road to Paris**
 
-- **FR-013**: A team's data MUST be able to hold the season's tour: its first and its last day.
-  Hamburg's tour for the 2026/27 season is added in a release once the dates are fixed (assumed
-  10–17 July 2027). Europe has none.
+- **FR-013**: A team's data MUST be able to hold the season's tour: its first and its last day
+  and its start town. Hamburg's tour for the 2026/27 season is added in a release once these are
+  fixed (assumed 10–17 July 2027, from Hamburg). Europe has none.
 - **FR-014**: The team settings check MUST refuse a tour whose first day is on or before the
-  deadline, whose last day is after the season end, or whose last day is before its first.
+  deadline, whose last day is after the season end, whose last day is before its first, or that
+  has no start town.
 - **FR-014a**: For every date of the tour there MUST be exactly one tour day, without anyone
   creating it. Organisers MUST NOT be able to create a "Tour de Paris" event, nor move or delete a
   tour day; they record who rode as for any team event.
@@ -354,14 +357,14 @@ quotes.
   distance (a whole number of km above 0) on the tour day's page, at any time in the season, and
   to clear them. Both start empty. On that page the date and the kind can't be changed and there
   is no delete.
-- **FR-014c**: A stage's name MUST be built from the towns: the town it starts from (the team's
-  home town for the first day, else the previous day's town), " – ", and its own town; a day whose
+- **FR-014c**: A stage's name MUST be built from the towns: the town it starts from (the tour's
+  start town for the first day, else the previous day's town), " – ", and its own town; a day whose
   town is the town it starts from is named by that town alone; a day without a town is named
   "Etappe {n}". The last day ends at the Velodrom.
 - **FR-015**: A team with a tour MUST show the Road to Paris card at the top of the Team page,
   above the Training/Team switch, in both views, from seven days before the tour's first day (but
   not before the day after the deadline) until the season end.
-- **FR-016**: The card MUST show a road from the team's home town to the Velodrom drawn like the
+- **FR-016**: The card MUST show a road from the tour's start town to the Velodrom drawn like the
   peloton's road, a stop at the end of each stage but the last, and the team coin at the end of
   the last stage whose day is over, with a label of the km done (before the tour: the start date).
 - **FR-017**: A stage MUST count as done once its day is over (Berlin time); the stage of today
@@ -410,7 +413,7 @@ quotes.
 
 ### Key Entities
 
-- **Tour**: first and last day; part of a team's data for a season.
+- **Tour**: first and last day, start town; part of a team's data for a season.
 - **Tour day**: a team event of the kind "Tour de Paris", one per tour date, existing by itself;
   gains a town and a distance in km, set by an admin, both optional.
 - **Stage**: not stored; derived from a tour day and the one before it (name, km, done or not).
@@ -438,7 +441,7 @@ quotes.
 - The tour is after the deadline; a tour before it is refused (FR-014).
 - The figures in this spec (8 stages, 10–17 July 2027, 1,244 km) are examples; the real dates come
   in a release, the real towns and km from an admin.
-- The card's start is the team's home town from its team data ("Hamburg"); its end is the
+- The card's start is the tour's start town from its team data ("Hamburg"); its end is the
   Velodrom in Paris for every team.
 - "Admin" is the role of feature "roles"; organisers who are not admins can't change towns or km.
 - No route service is used: km are typed by an admin, not computed from the towns.
