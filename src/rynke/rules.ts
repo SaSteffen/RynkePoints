@@ -184,22 +184,10 @@ export function inCountingWindow(
  * keeps the deadline.
  */
 export function lastBadgeDay(
-	window: Pick<CountingWindow, "seasonStart" | "deadline" | "today">,
-): string {
-	const end = lastSeasonDay(window);
-	return window.today !== undefined && window.today < end ? window.today : end;
-}
-
-/**
- * The last day anything of the season counts: the season end, or the deadline
- * where a window puts it later (the tests' pinned window; `team-check` refuses
- * one in a team's settings).
- */
-export function lastSeasonDay(
-	window: Pick<CountingWindow, "seasonStart" | "deadline">,
+	window: Pick<CountingWindow, "seasonStart" | "today">,
 ): string {
 	const end = seasonEnd(window);
-	return window.deadline > end ? window.deadline : end;
+	return window.today !== undefined && window.today < end ? window.today : end;
 }
 
 /**
@@ -210,7 +198,7 @@ export function lastSeasonDay(
  */
 export function inBadgeSeason(
 	date: string,
-	window: Pick<CountingWindow, "seasonStart" | "deadline" | "today">,
+	window: Pick<CountingWindow, "seasonStart" | "today">,
 ): boolean {
 	return date >= window.seasonStart && date <= lastBadgeDay(window);
 }

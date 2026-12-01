@@ -6,7 +6,7 @@ import { compareIds } from "../strava/id";
 // and find the viewer; rows leave with nothing that names anyone (FR-019).
 
 import type { TeamTotals, TeamWeek } from "./leaderboard";
-import { type CountingWindow, lastSeasonDay } from "./rules";
+import { type CountingWindow, seasonEnd } from "./rules";
 import type { RideEntry } from "./summary";
 import { addDays, weekEndOf } from "./weeks";
 
@@ -87,9 +87,9 @@ const earlier = (a: string, b: string) => (a < b ? a : b);
 export function periodOf(
 	period: Period,
 	today: string,
-	window: Pick<CountingWindow, "seasonStart" | "deadline">,
+	window: Pick<CountingWindow, "seasonStart">,
 ): DateRange {
-	const end = lastSeasonDay(window);
+	const end = seasonEnd(window);
 	let range: DateRange;
 	if (period === "season") {
 		range = { from: window.seasonStart, to: end };

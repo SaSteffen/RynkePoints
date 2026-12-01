@@ -30,8 +30,8 @@ import {
 	type CountingWindow,
 	countingWindow,
 	currentRules,
-	lastSeasonDay,
 	type RynkeRules,
+	seasonEnd,
 } from "../../rynke/rules";
 import type { RideEntry } from "../../rynke/summary";
 import { countingCorrections } from "../../rynke/tally";
@@ -84,7 +84,7 @@ function seasonSessions(
 	if (!own) return null;
 	return figuresOf(own, {
 		from: window.seasonStart,
-		to: lastSeasonDay(window),
+		to: seasonEnd(window),
 	});
 }
 

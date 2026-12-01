@@ -8,9 +8,9 @@ import { compareIds } from "../strava/id";
 import type { ActivityRow } from "../strava/activity";
 import {
 	type CountingWindow,
-	lastSeasonDay,
 	maxSpeedKmhFor,
 	type RynkeRules,
+	seasonEnd,
 } from "./rules";
 
 /** Why a ride doesn't count, in the order a result lists them (FR-016). */
@@ -205,7 +205,7 @@ function reasonsFor(
 ): ReasonCode[] {
 	const reasons: ReasonCode[] = [];
 	const date = ride.startLocal.slice(0, 10);
-	if (date < window.seasonStart || date > lastSeasonDay(window)) {
+	if (date < window.seasonStart || date > seasonEnd(window)) {
 		reasons.push("outside_window");
 	} else if (date < window.windowStart) {
 		reasons.push("before_window");

@@ -81,7 +81,7 @@ import {
 	type CountingWindow,
 	countingWindow,
 	currentRules,
-	lastSeasonDay,
+	seasonEnd,
 } from "../../rynke/rules";
 import type { TeamData } from "../../teams/types";
 import { artUrl } from "../art";
@@ -811,7 +811,7 @@ export function handleBadges(
 							hintCandidates({
 								today,
 								seasonStart: season.seasonStart,
-								seasonEnd: lastSeasonDay(season),
+								seasonEnd: seasonEnd(season),
 								deadline: season.deadline,
 								earned: new Set(badges.earned.map((b) => b.badgeId)),
 								progress,
