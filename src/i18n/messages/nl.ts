@@ -126,7 +126,11 @@ export const nl: Catalog = {
 	"rynke.verdict.missing": "Je hebt nog nodig:",
 	"rynke.deadline.date": "Kwalificatiedeadline · {date}",
 	"rynke.deadline.daysLeft": "Nog {n} dagen ⏳",
-	"rynke.deadline.passed": "De deadline is voorbij",
+	"rynke.deadline.ended": "De kwalificatie eindigde op {date}.",
+	"rynke.deadline.reached": "Toen had je je voor Parijs gekwalificeerd. 🗼",
+	"rynke.deadline.notReached": "Voor Parijs was het deze keer niet genoeg.",
+	"rynke.deadline.badgesUntil":
+		"Je ritten leveren tot {date} nog badges op. 🏅",
 	"rynke.deadline.notStarted":
 		"De kwalificatie begint op {date}. Tot dan tellen je ritten nog niet mee voor de kwalificatie, maar badges kun je nu al verdienen. 🏅",
 	"rynke.status.push": "Je loopt achter op schema.",
@@ -160,6 +164,7 @@ export const nl: Catalog = {
 		"Virtuele rit onder {limit}: geen Rynke voor de kilometers. De hoogtemeters tellen wel.",
 	"rynke.ride.doesNotCount": "telt niet",
 	"rynke.ride.notYet": "telt nog niet",
+	"rynke.ride.noLonger": "telt niet meer",
 	"rynke.ride.beingEvaluated": "Wordt beoordeeld",
 	"rynke.ride.virtual": "virtueel",
 	"rynke.ride.fixHint":
@@ -204,6 +209,8 @@ export const nl: Catalog = {
 	"rynke.reason.outside_window.afterDeadline": "Na de deadline op {date}.",
 	"rynke.reason.before_window":
 		"De kwalificatie begint op {date}. Vanaf dan tellen ritten zoals deze mee.",
+	"rynke.reason.after_deadline":
+		"De kwalificatie eindigde op {date}. Voor badges telt de rit nog mee.",
 	"rynke.reason.overlap":
 		"Dubbel opgenomen: je rit van {date}, {time}, {distance} telt in plaats daarvan.",
 	"rynke.reason.overlap.noRide":
@@ -219,6 +226,7 @@ export const nl: Catalog = {
 		"Of Strava de rit heeft gemarkeerd, is nog niet bekend.",
 	"rynke.unknown.mayChange": "De uitkomst kan nog veranderen.",
 	"rynke.gauges.heading": "Je voortgang 🪙",
+	"rynke.gauges.atDeadline": "Stand op de deadline 🪙",
 	"rynke.gauge.caption": "{label}: {value} van {target} · {percent}",
 	"rynke.gauge.elevation":
 		"Hoogtemeters: {value} van {target}, nog {missing} voor {step}",
@@ -508,6 +516,9 @@ export const nl: Catalog = {
 	"team.beforeWindow":
 		"Rynke tellen mee vanaf {date}. Dit vult zich zodra de kwalificatie begint.",
 	"team.total.beforeWindow": "Rynke tellen mee vanaf {date}",
+	"team.afterDeadline":
+		"Rynke telden tot {date}. In het nieuwe seizoen loopt dit weer vol.",
+	"team.total.afterDeadline": "Stand op de deadline, {date}",
 	"team.total.label": "{team}",
 	"team.total.training": "{n} Trainings-Rynke",
 	"team.total.team": "{n} Team-Rynke",

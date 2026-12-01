@@ -1,14 +1,17 @@
 import { env } from "cloudflare:test";
 import { beforeEach, describe, expect, it } from "vitest";
 import { upsertActivity } from "../../src/db/activities";
+import { CATALOGS } from "../../src/i18n/catalogs";
 import { evaluateChange } from "../../src/rynke/apply";
 import { figuresOf, periodOf } from "../../src/rynke/ride-figures";
 import { countingWindow } from "../../src/rynke/rules";
 import { parseRides } from "../../src/rynke/summary";
+import { dayNumber } from "../../src/rynke/weeks";
 import type { ActivityRecord } from "../../src/strava/activity";
 import { teamFor } from "../../src/teams";
 import { makeCtx, resetDb, seedRider } from "../support/ctx";
 import { ATHLETE_A, ATHLETE_B } from "../support/fixtures";
+import { rideCards, riderPage } from "../support/rider-view";
 import { activityRecord, balanceRow } from "../support/rynke";
 
 // Rides after the deadline (feature 051 US1): they earn no Rynke, but every
@@ -171,5 +174,133 @@ describe(`${team.id}'s rides after the deadline (051 US1)`, () => {
 		await evaluateChange(later, ATHLETE_A, { kind: "none" });
 		expect((await reasons(ATHLETE_A))["4"]).toBe('["outside_window"]');
 		expect(await earned(ATHLETE_A)).not.toHaveProperty("distance-100");
+	});
+});
+
+const { de } = CATALOGS;
+const deDate = (date: string) => date.split("-").reverse().join(".");
+
+/** The status box of `/me`, its text only. */
+const box = (page: string) =>
+	(page.match(/<section id="rynke"[\s\S]*?<\/section>/)?.[0] ?? "")
+		.replace(/<[^>]+>/g, " ")
+		.replace(/\s+/g, " ");
+
+describe(`${team.id}'s You page after the deadline (051 US2)`, () => {
+	beforeEach(async () => {
+		await resetDb();
+		await seedRider(ctx, { athleteId: ATHLETE_A, firstName: "Kim" });
+		await evaluateChange(ctx, ATHLETE_A, {
+			kind: "upsert",
+			records: [
+				ride("1", window.deadline, 60),
+				ride("2", "2027-07-02", 50),
+				// Too slow as well: a plain ride that doesn't count (FR-003).
+				ride("3", "2027-07-01", 50, {
+					moving_time_s: 36000,
+					elapsed_time_s: 36000,
+				}),
+			],
+		});
+	});
+
+	async function keep(qualified: number) {
+		await env.DB.prepare(
+			"INSERT INTO deadline_results (athlete_id, deadline, qualified, training_rynke, team_rynke) VALUES (?, ?, ?, 0, 0)",
+		)
+			.bind(ATHLETE_A, window.deadline, qualified)
+			.run();
+	}
+
+	it("lists a ride after the deadline orange, with dashes and the reason open (FR-001, FR-002)", async () => {
+		const { html } = await riderPage(ctx, ATHLETE_A, "/me/rides", "de");
+		const cards = rideCards(html);
+		expect(cards.map((card) => card.status)).toEqual([
+			"ride-no-longer",
+			"ride-not-counting",
+			"ride-counting",
+		]);
+		const newest = cards[0];
+		expect(newest?.cells).toEqual([
+			"02.07.2027",
+			"50,0 km",
+			de["rynke.ride.noLonger"],
+			"–",
+			"–",
+		]);
+		expect(newest?.open).toBe(true);
+		expect(newest?.why).toContain(
+			de["rynke.reason.after_deadline"].replace(
+				"{date}",
+				deDate(window.deadline),
+			),
+		);
+		// With another reason: red, and the deadline's own line (FR-003).
+		expect(cards[1]?.why).toContain(
+			de["rynke.reason.outside_window.afterDeadline"].replace(
+				"{date}",
+				deDate(window.deadline),
+			),
+		);
+	});
+
+	it("says qualifying ended and the goal was reached (FR-007)", async () => {
+		await keep(1);
+		const text = box((await riderPage(ctx, ATHLETE_A, "/me", "de")).html);
+		expect(text).toContain(
+			de["rynke.deadline.ended"].replace("{date}", deDate(window.deadline)),
+		);
+		expect(text).toContain(de["rynke.deadline.reached"]);
+		expect(text).toContain(
+			de["rynke.deadline.badgesUntil"].replace("{date}", "31.08.2027"),
+		);
+	});
+
+	it("says the goal wasn't reached, without what was missing or the pace (FR-007)", async () => {
+		await keep(0);
+		const text = box((await riderPage(ctx, ATHLETE_A, "/me", "de")).html);
+		expect(text).toContain(de["rynke.deadline.notReached"]);
+		for (const key of [
+			"rynke.verdict.missing",
+			"rynke.deadline.daysLeft",
+			"rynke.status.push",
+			"rynke.status.onTrack",
+		] as const) {
+			expect(text).not.toContain(de[key]);
+		}
+	});
+
+	it("leaves the goal out without a kept result (FR-008)", async () => {
+		const text = box((await riderPage(ctx, ATHLETE_A, "/me", "de")).html);
+		expect(text).toContain(
+			de["rynke.deadline.ended"].replace("{date}", deDate(window.deadline)),
+		);
+		expect(text).not.toContain(de["rynke.deadline.reached"]);
+		expect(text).not.toContain(de["rynke.deadline.notReached"]);
+	});
+
+	it("titles the gauges as at the deadline and ends the season chart on it (FR-009)", async () => {
+		const { html } = await riderPage(ctx, ATHLETE_A, "/me", "de");
+		expect(html).toContain(`<h2>${de["rynke.gauges.atDeadline"]}</h2>`);
+		const data = JSON.parse(
+			html.match(
+				/<script type="application\/json" id="progress-data">([\s\S]*?)<\/script>/,
+			)?.[1] ?? "{}",
+		) as { axisDays: number; lastIndex: number; seasonStart: string };
+		// The deadline is the axis's last day, and the line stops there.
+		const toDeadline = dayNumber(window.deadline) - dayNumber(data.seasonStart);
+		expect(data.axisDays).toBe(toDeadline);
+		expect(data.lastIndex).toBe(toDeadline);
+	});
+
+	it("is as before on the deadline day", async () => {
+		const onDeadline = makeCtx({
+			now: Date.parse(`${window.deadline}T12:00:00Z`) / 1000,
+		});
+		const { html } = await riderPage(onDeadline, ATHLETE_A, "/me", "de");
+		expect(box(html)).toContain(
+			de["rynke.deadline.date"].replace("{date}", deDate(window.deadline)),
+		);
+		expect(html).toContain(`<h2>${de["rynke.gauges.heading"]}</h2>`);
 	});
 });

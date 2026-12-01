@@ -4,7 +4,7 @@
 
 | Result | Chip | Training Rynke / counted elevation | "Warum?" |
 |---|---|---|---|
-| only reason `after_deadline` | `.ride-no-longer`, orange, `rynke.ride.noLonger` "zählt nicht mehr" | "–" / "–" | open, `rynke.reason.afterDeadlineBadges` "Die Qualifikation endete am 30.06.2027. Für Badges zählt die Fahrt weiter." |
+| only reason `after_deadline` | `.ride-no-longer`, orange, `rynke.ride.noLonger` "zählt nicht mehr" | "–" / "–" | open, `rynke.reason.after_deadline` "Die Qualifikation endete am 30.06.2027. Für Badges zählt die Fahrt weiter." |
 | `after_deadline` with other reasons | red, as any ride that doesn't count | as today | its reasons and `rynke.reason.outside_window.afterDeadline` |
 | on the deadline day or before | as today | as today | as today |
 | after the season end | as today (next season) | | |

@@ -131,7 +131,11 @@ export const de = {
 	"rynke.verdict.missing": "Dir fehlen noch:",
 	"rynke.deadline.date": "Stichtag · {date}",
 	"rynke.deadline.daysLeft": "Noch {n} Tage ⏳",
-	"rynke.deadline.passed": "Der Stichtag ist vorbei",
+	"rynke.deadline.ended": "Die Qualifikation endete am {date}.",
+	"rynke.deadline.reached": "Bis dahin hast du dich für Paris qualifiziert. 🗼",
+	"rynke.deadline.notReached": "Für Paris hat es diesmal nicht gereicht.",
+	"rynke.deadline.badgesUntil":
+		"Deine Fahrten sammeln bis zum {date} weiter Badges. 🏅",
 	"rynke.deadline.notStarted":
 		"Die Qualifikation beginnt am {date}. Bis dahin zählen deine Fahrten noch nicht für die Qualifikation, Badges sammelst du aber schon jetzt. 🏅",
 	"rynke.status.push": "Du liegst hinter dem Plan.",
@@ -167,6 +171,7 @@ export const de = {
 		"Virtuelle Fahrt unter {limit}: keine Rynke für die Kilometer. Die Höhenmeter zählen trotzdem.",
 	"rynke.ride.doesNotCount": "zählt nicht",
 	"rynke.ride.notYet": "zählt noch nicht",
+	"rynke.ride.noLonger": "zählt nicht mehr",
 	"rynke.ride.beingEvaluated": "Wird ausgewertet",
 	"rynke.ride.virtual": "virtuell",
 	"rynke.ride.fixHint":
@@ -212,6 +217,8 @@ export const de = {
 	"rynke.reason.outside_window.afterDeadline": "Nach dem Stichtag am {date}.",
 	"rynke.reason.before_window":
 		"Die Qualifikation beginnt am {date}. Ab dann zählen Fahrten wie diese.",
+	"rynke.reason.after_deadline":
+		"Die Qualifikation endete am {date}. Für Badges zählt die Fahrt weiter.",
 	"rynke.reason.overlap":
 		"Doppelt aufgezeichnet: Deine Fahrt vom {date}, {time}\u00a0Uhr, {distance} zählt stattdessen.",
 	"rynke.reason.overlap.noRide":
@@ -227,6 +234,7 @@ export const de = {
 		"Ob Strava die Fahrt markiert hat, ist noch nicht bekannt.",
 	"rynke.unknown.mayChange": "Das Ergebnis kann sich noch ändern.",
 	"rynke.gauges.heading": "Dein Fortschritt 🪙",
+	"rynke.gauges.atDeadline": "Stand vom Stichtag 🪙",
 	"rynke.gauge.caption": "{label}: {value} von {target} · {percent}",
 	"rynke.gauge.elevation":
 		"Höhenmeter: {value} von {target}, noch {missing} bis {step}",
@@ -528,6 +536,9 @@ export const de = {
 	"team.heading": "Team",
 	"team.beforeWindow": "Rynke zählen ab dem {date}, dann füllt sich das hier.",
 	"team.total.beforeWindow": "Rynke zählen ab dem {date}",
+	"team.afterDeadline":
+		"Rynke zählten bis zum {date}. In der neuen Saison füllt sich das hier wieder.",
+	"team.total.afterDeadline": "Stand vom Stichtag, {date}",
 	"team.total.label": "{team}",
 	"team.total.training": "{n} Trainingsrynke",
 	"team.total.team": "{n} Teamrynke",

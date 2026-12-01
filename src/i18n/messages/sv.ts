@@ -126,7 +126,10 @@ export const sv: Catalog = {
 	"rynke.verdict.missing": "Du har kvar:",
 	"rynke.deadline.date": "Sista dag för kvalificering · {date}",
 	"rynke.deadline.daysLeft": "Dagar kvar: {n} ⏳",
-	"rynke.deadline.passed": "Sista dagen har passerat",
+	"rynke.deadline.ended": "Kvalificeringen slutade {date}.",
+	"rynke.deadline.reached": "Då hade du kvalificerat dig för Paris. 🗼",
+	"rynke.deadline.notReached": "Det räckte inte till Paris den här gången.",
+	"rynke.deadline.badgesUntil": "Dina turer samlar märken till {date}. 🏅",
 	"rynke.deadline.notStarted":
 		"Kvalificeringen börjar {date}. Fram till dess räknas dina turer inte för kvalificeringen, men du kan redan samla märken. 🏅",
 	"rynke.status.push": "Du ligger efter planen.",
@@ -160,6 +163,7 @@ export const sv: Catalog = {
 		"Virtuell tur under {limit}: inga Rynke för kilometerna. Höjdmetrarna räknas ändå.",
 	"rynke.ride.doesNotCount": "räknas inte",
 	"rynke.ride.notYet": "räknas inte än",
+	"rynke.ride.noLonger": "räknas inte längre",
 	"rynke.ride.beingEvaluated": "Bedöms",
 	"rynke.ride.virtual": "virtuell",
 	"rynke.ride.fixHint": "Du kan rätta turen på Strava eller fråga en arrangör.",
@@ -202,6 +206,8 @@ export const sv: Catalog = {
 	"rynke.reason.outside_window.afterDeadline": "Efter sista dagen {date}.",
 	"rynke.reason.before_window":
 		"Kvalificeringen börjar {date}. Från och med då räknas turer som den här.",
+	"rynke.reason.after_deadline":
+		"Kvalificeringen slutade {date}. Turen räknas fortfarande för märken.",
 	"rynke.reason.overlap":
 		"Registrerad två gånger: din tur från {date}, {time}, {distance} räknas i stället.",
 	"rynke.reason.overlap.noRide":
@@ -214,6 +220,7 @@ export const sv: Catalog = {
 	"rynke.unknown.flagged": "Om Strava har flaggat turen är inte känt än.",
 	"rynke.unknown.mayChange": "Resultatet kan fortfarande ändras.",
 	"rynke.gauges.heading": "Dina framsteg 🪙",
+	"rynke.gauges.atDeadline": "Läget vid sista dagen 🪙",
 	"rynke.gauge.caption": "{label}: {value} av {target} · {percent}",
 	"rynke.gauge.elevation":
 		"Höjdmeter: {value} av {target}, {missing} kvar till {step}",
@@ -500,6 +507,9 @@ export const sv: Catalog = {
 	"team.beforeWindow":
 		"Rynke räknas från {date}. Det här fylls på när kvalificeringen börjar.",
 	"team.total.beforeWindow": "Rynke räknas från {date}",
+	"team.afterDeadline":
+		"Rynke räknades till {date}. Det fylls på igen nästa säsong.",
+	"team.total.afterDeadline": "Läget vid sista dagen, {date}",
 	"team.total.label": "{team}",
 	"team.total.training": "{n} Tränings-Rynke",
 	"team.total.team": "{n} Team-Rynke",

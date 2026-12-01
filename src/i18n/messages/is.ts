@@ -128,7 +128,11 @@ export const is: Catalog = {
 	"rynke.verdict.missing": "Þig vantar enn:",
 	"rynke.deadline.date": "Frestur til að komast áfram · {date}",
 	"rynke.deadline.daysLeft": "Dagar eftir: {n} ⏳",
-	"rynke.deadline.passed": "Fresturinn er liðinn",
+	"rynke.deadline.ended": "Tímabilinu til að komast áfram lauk {date}.",
+	"rynke.deadline.reached": "Þá varstu komin(n) til Parísar. 🗼",
+	"rynke.deadline.notReached": "Það dugði ekki til Parísar að þessu sinni.",
+	"rynke.deadline.badgesUntil":
+		"Ferðirnar þínar safna áfram merkjum til {date}. 🏅",
 	"rynke.deadline.notStarted":
 		"Tímabilið til að komast áfram hefst {date}. Fram að því teljast ferðirnar þínar ekki með, en þú getur þegar safnað merkjum. 🏅",
 	"rynke.status.push": "Þú ert á eftir áætlun.",
@@ -162,6 +166,7 @@ export const is: Catalog = {
 		"Sýndarferð undir {limit}: engin Rynke fyrir kílómetrana. Hækkunin telst samt.",
 	"rynke.ride.doesNotCount": "telst ekki",
 	"rynke.ride.notYet": "telst ekki enn",
+	"rynke.ride.noLonger": "telst ekki lengur",
 	"rynke.ride.beingEvaluated": "Í mati",
 	"rynke.ride.virtual": "sýndar",
 	"rynke.ride.fixHint":
@@ -206,6 +211,8 @@ export const is: Catalog = {
 	"rynke.reason.outside_window.afterDeadline": "Eftir frestinn {date}.",
 	"rynke.reason.before_window":
 		"Tímabilið til að komast áfram hefst {date}. Frá þeim degi teljast ferðir eins og þessi.",
+	"rynke.reason.after_deadline":
+		"Tímabilinu til að komast áfram lauk {date}. Ferðin telst áfram til merkja.",
 	"rynke.reason.overlap":
 		"Skráð tvisvar: ferð þín {date}, {time}, {distance} telst í staðinn.",
 	"rynke.reason.overlap.noRide":
@@ -218,6 +225,7 @@ export const is: Catalog = {
 	"rynke.unknown.flagged": "Ekki er enn vitað hvort Strava merkti ferðina.",
 	"rynke.unknown.mayChange": "Niðurstaðan getur enn breyst.",
 	"rynke.gauges.heading": "Framvinda þín 🪙",
+	"rynke.gauges.atDeadline": "Staðan á lokadegi 🪙",
 	"rynke.gauge.caption": "{label}: {value} af {target} · {percent}",
 	"rynke.gauge.elevation":
 		"Hækkun: {value} af {target}, {missing} eftir í {step}",
@@ -501,6 +509,9 @@ export const is: Catalog = {
 	"team.beforeWindow":
 		"Rynke teljast frá {date}. Þetta fyllist þegar tímabilið til að komast áfram hefst.",
 	"team.total.beforeWindow": "Rynke teljast frá {date}",
+	"team.afterDeadline":
+		"Rynke töldust til {date}. Þetta fyllist aftur á nýju tímabili.",
+	"team.total.afterDeadline": "Staðan á lokadegi, {date}",
 	"team.total.label": "{team}",
 	"team.total.training": "{n} Æfinga-Rynke",
 	"team.total.team": "{n} Liðs-Rynke",

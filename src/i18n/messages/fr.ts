@@ -129,7 +129,11 @@ export const fr: Catalog = {
 	"rynke.verdict.missing": "Il te manque encore\u00a0:",
 	"rynke.deadline.date": "Date limite de qualification · {date}",
 	"rynke.deadline.daysLeft": "Jours restants\u00a0: {n} ⏳",
-	"rynke.deadline.passed": "La date limite est passée",
+	"rynke.deadline.ended": "La qualification s'est terminée le {date}.",
+	"rynke.deadline.reached": "À cette date, tu étais qualifié·e pour Paris. 🗼",
+	"rynke.deadline.notReached": "Cette fois, ça n'a pas suffi pour Paris.",
+	"rynke.deadline.badgesUntil":
+		"Tes sorties rapportent encore des badges jusqu'au {date}. 🏅",
 	"rynke.deadline.notStarted":
 		"La qualification commence le {date}. D'ici là, tes sorties ne comptent pas pour la qualification, mais tu peux déjà gagner des badges. 🏅",
 	"rynke.status.push": "Tu es en retard sur le plan.",
@@ -165,6 +169,7 @@ export const fr: Catalog = {
 		"Sortie virtuelle de moins de {limit}\u00a0: pas de Rynke pour les kilomètres. Le dénivelé compte quand même.",
 	"rynke.ride.doesNotCount": "ne compte pas",
 	"rynke.ride.notYet": "ne compte pas encore",
+	"rynke.ride.noLonger": "ne compte plus",
 	"rynke.ride.beingEvaluated": "En cours d'évaluation",
 	"rynke.ride.virtual": "virtuelle",
 	"rynke.ride.fixHint":
@@ -211,6 +216,8 @@ export const fr: Catalog = {
 		"Après la date limite du {date}.",
 	"rynke.reason.before_window":
 		"La qualification commence le {date}. Les sorties comme celle-ci comptent à partir de ce jour-là.",
+	"rynke.reason.after_deadline":
+		"La qualification s'est terminée le {date}. La sortie compte toujours pour les badges.",
 	"rynke.reason.overlap":
 		"Enregistrée deux fois\u00a0: ta sortie du {date}, {time}, {distance} compte à la place.",
 	"rynke.reason.overlap.noRide":
@@ -226,6 +233,7 @@ export const fr: Catalog = {
 		"On ne sait pas encore si Strava a signalé la sortie.",
 	"rynke.unknown.mayChange": "Le résultat peut encore changer.",
 	"rynke.gauges.heading": "Ta progression 🪙",
+	"rynke.gauges.atDeadline": "État à la date limite 🪙",
 	"rynke.gauge.caption": "{label}\u00a0: {value} sur {target} · {percent}",
 	"rynke.gauge.elevation":
 		"Dénivelé\u00a0: {value} sur {target}, encore {missing} pour {step}",
@@ -523,6 +531,9 @@ export const fr: Catalog = {
 	"team.beforeWindow":
 		"Les Rynke comptent à partir du {date}. Cette section se remplira quand la qualification commencera.",
 	"team.total.beforeWindow": "Les Rynke comptent à partir du {date}",
+	"team.afterDeadline":
+		"Les Rynke comptaient jusqu'au {date}. Tout se remplit à nouveau la saison prochaine.",
+	"team.total.afterDeadline": "État à la date limite, {date}",
 	"team.total.label": "{team}",
 	"team.total.training": "{n} Rynke d'entraînement",
 	"team.total.team": "{n} Rynke d'équipe",

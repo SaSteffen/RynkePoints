@@ -126,7 +126,10 @@ export const nb: Catalog = {
 	"rynke.verdict.missing": "Du mangler fortsatt:",
 	"rynke.deadline.date": "Kvalifiseringsfrist · {date}",
 	"rynke.deadline.daysLeft": "Dager igjen: {n} ⏳",
-	"rynke.deadline.passed": "Fristen har gått ut",
+	"rynke.deadline.ended": "Kvalifiseringen sluttet {date}.",
+	"rynke.deadline.reached": "Da hadde du kvalifisert deg til Paris. 🗼",
+	"rynke.deadline.notReached": "Det holdt ikke til Paris denne gangen.",
+	"rynke.deadline.badgesUntil": "Turene dine samler merker til {date}. 🏅",
 	"rynke.deadline.notStarted":
 		"Kvalifiseringen starter {date}. Fram til da teller ikke turene dine med i kvalifiseringen, men du kan allerede samle merker. 🏅",
 	"rynke.status.push": "Du ligger bak planen.",
@@ -160,6 +163,7 @@ export const nb: Catalog = {
 		"Virtuell tur under {limit}: ingen Rynke for kilometerne. Høydemeterne teller likevel.",
 	"rynke.ride.doesNotCount": "teller ikke",
 	"rynke.ride.notYet": "teller ikke ennå",
+	"rynke.ride.noLonger": "teller ikke lenger",
 	"rynke.ride.beingEvaluated": "Vurderes",
 	"rynke.ride.virtual": "virtuell",
 	"rynke.ride.fixHint":
@@ -203,6 +207,8 @@ export const nb: Catalog = {
 	"rynke.reason.outside_window.afterDeadline": "Etter fristen {date}.",
 	"rynke.reason.before_window":
 		"Kvalifiseringen starter {date}. Fra da av teller turer som denne.",
+	"rynke.reason.after_deadline":
+		"Kvalifiseringen sluttet {date}. Turen teller fortsatt for merker.",
 	"rynke.reason.overlap":
 		"Registrert to ganger: turen din fra {date}, {time}, {distance} teller i stedet.",
 	"rynke.reason.overlap.noRide":
@@ -215,6 +221,7 @@ export const nb: Catalog = {
 	"rynke.unknown.flagged": "Om Strava har flagget turen, er ikke kjent ennå.",
 	"rynke.unknown.mayChange": "Resultatet kan fortsatt endre seg.",
 	"rynke.gauges.heading": "Fremgangen din 🪙",
+	"rynke.gauges.atDeadline": "Status ved fristen 🪙",
 	"rynke.gauge.caption": "{label}: {value} av {target} · {percent}",
 	"rynke.gauge.elevation":
 		"Høydemeter: {value} av {target}, {missing} igjen til {step}",
@@ -502,6 +509,9 @@ export const nb: Catalog = {
 	"team.beforeWindow":
 		"Rynke teller fra {date}. Her fylles det på når kvalifiseringen starter.",
 	"team.total.beforeWindow": "Rynke teller fra {date}",
+	"team.afterDeadline":
+		"Rynke talte til {date}. Dette fylles opp igjen i den nye sesongen.",
+	"team.total.afterDeadline": "Status ved fristen, {date}",
 	"team.total.label": "{team}",
 	"team.total.training": "{n} Trenings-Rynke",
 	"team.total.team": "{n} Team-Rynke",

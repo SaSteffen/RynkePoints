@@ -125,7 +125,11 @@ export const en: Catalog = {
 	"rynke.verdict.missing": "You still need:",
 	"rynke.deadline.date": "Qualification deadline · {date}",
 	"rynke.deadline.daysLeft": "{n} days to go ⏳",
-	"rynke.deadline.passed": "The deadline has passed",
+	"rynke.deadline.ended": "Qualifying ended on {date}.",
+	"rynke.deadline.reached": "By then you had qualified for Paris. 🗼",
+	"rynke.deadline.notReached": "It wasn't enough for Paris this time.",
+	"rynke.deadline.badgesUntil":
+		"Your rides keep earning badges until {date}. 🏅",
 	"rynke.deadline.notStarted":
 		"Qualifying starts on {date}. Until then your rides don't count towards qualifying, but you can already earn badges. 🏅",
 	"rynke.status.push": "You're behind the plan.",
@@ -159,6 +163,7 @@ export const en: Catalog = {
 		"Virtual ride under {limit}: no Rynke for the kilometres. Its elevation still counts.",
 	"rynke.ride.doesNotCount": "doesn't count",
 	"rynke.ride.notYet": "doesn't count yet",
+	"rynke.ride.noLonger": "no longer counts",
 	"rynke.ride.beingEvaluated": "Being evaluated",
 	"rynke.ride.virtual": "virtual",
 	"rynke.ride.fixHint":
@@ -203,6 +208,8 @@ export const en: Catalog = {
 	"rynke.reason.outside_window.afterDeadline": "After the deadline on {date}.",
 	"rynke.reason.before_window":
 		"Qualifying starts on {date}. Rides like this one count from then on.",
+	"rynke.reason.after_deadline":
+		"Qualifying ended on {date}. The ride still counts for badges.",
 	"rynke.reason.overlap":
 		"Recorded twice: your ride of {date}, {time}, {distance} counts instead.",
 	"rynke.reason.overlap.noRide":
@@ -217,6 +224,7 @@ export const en: Catalog = {
 	"rynke.unknown.flagged": "Whether Strava flagged the ride isn't known yet.",
 	"rynke.unknown.mayChange": "The result may still change.",
 	"rynke.gauges.heading": "Your progress 🪙",
+	"rynke.gauges.atDeadline": "As at the deadline 🪙",
 	"rynke.gauge.caption": "{label}: {value} of {target} · {percent}",
 	"rynke.gauge.elevation":
 		"Elevation: {value} of {target}, {missing} to go for {step}",
@@ -504,6 +512,9 @@ export const en: Catalog = {
 	"team.beforeWindow":
 		"Rynke count from {date}. This fills up once qualifying starts.",
 	"team.total.beforeWindow": "Rynke count from {date}",
+	"team.afterDeadline":
+		"Rynke counted until {date}. This fills up again in the new season.",
+	"team.total.afterDeadline": "As at the deadline, {date}",
 	"team.total.label": "{team}",
 	"team.total.training": "{n} Training Rynke",
 	"team.total.team": "{n} Team Rynke",

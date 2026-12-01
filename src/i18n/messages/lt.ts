@@ -128,7 +128,11 @@ export const lt: Catalog = {
 	"rynke.verdict.missing": "Tau dar trūksta:",
 	"rynke.deadline.date": "Kvalifikacijos terminas · {date}",
 	"rynke.deadline.daysLeft": "Liko dienų: {n} ⏳",
-	"rynke.deadline.passed": "Terminas praėjo",
+	"rynke.deadline.ended": "Kvalifikacija baigėsi {date}.",
+	"rynke.deadline.reached": "Iki tada buvai kvalifikavęsis į Paryžių. 🗼",
+	"rynke.deadline.notReached": "Šį kartą į Paryžių nepakako.",
+	"rynke.deadline.badgesUntil":
+		"Tavo važiavimai renka ženklelius iki {date}. 🏅",
 	"rynke.deadline.notStarted":
 		"Kvalifikacija prasideda {date}. Iki tol tavo važiavimai kvalifikacijai neskaičiuojami, bet ženklelius gali rinkti jau dabar. 🏅",
 	"rynke.status.push": "Atsilieki nuo plano.",
@@ -163,6 +167,7 @@ export const lt: Catalog = {
 		"Virtualus važiavimas trumpesnis nei {limit}: už kilometrus Rynke negaunama. Aukščio metrai vis tiek skaičiuojami.",
 	"rynke.ride.doesNotCount": "neskaičiuojama",
 	"rynke.ride.notYet": "dar neskaičiuojama",
+	"rynke.ride.noLonger": "nebeskaičiuojama",
 	"rynke.ride.beingEvaluated": "Vertinama",
 	"rynke.ride.virtual": "virtualus",
 	"rynke.ride.fixHint":
@@ -207,6 +212,8 @@ export const lt: Catalog = {
 	"rynke.reason.outside_window.afterDeadline": "Po termino {date}.",
 	"rynke.reason.before_window":
 		"Kvalifikacija prasideda {date}. Nuo tada skaičiuojami tokie važiavimai kaip šis.",
+	"rynke.reason.after_deadline":
+		"Kvalifikacija baigėsi {date}. Važiavimas vis dar skaičiuojamas ženkleliams.",
 	"rynke.reason.overlap":
 		"Užregistruota du kartus: vietoj jo skaičiuojamas tavo važiavimas {date}, {time}, {distance}.",
 	"rynke.reason.overlap.noRide":
@@ -219,6 +226,7 @@ export const lt: Catalog = {
 	"rynke.unknown.flagged": "Dar nežinoma, ar Strava pažymėjo važiavimą.",
 	"rynke.unknown.mayChange": "Rezultatas dar gali pasikeisti.",
 	"rynke.gauges.heading": "Tavo pažanga 🪙",
+	"rynke.gauges.atDeadline": "Būklė termino dieną 🪙",
 	"rynke.gauge.caption": "{label}: {value} iš {target} · {percent}",
 	"rynke.gauge.elevation":
 		"Aukščio prieaugis: {value} iš {target}, iki {step} liko {missing}",
@@ -507,6 +515,9 @@ export const lt: Catalog = {
 	"team.beforeWindow":
 		"Rynke skaičiuojami nuo {date}. Čia atsiras duomenų, kai prasidės kvalifikacija.",
 	"team.total.beforeWindow": "Rynke skaičiuojami nuo {date}",
+	"team.afterDeadline":
+		"Rynke buvo skaičiuojami iki {date}. Naujame sezone tai vėl prisipildys.",
+	"team.total.afterDeadline": "Būklė termino dieną, {date}",
 	"team.total.label": "{team}",
 	"team.total.training": "{n} Treniruočių Rynke",
 	"team.total.team": "{n} Komandos Rynke",

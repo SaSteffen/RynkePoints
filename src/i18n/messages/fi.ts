@@ -126,7 +126,10 @@ export const fi: Catalog = {
 	"rynke.verdict.missing": "Sinulta puuttuu vielä:",
 	"rynke.deadline.date": "Karsinnan määräaika · {date}",
 	"rynke.deadline.daysLeft": "Päiviä jäljellä: {n} ⏳",
-	"rynke.deadline.passed": "Määräaika on mennyt",
+	"rynke.deadline.ended": "Karsinta päättyi {date}.",
+	"rynke.deadline.reached": "Siihen mennessä olit päässyt Pariisiin. 🗼",
+	"rynke.deadline.notReached": "Pariisiin ei tällä kertaa riittänyt.",
+	"rynke.deadline.badgesUntil": "Lenkkisi keräävät merkkejä {date} asti. 🏅",
 	"rynke.deadline.notStarted":
 		"Karsinta alkaa {date}. Siihen asti lenkkejäsi ei lasketa karsintaan, mutta voit jo kerätä merkkejä. 🏅",
 	"rynke.status.push": "Olet jäljessä suunnitelmasta.",
@@ -160,6 +163,7 @@ export const fi: Catalog = {
 		"Virtuaalilenkki alle {limit}: ei Rynkejä kilometreistä. Nousumetrit lasketaan silti.",
 	"rynke.ride.doesNotCount": "ei lasketa",
 	"rynke.ride.notYet": "ei lasketa vielä",
+	"rynke.ride.noLonger": "ei enää lasketa",
 	"rynke.ride.beingEvaluated": "Arvioidaan",
 	"rynke.ride.virtual": "virtuaalinen",
 	"rynke.ride.fixHint": "Voit korjata ajon Stravassa tai kysyä järjestäjältä.",
@@ -204,6 +208,8 @@ export const fi: Catalog = {
 	"rynke.reason.outside_window.afterDeadline": "Määräajan {date} jälkeen.",
 	"rynke.reason.before_window":
 		"Karsinta alkaa {date}. Siitä lähtien tällaiset lenkit lasketaan.",
+	"rynke.reason.after_deadline":
+		"Karsinta päättyi {date}. Lenkki lasketaan yhä merkkeihin.",
 	"rynke.reason.overlap":
 		"Tallennettu kahdesti: sen sijaan lasketaan ajosi {date}, {time}, {distance}.",
 	"rynke.reason.overlap.noRide":
@@ -216,6 +222,7 @@ export const fi: Catalog = {
 	"rynke.unknown.flagged": "Vielä ei tiedetä, onko Strava merkinnyt ajon.",
 	"rynke.unknown.mayChange": "Tulos voi vielä muuttua.",
 	"rynke.gauges.heading": "Edistymisesi 🪙",
+	"rynke.gauges.atDeadline": "Tilanne määräpäivänä 🪙",
 	"rynke.gauge.caption": "{label}: {value}/{target} · {percent}",
 	"rynke.gauge.elevation":
 		"Nousumetrit: {value}/{target}, {missing} jäljellä {step} varten",
@@ -501,6 +508,9 @@ export const fi: Catalog = {
 	"team.beforeWindow":
 		"Rynkeä lasketaan {date} alkaen. Tämä täyttyy, kun karsinta alkaa.",
 	"team.total.beforeWindow": "Rynkeä lasketaan {date} alkaen",
+	"team.afterDeadline":
+		"Rynket laskettiin {date} asti. Uudella kaudella tämä täyttyy taas.",
+	"team.total.afterDeadline": "Tilanne määräpäivänä, {date}",
 	"team.total.label": "{team}",
 	"team.total.training": "Harjoitus-Rynke: {n}",
 	"team.total.team": "Tiimi-Rynke: {n}",

@@ -70,7 +70,7 @@ would have to re-clamp).
 **Decision**: The rider view gains a fifth ride status, `no-longer`, for a result whose only reason
 is `after_deadline`: the orange chip of `not-yet` (`.ride-no-longer` shares `.ride-not-yet`'s
 colours), text `rynke.ride.noLonger` ("zählt nicht mehr"), "–" for Training Rynke and counted
-elevation, and the open "Warum?" box. Its reason text is the new `rynke.reason.afterDeadlineBadges`
+elevation, and the open "Warum?" box. Its reason text is the new `rynke.reason.after_deadline`
 ("Die Qualifikation endete am {date}. Für Badges zählt die Fahrt weiter."). A ride with other
 reasons keeps today's `rynke.reason.outside_window.afterDeadline` line ("Nach dem Stichtag am
 {date}.") beside them, since it earns no badge either. The view's existing display code `after_deadline`

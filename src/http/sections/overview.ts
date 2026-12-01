@@ -1,5 +1,6 @@
 import { berlinDate, readyPollSeconds } from "../../config";
 import type { Ctx } from "../../ctx";
+import { readKeptResultStatement } from "../../db/deadline-results";
 import { readRiderView } from "../../db/rider-view";
 import { type SeenRynke, writeSeen } from "../../db/rynke-seen";
 import type { I18n } from "../../i18n/i18n";
@@ -71,6 +72,24 @@ function renderCelebration(
 `;
 }
 
+/**
+ * Whether the rider had qualified at the deadline, once it has passed; null
+ * before it and without a kept result (feature 051 FR-007, FR-008).
+ */
+async function keptResult(
+	ctx: Ctx,
+	athleteId: string,
+): Promise<boolean | null> {
+	const { deadline } = countingWindow(ctx.env);
+	if (berlinDate(ctx.now()) <= deadline) return null;
+	const row = await readKeptResultStatement(
+		ctx.env.DB,
+		athleteId,
+		deadline,
+	).first<{ qualified: number }>();
+	return row ? row.qualified === 1 : null;
+}
+
 export function handleOverview(
 	request: Request,
 	ctx: Ctx,
@@ -88,9 +107,12 @@ export function handleOverview(
 			const rulesFor = versionsOf(ctx.team.rules);
 			// On the rider tour's steps, the example rider instead (feature 020
 			// FR-005); it is never marked as seen and never celebrated (FR-007).
-			const [read, fetchingText] = example
-				? [exampleRiderView(window, berlinDate(ctx.now()), inEffect), null]
+			const today = berlinDate(ctx.now());
+			const [read, fetchingText, kept] = example
+				? [exampleRiderView(window, today, inEffect), null, null]
 				: own;
+			// After the deadline the box says how qualifying ended (feature 051).
+			const ended = today > window.deadline;
 			const view = buildRiderView(
 				read,
 				read.balance ? rulesFor(read.balance.rulesVersion) : null,
@@ -156,8 +178,8 @@ ${teamRynke ? html`<p class="hero-total hero-team">${i18n.tHtml("hero.team", { n
 </section>
 ${example ? renderExampleNote(i18n) : null}${renderReconnect(i18n, rider)}${renderNotice(i18n, view)}${fetching}
 ${ready ? null : renderWaiting(i18n, ctx.env.SEASON_START_DATE, readyPollSeconds(ctx.env), ctx.team.art.coin)}
-${totals ? renderCelebration(i18n, seen, totals) : null}${ready ? renderSummary(i18n, ready.summary, status, { ...window, today: berlinDate(ctx.now()) }) : null}
-${ready?.gauges ? renderGauges(i18n, ready.gauges) : null}
+${totals ? renderCelebration(i18n, seen, totals) : null}${ready ? renderSummary(i18n, ready.summary, status, { ...window, today }, kept) : null}
+${ready?.gauges ? renderGauges(i18n, ready.gauges, ended) : null}
 ${ready ? renderBreakdown(i18n, ready.breakdown, hasEvents(ctx.team)) : null}
 ${ready ? progress : null}</div>`;
 			return progress && ready ? { body, scripts: CHART_SCRIPTS } : body;
@@ -168,6 +190,7 @@ ${ready ? progress : null}</div>`;
 			Promise.all([
 				readRiderView(ctx.env.DB, athleteId, 1, { progress: true, seen: true }),
 				riderFetchingText(ctx, i18n, athleteId),
+				keptResult(ctx, athleteId),
 			]),
 	);
 }

@@ -211,8 +211,16 @@ export interface RideLine {
 	sportType: CyclingSportType;
 	distanceM: number;
 	elevationGainM: number;
-	/** `not-yet`: a pre-window ride (feature 040 research R6). */
-	status: "being-evaluated" | "counts" | "does-not-count" | "not-yet";
+	/**
+	 * `not-yet`: a pre-window ride (feature 040 research R6); `no-longer`: a
+	 * post-deadline ride (feature 051 research R4).
+	 */
+	status:
+		| "being-evaluated"
+		| "counts"
+		| "does-not-count"
+		| "not-yet"
+		| "no-longer";
 	/** 0 unless the ride counts. */
 	distanceRynke: number;
 	/** Metres towards the elevation total; 0 unless the ride counts. */
@@ -261,6 +269,8 @@ export type ReasonLine =
 	| { code: "before_window"; date: string }
 	/** `QUALIFICATION_DEADLINE`. */
 	| { code: "after_deadline"; date: string }
+	/** `QUALIFICATION_DEADLINE`, on a ride that still counts for badges. */
+	| { code: "after_deadline_badges"; date: string }
 	| {
 			code: "overlap";
 			countedInstead: { startDateLocal: string; distanceM: number } | null;
@@ -558,7 +568,9 @@ function rideLine(ride: RideRow, context: ViewContext): RideLine {
 			: counts
 				? "counts"
 				: isSeasonOnly(result.reasons)
-					? "not-yet"
+					? result.reasons[0] === "after_deadline"
+						? "no-longer"
+						: "not-yet"
 					: "does-not-count",
 		distanceRynke: counts ? result.distanceRynke : 0,
 		elevationM: counts ? result.elevationDm / 10 : 0,
@@ -636,6 +648,11 @@ function reasonLines(
 						};
 			case "before_window":
 				return { code, date: context.windowStart };
+			// Alone, the ride still counts for badges (feature 051 FR-002).
+			case "after_deadline":
+				return isSeasonOnly(ride.result?.reasons ?? [])
+					? { code: "after_deadline_badges", date: context.deadline }
+					: { code, date: context.deadline };
 			case "overlap":
 				return { code, countedInstead: ride.countedInstead };
 			default:
