@@ -19,8 +19,8 @@ import type {
 
 /** The chart library, as `pnpm vendor` names it (research R6). */
 export const CHART_SCRIPTS: readonly string[] = [
-	"/vendor/chart-4.6.1.umd.min.js",
-	"/vendor/chartjs-plugin-zoom-3.0.0.min.js",
+	"/vendor/chart-4.6.2.umd.min.js",
+	"/vendor/chartjs-plugin-zoom-3.0.2.min.js",
 ];
 
 type Ready = Extract<ProgressView, { state: "ready" }>;

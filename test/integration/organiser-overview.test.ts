@@ -494,7 +494,7 @@ describe("GET /organiser/riders, the graphs (feature 029)", () => {
 		await onlyVersion2(JONAS_BEHIND.id);
 		const { html } = await overview();
 		expect(html).toContain('<section id="organiser-graphs"');
-		expect(html).toContain("/vendor/chart-4.6.1.umd.min.js");
+		expect(html).toContain("/vendor/chart-4.6.2.umd.min.js");
 		const data = dataOf(html);
 		const paula = data.riders.find((r) => r.id === QUALIFIED.id);
 		expect(paula?.days).toHaveLength(1);
@@ -590,7 +590,7 @@ describe("GET /organiser/riders, the graphs (feature 029)", () => {
 				);
 				const html = await res.text();
 				expect(html).not.toContain("organiser-graphs");
-				expect(html).not.toContain("chart-4.6.1");
+				expect(html).not.toContain("chart-4.6.2");
 				expect(html).not.toContain("data-view-pick");
 				expect(counter.statements().join("\n")).not.toContain("virtual_days");
 			});
