@@ -292,6 +292,9 @@ quotes.
 - **"Tour de Paris" events saved before this feature**: those of earlier seasons stay as they are.
   One of this season on a tour date becomes that date's tour day, with its records; one on another
   date stays with its records and badges, but isn't on the card.
+- **Two "Tour de Paris" events on one tour date** (made before this feature): the older one is the
+  tour day; the other is removed by the daily run if nobody is recorded at it, else it stays with
+  its records, off the card.
 - **Tour dates changed in a later release** (not expected; the dates are set in stone): a tour day
   that has recorded riders and falls outside the new dates stays, as above; one without stays only
   if it is in the new dates.
@@ -420,9 +423,11 @@ quotes.
 - **FR-027**: After the deadline, no notice about pace, the plan or missing Rynke MUST be sent.
 - **FR-028**: Every new or changed rider-facing text MUST be in all ten languages, German first,
   except team content (tour quotes, stage names), which follows the team.
-- **FR-029**: Up to and including the deadline, every page, result and notice MUST be as today.
+- **FR-029**: Up to and including the deadline, every page, result and notice MUST be as today,
+  except that a team with a tour lists its tour days, under their stage names, from the release
+  on (FR-014a).
 - **FR-030**: Fake mode MUST have a sample tour for Hamburg with towns and km set (one day a city
-  tour of Paris) and let a maintainer see the states before the card, a week before the tour, on a
+  tour of Paris) and let a maintainer see the states before the card, on the first day it shows, on a
   tour day and after arriving, by pretending a day.
 
 ### Key Entities
@@ -439,11 +444,12 @@ quotes.
 ### Measurable Outcomes
 
 - **SC-001**: On every day up to and including the deadline, Hamburg's and Europe's pages,
-  results and notices in fake mode are identical before and after the change.
+  results and notices in fake mode are identical before and after the change, but for Hamburg's
+  tour days (their dates and stage names on Termine and in the organiser list).
 - **SC-002**: A rider out on any day from 1 July to 31 August earns every ride badge the ride
   completes, and 0 Rynke.
-- **SC-003**: On 1 July, 0 places on the You page or the Team page say a rider is behind, on
-  track, or missing Rynke.
+- **SC-003**: On 1 July, 0 places on the You page or the Team page say a rider is behind or
+  missing Rynke, or give a pace verdict; the monkey's quotes come from its on-track set only.
 - **SC-004**: A Hamburg rider can tell from the Team page, in under 10 seconds, which stage the
   team is on and how far it is to the Velodrom, on every day of tour week.
 - **SC-005**: The card shows on exactly the days from seven days before the first stage (but

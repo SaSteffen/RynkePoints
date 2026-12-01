@@ -37,8 +37,8 @@ schema changes; the release before ignores the columns.
 
 **Tour day**: per date of the tour, the `tour_de_paris` event on that date with the lowest
 `event_id` (research R8). The daily run creates a missing one and deletes, in the current season,
-a `tour_de_paris` event outside the tour's dates that has no attendance and no participation
-report. Every other `tour_de_paris` event keeps its records and badges (FR-024).
+a `tour_de_paris` event that has no attendance and no participation report and is outside the
+tour's dates or a second one on a tour date; it logs each delete. Every other `tour_de_paris` event keeps its records and badges (FR-024).
 
 ## Team-event changes (`src/rynke/team-event-change.ts`)
 
@@ -46,7 +46,7 @@ report. Every other `tour_de_paris` event keeps its records and badges (FR-024).
 |---|---|---|
 | `create-event` / `update-event` / `delete-event` | organiser | as today; refused with `tour_day` when it creates, moves, re-kinds or deletes a `tour_de_paris` event |
 | `create-tour-day` `{ date }` | daily run | inserts a tour day; renumbers tour badges (feature 021 FR-012) |
-| `delete-tour-day` `{ eventId }` | daily run | deletes an unrecorded tour day outside the dates; renumbers |
+| `delete-tour-day` `{ eventId }` | daily run | deletes an unrecorded `tour_de_paris` event outside the dates or doubling a tour day; renumbers |
 | `set-stage` `{ eventId, town, km, by }` | admin | sets or clears town and km, and the change record; refused (`tour_day`) for an event that isn't a tour day; no re-evaluation |
 
 `TeamEventRefused` gains the codes `tour_day` and `invalid_stage` (town empty or over 60
@@ -73,6 +73,7 @@ interface TourView {
   startTown: string;
   shows: boolean;         // first − 7 days ≤ today ≤ season end, and today > deadline (FR-015)
 }
+function stagesOf(tour: Tour, tourDays: TourDayRow[], today: string, window: CountingWindow): TourView;
 ```
 
 Name rule (FR-014c): `from` = nearest earlier stage's town, else `startTown`; town set →

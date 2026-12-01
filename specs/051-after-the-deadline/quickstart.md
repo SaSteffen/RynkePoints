@@ -13,7 +13,7 @@ Each story starts with failing tests (Principle V). Run only the files a story t
 | US4 card | `test/unit/tour-stages.test.ts`, `test/integration/road-to-paris.test.ts` | names (start town, city tour, missing town), phases, km figures and their absence, visible days (30 June no, 1 July yes, 31 Aug yes, 1 Sep no; a tour from 20 July: 12 July no, 13 July yes), no rider counts, own line, Europe none |
 | US5 tour days | `test/unit/tour-day-plan.test.ts`, `test/unit/team-check-tour.test.ts`, `test/integration/tour-days.test.ts` | daily step creates/deletes idempotently and renumbers badges; organiser create/move/delete refused; admin-only stage route; old events kept; Europe given a tour gets everything |
 | US6 quotes | `test/unit/quotes.test.ts` | tour list only in tour week; on-track lists after the deadline; common set has none |
-| all | `test/integration/pages-snapshot.test.ts` (whole file, `-u`, diff checked) | before the deadline nothing changes but tour days' names (SC-001) |
+| all | `test/teams/pages-snapshot.test.ts` (whole file, `-u`, diff checked) | before the deadline nothing changes but tour days' dates and names (FR-029, SC-001) |
 | all | `node scripts/team-check.mjs`, `pnpm typecheck`, `pnpm lint` | config and catalogs |
 
 ## By hand in fake mode

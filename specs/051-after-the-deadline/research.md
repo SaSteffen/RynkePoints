@@ -134,14 +134,16 @@ places); JSON in one var (the check and `worker-configuration.d.ts` can't see it
 
 **Decision**: A pure function `tourDayPlan(tour, events)` (`src/rynke/tour.ts`) lists, for the
 current season's `tour_de_paris` events, the dates of the tour that have none (to create) and the
-events outside the tour's dates with no attendance and no participation report (to delete). The
+events with no attendance and no participation report that are outside the tour's dates or are a
+second event on a tour date (to delete). The step logs every event it deletes. The
 daily scheduled run (`scheduled.ts`, 03:17) applies it through two new change kinds of
 `applyTeamEventChange`, `create-tour-day` and `delete-tour-day`, so the tour badges are renumbered
 as for any tour-day change (feature 021 FR-012). Fake mode and tests call the same step directly.
 
 The **tour day** of a date is the `tour_de_paris` event on it with the lowest `event_id`. Events
 saved before this feature keep their records (FR-024): one on a tour date is that date's tour day;
-one on another date with records stays and earns its badges but isn't on the card.
+one on another date, or a second one on a tour date, with records stays and earns its badges but
+isn't on the card.
 
 **Rationale**: attendance needs a row to point at, so tour days are rows, not derived. The daily
 run already owns season housekeeping (deadline results, pruning); a release that sets the tour gets
@@ -203,7 +205,8 @@ first, then fills them. Hamburg's pages snapshot changes only where the tour day
 **Decision**: `PhraseSet` gains `tour: readonly string[]`; Hamburg's set gets at least four (the
 canvas's examples), the common English set `[]`. `pickQuote` takes the phase: during tour week and
 with a non-empty `tour` list it picks only from it; otherwise, after the deadline it picks from the
-on-track lists (no "push" quote says a rider is behind once qualifying is over, SC-003); otherwise
+on-track lists (no "push" quote says a rider is behind once qualifying is over; SC-003 allows the
+on-track set's general encouragement); otherwise
 as today. `quote_seen` works on the tour list as on any list.
 
 ## R14. Notifications
