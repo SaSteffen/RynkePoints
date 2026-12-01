@@ -79,8 +79,10 @@ Terms:
   on 31 August, at the top of the Team page.
 - Q: Rider counts or the km of all riders together? → A: Neither. Not everyone on the tour uses
   the app, so such numbers would be wrong.
-- Q: Europe? → A: No tour mode for now: Europe has no tour and no tour days. Everything else
-  in this feature applies to Europe too.
+- Q: Europe? → A: No tour for now: Europe's data holds none, so it has no tour days and no card.
+  Everything else in this feature applies to Europe too.
+- Q: Is the tour Hamburg's? → A: No. It is team configuration: any team whose data holds a tour
+  (dates and start town) gets tour days, the card and the admin fields, with no change to the code.
 - Q: Do rides after the deadline count in the km figures? → A: Yes, everywhere km, rides and
   elevation are shown (Team chart and ranking, You page ride figures, organiser ride figures), as
   rides before the window do.
@@ -231,8 +233,9 @@ wrong way round; in fake mode, open Termine, then set towns and km as an admin a
 **Acceptance Scenarios**:
 
 1. **Given** a tour whose first day is on or before the deadline, whose last day is after
-   31 August, whose last day is before its first, or that has no start town, **When** the team
-   settings are checked, **Then** the check fails naming the problem.
+   31 August, whose last day is before its first, that has no start town, or a team with a tour
+   whose event kinds lack "Tour de Paris", **When** the team settings are checked, **Then** the
+   check fails naming the problem.
 2. **Given** Hamburg's tour from 10 to 17 July 2027, **When** anyone opens Termine, **Then** it
    lists eight "Tour de Paris" days, 10 to 17 July, and riders can say which ones they ride.
 3. **Given** the same tour, **When** an organiser creates an event, **Then** "Tour de Paris" is not
@@ -247,6 +250,9 @@ wrong way round; in fake mode, open Termine, then set towns and km as an admin a
    the coin still moves day by day.
 7. **Given** a town and km that an admin changes during tour week, **Then** the card shows the
    change on the next page load.
+8. **Given** Europe's team data with a tour added (dates, start town) and nothing else changed,
+   **Then** Europe gets its tour days, the card in the rider's language and the admin fields, as
+   Hamburg does.
 
 ---
 
@@ -361,6 +367,10 @@ quotes.
   start town for the first day, else the previous day's town), " – ", and its own town; a day whose
   town is the town it starts from is named by that town alone; a day without a town is named
   "Etappe {n}". The last day ends at the Velodrom.
+- **FR-014d**: Whether a team has a tour MUST be team configuration only: a team gets tour days,
+  the card, the admin fields and tour quotes exactly when its data holds a tour, and no code names
+  a team for any of it. The team settings check MUST refuse a tour on a team whose event kinds lack
+  "Tour de Paris".
 - **FR-015**: A team with a tour MUST show the Road to Paris card at the top of the Team page,
   above the Training/Team switch, in both views, from seven days before the tour's first day (but
   not before the day after the deadline) until the season end.
@@ -397,7 +407,8 @@ quotes.
 **Tour quotes**
 
 - **FR-025**: A team's data MUST be able to hold a set of tour quotes, team content in the team's
-  language like the other quotes. Hamburg gets at least four; Europe none.
+  language like the other quotes. Hamburg gets at least four; Europe none. A team with a tour but
+  no tour quotes keeps its usual quotes during tour week.
 - **FR-026**: During tour week, the quote monkey MUST pick only from the tour quotes; on every
   other day, never from them.
 
@@ -433,7 +444,7 @@ quotes.
 - **SC-004**: A Hamburg rider can tell from the Team page, in under 10 seconds, which stage the
   team is on and how far it is to the Velodrom, on every day of tour week.
 - **SC-005**: The card shows on exactly the days from seven days before the first stage to
-  31 August, and never for Europe.
+  31 August, and never for a team without a tour.
 - **SC-006**: 100% of quotes shown on tour days are tour quotes, and 0% on other days.
 
 ## Assumptions
@@ -448,6 +459,7 @@ quotes.
 - The rider's goal at the deadline is the result kept for the organisers (feature "team
   leaderboard" FR-036); no new record is kept.
 - The onboarding tour gets no new steps.
-- Europe gets no tour mode now; if it gets stages later, the card works for it unchanged.
+- Europe has no tour now; giving it or any later team one is a change to its team data only
+  (FR-014d).
 - The tour quotes' monkey is the usual quote monkey; a tour-only monkey picture is out of scope.
 - Badges for July and August days (as a summer badge) are out of scope; FR-006.
