@@ -1407,13 +1407,16 @@ export const en: Catalog = {
 	"admin.riders.connected": "Connected on",
 	"admin.riders.checked": "Membership last checked",
 	"admin.riders.import": "Import",
-	"admin.riders.import.pending": "Still running",
-	"admin.riders.import.running": "Still running",
+	"admin.riders.import.waiting": "Waiting to start",
+	"admin.riders.import.running": "Running",
+	"admin.riders.import.stuck": "Stuck",
 	"admin.riders.import.done": "Done",
 	"admin.riders.remove": "Remove",
 	"admin.riders.guests.heading": "Guests",
 	"admin.riders.guest": "Guest",
 	"admin.riders.attention.import": "Import still running",
+	"admin.riders.attention.importStuck":
+		"Import stuck – connecting again restarts it",
 	"admin.riders.guest.since": "Connected on {date}",
 	"admin.riders.guests.note":
 		"Guests get no role here; Change shows their connection and Remove.",

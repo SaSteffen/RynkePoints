@@ -53,7 +53,7 @@ Every viewer sees all of it, guests included.
 - `.settings-text`: the title (first name, then the chip "Du" on the viewer's own row, "Gast" on
   a guest's row); then, in this order, only what applies: "Admin seit {date}" / "In der Orga seit
   {date}" (listed riders with a role date), "Verbunden am {date}" (guests), and the red line
-  `.settings-sub.is-warn` ("Muss sich neu verbinden", "Import läuft noch", or both joined with " · ");
+  `.settings-sub.is-warn` ("Muss sich neu verbinden", "Import läuft noch" or "Import hängt fest – neu verbinden startet ihn wieder", or both joined with " · ");
 - the button "Ändern" (`button.button-outlined`) on every row but the viewer's own;
 - inside the row `li`, after it, a `<template data-facts>` holding the sheet's facts (below).
 
@@ -66,7 +66,8 @@ The button carries `data-role-open`, `data-athlete`, `data-title` (the first nam
 
 `dl.rider-facts` of `div > dt + dd`: "Verbindung" ("Verbunden" / "Muss sich neu verbinden"),
 "Verbunden am" (date), "Mitgliedschaft zuletzt geprüft" (date; not for guests), "Import"
-("Läuft noch" / "Fertig"). The `dd` of a fact that needs attention has `class="warn"` (red, bold;
+("Wartet auf Start" / "Läuft" / "Hängt fest" / "Fertig"; stuck means not done with no page of it
+waiting in the Strava work, and signing in again restarts it). The `dd` of a fact that needs attention has `class="warn"` (red, bold;
 the words carry the meaning).
 
 ## The sheet (`dialog.role-sheet`)
@@ -107,6 +108,7 @@ The notice after a change and its "Rückgängig" form are as in feature 043.
 | `admin.roles.sheet.title` | | removed (the title is the name) |
 | `admin.roles.sheet.role` | Rolle | new |
 | `admin.riders.attention.import` | Import läuft noch | new |
+| `admin.riders.attention.importStuck` | Import hängt fest – neu verbinden startet ihn wieder | new |
 | `admin.riders.guest.since` | Verbunden am {date} | new |
 | `admin.riders.guests.note` | Gäste bekommen hier keine Rolle; Ändern zeigt ihre Verbindung und Entfernen. | new |
 | `admin.riders.counts` | | removed (in `admin.roles.without.note`) |

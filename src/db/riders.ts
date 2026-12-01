@@ -9,6 +9,7 @@ import {
 } from "./consents";
 import { deleteSubscriptionsStatement } from "./push-subscriptions";
 import { insertEmptySummaryStatement } from "./rider-summaries";
+import { importWaitingSql } from "./strava-work";
 import { deleteDismissalsStatement } from "./usage";
 
 // Riders and their Strava credentials (data-model.md). Deleting a rider is a
@@ -528,11 +529,18 @@ export interface AdminRiderRow {
 	status: RiderStatus;
 	connectedAt: number;
 	membershipCheckedAt: number;
-	importStatus: ImportStatus;
+	import: AdminImport;
 }
 
+/**
+ * The import as the admin sees it: a page waiting to start or to go on, done,
+ * or stuck with nothing waiting (`importWaitingSql`).
+ */
+export type AdminImport = "waiting" | "running" | "stuck" | "done";
+
 const ADMIN_ROW_COLUMNS = `CAST(athlete_id AS TEXT) AS athlete_id, first_name, status,
-	connected_at, membership_checked_at, import_status`;
+	connected_at, membership_checked_at, import_status,
+	${importWaitingSql("riders.athlete_id")} AS import_waiting`;
 
 type AdminRow = Pick<
 	RiderRow,
@@ -542,7 +550,18 @@ type AdminRow = Pick<
 	| "connected_at"
 	| "membership_checked_at"
 	| "import_status"
-> & { organiser?: number; administrator?: number; role_since?: number | null };
+> & {
+	import_waiting: number;
+	organiser?: number;
+	administrator?: number;
+	role_since?: number | null;
+};
+
+function adminImport(status: ImportStatus, waiting: boolean): AdminImport {
+	if (status === "done") return "done";
+	if (!waiting) return "stuck";
+	return status === "pending" ? "waiting" : "running";
+}
 
 function toAdminRow(r: AdminRow): AdminRiderRow {
 	return {
@@ -552,7 +571,7 @@ function toAdminRow(r: AdminRow): AdminRiderRow {
 		status: r.status,
 		connectedAt: r.connected_at,
 		membershipCheckedAt: r.membership_checked_at,
-		importStatus: r.import_status,
+		import: adminImport(r.import_status, r.import_waiting === 1),
 	};
 }
 

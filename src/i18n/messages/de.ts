@@ -1456,13 +1456,16 @@ export const de = {
 	"admin.riders.connected": "Verbunden am",
 	"admin.riders.checked": "Mitgliedschaft zuletzt geprüft",
 	"admin.riders.import": "Import",
-	"admin.riders.import.pending": "Läuft noch",
-	"admin.riders.import.running": "Läuft noch",
+	"admin.riders.import.waiting": "Wartet auf Start",
+	"admin.riders.import.running": "Läuft",
+	"admin.riders.import.stuck": "Hängt fest",
 	"admin.riders.import.done": "Fertig",
 	"admin.riders.remove": "Entfernen",
 	"admin.riders.guests.heading": "Gäste",
 	"admin.riders.guest": "Gast",
 	"admin.riders.attention.import": "Import läuft noch",
+	"admin.riders.attention.importStuck":
+		"Import hängt fest – neu verbinden startet ihn wieder",
 	"admin.riders.guest.since": "Verbunden am {date}",
 	"admin.riders.guests.note":
 		"Gäste bekommen hier keine Rolle; Ändern zeigt ihre Verbindung und Entfernen.",

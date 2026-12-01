@@ -1,5 +1,6 @@
 import { env } from "cloudflare:test";
 import { beforeEach, describe, expect, it } from "vitest";
+import { storeWork } from "../../src/db/strava-work";
 import { escapeHtml } from "../../src/http/html";
 import { CATALOGS } from "../../src/i18n/catalogs";
 import { handleFetch } from "../../src/index";
@@ -47,6 +48,16 @@ function rowOf(text: string, name: string): string {
 	const start = text.indexOf(`<li data-name="${name}">`);
 	expect(start).toBeGreaterThan(-1);
 	return text.slice(start, text.indexOf("</li>", start));
+}
+
+/** A page of the rider's import waiting in the Strava work table. */
+async function queueImport(athleteId: string) {
+	await storeWork(
+		env.DB,
+		{ kind: "import-page", athleteId, page: 1, after: NOW - 86_400 },
+		1,
+		NOW,
+	);
 }
 
 function dialog(text: string): string {
@@ -181,25 +192,36 @@ describe("the red line (FR-005, FR-015)", () => {
 		[
 			"a needed reconnect",
 			{ status: "needs_reconnect" as const },
+			false,
 			de["admin.riders.status.needs_reconnect"],
 		],
 		[
-			"a pending import",
+			"an import waiting to start",
 			{ importStatus: "pending" as const },
+			true,
 			de["admin.riders.attention.import"],
 		],
 		[
 			"a running import",
 			{ importStatus: "running" as const },
+			true,
 			de["admin.riders.attention.import"],
+		],
+		[
+			"a stuck import",
+			{ importStatus: "pending" as const },
+			false,
+			de["admin.riders.attention.importStuck"],
 		],
 		[
 			"both",
 			{ status: "needs_reconnect" as const, importStatus: "running" as const },
-			`${de["admin.riders.status.needs_reconnect"]} · ${de["admin.riders.attention.import"]}`,
+			false,
+			`${de["admin.riders.status.needs_reconnect"]} · ${de["admin.riders.attention.importStuck"]}`,
 		],
-	])("says %s in words", async (_what, state, line) => {
+	])("says %s in words", async (_what, state, waiting, line) => {
 		await seedRider(ctx, { athleteId: ATHLETE_B, firstName: "Bo", ...state });
+		if (waiting) await queueImport(ATHLETE_B);
 		expect(rowOf(await page(), "bo")).toContain(
 			`<span class="settings-sub is-warn">${escapeHtml(line)}</span>`,
 		);
@@ -221,6 +243,24 @@ describe("the red line (FR-005, FR-015)", () => {
 		expect(rowOf(text, "ada")).toContain("settings-sub is-warn");
 		expect(rowOf(text, "olga")).toContain("settings-sub is-warn");
 	});
+
+	it.each([
+		["pending", "admin.riders.import.waiting"],
+		["running", "admin.riders.import.running"],
+	] as const)(
+		"names a %s import with a page waiting in the facts",
+		async (importStatus, key) => {
+			await seedRider(ctx, {
+				athleteId: ATHLETE_B,
+				firstName: "Bo",
+				importStatus,
+			});
+			await queueImport(ATHLETE_B);
+			expect(rowOf(await page(), "bo")).toContain(
+				`<dt>${escapeHtml(de["admin.riders.import"])}</dt><dd class="warn">${escapeHtml(de[key])}</dd>`,
+			);
+		},
+	);
 
 	it("is absent for a rider whose connection is fine", async () => {
 		await seedRider(ctx, { athleteId: ATHLETE_B, firstName: "Bo" });
@@ -261,7 +301,7 @@ describe("Ändern and the dialog (US2)", () => {
 	it("carries each row's facts in order, those needing attention marked", async () => {
 		const bo = rowOf(await page(), "bo");
 		expect(bo).toContain(
-			`<template data-facts><dl class="rider-facts"><div><dt>${escapeHtml(de["admin.riders.status"])}</dt><dd class="warn">${escapeHtml(de["admin.riders.status.needs_reconnect"])}</dd></div><div><dt>${escapeHtml(de["admin.riders.connected"])}</dt><dd>${DAY}</dd></div><div><dt>${escapeHtml(de["admin.riders.checked"])}</dt><dd>${DAY}</dd></div><div><dt>${escapeHtml(de["admin.riders.import"])}</dt><dd class="warn">${escapeHtml(de["admin.riders.import.running"])}</dd></div></dl></template>`,
+			`<template data-facts><dl class="rider-facts"><div><dt>${escapeHtml(de["admin.riders.status"])}</dt><dd class="warn">${escapeHtml(de["admin.riders.status.needs_reconnect"])}</dd></div><div><dt>${escapeHtml(de["admin.riders.connected"])}</dt><dd>${DAY}</dd></div><div><dt>${escapeHtml(de["admin.riders.checked"])}</dt><dd>${DAY}</dd></div><div><dt>${escapeHtml(de["admin.riders.import"])}</dt><dd class="warn">${escapeHtml(de["admin.riders.import.stuck"])}</dd></div></dl></template>`,
 		);
 	});
 
