@@ -150,7 +150,7 @@ describe("the count of open requests (FR-030)", () => {
 
 	it("says 9+ above 9", async () => {
 		for (let i = 0; i < 6; i++) {
-			const event = await insertEvent("team_training", `2026-08-0${i + 1}`);
+			const event = await insertEvent("team_training", `2026-09-0${i + 1}`);
 			await reportRaw(event, KATRIN);
 		}
 		expect(navOf((await page("/organiser")).html)).toContain(

@@ -15,12 +15,12 @@ import { ATHLETE_A, ATHLETE_B, ATHLETE_C } from "../support/fixtures";
 
 // Organisers record the Tour de Paris (feature 021 US1, FR-001–FR-004): tour
 // days are created after the qualification deadline, take attendance and
-// reports, show no Rynke and earn none. The test season starts on 2026-01-01
-// and ends on 2026-12-31; the deadline is moved to 2026-06-30 here, and the
+// reports, show no Rynke and earn none. The test season starts on 2026-09-01
+// and ends on 2027-08-31; the deadline is moved to 2026-09-30 here, and the
 // clock says 2026-10-06. Synthetic riders and events only.
 
-const DEADLINE = "2026-06-30";
-const TOUR_DAY = "2026-07-04";
+const DEADLINE = "2026-09-30";
+const TOUR_DAY = "2026-10-04";
 const ORGANISER = ATHLETE_C;
 const ANNA = ATHLETE_A;
 const BEN = ATHLETE_B;
@@ -152,7 +152,7 @@ describe("Tour de Paris days", () => {
 	it("refuses a tour day after the season end", async () => {
 		const res = await post("/organiser/events", {
 			kind: "tour_de_paris",
-			date: "2027-01-01",
+			date: "2027-09-01",
 			name: "",
 		});
 		expect(res.headers.get("Location")).toBe("/organiser?error=outside_season");

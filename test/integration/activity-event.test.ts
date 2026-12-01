@@ -170,32 +170,32 @@ describe("activity-event: create", () => {
 	});
 
 	it("stores nothing whose local date is before the season start", async () => {
-		// The test season starts 2026-01-01; a ride counts by its local date
+		// The test season starts 2026-09-01; a ride counts by its local date
 		// (review L-16).
 		await connectedRider();
 		addRide(A, {
-			start_date: "2025-12-31T22:59:59Z",
-			start_date_local: "2025-12-31T23:59:59Z",
+			start_date: "2026-08-31T21:59:59Z",
+			start_date_local: "2026-08-31T23:59:59Z",
 		});
 		addRide(B, {
-			start_date: "2025-12-31T23:00:00Z",
-			start_date_local: "2026-01-01T00:00:00Z",
+			start_date: "2026-08-31T22:00:00Z",
+			start_date_local: "2026-09-01T00:00:00Z",
 		});
 		addRide(C, {
 			sport_type: "Run",
 			type: "Run",
-			start_date: "2025-06-01T08:00:00Z",
-			start_date_local: "2025-06-01T10:00:00Z",
+			start_date: "2026-06-01T08:00:00Z",
+			start_date_local: "2026-06-01T10:00:00Z",
 		});
 		// Just after midnight at UTC+3, before Berlin's midnight: kept.
 		addRide(D, {
-			start_date: "2025-12-31T21:30:00Z",
-			start_date_local: "2026-01-01T00:30:00Z",
+			start_date: "2026-08-31T21:30:00Z",
+			start_date_local: "2026-09-01T00:30:00Z",
 		});
 		// The evening before at UTC-5, after Berlin's midnight: not kept.
 		addRide(E, {
-			start_date: "2026-01-01T04:00:00Z",
-			start_date_local: "2025-12-31T23:00:00Z",
+			start_date: "2026-09-01T04:00:00Z",
+			start_date_local: "2026-08-31T23:00:00Z",
 		});
 		for (const id of [A, B, C, D, E]) await deliver(msg(id, "create"));
 		expect(await storedIds()).toEqual([B, D]);
@@ -211,8 +211,8 @@ describe("activity-event: create", () => {
 		await deliver(msg(A, "create"));
 		expect(await storedIds()).toEqual([A]);
 		Object.assign(fakeActivity(A), {
-			start_date: "2025-11-30T08:00:00Z",
-			start_date_local: "2025-11-30T09:00:00Z",
+			start_date: "2026-07-31T08:00:00Z",
+			start_date_local: "2026-07-31T09:00:00Z",
 		});
 		await deliver(msg(A, "update", ["start_date"]));
 		expect(await storedIds()).toEqual([]);

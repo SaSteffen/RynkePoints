@@ -29,7 +29,7 @@ import {
 	resultRows,
 } from "../support/rynke";
 
-const SEASON_START = seasonStartEpoch("2026-01-01");
+const SEASON_START = seasonStartEpoch(env.SEASON_START_DATE);
 const FIRST: ImportPageMessage = {
 	kind: "import-page",
 	athleteId: ATHLETE_A,
@@ -296,7 +296,7 @@ describe("import-page", () => {
 			await seedRider(ctx);
 			fake.addActivity(
 				ATHLETE_A,
-				makeStravaActivity({ id: KEPT, start_date: "2026-05-01T08:00:00Z" }),
+				makeStravaActivity({ id: KEPT, start_date: "2026-09-20T08:00:00Z" }),
 			);
 			for (const [id, refreshed] of [
 				[KEPT, NOW - 3600],

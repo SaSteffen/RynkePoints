@@ -37,8 +37,8 @@ function runRecord(id: string, overrides: Partial<RunRecord> = {}): RunRecord {
 	return {
 		strava_activity_id: id,
 		athlete_id: ATHLETE_A,
-		start_date: "2026-05-02T17:10:00Z",
-		start_date_local: "2026-05-02T19:10:00Z",
+		start_date: "2026-09-02T17:10:00Z",
+		start_date_local: "2026-09-02T19:10:00Z",
 		distance_m: 5000.5,
 		is_private: 0,
 		refreshed_at: NOW,
@@ -130,8 +130,8 @@ async function expectRowMatches(athleteId = ATHLETE_A) {
 
 const eveningRide = (id: string, distance = 40123.45) =>
 	activityRecord(id, {
-		start_date: "2026-05-04T16:30:00Z",
-		start_date_local: "2026-05-04T18:30:00Z",
+		start_date: "2026-09-04T16:30:00Z",
+		start_date_local: "2026-09-04T18:30:00Z",
 		distance_m: distance,
 	});
 
@@ -192,20 +192,20 @@ describe("a rider's summary follows every change (US3)", () => {
 		});
 		await expectRowMatches();
 		expect(JSON.parse((await storedRow())?.run_days ?? "")).toEqual([
-			["2026-05-02", 5000.5],
+			["2026-09-02", 5000.5],
 		]);
 		await evaluateChange(ctx, ATHLETE_A, {
 			kind: "upsert",
 			records: [],
 			runs: [
 				runRecord("3", {
-					start_date_local: "2026-05-02T06:10:00Z",
+					start_date_local: "2026-09-02T06:10:00Z",
 					distance_m: 6000,
 				}),
 			],
 		});
 		await expectRowMatches();
-		expect((await storedRow())?.active).toContain('["2026-05-02",6,0]');
+		expect((await storedRow())?.active).toContain('["2026-09-02",6,0]');
 		await evaluateChange(ctx, ATHLETE_A, {
 			kind: "delete",
 			activityIds: ["3", "4"],
@@ -241,7 +241,7 @@ describe("a rider's summary follows every change (US3)", () => {
 			records: [
 				activityRecord("6"),
 				activityRecord("7", {
-					start_date: "2026-05-08T08:00:00Z",
+					start_date: "2026-09-08T08:00:00Z",
 					is_private: 1,
 				}),
 			],
@@ -253,12 +253,12 @@ describe("a rider's summary follows every change (US3)", () => {
 		const row = await storedRow();
 		expect(JSON.parse(row?.days ?? "")).toHaveLength(1);
 		expect(row?.run_days).toBe("[]");
-		expect(row?.active).not.toContain("2026-05-08");
+		expect(row?.active).not.toContain("2026-09-08");
 	});
 
 	it("follows attendance added and removed, and an event deleted", async () => {
 		const rules = CURRENT_RULES;
-		const eventId = await insertEvent("team_training", "2026-05-10");
+		const eventId = await insertEvent("team_training", "2026-09-10");
 		await evaluateChange(ctx, ATHLETE_A, { kind: "none" });
 		await applyTeamEventChange(
 			env.DB,
@@ -297,7 +297,7 @@ describe("a rider's summary follows every change (US3)", () => {
 	});
 
 	it("doesn't change when an event moves, since reads use the event's own date", async () => {
-		const eventId = await insertEvent("team_training", "2026-05-10");
+		const eventId = await insertEvent("team_training", "2026-09-10");
 		await attendRaw(eventId, [ATHLETE_A]);
 		await evaluateChange(ctx, ATHLETE_A, { kind: "none" });
 		const before = await storedRow();
@@ -306,7 +306,7 @@ describe("a rider's summary follows every change (US3)", () => {
 			{
 				kind: "update-event",
 				eventId,
-				event: { kind: "team_training", date: "2026-06-10", name: null },
+				event: { kind: "team_training", date: "2026-09-24", name: null },
 			},
 			CURRENT_RULES,
 			window,
@@ -330,7 +330,7 @@ describe("a rider's summary follows every change (US3)", () => {
 					training: 3,
 					team: 0,
 					reason: "Synthetic",
-					date: "2026-05-12",
+					date: "2026-09-12",
 				},
 				by: ATHLETE_B,
 			},
@@ -414,13 +414,13 @@ describe("a rider's counting rides (feature 032 research R1)", () => {
 			records: [
 				eveningRide("1", 79000),
 				activityRecord("2", { is_manual: 1 }),
-				activityRecord("3", { start_date: "2026-05-02T08:00:00Z" }),
+				activityRecord("3", { start_date: "2026-09-02T08:00:00Z" }),
 			],
 		});
 		await expectRowMatches();
 		expect(await rides()).toEqual([
-			["2026-05-02", 40000, expect.any(Number)],
-			["2026-05-04", 79000, expect.any(Number)],
+			["2026-09-02", 40000, expect.any(Number)],
+			["2026-09-04", 79000, expect.any(Number)],
 		]);
 	});
 
@@ -537,7 +537,7 @@ describe("an evaluation that changes nothing (FR-004)", () => {
 
 describe("leaving and withdrawing take effect at once (US4)", () => {
 	const seedBoth = async () => {
-		const eventId = await insertEvent("team_training", "2026-05-10");
+		const eventId = await insertEvent("team_training", "2026-09-10");
 		await attendRaw(eventId, [ATHLETE_A, ATHLETE_B]);
 		for (const athleteId of [ATHLETE_A, ATHLETE_B]) {
 			await evaluateChange(ctx, athleteId, {
@@ -564,7 +564,7 @@ describe("leaving and withdrawing take effect at once (US4)", () => {
 		const sums = await readTeamBadgeSums(env.DB);
 		expect(sums.riders).toHaveLength(1);
 		expect(sums.riders[0]?.rides[0]?.distanceM).toBe(40000.5);
-		expect(sums.runs).toEqual([{ date: "2026-05-02", distanceM: 5000 }]);
+		expect(sums.runs).toEqual([{ date: "2026-09-02", distanceM: 5000 }]);
 		expect(sums.events[0]?.attendees).toBe(1);
 		expect([...(sums.connectedOn?.keys() ?? [])]).toEqual([ATHLETE_A]);
 		expect(new Set((sums.active ?? []).map((a) => a.athleteId))).toEqual(

@@ -535,18 +535,18 @@ describe("GET /me team events (US3b)", () => {
 	it("S3-3: lists the rider's events with date, kind and name, newest first", async () => {
 		await seedBalance(ATHLETE_A);
 		await seedRider(ctx, { athleteId: ATHLETE_B });
-		const teamTraining = await insertEvent("team_training", "2026-04-28");
+		const teamTraining = await insertEvent("team_training", "2026-09-08");
 		const named = await insertEvent(
 			"team_training",
-			"2026-05-12",
+			"2026-09-12",
 			"Ausfahrt Nord",
 		);
 		const technique = await insertEvent(
 			"technique_training",
-			"2026-06-02",
+			"2026-09-22",
 			"Kurven <links> & rechts",
 		);
-		const otherRider = await insertEvent("training_weekend_day", "2026-07-04");
+		const otherRider = await insertEvent("training_weekend_day", "2026-09-24");
 		await attendRaw(teamTraining, [ATHLETE_A]);
 		await attendRaw(named, [ATHLETE_A, ATHLETE_B]);
 		await attendRaw(technique, [ATHLETE_A]);
@@ -555,10 +555,10 @@ describe("GET /me team events (US3b)", () => {
 		expect(await events()).toEqual([
 			{
 				classes: "",
-				text: "02.06.2026 · Techniktraining · Kurven &lt;links&gt; &amp; rechts",
+				text: "22.09.2026 · Techniktraining · Kurven &lt;links&gt; &amp; rechts",
 			},
-			{ classes: "", text: "12.05.2026 · Teamtraining · Ausfahrt Nord" },
-			{ classes: "", text: "28.04.2026 · Teamtraining" },
+			{ classes: "", text: "12.09.2026 · Teamtraining · Ausfahrt Nord" },
+			{ classes: "", text: "08.09.2026 · Teamtraining" },
 		]);
 		const { html } = await riderPage(ctx, ATHLETE_A);
 		expect(html).toContain("Kurven &lt;links&gt; &amp; rechts");
@@ -572,17 +572,17 @@ describe("GET /me team events (US3b)", () => {
 		// The configured deadline lies past both events, so the season start
 		// stands in; the deadline is covered by rider-view.test.ts.
 		await seedBalance(ATHLETE_A);
-		await attendRaw(await insertEvent("technique_training", "2025-12-20"), [
+		await attendRaw(await insertEvent("technique_training", "2026-08-20"), [
 			ATHLETE_A,
 		]);
-		await attendRaw(await insertEvent("team_training", "2026-01-01"), [
+		await attendRaw(await insertEvent("team_training", "2026-09-01"), [
 			ATHLETE_A,
 		]);
 		expect(await events()).toEqual([
-			{ classes: "", text: "01.01.2026 · Teamtraining" },
+			{ classes: "", text: "01.09.2026 · Teamtraining" },
 			{
 				classes: ' class="event-not-counting"',
-				text: "20.12.2025 · Techniktraining · zählt nicht: außerhalb des Wertungszeitraums",
+				text: "20.08.2026 · Techniktraining · zählt nicht: außerhalb des Wertungszeitraums",
 			},
 		]);
 	});
@@ -778,7 +778,7 @@ describe("GET /me/rides ride reasons (US4)", () => {
 				result: { counts: false, reasons: ["excluded_sport_type"] },
 			},
 			{
-				start_date: "2025-12-20T08:00:00Z",
+				start_date: "2026-08-20T08:00:00Z",
 				result: { counts: false, reasons: ["outside_window"] },
 			},
 			// After the season start, so past the deadline, under any rules version.
@@ -809,7 +809,7 @@ describe("GET /me/rides ride reasons (US4)", () => {
 			],
 			["E-Bike-Fahrt zählt nicht für Rynke."],
 			["Nach dem Stichtag am 30.06.2027."],
-			["Vor dem Saisonstart am 01.01.2026."],
+			["Vor dem Saisonstart am 01.09.2026."],
 		]);
 	});
 
@@ -1287,7 +1287,7 @@ describe("GET /me rules and notices (US6)", () => {
 			`Regel-Version ${VERSION}, gültig seit dem 09.10.2026.`,
 		);
 		expect(rules).toContain(
-			"Es zählt alles vom 01.01.2026 bis zum 30.06.2027.",
+			"Es zählt alles vom 01.09.2026 bis zum 30.06.2027.",
 		);
 		const link = rulesRow?.match(/<a class="tap" href="([^"]*)">([^<]*)<\/a>/);
 		expect(link?.[1]).toBe(artUrl(hamburg.rulesHandout.path));

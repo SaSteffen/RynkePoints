@@ -190,7 +190,7 @@ describe("POST /organiser/riders/{id}/corrections", () => {
 		["a 201-character reason", { reason: "x".repeat(201) }, "invalid_reason"],
 		["a bad date", { date: "2026-02-30" }, "invalid_date"],
 		// Review L-02: only the qualification window counts, as for events.
-		["a date before the window", { date: "2025-12-31" }, "outside_window"],
+		["a date before the window", { date: "2026-08-31" }, "outside_window"],
 		["a date after the deadline", { date: "2027-07-01" }, "outside_window"],
 		["a date in an earlier year", { date: "2020-01-01" }, "outside_window"],
 	] as [string, Record<string, string>, string][])(
@@ -311,12 +311,12 @@ describe("the riders pages", () => {
 	it("keeps the form's date inside the window, today when it is", async () => {
 		const html = await page(ridersPath(RIDER));
 		expect(html).toContain(
-			'name="date" value="2026-10-06" min="2026-01-01" max="2027-06-30"',
+			'name="date" value="2026-10-06" min="2026-09-01" max="2027-06-30"',
 		);
 	});
 
 	it.each([
-		["before the window opens", Date.UTC(2025, 11, 15, 10), "2026-01-01"],
+		["before the window opens", Date.UTC(2026, 7, 15, 10), "2026-09-01"],
 		["after the deadline", Date.UTC(2027, 6, 15, 10), "2027-06-30"],
 	])(
 		"starts the form's date on the nearest day that counts %s",
@@ -337,7 +337,7 @@ describe("the riders pages", () => {
 		await env.DB.prepare(
 			`INSERT INTO corrections
 				(athlete_id, training, team, reason, correction_date, changed_by, changed_at)
-			VALUES (?1, 40, 5, 'Last season', '2025-12-15', ?2, ?3),
+			VALUES (?1, 40, 5, 'Last season', '2026-08-15', ?2, ?3),
 				(?1, 10, 0, 'This season', '2026-10-06', ?2, ?3)`,
 		)
 			.bind(RIDER, ORGANISER, NOW)

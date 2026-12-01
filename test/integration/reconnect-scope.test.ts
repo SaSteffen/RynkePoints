@@ -78,7 +78,7 @@ describe("reconnect scope changes", () => {
 				kind: "import-page",
 				athleteId: ATHLETE_A,
 				page: 1,
-				after: seasonStartEpoch("2026-01-01") - 86_400,
+				after: seasonStartEpoch(env.SEASON_START_DATE) - 86_400,
 				startedAt: NOW,
 			},
 		]);
@@ -99,7 +99,7 @@ describe("reconnect scope changes", () => {
 					kind: "import-page",
 					athleteId: ATHLETE_A,
 					page: 1,
-					after: seasonStartEpoch("2026-01-01") - 86_400,
+					after: seasonStartEpoch(env.SEASON_START_DATE) - 86_400,
 					startedAt: NOW,
 				},
 			]);

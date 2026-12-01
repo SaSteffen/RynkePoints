@@ -101,14 +101,14 @@ beforeEach(async () => {
 		virtualShareMissing: 17,
 	});
 	await seedBalance(JONAS_BEHIND.id, {
-		distanceRynke: 41,
-		elevationRynke: 5,
-		trainingRynke: 50,
-		trainingMissing: 200,
-		teamRynke: 5,
-		teamMissing: 20,
-		trainingWithoutVirtual: 40,
-		virtualShareMissing: 127,
+		distanceRynke: 16,
+		elevationRynke: 4,
+		trainingRynke: 20,
+		trainingMissing: 230,
+		teamRynke: 1,
+		teamMissing: 24,
+		trainingWithoutVirtual: 16,
+		virtualShareMissing: 151,
 	});
 	await seedBalance(UNCONSENTED.id, { trainingRynke: 999, teamRynke: 99 });
 });
@@ -281,22 +281,22 @@ describe("GET /organiser/riders, the overview", () => {
 		const { html } = await overview();
 		const card = cardOf(html, JONAS_BEHIND.id);
 		expect(card).toContain(
-			fill(de["organiser.overview.training"], { n: 50, threshold: 250 }),
+			fill(de["organiser.overview.training"], { n: 20, threshold: 250 }),
 		);
 		expect(card).toContain(
-			fill(de["organiser.overview.team"], { n: 5, threshold: 25 }),
+			fill(de["organiser.overview.team"], { n: 1, threshold: 25 }),
 		);
 		expect(card).toContain(
-			fill(de["organiser.overview.outdoor"], { n: 40, required: 167 }),
+			fill(de["organiser.overview.outdoor"], { n: 16, required: 167 }),
 		);
 		expect(card).toContain(
-			`${fill(de["organiser.overview.toGo.training"], { n: 200 })} · ${escapeHtml(de["organiser.overview.behind"])}`,
+			`${fill(de["organiser.overview.toGo.training"], { n: 230 })} · ${escapeHtml(de["organiser.overview.behind"])}`,
 		);
-		expect(card).toContain(fill(de["organiser.overview.distance"], { n: 41 }));
-		expect(card).toContain(fill(de["organiser.overview.elevation"], { n: 5 }));
+		expect(card).toContain(fill(de["organiser.overview.distance"], { n: 16 }));
+		expect(card).toContain(fill(de["organiser.overview.elevation"], { n: 4 }));
 		expect(card).toContain(fill(de["organiser.overview.virtual"], { n: 20 }));
 		const row = rowOf(html, JONAS_BEHIND.id);
-		for (const figure of ["50", "5", "41", "20 %"]) {
+		for (const figure of ["20", "4", "16", "20 %"]) {
 			expect(row).toContain(`>${figure}<`);
 		}
 		// One Rynke column, Training above Team (019 follow-up).
@@ -305,7 +305,7 @@ describe("GET /organiser/riders, the overview", () => {
 		);
 		expect(row).toContain(escapeHtml(de["organiser.overview.group.push"]));
 		expect(row).toContain(
-			`<span class="to-go behind">${fill(de["organiser.overview.toGo.short"], { n: 200 })}<span class="visually-hidden"> · ${escapeHtml(de["organiser.overview.behind"])}</span></span>`,
+			`<span class="to-go behind">${fill(de["organiser.overview.toGo.short"], { n: 230 })}<span class="visually-hidden"> · ${escapeHtml(de["organiser.overview.behind"])}</span></span>`,
 		);
 	});
 
@@ -316,9 +316,9 @@ describe("GET /organiser/riders, the overview", () => {
 
 	it("names the even pace for the bars (FR-033, FR-041)", async () => {
 		const { html } = await overview();
-		// ⌊250 × 278 ÷ 545⌋ and ⌊25 × 278 ÷ 545⌋ on 6 October 2026.
+		// ⌊250 × 35 ÷ 302⌋ and ⌊25 × 35 ÷ 302⌋ on 6 October 2026.
 		expect(html).toContain(
-			fill(de["organiser.overview.hint"], { training: 127, team: 12 }),
+			fill(de["organiser.overview.hint"], { training: 28, team: 2 }),
 		);
 	});
 
@@ -456,8 +456,8 @@ describe("GET /organiser/riders, the graphs (feature 029)", () => {
 		activityRecord(id, {
 			athlete_id: athleteId,
 			name: "Morning loop Synthetic",
-			start_date: "2026-05-02T07:30:00Z",
-			start_date_local: "2026-05-02T09:30:00Z",
+			start_date: "2026-09-12T07:30:00Z",
+			start_date_local: "2026-09-12T09:30:00Z",
 			...overrides,
 		});
 	const agree = (id: string, version: number) =>
@@ -539,8 +539,8 @@ describe("GET /organiser/riders, the graphs (feature 029)", () => {
 				ride("7000004", QUALIFIED.id),
 				ride("7000005", QUALIFIED.id, {
 					sport_type: "VirtualRide",
-					start_date: "2026-05-02T15:00:00Z",
-					start_date_local: "2026-05-02T17:00:00Z",
+					start_date: "2026-09-12T15:00:00Z",
+					start_date_local: "2026-09-12T17:00:00Z",
 				}),
 			],
 		});
@@ -740,15 +740,15 @@ describe("GET /organiser/riders, sessions (ride stats ranking US2)", () => {
 		await evaluateChange(ctx, QUALIFIED.id, {
 			kind: "upsert",
 			records: [
-				ride("7100001", QUALIFIED.id, "2026-05-02", 40),
-				ride("7100002", QUALIFIED.id, "2026-05-02", 20, 15),
-				ride("7100003", QUALIFIED.id, "2026-05-09", 60),
+				ride("7100001", QUALIFIED.id, "2026-09-12", 40),
+				ride("7100002", QUALIFIED.id, "2026-09-12", 20, 15),
+				ride("7100003", QUALIFIED.id, "2026-09-19", 60),
 			],
 		});
 		// Jonas, behind, on version 2: in the table, in no figure.
 		await evaluateChange(ctx, JONAS_BEHIND.id, {
 			kind: "upsert",
-			records: [ride("7100004", JONAS_BEHIND.id, "2026-05-02", 30)],
+			records: [ride("7100004", JONAS_BEHIND.id, "2026-09-12", 30)],
 		});
 		await toVersion2(JONAS_BEHIND.id);
 	});

@@ -100,8 +100,8 @@ describe("the summary", () => {
 		// The Team page's total: the listed riders' balances (feature 016).
 		expect(data.team.trainingRynke).toBe(31 + 17);
 		expect(data.season).toEqual({
-			start: "2026-01-01",
-			end: "2026-12-31",
+			start: "2026-09-01",
+			end: "2027-08-31",
 			label: "2026/27",
 		});
 		expect(data.locale).toBe("de");

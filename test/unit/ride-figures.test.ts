@@ -55,10 +55,7 @@ describe("periodOf", () => {
 			to: "2027-02-28",
 		});
 		expect(
-			periodOf("month", "2028-02-29", {
-				seasonStart: "2027-09-01",
-				deadline: "2028-06-30",
-			}),
+			periodOf("month", "2028-02-29", { seasonStart: "2027-09-01" }),
 		).toEqual({
 			from: "2028-02-01",
 			to: "2028-02-29",
