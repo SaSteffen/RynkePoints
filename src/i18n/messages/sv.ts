@@ -1410,13 +1410,16 @@ export const sv: Catalog = {
 	"admin.riders.connected": "Ansluten",
 	"admin.riders.checked": "Medlemskap senast kontrollerat",
 	"admin.riders.import": "Import",
-	"admin.riders.import.pending": "Pågår fortfarande",
-	"admin.riders.import.running": "Pågår fortfarande",
+	"admin.riders.import.waiting": "Väntar på start",
+	"admin.riders.import.running": "Pågår",
+	"admin.riders.import.stuck": "Har fastnat",
 	"admin.riders.import.done": "Klar",
 	"admin.riders.remove": "Ta bort",
 	"admin.riders.guests.heading": "Gäster",
 	"admin.riders.guest": "Gäst",
 	"admin.riders.attention.import": "Import pågår fortfarande",
+	"admin.riders.attention.importStuck":
+		"Import har fastnat – anslut igen för att starta om den",
 	"admin.riders.guest.since": "Ansluten {date}",
 	"admin.riders.guests.note":
 		"Gäster får ingen roll här; Ändra visar deras anslutning och Ta bort.",

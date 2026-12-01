@@ -1478,13 +1478,16 @@ export const lt: Catalog = {
 	"admin.riders.connected": "Prisijungė",
 	"admin.riders.checked": "Narystė paskutinį kartą tikrinta",
 	"admin.riders.import": "Importas",
-	"admin.riders.import.pending": "Dar vyksta",
-	"admin.riders.import.running": "Dar vyksta",
+	"admin.riders.import.waiting": "Laukia pradžios",
+	"admin.riders.import.running": "Vyksta",
+	"admin.riders.import.stuck": "Užstrigo",
 	"admin.riders.import.done": "Baigta",
 	"admin.riders.remove": "Pašalinti",
 	"admin.riders.guests.heading": "Svečiai",
 	"admin.riders.guest": "Svečias",
 	"admin.riders.attention.import": "Importas dar vyksta",
+	"admin.riders.attention.importStuck":
+		"Importas užstrigo – prisijungus iš naujo jis paleidžiamas vėl",
 	"admin.riders.guest.since": "Prisijungė {date}",
 	"admin.riders.guests.note":
 		"Svečiams čia vaidmuo neskiriamas; Keisti rodo jų ryšį ir Pašalinti.",

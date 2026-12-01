@@ -211,6 +211,28 @@ export async function waitingCount(
 	);
 }
 
+/**
+ * Whether a page of the rider's import waits in the work table, as SQL over
+ * `athleteColumn`. An import that isn't done and has none waiting is stuck: its
+ * message never arrived, or ended in failed_work. Between two pages the next one
+ * is in the queue for a moment, so it may look stuck for a few seconds.
+ */
+export function importWaitingSql(athleteColumn: string): string {
+	return `EXISTS (SELECT 1 FROM strava_work w
+		WHERE w.athlete_id = ${athleteColumn} AND w.kind = 'import-page')`;
+}
+
+export async function importWaiting(
+	db: D1Database,
+	athleteId: string,
+): Promise<boolean> {
+	const row = await db
+		.prepare(`SELECT ${importWaitingSql("?")} AS waiting`)
+		.bind(athleteId)
+		.first<{ waiting: number }>();
+	return row?.waiting === 1;
+}
+
 /** All the team's waiting items, naming nobody (feature 025 FR-020). */
 export function totalWaitingStatement(db: D1Database): D1PreparedStatement {
 	return db.prepare("SELECT COUNT(*) AS n FROM strava_work");

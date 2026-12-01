@@ -1426,13 +1426,16 @@ export const nl: Catalog = {
 	"admin.riders.connected": "Verbonden op",
 	"admin.riders.checked": "Lidmaatschap laatst gecontroleerd",
 	"admin.riders.import": "Import",
-	"admin.riders.import.pending": "Loopt nog",
-	"admin.riders.import.running": "Loopt nog",
+	"admin.riders.import.waiting": "Wacht op start",
+	"admin.riders.import.running": "Loopt",
+	"admin.riders.import.stuck": "Vastgelopen",
 	"admin.riders.import.done": "Klaar",
 	"admin.riders.remove": "Verwijderen",
 	"admin.riders.guests.heading": "Gasten",
 	"admin.riders.guest": "Gast",
 	"admin.riders.attention.import": "Import loopt nog",
+	"admin.riders.attention.importStuck":
+		"Import vastgelopen – opnieuw verbinden start hem opnieuw",
 	"admin.riders.guest.since": "Verbonden op {date}",
 	"admin.riders.guests.note":
 		"Gasten krijgen hier geen rol; Wijzigen toont hun verbinding en Verwijderen.",

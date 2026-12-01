@@ -80,9 +80,11 @@ function attention(i18n: I18n, rider: AdminRiderRow): string | null {
 		rider.status === "needs_reconnect"
 			? i18n.t("admin.riders.status.needs_reconnect")
 			: null,
-		rider.importStatus === "done"
+		rider.import === "done"
 			? null
-			: i18n.t("admin.riders.attention.import"),
+			: rider.import === "stuck"
+				? i18n.t("admin.riders.attention.importStuck")
+				: i18n.t("admin.riders.attention.import"),
 	].filter((part) => part !== null);
 	return parts.length === 0 ? null : parts.join(" · ");
 }
@@ -104,8 +106,8 @@ function facts(i18n: I18n, rider: AdminRiderRow, guest: boolean): SafeHtml {
 				)
 	}${fact(
 		i18n.t("admin.riders.import"),
-		i18n.t(`admin.riders.import.${rider.importStatus}`),
-		rider.importStatus !== "done",
+		i18n.t(`admin.riders.import.${rider.import}`),
+		rider.import !== "done",
 	)}</dl></template>`;
 }
 

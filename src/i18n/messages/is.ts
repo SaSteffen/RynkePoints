@@ -1417,13 +1417,16 @@ export const is: Catalog = {
 	"admin.riders.connected": "Tengt",
 	"admin.riders.checked": "Aðild síðast athuguð",
 	"admin.riders.import": "Innflutningur",
-	"admin.riders.import.pending": "Enn í gangi",
-	"admin.riders.import.running": "Enn í gangi",
+	"admin.riders.import.waiting": "Bíður",
+	"admin.riders.import.running": "Í gangi",
+	"admin.riders.import.stuck": "Fastur",
 	"admin.riders.import.done": "Lokið",
 	"admin.riders.remove": "Fjarlægja",
 	"admin.riders.guests.heading": "Gestir",
 	"admin.riders.guest": "Gestur",
 	"admin.riders.attention.import": "Innflutningur enn í gangi",
+	"admin.riders.attention.importStuck":
+		"Innflutningur fastur – ný tenging ræsir hann aftur",
 	"admin.riders.guest.since": "Tengt {date}",
 	"admin.riders.guests.note":
 		"Gestir fá ekkert hlutverk hér; Breyta sýnir tengingu þeirra og Fjarlægja.",

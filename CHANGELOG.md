@@ -13,6 +13,10 @@ English sentences for the administrators, without formatting or links, and
 name no team, place or rider: every team shows the same list.
 -->
 
+## 1.5.3
+
+- A season import that never started or got stuck now starts again when the rider signs in again, and the admin list shows each import as waiting to start, running, stuck or done.
+
 ## 1.5.2
 
 - Rider pages answer faster: each page now waits for one trip to the database instead of two or three, and what a page marks as seen is saved after the page is sent.

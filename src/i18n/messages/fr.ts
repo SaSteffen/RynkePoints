@@ -1492,13 +1492,16 @@ export const fr: Catalog = {
 	"admin.riders.connected": "Connecté·e le",
 	"admin.riders.checked": "Adhésion vérifiée le",
 	"admin.riders.import": "Import",
-	"admin.riders.import.pending": "En cours",
+	"admin.riders.import.waiting": "En attente",
 	"admin.riders.import.running": "En cours",
+	"admin.riders.import.stuck": "Bloqué",
 	"admin.riders.import.done": "Terminé",
 	"admin.riders.remove": "Retirer",
 	"admin.riders.guests.heading": "Invités",
 	"admin.riders.guest": "Invité·e",
 	"admin.riders.attention.import": "Import encore en cours",
+	"admin.riders.attention.importStuck":
+		"Import bloqué – se reconnecter le relance",
 	"admin.riders.guest.since": "Connecté·e le {date}",
 	"admin.riders.guests.note":
 		"Les invités n'ont pas de rôle ici\u00a0; Modifier montre leur connexion et Retirer.",

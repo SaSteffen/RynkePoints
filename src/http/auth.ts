@@ -21,6 +21,7 @@ import {
 	setMembershipChecked,
 	updateRiderOnReconnect,
 } from "../db/riders";
+import { importWaiting } from "../db/strava-work";
 import type { I18n } from "../i18n/i18n";
 import { queueReport } from "../routing/report";
 import { evaluateChange } from "../rynke/apply";
@@ -307,9 +308,12 @@ async function signIn(request: Request, ctx: Ctx): Promise<Response> {
 		if (existing.scopeReadAll && !grant.scopeReadAll) {
 			await evaluateChange(ctx, token.athleteId, { kind: "delete-private" });
 		}
+		// A stuck import starts again: signing in once more is the way out.
 		startImport =
 			(!existing.scopeReadAll && grant.scopeReadAll) ||
-			existing.status === "needs_reconnect";
+			existing.status === "needs_reconnect" ||
+			(existing.importStatus !== "done" &&
+				!(await importWaiting(ctx.env.DB, token.athleteId)));
 		if (startImport) {
 			await setImportStatus(ctx.env.DB, token.athleteId, "pending");
 		}

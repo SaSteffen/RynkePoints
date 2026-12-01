@@ -1407,13 +1407,16 @@ export const nb: Catalog = {
 	"admin.riders.connected": "Tilkoblet",
 	"admin.riders.checked": "Medlemskap sist sjekket",
 	"admin.riders.import": "Import",
-	"admin.riders.import.pending": "Pågår fortsatt",
-	"admin.riders.import.running": "Pågår fortsatt",
+	"admin.riders.import.waiting": "Venter på start",
+	"admin.riders.import.running": "Pågår",
+	"admin.riders.import.stuck": "Står fast",
 	"admin.riders.import.done": "Ferdig",
 	"admin.riders.remove": "Fjern",
 	"admin.riders.guests.heading": "Gjester",
 	"admin.riders.guest": "Gjest",
 	"admin.riders.attention.import": "Import pågår fortsatt",
+	"admin.riders.attention.importStuck":
+		"Import står fast – koble til på nytt for å starte den igjen",
 	"admin.riders.guest.since": "Tilkoblet {date}",
 	"admin.riders.guests.note":
 		"Gjester får ingen rolle her; Endre viser tilkoblingen deres og Fjern.",
