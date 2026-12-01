@@ -120,8 +120,8 @@ album/render.ts                      # stage names
 src/i18n/messages/*.ts               # all ten catalogs
 
 test/unit/      rides-window, badge-season, tour-stages, tour-day-plan, team-check-tour, quotes
-test/integration/ after-deadline, team-after-deadline, road-to-paris, tour-days
-test/teams/      pages-snapshot
+test/integration/ team-after-deadline, road-to-paris, tour-days
+test/teams/      pages-snapshot, after-deadline
 ```
 
 **Structure Decision**: Everything follows an existing seam. The post-deadline ride reuses the

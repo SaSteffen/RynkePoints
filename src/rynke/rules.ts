@@ -134,12 +134,12 @@ export interface CountingWindow {
 	seasonStart: string;
 	/** The first day a ride can count (Rynke, pace, graphs; FR-011). */
 	windowStart: string;
-	/** The last day a ride can count; badges end here too. */
+	/** The last day a ride can count for Rynke; badges go on (feature 051). */
 	deadline: string;
 	/**
 	 * The team's calendar day, set by feature 013's `badgeWindow` only: the
-	 * last day a tour day counts for badges (feature 021 research R10).
-	 * Absent: tour days count to the season end.
+	 * last day an activity or a tour day counts for badges (feature 021
+	 * research R10, `lastBadgeDay`). Absent: they count to the season end.
 	 */
 	today?: string;
 }
@@ -179,15 +179,40 @@ export function inCountingWindow(
 }
 
 /**
- * Whether a day dated `YYYY-MM-DD` falls in the season, up to the deadline: the
- * days whose activities the badges count (feature 040 research R5). Unlike
- * `inCountingWindow`, the days before the window opens are in.
+ * The last day whose activities the badges count: today when `window` carries
+ * it (`badgeWindow`), at most the season end (feature 051 research R3). Rynke
+ * keeps the deadline.
+ */
+export function lastBadgeDay(
+	window: Pick<CountingWindow, "seasonStart" | "deadline" | "today">,
+): string {
+	const end = lastSeasonDay(window);
+	return window.today !== undefined && window.today < end ? window.today : end;
+}
+
+/**
+ * The last day anything of the season counts: the season end, or the deadline
+ * where a window puts it later (the tests' pinned window; `team-check` refuses
+ * one in a team's settings).
+ */
+export function lastSeasonDay(
+	window: Pick<CountingWindow, "seasonStart" | "deadline">,
+): string {
+	const end = seasonEnd(window);
+	return window.deadline > end ? window.deadline : end;
+}
+
+/**
+ * Whether a day dated `YYYY-MM-DD` falls in the season, up to `lastBadgeDay`:
+ * the days whose activities the badges count (feature 040 research R5, feature
+ * 051 FR-004). Unlike `inCountingWindow`, the days before the window opens and
+ * after the deadline are in.
  */
 export function inBadgeSeason(
 	date: string,
-	window: Pick<CountingWindow, "seasonStart" | "deadline">,
+	window: Pick<CountingWindow, "seasonStart" | "deadline" | "today">,
 ): boolean {
-	return date >= window.seasonStart && date <= window.deadline;
+	return date >= window.seasonStart && date <= lastBadgeDay(window);
 }
 
 /**
@@ -220,10 +245,7 @@ export function eventInWindow(
 	window: CountingWindow,
 ): boolean {
 	if (kind !== "tour_de_paris") return inCountingWindow(date, window);
-	const end = seasonEnd(window);
-	const last =
-		window.today !== undefined && window.today < end ? window.today : end;
-	return date >= window.seasonStart && date <= last;
+	return inBadgeSeason(date, window);
 }
 
 /** Throws on rules no evaluation can use; that is a programming error. */

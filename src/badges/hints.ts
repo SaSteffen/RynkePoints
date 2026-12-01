@@ -36,8 +36,10 @@ export interface HintInput {
 	/** Berlin date, `YYYY-MM-DD`. */
 	today: string;
 	seasonStart: string;
-	/** The season's last counting day, before `badgeWindow` clamps it. */
+	/** The badges' last day, the season end (feature 051 FR-004). */
 	seasonEnd: string;
+	/** The last day Training Rynke counts, and so its badges (FR-005). */
+	deadline: string;
 	/** The rider's earned badge ids. */
 	earned: ReadonlySet<string>;
 	progress: readonly CategoryProgress[];
@@ -192,16 +194,20 @@ function nextStep(
 	};
 	const amount = AMOUNTS[category];
 	if (amount) {
+		// Training Rynke stops at the deadline; the rest counts to the season end.
+		const end =
+			category === "training_rynke" ? input.deadline : input.seasonEnd;
+		if (input.today > end) return [];
 		const missing = shownMissing(category, value, next);
 		const best = amount.best(input);
-		const left = daysFrom(input.today, input.seasonEnd);
+		const left = daysFrom(input.today, end);
 		if (best <= 0 || missing > left * best) return [];
 		return [
 			{
 				...base,
 				line: amount.line,
 				values: { n: missing },
-				windowEnd: input.seasonEnd,
+				windowEnd: end,
 				closeness: missing / next,
 			},
 		];

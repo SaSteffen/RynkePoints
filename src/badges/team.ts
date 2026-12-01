@@ -26,6 +26,7 @@ import {
 	type EarnedBadge,
 	fromSeries,
 	notAfter,
+	notAfterDeadline,
 	progressOf,
 } from "./evaluate";
 
@@ -78,15 +79,15 @@ export function evaluateTeamBadges(
 	rules: RynkeRules,
 	window: CountingWindow,
 ): { earned: EarnedBadge[]; progress: CategoryProgress[] } {
-	// Nothing after the window's last day, which callers end today at the
-	// latest (`badgeWindow`).
+	// Activities up to the badges' last day, what earns Rynke up to the
+	// deadline; callers end both today at the latest (`badgeWindow`).
 	const sums: TeamBadgeSums = {
 		...all,
 		riders: all.riders.map((rider) => ({
 			...rider,
 			rides: notAfter(rider.rides, window),
-			attendance: notAfter(rider.attendance, window),
-			corrections: notAfter(rider.corrections, window),
+			attendance: notAfterDeadline(rider.attendance, window),
+			corrections: notAfterDeadline(rider.corrections, window),
 		})),
 		runs: notAfter(all.runs, window),
 		// A tour day counts after the deadline, up to today (feature 021).

@@ -7,7 +7,7 @@ import {
 	type RiderViewRead,
 } from "../db/rider-view";
 import type { StoredBalance } from "../db/rynke";
-import { isPreWindow, type UnknownFigureCode } from "../rynke/rides";
+import { isSeasonOnly, type UnknownFigureCode } from "../rynke/rides";
 import {
 	type CountingWindow,
 	eventInWindow,
@@ -557,7 +557,7 @@ function rideLine(ride: RideRow, context: ViewContext): RideLine {
 			? "being-evaluated"
 			: counts
 				? "counts"
-				: isPreWindow(result.reasons)
+				: isSeasonOnly(result.reasons)
 					? "not-yet"
 					: "does-not-count",
 		distanceRynke: counts ? result.distanceRynke : 0,

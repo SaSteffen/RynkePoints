@@ -30,6 +30,7 @@ import {
 	type CountingWindow,
 	countingWindow,
 	currentRules,
+	lastSeasonDay,
 	type RynkeRules,
 } from "../../rynke/rules";
 import type { RideEntry } from "../../rynke/summary";
@@ -71,8 +72,8 @@ const GROUPS: readonly Group[] = ["requests", "push", "on_track", "in", "all"];
 export type RiderRides = ReadonlyMap<string, readonly RideEntry[]> | null;
 
 /**
- * A rider's sessions and typical ride from the season start, as the riders'
- * Season ranking counts them (feature 040), or null below version 3.
+ * A rider's sessions and typical ride over the season, as the riders' Season
+ * ranking counts them (features 040, 051), or null below version 3.
  */
 function seasonSessions(
 	rides: RiderRides,
@@ -81,7 +82,10 @@ function seasonSessions(
 ): { sessions: number; typicalM: number | null } | null {
 	const own = rides?.get(athleteId);
 	if (!own) return null;
-	return figuresOf(own, { from: window.seasonStart, to: window.deadline });
+	return figuresOf(own, {
+		from: window.seasonStart,
+		to: lastSeasonDay(window),
+	});
 }
 
 /** Each listed rider's open requests, newest event first (019 FR-034). */
