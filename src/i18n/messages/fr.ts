@@ -52,7 +52,7 @@ export const fr: Catalog = {
 	"consent.short.notRead":
 		"Nous ne lisons ni traces GPS, ni cartes, ni photos, ni données de santé.",
 	"consent.short.read":
-		"Nous ne lisons que les chiffres clés de tes sorties vélo, courses et nages, comme la distance, le temps et le dénivelé, et les transformons en Rynke et en badges.",
+		"Nous ne lisons que les chiffres clés de tes sorties vélo, courses et nages, comme la distance, le temps et le dénivelé. Seules les sorties vélo rapportent des Rynke ; les courses et les nages ne comptent que pour les badges.",
 	"consent.short.shown":
 		"L'équipe voit tes Rynke et, dans le classement, tes séances, kilomètres et dénivelé, sans ton nom. Les organisateurs les voient avec ton prénom, ainsi que tes kilomètres et ton dénivelé par jour. Les administrateurs voient ton prénom et l'état de ta connexion.",
 	"consent.details": "Tous les détails",

@@ -52,7 +52,7 @@ export const sv: Catalog = {
 	"consent.short.notRead":
 		"Vi läser inte GPS-spår, kartor, foton eller hälsodata.",
 	"consent.short.read":
-		"Vi läser bara nyckeltalen för dina cykelturer, löpturer och simpass, som distans, tid och höjdmeter, och gör dem till Rynke och märken.",
+		"Vi läser bara nyckeltalen för dina cykelturer, löpturer och simpass, som distans, tid och höjdmeter. Bara cykelturer ger Rynke; löpturer och simpass räknas bara till märken.",
 	"consent.short.shown":
 		"Laget ser dina Rynke och, i rankingen, dina pass, kilometer och höjdmeter, utan ditt namn. Arrangörerna ser dem med ditt förnamn, plus dina kilometer och höjdmeter per dag. Administratörer ser ditt förnamn och din anslutningsstatus.",
 	"consent.details": "Alla detaljer",

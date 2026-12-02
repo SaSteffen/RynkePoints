@@ -54,7 +54,7 @@ export const is: Catalog = {
 	"consent.short.notRead":
 		"Við lesum ekki GPS-ferla, kort, myndir eða heilsufarsgögn.",
 	"consent.short.read":
-		"Við lesum aðeins lykiltölur hjólaferða, hlaupa og sundæfinga, svo sem vegalengd, tíma og hækkun, og breytum þeim í Rynke og merki.",
+		"Við lesum aðeins lykiltölur hjólaferða, hlaupa og sundæfinga, svo sem vegalengd, tíma og hækkun. Aðeins hjólaferðir gefa Rynke; hlaup og sund telja aðeins til merkja.",
 	"consent.short.shown":
 		"Liðið sér Rynke-stigin þín og, í röðuninni, æfingarnar, kílómetrana og hækkunina, án nafns. Skipuleggjendur sjá þau með fornafni þínu, auk kílómetra og hækkunar á dag. Stjórnendur sjá fornafn þitt og tengistöðu.",
 	"consent.details": "Öll smáatriðin",

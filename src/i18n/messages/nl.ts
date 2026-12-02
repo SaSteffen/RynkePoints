@@ -52,7 +52,7 @@ export const nl: Catalog = {
 	"consent.short.notRead":
 		"We lezen geen GPS-tracks, kaarten, foto's of gezondheidsgegevens.",
 	"consent.short.read":
-		"We lezen alleen de kerncijfers van je ritten, hardlooprondes en zwemsessies, zoals afstand, tijd en hoogtemeters, en maken er Rynke en badges van.",
+		"We lezen alleen de kerncijfers van je ritten, hardlooprondes en zwemsessies, zoals afstand, tijd en hoogtemeters. Alleen fietsritten leveren Rynke op; hardlooprondes en zwemsessies tellen alleen voor badges.",
 	"consent.short.shown":
 		"Het team ziet je Rynke en, in het klassement, je sessies, kilometers en hoogtemeters, zonder je naam. De organisatoren zien ze met je voornaam, plus je kilometers en hoogtemeters per dag. Beheerders zien je voornaam en verbindingsstatus.",
 	"consent.details": "Alle details",

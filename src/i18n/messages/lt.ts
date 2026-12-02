@@ -52,7 +52,7 @@ export const lt: Catalog = {
 	"consent.short.notRead":
 		"Neskaitome GPS trasų, žemėlapių, nuotraukų ir sveikatos duomenų.",
 	"consent.short.read":
-		"Skaitome tik pagrindinius tavo važiavimų, bėgimų ir plaukimų skaičius, pvz., atstumą, laiką ir aukščio prieaugį, ir paverčiame juos Rynke bei ženkleliais.",
+		"Skaitome tik pagrindinius tavo važiavimų, bėgimų ir plaukimų skaičius, pvz., atstumą, laiką ir aukščio prieaugį. Rynke duoda tik važiavimai dviračiu; bėgimai ir plaukimai skaičiuojami tik ženkleliams.",
 	"consent.short.shown":
 		"Komanda mato tavo Rynke, o reitinge – tavo treniruotes, kilometrus ir aukščio prieaugį, be tavo vardo. Organizatoriai juos mato su tavo vardu, taip pat tavo kilometrus ir aukščio prieaugį per dieną. Administratoriai mato tavo vardą ir ryšio būseną.",
 	"consent.details": "Visos smulkmenos",

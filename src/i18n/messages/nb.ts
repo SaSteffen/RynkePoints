@@ -52,7 +52,7 @@ export const nb: Catalog = {
 	"consent.short.notRead":
 		"Vi leser ikke GPS-spor, kart, bilder eller helsedata.",
 	"consent.short.read":
-		"Vi leser bare nøkkeltallene for sykkelturer, løpeturer og svømmeøkter, som distanse, tid og høydemeter, og gjør dem om til Rynke og merker.",
+		"Vi leser bare nøkkeltallene for sykkelturer, løpeturer og svømmeøkter, som distanse, tid og høydemeter. Bare sykkelturer gir Rynke; løpeturer og svømmeøkter teller bare for merker.",
 	"consent.short.shown":
 		"Laget ser Rynke-ene dine og, på rangeringen, øktene, kilometerne og høydemeterne dine, uten navnet ditt. Arrangørene ser dem med fornavnet ditt, pluss kilometer og høydemeter per dag. Administratorer ser fornavnet ditt og tilkoblingsstatusen.",
 	"consent.details": "Alle detaljene",

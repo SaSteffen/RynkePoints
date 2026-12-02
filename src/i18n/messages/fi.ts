@@ -52,7 +52,7 @@ export const fi: Catalog = {
 	"consent.short.notRead":
 		"Emme lue GPS-jälkiä, karttoja, kuvia emmekä terveystietoja.",
 	"consent.short.read":
-		"Luemme vain ajojesi, juoksujesi ja uintiesi tunnusluvut, kuten matkan, ajan ja nousun, ja muutamme ne Rynkeiksi ja merkeiksi.",
+		"Luemme vain ajojesi, juoksujesi ja uintiesi tunnusluvut, kuten matkan, ajan ja nousun. Rynkejä saa vain pyöräilystä; juoksut ja uinnit lasketaan vain merkkeihin.",
 	"consent.short.shown":
 		"Tiimi näkee Rynkesi ja rankingissa harjoituksesi, kilometrisi ja nousumetrisi ilman nimeäsi. Järjestäjät näkevät ne etunimelläsi sekä kilometrisi ja nousumetrisi päivittäin. Ylläpitäjät näkevät etunimesi ja yhteytesi tilan.",
 	"consent.details": "Kaikki tiedot",

@@ -51,7 +51,7 @@ export const en: Catalog = {
 	"consent.short.notRead":
 		"We don't read GPS tracks, maps, photos or health data.",
 	"consent.short.read":
-		"We only read the key figures of your rides, runs and swims, such as distance, time and elevation, and turn them into Rynke and badges.",
+		"We only read the key figures of your rides, runs and swims, such as distance, time and elevation. Only bike rides earn Rynke; runs and swims only count towards badges.",
 	"consent.short.shown":
 		"The team sees your Rynke and, in the ranking, your sessions, kilometres and elevation, without your name. The organisers see them with your first name, plus your kilometres and elevation per day. Administrators see your first name and connection state.",
 	"consent.details": "All the details",

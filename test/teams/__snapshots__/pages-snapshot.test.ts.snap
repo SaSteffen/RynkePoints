@@ -1607,7 +1607,7 @@ Es zählt alles vom 01.09.2026 bis zum 30.06.2027.
 Die Regeln als PDF
 Deine Zustimmung Zugestimmt am 06.10.2026 (Version 3.1).
 Wir lesen keine GPS-Spuren, Karten, Fotos oder Gesundheitsdaten.
-Wir lesen nur die Eckdaten deiner Rad-, Lauf- und Schwimmaktivitäten wie Distanz, Zeit und Höhenmeter und machen daraus Rynke und Abzeichen.
+Wir lesen nur die Eckdaten deiner Rad-, Lauf- und Schwimmaktivitäten wie Distanz, Zeit und Höhenmeter. Rynke gibt es nur für Radfahrten; Laufen und Schwimmen zählen nur für Abzeichen.
 Das Team sieht deine Rynke und im Ranking deine Fahrten, Kilometer und Höhenmeter ohne Namen. Die Orga sieht sie mit deinem Vornamen, dazu deine Kilometer und Höhenmeter pro Tag. Die Admins sehen deinen Vornamen und Verbindungsstand.
 Verbindlich ist die englische Fassung
 dieses Textes.
@@ -1706,7 +1706,7 @@ Everything from 01/09/2026 to 30/06/2027 counts.
 The rules as PDF (in German)
 Your consent Agreed on 06/10/2026 (version 3.1).
 We don&#39;t read GPS tracks, maps, photos or health data.
-We only read the key figures of your rides, runs and swims, such as distance, time and elevation, and turn them into Rynke and badges.
+We only read the key figures of your rides, runs and swims, such as distance, time and elevation. Only bike rides earn Rynke; runs and swims only count towards badges.
 The team sees your Rynke and, in the ranking, your sessions, kilometres and elevation, without your name. The organisers see them with your first name, plus your kilometres and elevation per day. Administrators see your first name and connection state.
 All the details
 From each ride we only read its name, sport type, start time, distance, moving time, elapsed time including pauses, elevation gain, whether it was entered manually or ridden on an indoor trainer, and whether Strava has flagged it.
@@ -7259,7 +7259,7 @@ Es zählt alles vom 01.09.2026 bis zum 30.06.2027.
 Die Regeln als PDF
 Deine Zustimmung Zugestimmt am 06.10.2026 (Version 3.1).
 Wir lesen keine GPS-Spuren, Karten, Fotos oder Gesundheitsdaten.
-Wir lesen nur die Eckdaten deiner Rad-, Lauf- und Schwimmaktivitäten wie Distanz, Zeit und Höhenmeter und machen daraus Rynke und Abzeichen.
+Wir lesen nur die Eckdaten deiner Rad-, Lauf- und Schwimmaktivitäten wie Distanz, Zeit und Höhenmeter. Rynke gibt es nur für Radfahrten; Laufen und Schwimmen zählen nur für Abzeichen.
 Das Team sieht deine Rynke und im Ranking deine Fahrten, Kilometer und Höhenmeter ohne Namen. Die Orga sieht sie mit deinem Vornamen, dazu deine Kilometer und Höhenmeter pro Tag. Die Admins sehen deinen Vornamen und Verbindungsstand.
 Verbindlich ist die englische Fassung
 dieses Textes.
@@ -7359,7 +7359,7 @@ Everything from 01/09/2026 to 30/06/2027 counts.
 The rules as PDF (in German)
 Your consent Agreed on 06/10/2026 (version 3.1).
 We don&#39;t read GPS tracks, maps, photos or health data.
-We only read the key figures of your rides, runs and swims, such as distance, time and elevation, and turn them into Rynke and badges.
+We only read the key figures of your rides, runs and swims, such as distance, time and elevation. Only bike rides earn Rynke; runs and swims only count towards badges.
 The team sees your Rynke and, in the ranking, your sessions, kilometres and elevation, without your name. The organisers see them with your first name, plus your kilometres and elevation per day. Administrators see your first name and connection state.
 All the details
 From each ride we only read its name, sport type, start time, distance, moving time, elapsed time including pauses, elevation gain, whether it was entered manually or ridden on an indoor trainer, and whether Strava has flagged it.
@@ -7457,7 +7457,7 @@ Es zählt alles vom 01.09.2026 bis zum 30.06.2027.
 Die Regeln als PDF
 Deine Zustimmung Zugestimmt am 06.10.2026 (Version 3.1).
 Wir lesen keine GPS-Spuren, Karten, Fotos oder Gesundheitsdaten.
-Wir lesen nur die Eckdaten deiner Rad-, Lauf- und Schwimmaktivitäten wie Distanz, Zeit und Höhenmeter und machen daraus Rynke und Abzeichen.
+Wir lesen nur die Eckdaten deiner Rad-, Lauf- und Schwimmaktivitäten wie Distanz, Zeit und Höhenmeter. Rynke gibt es nur für Radfahrten; Laufen und Schwimmen zählen nur für Abzeichen.
 Das Team sieht deine Rynke und im Ranking deine Fahrten, Kilometer und Höhenmeter ohne Namen. Die Orga sieht sie mit deinem Vornamen, dazu deine Kilometer und Höhenmeter pro Tag. Die Admins sehen deinen Vornamen und Verbindungsstand.
 Verbindlich ist die englische Fassung
 dieses Textes.
@@ -7557,7 +7557,7 @@ Everything from 01/09/2026 to 30/06/2027 counts.
 The rules as PDF (in German)
 Your consent Agreed on 06/10/2026 (version 3.1).
 We don&#39;t read GPS tracks, maps, photos or health data.
-We only read the key figures of your rides, runs and swims, such as distance, time and elevation, and turn them into Rynke and badges.
+We only read the key figures of your rides, runs and swims, such as distance, time and elevation. Only bike rides earn Rynke; runs and swims only count towards badges.
 The team sees your Rynke and, in the ranking, your sessions, kilometres and elevation, without your name. The organisers see them with your first name, plus your kilometres and elevation per day. Administrators see your first name and connection state.
 All the details
 From each ride we only read its name, sport type, start time, distance, moving time, elapsed time including pauses, elevation gain, whether it was entered manually or ridden on an indoor trainer, and whether Strava has flagged it.
@@ -15574,7 +15574,7 @@ RynkePoints ist nur für Mitglieder unseres Team-Clubs. Noch nicht drin? Stell a
 Club auf Strava öffnen
 Teile deine Strava-Daten mit RynkePoints
 Wir lesen keine GPS-Spuren, Karten, Fotos oder Gesundheitsdaten.
-Wir lesen nur die Eckdaten deiner Rad-, Lauf- und Schwimmaktivitäten wie Distanz, Zeit und Höhenmeter und machen daraus Rynke und Abzeichen.
+Wir lesen nur die Eckdaten deiner Rad-, Lauf- und Schwimmaktivitäten wie Distanz, Zeit und Höhenmeter. Rynke gibt es nur für Radfahrten; Laufen und Schwimmen zählen nur für Abzeichen.
 Das Team sieht deine Rynke und im Ranking deine Fahrten, Kilometer und Höhenmeter ohne Namen. Die Orga sieht sie mit deinem Vornamen, dazu deine Kilometer und Höhenmeter pro Tag. Die Admins sehen deinen Vornamen und Verbindungsstand.
 Verbindlich ist die englische Fassung
 dieses Textes.
@@ -15623,7 +15623,7 @@ RynkePoints is only for members of our team club. Not in it yet? Ask to join on 
 Open the club on Strava
 Share your Strava data with RynkePoints
 We don&#39;t read GPS tracks, maps, photos or health data.
-We only read the key figures of your rides, runs and swims, such as distance, time and elevation, and turn them into Rynke and badges.
+We only read the key figures of your rides, runs and swims, such as distance, time and elevation. Only bike rides earn Rynke; runs and swims only count towards badges.
 The team sees your Rynke and, in the ranking, your sessions, kilometres and elevation, without your name. The organisers see them with your first name, plus your kilometres and elevation per day. Administrators see your first name and connection state.
 All the details
 From each ride we only read its name, sport type, start time, distance, moving time, elapsed time including pauses, elevation gain, whether it was entered manually or ridden on an indoor trainer, and whether Strava has flagged it.
@@ -15667,7 +15667,7 @@ Die Orga sieht mit deinem Vornamen außerdem, wie viele Kilometer du draußen un
 Im Ranking des Teams sehen alle die Zahl deiner gewerteten Fahrten, deine Kilometer und Höhenmeter pro Saison, Monat und Woche, ohne deinen Namen. Die Orga sieht mit deinem Vornamen deine Fahrten pro Saison und Tag und deine typische Fahrt: die Länge, über und unter der je die Hälfte deiner Fahrten liegt. Die Daten, die wir von Strava lesen, ändern sich dadurch nicht.
 Teile deine Strava-Daten mit RynkePoints
 Wir lesen keine GPS-Spuren, Karten, Fotos oder Gesundheitsdaten.
-Wir lesen nur die Eckdaten deiner Rad-, Lauf- und Schwimmaktivitäten wie Distanz, Zeit und Höhenmeter und machen daraus Rynke und Abzeichen.
+Wir lesen nur die Eckdaten deiner Rad-, Lauf- und Schwimmaktivitäten wie Distanz, Zeit und Höhenmeter. Rynke gibt es nur für Radfahrten; Laufen und Schwimmen zählen nur für Abzeichen.
 Das Team sieht deine Rynke und im Ranking deine Fahrten, Kilometer und Höhenmeter ohne Namen. Die Orga sieht sie mit deinem Vornamen, dazu deine Kilometer und Höhenmeter pro Tag. Die Admins sehen deinen Vornamen und Verbindungsstand.
 Verbindlich ist die englische Fassung
 dieses Textes.
@@ -15713,7 +15713,7 @@ The organisers also see, with your first name, how many kilometres you rode outd
 In the team&#39;s ranking everyone sees your number of counting rides, your kilometres and elevation per season, month and week, without your name. The organisers see, with your first name, your sessions per season and per day and your typical ride: the length half of your rides are above and half below. What we read from Strava doesn&#39;t change.
 Share your Strava data with RynkePoints
 We don&#39;t read GPS tracks, maps, photos or health data.
-We only read the key figures of your rides, runs and swims, such as distance, time and elevation, and turn them into Rynke and badges.
+We only read the key figures of your rides, runs and swims, such as distance, time and elevation. Only bike rides earn Rynke; runs and swims only count towards badges.
 The team sees your Rynke and, in the ranking, your sessions, kilometres and elevation, without your name. The organisers see them with your first name, plus your kilometres and elevation per day. Administrators see your first name and connection state.
 All the details
 From each ride we only read its name, sport type, start time, distance, moving time, elapsed time including pauses, elevation gain, whether it was entered manually or ridden on an indoor trainer, and whether Strava has flagged it.
