@@ -31,6 +31,7 @@ export const da: Catalog = {
 	"landing.wizard.progress": "Trin {step} af {total}",
 	"landing.wizard.next": "Næste",
 	"landing.wizard.back": "Tilbage",
+	"landing.wizard.tickFirst": "Sæt flueben i feltet for at gå videre.",
 	"landing.strava.heading": "På Stravas side",
 	"landing.strava.signIn": "*Log ind* med din Strava-konto.",
 	"landing.strava.noApp": "*Du behøver ikke downloade appen.*",
@@ -352,7 +353,7 @@ export const da: Catalog = {
 	"tour.organiser.groups.noEvents":
 		"Grupperne: »Har brug for et skub« er bagud i tempoet, »På sporet« følger planen, »Træningsmål nået« har det hele. Tryk på en flise for kun at se dens ryttere.",
 	"tour.organiser.pace":
-		"Mærket på hver bjælke er det jævne tempo frem til fristen. Ryttere til venstre for det har brug for et skub. Tryk på et navn for at åbne deres rettelser: Rynke lagt til eller trukket fra, med en begrundelse.",
+		"Mærket på hver bjælke er det jævne tempo frem til fristen. Ryttere til venstre for det har brug for et skub. Tryk på et navn for at se profilen på Strava. Blyanten eller „Ret Rynke“ åbner rettelserne: Rynke lagt til eller trukket fra, med en begrundelse.",
 	"tour.organiser.graphs":
 		"Fremskridt: kilometer og højdemeter over sæsonen, for enkelte ryttere og hele holdet. Kun ryttere, der har sagt ja til de daglige tal, har en linje. På mobilen skifter du øverst mellem ryttere og grafer.",
 	"tour.organiser.requests":
@@ -711,6 +712,7 @@ export const da: Catalog = {
 	"organiser.overview.correct": "Ret Rynke",
 	"organiser.overview.correct.label": "Ret Rynke for {name}",
 	"organiser.overview.profile.opens": "(på Strava, åbner i et nyt vindue)",
+	"organiser.overview.importing": "Import kører stadig",
 	"organiser.overview.distance": "Distance {n}",
 	"organiser.overview.elevation": "Højdemeter {n}",
 	"organiser.overview.event":

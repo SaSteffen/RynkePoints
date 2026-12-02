@@ -31,6 +31,7 @@ export const fi: Catalog = {
 	"landing.wizard.progress": "Vaihe {step}/{total}",
 	"landing.wizard.next": "Seuraava",
 	"landing.wizard.back": "Takaisin",
+	"landing.wizard.tickFirst": "Rastita ruutu jatkaaksesi.",
 	"landing.strava.heading": "Stravan sivulla",
 	"landing.strava.signIn": "*Kirjaudu* Strava-tililläsi.",
 	"landing.strava.noApp": "*Sovellusta ei tarvitse ladata.*",
@@ -347,7 +348,7 @@ export const fi: Catalog = {
 	"tour.organiser.groups.noEvents":
 		"Ryhmät: ”Tarvitsee tsemppiä” on tahdista jäljessä, ”Raiteillaan” on suunnitelmassa, ”Harjoitustavoite saavutettu” on valmis. Napauta ruutua nähdäksesi vain sen ajajat.",
 	"tour.organiser.pace":
-		"Jokaisen palkin merkki on tasainen tahti määräaikaan. Sen vasemmalla puolella olevat tarvitsevat tsemppiä. Napauta nimeä avataksesi korjaukset: lisätyt tai vähennetyt Rynket perusteluineen.",
+		"Jokaisen palkin merkki on tasainen tahti määräaikaan. Sen vasemmalla puolella olevat tarvitsevat tsemppiä. Napauta nimeä nähdäksesi profiilin Stravassa. Kynä tai ”Korjaa Rynket” avaa korjaukset: lisätyt tai vähennetyt Rynket perusteluineen.",
 	"tour.organiser.graphs":
 		"Edistyminen: kilometrit ja nousumetrit kauden ajalta, yksittäisille ajajille ja koko tiimille. Viiva on vain niillä, jotka ovat hyväksyneet päivälukujen näyttämisen. Puhelimessa vaihdat ylhäältä ajajien ja kaavioiden välillä.",
 	"tour.organiser.requests":
@@ -710,6 +711,7 @@ export const fi: Catalog = {
 	"organiser.overview.correct": "Korjaa Rynket",
 	"organiser.overview.correct.label": "Korjaa Rynket: {name}",
 	"organiser.overview.profile.opens": "(Stravassa, avautuu uuteen ikkunaan)",
+	"organiser.overview.importing": "Tuonti on vielä käynnissä",
 	"organiser.overview.distance": "Matka {n}",
 	"organiser.overview.elevation": "Nousumetrit {n}",
 	"organiser.overview.event":

@@ -5745,24 +5745,36 @@ function usageRows(signal) {
 
 /**
  * The start page's dialog: one screen at a time, Next and Back turn them, and
- * Next waits for a required box on its screen. Every screen stays in the
- * form, so the box ticked on one is sent with the button on the last.
+ * Next waits for a required box on its screen, with a hint until it's ticked.
+ * Every screen stays in the form, so the box ticked on one is sent with the
+ * button on the last. The step is kept in the address (`#agree`, `#connect`),
+ * so a reload, a language switch or a link back from a notice opens the
+ * consent step instead of the club; the tick has to be given again there.
  */
 function landingWizard() {
 	const form = document.querySelector("form.wizard");
 	if (!form) return;
 	const screens = [...form.querySelectorAll("[data-wizard-step]")];
+	const fragments = ["", "#agree", "#connect"];
 	const sync = () => {
 		for (const screen of screens) {
 			const next = screen.querySelector("[data-wizard-next]");
 			const box = screen.querySelector("input[required]");
-			if (next && box) next.disabled = !box.checked;
+			if (!next || !box) continue;
+			next.disabled = !box.checked;
+			const hint = screen.querySelector("[data-wizard-hint]");
+			if (hint) hint.hidden = box.checked;
 		}
 	};
 	const show = (index) => {
 		const screen = screens[index];
 		if (!screen) return;
 		for (const other of screens) other.hidden = other !== screen;
+		history.replaceState(
+			history.state,
+			"",
+			location.pathname + location.search + (fragments[index] ?? ""),
+		);
 		// Back to the dialog's top when it is under the top bar or above it.
 		const bar =
 			document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
@@ -5773,7 +5785,7 @@ function landingWizard() {
 		const ok = event.target.closest?.("[data-wizard-ok]");
 		if (ok) {
 			// Strava's button only once the notice above it is confirmed.
-			const connect = form.querySelector("button:has(>img.cws)");
+			const connect = form.querySelector("[data-wizard-connect]");
 			if (connect) connect.disabled = false;
 			ok.hidden = true;
 			connect?.focus();
@@ -5787,10 +5799,20 @@ function landingWizard() {
 		show(button.hasAttribute("data-wizard-next") ? index + 1 : index - 1);
 	});
 	form.addEventListener("change", sync);
+	// The language picker returns here on the same step.
+	document.querySelector("form.lang-list")?.addEventListener("submit", (e) => {
+		e.currentTarget.action = `/lang${location.hash}`;
+	});
 	sync();
+	const box = form.querySelector("input[required]");
+	const at = fragments.indexOf(location.hash);
+	// The consent step, or the last one if the browser kept the tick.
+	if (at > 0) show(at === 2 && box?.checked ? 2 : 1);
 }
 
 function enhance(signal) {
+	// First, so an error further down can't keep a new rider from connecting.
+	landingWizard();
 	lazyRides(signal);
 	installSettings(signal);
 	showsSetting();
@@ -5809,7 +5831,6 @@ function enhance(signal) {
 	usageGraphs(signal);
 	usageRows(signal);
 	adminRoles(signal);
-	landingWizard();
 }
 
 const registered = registerWorker();

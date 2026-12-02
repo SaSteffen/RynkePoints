@@ -314,6 +314,19 @@ describe("GET /organiser/riders, the overview", () => {
 		},
 	);
 
+	it("says by the name while a rider's first import is still running", async () => {
+		await ctx.env.DB.prepare(
+			"UPDATE riders SET import_status = 'running' WHERE athlete_id = ?",
+		)
+			.bind(JONAS_BEHIND.id)
+			.run();
+		const { html } = await overview("/organiser/riders?group=all");
+		const note = `${stravaName(JONAS_BEHIND.id, JONAS_BEHIND.name)} <span class="import-note">${escapeHtml(de["organiser.overview.importing"])}</span>`;
+		expect(rowOf(html, JONAS_BEHIND.id)).toContain(note);
+		expect(cardOf(html, JONAS_BEHIND.id)).toContain(note);
+		expect(rowOf(html, JONAS_ON_TRACK.id)).not.toContain("import-note");
+	});
+
 	it("keeps the phone row's one line a plain name (feature 052)", async () => {
 		const { html } = await overview("/organiser/riders?group=all");
 		for (const card of everyCardOf(html)) {

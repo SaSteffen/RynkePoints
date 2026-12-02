@@ -33,6 +33,7 @@ export const is: Catalog = {
 	"landing.wizard.progress": "Skref {step} af {total}",
 	"landing.wizard.next": "Áfram",
 	"landing.wizard.back": "Til baka",
+	"landing.wizard.tickFirst": "Hakaðu við reitinn til að halda áfram.",
 	"landing.strava.heading": "Á síðu Strava",
 	"landing.strava.signIn": "*Skráðu þig inn* með Strava-aðganginum þínum.",
 	"landing.strava.noApp": "*Óþarfi að sækja appið.*",
@@ -350,7 +351,7 @@ export const is: Catalog = {
 	"tour.organiser.groups.noEvents":
 		"Hóparnir: „Þarf hvatningu“ er á eftir hraðanum, „Á réttri leið“ er á áætlun, „Æfingamarkmiði náð“ hefur allt. Ýttu á flís til að sjá aðeins hjólreiðamenn hennar.",
 	"tour.organiser.pace":
-		"Merkið á hverri stiku er jafn hraði fram að fresti. Hjólreiðamenn vinstra megin við það þurfa hvatningu. Ýttu á nafn til að opna leiðréttingar: Rynke bætt við eða dregin frá, með ástæðu.",
+		"Merkið á hverri stiku er jafn hraði fram að fresti. Hjólreiðamenn vinstra megin við það þurfa hvatningu. Ýttu á nafn til að sjá prófílinn á Strava. Blýanturinn eða „Leiðrétta Rynke“ opnar leiðréttingar: Rynke bætt við eða dregin frá, með ástæðu.",
 	"tour.organiser.graphs":
 		"Framvinda: kílómetrar og hækkun yfir tímabilið, fyrir einstaka hjólreiðamenn og allt liðið. Aðeins þeir sem hafa samþykkt dagstölurnar fá línu. Í síma skiptir þú efst á milli hjólreiðamanna og grafa.",
 	"tour.organiser.requests":
@@ -711,6 +712,7 @@ export const is: Catalog = {
 	"organiser.overview.correct": "Leiðrétta Rynke",
 	"organiser.overview.correct.label": "Leiðrétta Rynke: {name}",
 	"organiser.overview.profile.opens": "(á Strava, opnast í nýjum glugga)",
+	"organiser.overview.importing": "Innflutningur enn í gangi",
 	"organiser.overview.distance": "Vegalengd {n}",
 	"organiser.overview.elevation": "Hækkun {n}",
 	"organiser.overview.event":

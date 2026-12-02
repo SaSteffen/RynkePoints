@@ -119,6 +119,8 @@ export interface OverviewRider {
 	athleteId: string;
 	firstName: string;
 	profileLink: string | null;
+	/** Their first import hasn't finished, so missing Rynke may still come. */
+	importing: boolean;
 	status: RiderStatus;
 	training: number;
 	/** Null without Team Rynke (feature 039): no Team amount, missing or events. */
@@ -196,6 +198,7 @@ export function overviewRiders(
 			athleteId: rider.athleteId,
 			firstName: rider.firstName,
 			profileLink: profiles.get(rider.athleteId) ?? null,
+			importing: rider.importing === true,
 			status: riderStatus(b, rules, window, today),
 			training,
 			team: teamThreshold === null ? null : team,
@@ -426,7 +429,17 @@ function amounts(
  * rider (feature 052 research R2); corrections have their own control.
  */
 function stravaName(i18n: I18n, rider: OverviewRider): SafeHtml {
-	return html`<a class="strava-name" href="${stravaProfileUrl(rider.athleteId)}" target="_blank" rel="noopener" title="${i18n.t("organiser.attendance.profile")}"><span class="rider-name">${rider.firstName}</span>${OPENS_ELSEWHERE}<span class="visually-hidden"> ${i18n.t("organiser.overview.profile.opens")}</span></a>`;
+	return html`<a class="strava-name" href="${stravaProfileUrl(rider.athleteId)}" target="_blank" rel="noopener" title="${i18n.t("organiser.attendance.profile")}"><span class="rider-name">${rider.firstName}</span>${OPENS_ELSEWHERE}<span class="visually-hidden"> ${i18n.t("organiser.overview.profile.opens")}</span></a>${importNote(i18n, rider)}`;
+}
+
+/**
+ * While a rider's first import runs, their missing Rynke may still come in:
+ * said by the name, so nobody corrects rides the import will count anyway.
+ */
+function importNote(i18n: I18n, rider: OverviewRider): SafeHtml | null {
+	return rider.importing
+		? html` <span class="import-note">${i18n.t("organiser.overview.importing")}</span>`
+		: null;
 }
 
 function statusChip(

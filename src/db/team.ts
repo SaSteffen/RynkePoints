@@ -47,6 +47,8 @@ export interface TeamRider extends RiderInputs {
 	balance: StoredBalance | null;
 	/** Their result when a deadline had passed, if one was kept (review L-12). */
 	deadlineResult?: DeadlineResult;
+	/** Set while their first import hasn't finished: no Rynke read yet. */
+	importing?: true;
 }
 
 /**
@@ -99,6 +101,7 @@ type TeamRiderRow = BalanceRow & {
 	result_qualified: number | null;
 	result_training: number | null;
 	result_team: number | null;
+	import_status: string;
 };
 
 /**
@@ -175,7 +178,8 @@ async function readTeamWith(
 	const [riderRows, eventRows, rideRows] = await db.batch([
 		db.prepare(
 			`SELECT b.*, CAST(b.athlete_id AS TEXT) AS athlete_id,
-				CAST(r.athlete_id AS TEXT) AS rider_id, r.first_name, s.weeks, s.attended,
+				CAST(r.athlete_id AS TEXT) AS rider_id, r.first_name, r.import_status,
+				s.weeks, s.attended,
 				${CORRECTIONS_OF_RIDER} AS corrections,
 				d.deadline AS result_deadline, d.qualified AS result_qualified,
 				d.training_rynke AS result_training, d.team_rynke AS result_team
@@ -227,6 +231,7 @@ async function readTeamWith(
 					team: row.result_team ?? 0,
 				},
 			}),
+			...(row.import_status !== "done" && { importing: true as const }),
 		};
 	});
 	return { team, rides };

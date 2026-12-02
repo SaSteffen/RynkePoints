@@ -1372,6 +1372,19 @@ describe("links to Strava (008 research R9)", () => {
 		}
 	});
 
+	it("sends the organisers' profile links to the sample rider's page, never to Strava", async () => {
+		const res = await get(
+			"/organiser/riders?group=all",
+			await sessionCookie(ctx, TINA),
+		);
+		expect(res.status).toBe(200);
+		const page = await res.text();
+		expect(page).not.toContain("https://www.strava.com/athletes/");
+		expect(page).toContain(
+			`<a class="strava-name" href="/_dev/riders/${TINA}"`,
+		);
+	});
+
 	it("shows the fake ride on the stand-in page", async () => {
 		const [first] = await fakeRides(TINA);
 		if (!first) throw new Error("Tina has no fake rides");

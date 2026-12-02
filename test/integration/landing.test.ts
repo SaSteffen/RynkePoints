@@ -28,8 +28,8 @@ const { de, en } = CATALOGS;
  * Strava's button in both variants; the scheme CSS shows one (011 R13). On the
  * start page it starts greyed out, until the rider taps OK in the Strava notice.
  */
-const connectButton = (c: Catalog, disabled = false) =>
-	`<button${disabled ? " disabled" : ""}><img class="cws cws-light" src="${c["brand.connectWithStrava.src"]}" alt="${escapeHtml(c["brand.connectWithStrava.alt"])}"><img class="cws cws-dark" src="${c["brand.connectWithStrava.srcDark"]}" alt="${escapeHtml(c["brand.connectWithStrava.alt"])}"></button>`;
+const connectButton = (c: Catalog, untilOk = false) =>
+	`<button${untilOk ? " data-wizard-connect disabled" : ""}><img class="cws cws-light" src="${c["brand.connectWithStrava.src"]}" alt="${escapeHtml(c["brand.connectWithStrava.alt"])}"><img class="cws cws-dark" src="${c["brand.connectWithStrava.srcDark"]}" alt="${escapeHtml(c["brand.connectWithStrava.alt"])}"></button>`;
 
 /** A catalog text as the page shows it: the words between two `*` in bold. */
 const bold = (text: string) =>
@@ -118,6 +118,14 @@ describe("GET / (signed out)", () => {
 		expect(ok).toBeGreaterThan(box);
 		expect(button).toBeGreaterThan(ok);
 		expect(page).not.toContain(escapeHtml(de["consent.required"]));
+	});
+
+	it("hints at the box, and links the English text to the consent step", async () => {
+		const { page } = await get();
+		expect(page).toContain(
+			`<p class="wizard-hint" data-wizard-hint>${escapeHtml(de["landing.wizard.tickFirst"])}</p>`,
+		);
+		expect(page).toContain('<a href="/?lang=en#agree" hreflang="en">');
 	});
 
 	it("shows one screen of the dialog at a time, the first one first", async () => {

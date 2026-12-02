@@ -31,6 +31,7 @@ export const nl: Catalog = {
 	"landing.wizard.progress": "Stap {step} van {total}",
 	"landing.wizard.next": "Volgende",
 	"landing.wizard.back": "Terug",
+	"landing.wizard.tickFirst": "Vink het vakje aan om verder te gaan.",
 	"landing.strava.heading": "Op de pagina van Strava",
 	"landing.strava.signIn": "*Log in* met je Strava-account.",
 	"landing.strava.noApp": "*Je hoeft de app niet te downloaden.*",
@@ -356,7 +357,7 @@ export const nl: Catalog = {
 	"tour.organiser.groups.noEvents":
 		"De groepen: “Duwtje nodig” loopt achter op het tempo, “Op koers” ligt op schema, “Trainingsdoel gehaald” heeft alles. Tik op een tegel om alleen die renners te zien.",
 	"tour.organiser.pace":
-		"Het streepje op elke balk is het gelijkmatige tempo tot de deadline. Renners links ervan hebben een duwtje nodig. Tik op een naam om hun correcties te openen: Rynke erbij of eraf, met een reden.",
+		"Het streepje op elke balk is het gelijkmatige tempo tot de deadline. Renners links ervan hebben een duwtje nodig. Tik op een naam om het profiel op Strava te zien. Het potlood of ‘Rynke corrigeren’ opent de correcties: Rynke erbij of eraf, met een reden.",
 	"tour.organiser.graphs":
 		"Voortgang: kilometers en hoogtemeters over het seizoen, per renner en voor het hele team. Alleen renners die akkoord zijn met het tonen van dagcijfers hebben een lijn. Op een telefoon wissel je bovenaan tussen renners en grafieken.",
 	"tour.organiser.requests":
@@ -719,6 +720,7 @@ export const nl: Catalog = {
 	"organiser.overview.correct": "Rynke corrigeren",
 	"organiser.overview.correct.label": "Rynke corrigeren voor {name}",
 	"organiser.overview.profile.opens": "(op Strava, opent in een nieuw venster)",
+	"organiser.overview.importing": "Import loopt nog",
 	"organiser.overview.distance": "Afstand {n}",
 	"organiser.overview.elevation": "Hoogtemeters {n}",
 	"organiser.overview.event":

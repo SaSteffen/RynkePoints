@@ -79,7 +79,8 @@ describe("GET /notice/:id", () => {
 			);
 
 			// Retrying starts at the consent form on the start page.
-			const retry = '<a class="button" href="/">Noch einmal versuchen</a>';
+			const retry =
+				'<a class="button" href="/#agree">Noch einmal versuchen</a>';
 			if (RETRY.includes(id)) expect(page).toContain(retry);
 			else expect(page).not.toContain(retry);
 			expect(page).not.toContain('href="/connect"');
