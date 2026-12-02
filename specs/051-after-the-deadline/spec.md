@@ -425,7 +425,9 @@ quotes.
   except team content (tour quotes, stage names), which follows the team.
 - **FR-029**: Up to and including the deadline, every page, result and notice MUST be as today,
   except that a team with a tour lists its tour days, under their stage names, from the release
-  on (FR-014a).
+  on (FR-014a), and that the badge tips reckon with badges counting to the season end (FR-004):
+  their distance, elevation and similar tips run to 31 August, so a rider may see a different
+  first tip than before.
 - **FR-030**: Fake mode MUST have a sample tour for Hamburg with towns and km set (one day a city
   tour of Paris) and let a maintainer see the states before the card, on the first day it shows, on a
   tour day and after arriving, by pretending a day.
@@ -445,7 +447,8 @@ quotes.
 
 - **SC-001**: On every day up to and including the deadline, Hamburg's and Europe's pages,
   results and notices in fake mode are identical before and after the change, but for Hamburg's
-  tour days (their dates and stage names on Termine and in the organiser list).
+  tour days (their dates and stage names on Termine and in the organiser list) and the badge tips
+  (FR-029).
 - **SC-002**: A rider out on any day from 1 July to 31 August earns every ride badge the ride
   completes, and 0 Rynke.
 - **SC-003**: On 1 July, 0 places on the You page or the Team page say a rider is behind or

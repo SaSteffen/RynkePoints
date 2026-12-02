@@ -141,11 +141,14 @@ export function evaluateRides(
 
 	// FR-005d: among rides passing every other rule, the largest of overlapping
 	// recordings counts (research R5); season-only rides too, so two recordings
-	// of one don't both reach the badges (feature 040 research R3).
+	// of one don't both reach the badges (feature 040 research R3). A recording
+	// that can earn Rynke wins over a season-only one whatever their size, so a
+	// ride across midnight at the window's edge keeps its Rynke.
 	const candidates = checked
 		.filter((c) => c.reasons.length === 0 || isSeasonOnly(c.reasons))
 		.sort(
 			(a, b) =>
+				Number(a.reasons.length > 0) - Number(b.reasons.length > 0) ||
 				b.ride.distanceM - a.ride.distanceM ||
 				b.elevationDm - a.elevationDm ||
 				compareIds(a.ride.activityId, b.ride.activityId),

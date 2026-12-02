@@ -177,15 +177,16 @@ describe("quotes around the tour (feature 051 FR-025, FR-026, research R13)", ()
 		}
 	});
 
-	it("tells no rider they are behind after the deadline", () => {
-		const found = picks(HAMBURG, "push", "2027-07-11", "after");
-		const onTrack = new Set([
-			...QUOTES_ON_TRACK,
-			...SEASON_QUOTES_ON_TRACK.summer,
-		]);
-		expect([...found.keys()].every((q) => onTrack.has(q))).toBe(true);
-		expect(new Set(found.values())).toEqual(new Set(["onTrack"]));
-	});
+	it.each(["push", "on_track"] as const)(
+		"says only the summer quotes to a %s rider after the deadline",
+		(status) => {
+			const found = picks(HAMBURG, status, "2027-07-11", "after");
+			expect([...found.keys()].sort()).toEqual(
+				[...SEASON_QUOTES_PUSH.summer, ...SEASON_QUOTES_ON_TRACK.summer].sort(),
+			);
+			expect(new Set(found.values())).toEqual(new Set(["onTrack"]));
+		},
+	);
 
 	it("keeps the usual quotes before the deadline", () => {
 		const found = picks(HAMBURG, "push", "2027-06-20", "usual");
@@ -199,6 +200,7 @@ describe("quotes around the tour (feature 051 FR-025, FR-026, research R13)", ()
 		};
 		const found = picks(bare, "on_track", "2027-07-05", "tour");
 		expect(new Set(found.values())).toEqual(new Set(["onTrack"]));
+		expect(QUOTES_ON_TRACK.filter((q) => found.has(q))).toEqual([]);
 	});
 
 	it("counts a tour quote as seen like any other, and restarts its list with the last", () => {

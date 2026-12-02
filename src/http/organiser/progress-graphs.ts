@@ -2,7 +2,7 @@ import type { GraphRow } from "../../db/organiser-graphs";
 import type { MessageId } from "../../i18n/catalogs";
 import type { I18n } from "../../i18n/i18n";
 import type { RiderStatus } from "../../rynke/pace";
-import type { CountingWindow } from "../../rynke/rules";
+import { type CountingWindow, seasonEnd } from "../../rynke/rules";
 import type { RideEntry } from "../../rynke/summary";
 import { dayNumber, lastDay as lastDayOf } from "../../rynke/weeks";
 import { compareIds } from "../../strava/id";
@@ -64,8 +64,9 @@ export interface OrganiserGraphs {
 
 /**
  * The figures per rider, and the team's over all who agreed, whichever are shown
- * (FR-011), from the season start, before the window opens too (feature 040). A
- * day outside the season is left out (FR-005). One past today, when a
+ * (FR-011), from the season start, before the window opens too (feature 040),
+ * to the season end, after the deadline too (feature 051 FR-001). A day outside
+ * the season is left out (FR-005). One past today, when a
  * rider's time zone is ahead of Berlin, goes on the last day (SC-005).
  */
 export function organiserGraphsView(input: {
@@ -84,8 +85,9 @@ export function organiserGraphsView(input: {
 	const { rows, riders, requests, window, today, group } = input;
 	const rides = input.rides ?? null;
 	const firstDay = window.seasonStart;
-	const lastDay =
-		today < firstDay ? firstDay : lastDayOf(today, window.deadline);
+	// Rides after the deadline count in every ride figure (feature 051 FR-001).
+	const lastShown = seasonEnd(window);
+	const lastDay = today < firstDay ? firstDay : lastDayOf(today, lastShown);
 	const start = dayNumber(firstDay);
 	const lastIndex = dayNumber(lastDay) - start;
 	const zeros = () => new Array<number>(lastIndex + 1).fill(0);
@@ -98,7 +100,7 @@ export function organiserGraphsView(input: {
 	const byRider = new Map(rows.map((row) => [row.athleteId, row]));
 	const hasRequests = (id: string) => (requests.get(id)?.length ?? 0) > 0;
 	const indexOf = (date: string): number | null => {
-		if (date < firstDay || date > window.deadline) return null;
+		if (date < firstDay || date > lastShown) return null;
 		return Math.min(dayNumber(date) - start, lastIndex);
 	};
 	const agreed = riders

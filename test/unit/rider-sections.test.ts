@@ -477,14 +477,22 @@ describe("coins", () => {
 			today: "2027-06-30",
 		}).toString();
 		expect(last).toContain("0 days to go ⏳");
-		const after = renderSummary(en, summary, "push", {
-			...COUNTDOWN,
-			today: "2027-07-01",
-		}).toString();
+		const after = renderSummary(
+			en,
+			summary,
+			"push",
+			{ ...COUNTDOWN, today: "2027-07-01" },
+			false,
+		).toString();
 		expect(after).toContain(
 			`<p class="rynke-deadline-date">${en.t("rynke.deadline.ended", { date: en.formatDate("2027-06-30") })}</p>`,
 		);
 		expect(after).not.toContain("rynke-deadline-count");
+		// Not qualified then: a calm picture and a plain sentence.
+		expect(after).toContain(
+			en.t("rynke.deadline.notReached").replace("'", "&#39;"),
+		);
+		expect(after).toContain("status_on_track_neutral");
 	});
 
 	it("says when qualifying starts instead of counting before the window opens", () => {
@@ -809,6 +817,25 @@ describe("renderGauges and renderSummary without Team Rynke (feature 039)", () =
 		}).toString();
 		expect(html).not.toContain('id="tour-team"');
 		expect(html).not.toContain(en.t("rynke.team"));
+	});
+
+	it("fades the elevation step under a note after the deadline", () => {
+		const gauges = {
+			training: gauge,
+			team: null,
+			withoutVirtual: null,
+			elevation: { ...gauge, stepRynke: 10 },
+		};
+		const note = en.t("team.afterDeadline", {
+			date: en.formatDate("2027-06-30"),
+		});
+		expect(renderGauges(en, gauges).toString()).not.toContain(note);
+		const after = renderGauges(en, gauges, "2027-06-30").toString();
+		expect(after).toContain(en.t("rynke.gauges.atDeadline"));
+		expect(after).toMatch(
+			/<div class="before-window-card" inert aria-hidden="true">[\s\S]*id="tour-elevation"/,
+		);
+		expect(after).toContain(note);
 	});
 
 	it("misses no Team Rynke", () => {

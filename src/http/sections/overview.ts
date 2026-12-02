@@ -203,7 +203,7 @@ ${teamRynke ? html`<p class="hero-total hero-team">${i18n.tHtml("hero.team", { n
 ${example ? renderExampleNote(i18n) : null}${renderReconnect(i18n, rider)}${renderNotice(i18n, view)}${fetching}
 ${ready ? null : renderWaiting(i18n, ctx.env.SEASON_START_DATE, readyPollSeconds(ctx.env), ctx.team.art.coin)}
 ${totals ? renderCelebration(i18n, seen, totals) : null}${ready ? renderSummary(i18n, ready.summary, status, { ...window, today }, kept) : null}
-${ready?.gauges ? renderGauges(i18n, ready.gauges, ended) : null}
+${ready?.gauges ? renderGauges(i18n, ready.gauges, ended ? window.deadline : null) : null}
 ${ready ? renderBreakdown(i18n, ready.breakdown, hasEvents(ctx.team)) : null}
 ${ready ? progress : null}</div>`;
 			return progress && ready ? { body, scripts: CHART_SCRIPTS } : body;

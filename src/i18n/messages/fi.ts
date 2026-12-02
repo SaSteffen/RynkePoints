@@ -137,7 +137,8 @@ export const fi: Catalog = {
 	"rynke.deadline.daysLeft": "Päiviä jäljellä: {n} ⏳",
 	"rynke.deadline.ended": "Karsinta päättyi {date}.",
 	"rynke.deadline.reached": "Siihen mennessä olit päässyt Pariisiin. 🗼",
-	"rynke.deadline.notReached": "Pariisiin ei tällä kertaa riittänyt.",
+	"rynke.deadline.notReached":
+		"Pariisin ehdot eivät siihen mennessä täyttyneet.",
 	"rynke.deadline.badgesUntil": "Lenkkisi keräävät merkkejä {date} asti. 🏅",
 	"rynke.deadline.notStarted":
 		"Karsinta alkaa {date}. Siihen asti lenkkejäsi ei lasketa karsintaan, mutta voit jo kerätä merkkejä. 🏅",

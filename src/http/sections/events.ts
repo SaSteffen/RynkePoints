@@ -25,6 +25,7 @@ import {
 	currentRules,
 	eventInWindow,
 	type RynkeRules,
+	seasonEnd,
 } from "../../rynke/rules";
 import { isTeamEventKind } from "../../rynke/team-events";
 import { miniCoin } from "../coin";
@@ -144,7 +145,8 @@ export function eventsBody(
 	i18n: I18n,
 	rows: readonly RiderEventRow[],
 	today: string,
-	deadline: string,
+	/** The heading's "until" day: the deadline, after it the season end. */
+	until: string,
 	allPast: boolean,
 	rules: RynkeRules,
 ): SafeHtml {
@@ -172,7 +174,7 @@ ${events.map((e) => card(i18n, e, rules, allPast))}</ol>
 `
 			: null;
 	return html`<section class="events">
-<div class="events-head"><h2>${i18n.t("events.heading")}</h2><span>${i18n.t("events.until", { date: i18n.formatDate(`${deadline}T00:00:00Z`) })}</span></div>
+<div class="events-head"><h2>${i18n.t("events.heading")}</h2><span>${i18n.t("events.until", { date: i18n.formatDate(`${until}T00:00:00Z`) })}</span></div>
 <aside class="events-note card"><p class="events-note-title">${i18n.t("events.note.title")}</p><p>${i18n.t("events.note.body")}</p></aside>
 <h3>${i18n.t("events.upcoming")}</h3>
 ${upcoming.length > 0 ? html`<p class="team-hint">${i18n.t("events.upcoming.hint")}</p>${list(upcoming)}` : html`<p class="team-hint">${i18n.t("events.upcoming.none")}</p>`}
@@ -199,7 +201,11 @@ export function handleEvents(
 		allPast ? `${PATH}?past=all` : PATH,
 		({ rider }, results) => {
 			if (rider.organiser) return redirect("/organiser", 302);
-			return html`${notice(url, i18n)}${eventsBody(i18n, withStageNames(i18n, ctx.env, results), berlinDate(ctx.now()), window.deadline, allPast, currentRules(ctx.team.rules))}`;
+			const today = berlinDate(ctx.now());
+			// After the deadline the tour days run on to the season end (feature 051).
+			const until =
+				today > window.deadline ? seasonEnd(window) : window.deadline;
+			return html`${notice(url, i18n)}${eventsBody(i18n, withStageNames(i18n, ctx.env, results), today, until, allPast, currentRules(ctx.team.rules))}`;
 		},
 		async (athleteId: string) =>
 			(

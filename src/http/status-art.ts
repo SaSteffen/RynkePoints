@@ -22,3 +22,12 @@ export function statusArt(status: RiderStatus, size: StatusArtSize): SafeHtml {
 	const px = SIZE[size];
 	return html`<img class="status-art status-art-${size}" src="${artUrl(`/illustrations/${FILE[status]}.svg`)}" alt="" width="${px}" height="${px}">`;
 }
+
+/**
+ * Rynke riding along calmly, for a status that is neither good nor bad news:
+ * a rider who hadn't qualified by the deadline (feature 051).
+ */
+export function calmArt(size: StatusArtSize): SafeHtml {
+	const px = SIZE[size];
+	return html`<img class="status-art status-art-${size}" src="${artUrl("/illustrations/status_on_track_neutral.svg")}" alt="" width="${px}" height="${px}">`;
+}

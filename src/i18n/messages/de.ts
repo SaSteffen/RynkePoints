@@ -142,7 +142,8 @@ export const de = {
 	"rynke.deadline.daysLeft": "Noch {n} Tage ⏳",
 	"rynke.deadline.ended": "Die Qualifikation endete am {date}.",
 	"rynke.deadline.reached": "Bis dahin hast du dich für Paris qualifiziert. 🗼",
-	"rynke.deadline.notReached": "Für Paris hat es diesmal nicht gereicht.",
+	"rynke.deadline.notReached":
+		"Die Bedingungen für Paris waren bis dahin nicht erfüllt.",
 	"rynke.deadline.badgesUntil":
 		"Deine Fahrten sammeln bis zum {date} weiter Badges. 🏅",
 	"rynke.deadline.notStarted":

@@ -139,7 +139,7 @@ export const is: Catalog = {
 	"rynke.deadline.daysLeft": "Dagar eftir: {n} ⏳",
 	"rynke.deadline.ended": "Tímabilinu til að komast áfram lauk {date}.",
 	"rynke.deadline.reached": "Þá varstu komin(n) til Parísar. 🗼",
-	"rynke.deadline.notReached": "Það dugði ekki til Parísar að þessu sinni.",
+	"rynke.deadline.notReached": "Skilyrðin fyrir París voru ekki uppfyllt þá.",
 	"rynke.deadline.badgesUntil":
 		"Ferðirnar þínar safna áfram merkjum til {date}. 🏅",
 	"rynke.deadline.notStarted":

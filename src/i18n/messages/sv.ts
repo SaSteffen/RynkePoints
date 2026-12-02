@@ -137,7 +137,7 @@ export const sv: Catalog = {
 	"rynke.deadline.daysLeft": "Dagar kvar: {n} ⏳",
 	"rynke.deadline.ended": "Kvalificeringen slutade {date}.",
 	"rynke.deadline.reached": "Då hade du kvalificerat dig för Paris. 🗼",
-	"rynke.deadline.notReached": "Det räckte inte till Paris den här gången.",
+	"rynke.deadline.notReached": "Kraven för Paris var inte uppfyllda då.",
 	"rynke.deadline.badgesUntil": "Dina turer samlar märken till {date}. 🏅",
 	"rynke.deadline.notStarted":
 		"Kvalificeringen börjar {date}. Fram till dess räknas dina turer inte för kvalificeringen, men du kan redan samla märken. 🏅",
