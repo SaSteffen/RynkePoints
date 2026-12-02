@@ -12,11 +12,6 @@ import type { RideEntry } from "../../src/rynke/summary";
 
 // Feature 032: the ride figures against hand counts (SC-001). Synthetic riders.
 
-const window = {
-	seasonStart: "2026-01-01",
-	windowStart: "2026-01-01",
-	deadline: "2027-06-30",
-};
 const season = { from: "2026-01-01", to: "2027-06-30" };
 
 const rider = (athleteId: string, rides: RideEntry[]): RideRider => ({
@@ -25,19 +20,24 @@ const rider = (athleteId: string, rides: RideEntry[]): RideRider => ({
 });
 
 describe("periodOf", () => {
-	it("is the season start to the deadline for the season", () => {
-		expect(periodOf("season", "2026-05-13", window)).toEqual(season);
+	const hamburg = {
+		seasonStart: "2026-09-01",
+		windowStart: "2026-09-01",
+		deadline: "2027-06-30",
+	};
+
+	it("is the season start to the season end for the season (feature 051)", () => {
+		expect(periodOf("season", "2027-05-13", hamburg)).toEqual({
+			from: "2026-09-01",
+			to: "2027-08-31",
+		});
 	});
 
 	it("starts on the season start when the window opens later (feature 040)", () => {
-		const later = {
-			seasonStart: "2026-09-01",
-			windowStart: "2027-01-01",
-			deadline: "2027-06-30",
-		};
+		const later = { ...hamburg, windowStart: "2027-01-01" };
 		expect(periodOf("season", "2026-11-19", later)).toEqual({
 			from: "2026-09-01",
-			to: "2027-06-30",
+			to: "2027-08-31",
 		});
 		expect(periodOf("month", "2026-11-19", later)).toEqual({
 			from: "2026-11-01",
@@ -50,12 +50,12 @@ describe("periodOf", () => {
 	});
 
 	it("is the calendar month", () => {
-		expect(periodOf("month", "2026-02-13", window)).toEqual({
-			from: "2026-02-01",
-			to: "2026-02-28",
+		expect(periodOf("month", "2027-02-13", hamburg)).toEqual({
+			from: "2027-02-01",
+			to: "2027-02-28",
 		});
 		expect(
-			periodOf("month", "2028-02-29", { ...window, deadline: "2028-12-31" }),
+			periodOf("month", "2028-02-29", { seasonStart: "2027-09-01" }),
 		).toEqual({
 			from: "2028-02-01",
 			to: "2028-02-29",
@@ -63,32 +63,32 @@ describe("periodOf", () => {
 	});
 
 	it("is Monday to Sunday, across a month and a year end", () => {
-		expect(periodOf("week", "2026-05-13", window)).toEqual({
-			from: "2026-05-11",
-			to: "2026-05-17",
+		expect(periodOf("week", "2027-05-13", hamburg)).toEqual({
+			from: "2027-05-10",
+			to: "2027-05-16",
 		});
-		expect(periodOf("week", "2026-12-31", window)).toEqual({
+		expect(periodOf("week", "2026-12-31", hamburg)).toEqual({
 			from: "2026-12-28",
 			to: "2027-01-03",
 		});
-		expect(periodOf("week", "2026-06-01", window)).toEqual({
-			from: "2026-06-01",
-			to: "2026-06-07",
+		expect(periodOf("week", "2027-03-01", hamburg)).toEqual({
+			from: "2027-03-01",
+			to: "2027-03-07",
 		});
 	});
 
-	it("is cut to the season start and the deadline", () => {
-		expect(periodOf("week", "2026-01-02", window)).toEqual({
-			from: "2026-01-01",
-			to: "2026-01-04",
+	it("is cut to the season start and the season end, not the deadline", () => {
+		expect(periodOf("week", "2026-09-02", hamburg)).toEqual({
+			from: "2026-09-01",
+			to: "2026-09-06",
 		});
-		expect(periodOf("month", "2027-06-20", window)).toEqual({
-			from: "2027-06-01",
-			to: "2027-06-30",
+		expect(periodOf("month", "2027-07-20", hamburg)).toEqual({
+			from: "2027-07-01",
+			to: "2027-07-31",
 		});
-		expect(periodOf("week", "2027-06-29", window)).toEqual({
-			from: "2027-06-28",
-			to: "2027-06-30",
+		expect(periodOf("week", "2027-08-31", hamburg)).toEqual({
+			from: "2027-08-30",
+			to: "2027-08-31",
 		});
 	});
 });

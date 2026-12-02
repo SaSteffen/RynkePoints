@@ -126,7 +126,11 @@ export const nl: Catalog = {
 	"rynke.verdict.missing": "Je hebt nog nodig:",
 	"rynke.deadline.date": "Kwalificatiedeadline · {date}",
 	"rynke.deadline.daysLeft": "Nog {n} dagen ⏳",
-	"rynke.deadline.passed": "De deadline is voorbij",
+	"rynke.deadline.ended": "De kwalificatie eindigde op {date}.",
+	"rynke.deadline.reached": "Toen had je je voor Parijs gekwalificeerd. 🗼",
+	"rynke.deadline.notReached": "Voor Parijs was het deze keer niet genoeg.",
+	"rynke.deadline.badgesUntil":
+		"Je ritten leveren tot {date} nog badges op. 🏅",
 	"rynke.deadline.notStarted":
 		"De kwalificatie begint op {date}. Tot dan tellen je ritten nog niet mee voor de kwalificatie, maar badges kun je nu al verdienen. 🏅",
 	"rynke.status.push": "Je loopt achter op schema.",
@@ -160,6 +164,7 @@ export const nl: Catalog = {
 		"Virtuele rit onder {limit}: geen Rynke voor de kilometers. De hoogtemeters tellen wel.",
 	"rynke.ride.doesNotCount": "telt niet",
 	"rynke.ride.notYet": "telt nog niet",
+	"rynke.ride.noLonger": "telt niet meer",
 	"rynke.ride.beingEvaluated": "Wordt beoordeeld",
 	"rynke.ride.virtual": "virtueel",
 	"rynke.ride.fixHint":
@@ -204,6 +209,8 @@ export const nl: Catalog = {
 	"rynke.reason.outside_window.afterDeadline": "Na de deadline op {date}.",
 	"rynke.reason.before_window":
 		"De kwalificatie begint op {date}. Vanaf dan tellen ritten zoals deze mee.",
+	"rynke.reason.after_deadline":
+		"De kwalificatie eindigde op {date}. Voor badges telt de rit nog mee.",
 	"rynke.reason.overlap":
 		"Dubbel opgenomen: je rit van {date}, {time}, {distance} telt in plaats daarvan.",
 	"rynke.reason.overlap.noRide":
@@ -219,6 +226,7 @@ export const nl: Catalog = {
 		"Of Strava de rit heeft gemarkeerd, is nog niet bekend.",
 	"rynke.unknown.mayChange": "De uitkomst kan nog veranderen.",
 	"rynke.gauges.heading": "Je voortgang 🪙",
+	"rynke.gauges.atDeadline": "Stand op de deadline 🪙",
 	"rynke.gauge.caption": "{label}: {value} van {target} · {percent}",
 	"rynke.gauge.elevation":
 		"Hoogtemeters: {value} van {target}, nog {missing} voor {step}",
@@ -466,6 +474,30 @@ export const nl: Catalog = {
 	"organiser.done.attendance": "Aanwezigheid opgeslagen.",
 	"organiser.done.added": "Correctie toegevoegd.",
 	"organiser.done.removed": "Correctie verwijderd.",
+	"organiser.tourDay.heading": "Etappe {n} · Tour de Paris",
+	"organiser.tourDay.lock":
+		"De tourdagen van dit seizoen liggen vast: datum en soort veranderen niet en een tourdag kan niet worden verwijderd.",
+	"organiser.stage.label": "Etappe",
+	"organiser.stage.town": "Etappe eindigt in",
+	"organiser.stage.km": "Kilometers",
+	"organiser.stage.startFirst": "Start: {town}",
+	"organiser.stage.startAfter": "Start: {town}, waar etappe {n} eindigt",
+	"organiser.stage.finish": "Finish van de tour: de velodroom",
+	"organiser.stage.kmHint": "Hele kilometers, zoals in het tourplan",
+	"organiser.stage.preview": "Zo staat de etappe op de Team-pagina",
+	"organiser.stage.previewNote":
+		"De naam komt van de plaats van de etappe ervoor en van deze plaats.",
+	"organiser.stage.previewNoKm":
+		"Zolang een etappe geen kilometers heeft, toont de kaart geen kilometertotalen.",
+	"organiser.stage.previewCity":
+		"Eindigt waar hij begint: een rondje door {town}.",
+	"organiser.stage.readonly":
+		"Beheerders vullen plaats en kilometers van de etappes in.",
+	"organiser.kind.tourDays": "De app maakt de tourdagen zelf aan.",
+	"organiser.error.tour_day":
+		"De app maakt de tourdagen zelf aan. Ze kunnen niet worden toegevoegd, gewijzigd of verwijderd.",
+	"organiser.error.invalid_stage":
+		"Vul een plaats in van hooguit 60 tekens en hele kilometers boven 0.",
 	"organiser.events.heading": "Teamevenementen dit seizoen",
 	"organiser.events.none": "Nog geen teamevenementen dit seizoen.",
 	"organiser.events.attendees": "Personen: {count}",
@@ -508,6 +540,47 @@ export const nl: Catalog = {
 	"team.beforeWindow":
 		"Rynke tellen mee vanaf {date}. Dit vult zich zodra de kwalificatie begint.",
 	"team.total.beforeWindow": "Rynke tellen mee vanaf {date}",
+	"team.afterDeadline":
+		"Rynke telden tot {date}. In het nieuwe seizoen loopt dit weer vol.",
+	"team.total.afterDeadline": "Stand op de deadline, {date}",
+	"rtp.title.before": "Op naar Parijs",
+	"rtp.title.during": "Onderweg naar Parijs",
+	"rtp.title.after": "Aangekomen in Parijs",
+	"rtp.list.title": "De etappes",
+	"rtp.sub.toVelodrom": "tot de velodroom",
+	"rtp.sub.done": "gereden",
+	"rtp.sub.left": "nog tot de velodroom",
+	"rtp.sub.starts": "dan gaan we",
+	"rtp.sub.arrived": "aangekomen",
+	"rtp.sub.today": "vandaag {km}",
+	"rtp.stages": {
+		one: "{n} etappe",
+		other: "{n} etappes",
+	},
+	"rtp.in": {
+		one: "over {n} dag",
+		other: "over {n} dagen",
+	},
+	"rtp.dayOf": "Dag {i} van {n}",
+	"rtp.day": "Dag {n}",
+	"rtp.today": "vandaag",
+	"stage.unnamed": "Etappe {n}",
+	"tour.velodrom": "Velodroom",
+	"rtp.road.start": "Start {date}",
+	"rtp.road.label": "{done} van {total} tot de velodroom",
+	"rtp.road.labelNoKm": "Van {town} naar de velodroom",
+	"rtp.check.done": "gereden",
+	"rtp.you.before":
+		"Geef in het tabblad {events} door op welke dagen je meerijdt.",
+	"rtp.you.days": {
+		one: "Je was erbij op {n} dag: {km}.",
+		other: "Je was erbij op {n} dagen: {km}.",
+	},
+	"rtp.you.daysNoKm": {
+		one: "Je was erbij op {n} dag.",
+		other: "Je was erbij op {n} dagen.",
+	},
+	"rtp.you.badges": "Je tourbadges",
 	"team.total.label": "{team}",
 	"team.total.training": "{n} Trainings-Rynke",
 	"team.total.team": "{n} Team-Rynke",

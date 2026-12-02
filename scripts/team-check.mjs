@@ -144,6 +144,60 @@ export function seasonDateProblems(vars) {
 }
 
 /**
+ * The tour of one block's vars (feature 051 contracts/team-config.md), one line
+ * each, ready to print: all three set or all three "" (no tour); real days, the
+ * first after the deadline, the last on or before the season end and not before
+ * the first; a start town of 1 to 60 characters; and a team with a tour lists
+ * the Tour de Paris among its event kinds.
+ */
+export function tourProblems(vars, team) {
+	const where = `team ${team.id}: env.${team.id} vars: `;
+	const first = vars.TOUR_START_DATE ?? "";
+	const last = vars.TOUR_END_DATE ?? "";
+	const town = vars.TOUR_START_TOWN ?? "";
+	const set = [first, last, town].filter((value) => value !== "").length;
+	if (set === 0) return [];
+	if (set < 3) return [`${where}TOUR_*: set all three or none`];
+	const problems = [];
+	for (const [name, value] of [
+		["TOUR_START_DATE", first],
+		["TOUR_END_DATE", last],
+	]) {
+		if (!isDay(value)) problems.push(`${where}${name}: "${value}", not a date`);
+	}
+	const trimmed = town.trim();
+	if (trimmed.length < 1 || trimmed.length > 60) {
+		problems.push(`${where}TOUR_START_TOWN: 1 to 60 characters`);
+	}
+	if (problems.length === 0) {
+		const deadline = vars.QUALIFICATION_DEADLINE;
+		const season = vars.SEASON_START_DATE;
+		if (isDay(deadline ?? "") && first <= deadline) {
+			problems.push(
+				`${where}TOUR_START_DATE: "${first}", not after QUALIFICATION_DEADLINE "${deadline}"`,
+			);
+		}
+		if (last < first) {
+			problems.push(
+				`${where}TOUR_END_DATE: "${last}", before TOUR_START_DATE "${first}"`,
+			);
+		}
+		if (isDay(season ?? "")) {
+			const seasonEnd = `${Number(season.slice(0, 4)) + 1}-08-31`;
+			if (last > seasonEnd) {
+				problems.push(
+					`${where}TOUR_END_DATE: "${last}", after the season end "${seasonEnd}"`,
+				);
+			}
+		}
+	}
+	if (!(team.eventKinds ?? []).includes("tour_de_paris")) {
+		problems.push(`team ${team.id}: eventKinds: a tour, but no Tour de Paris`);
+	}
+	return problems;
+}
+
+/**
  * Every problem with `teams` against `wrangler`, one line each. `publicFile`
  * says whether `/x/y.svg` exists under public/, `locales` are the shipped ones.
  */
@@ -304,6 +358,7 @@ export function teamProblems(teams, wrangler, { locales, publicFile }) {
 		for (const what of seasonDateProblems(vars)) {
 			say(team, `${where} vars`, what);
 		}
+		problems.push(...tourProblems(vars, team));
 		if (vars.TEAM_ID !== team.id) {
 			say(team, `${where} vars.TEAM_ID`, `"${vars.TEAM_ID}", not "${team.id}"`);
 		}

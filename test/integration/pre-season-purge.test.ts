@@ -8,7 +8,7 @@ import { seedRide } from "../support/rider-view";
 
 // Nothing from before the season start is stored. The daily cron removes
 // what was stored before that rule, or under an earlier season start. The
-// test season starts 2026-01-01, and an activity belongs to the season by its
+// test season starts 2026-09-01, and an activity belongs to the season by its
 // local date, as a ride counts (review L-16).
 
 /** An activity's `start_date` and `start_date_local`. */
@@ -16,25 +16,25 @@ type Start = { start_date: string; start_date_local: string };
 
 // In Berlin, a second before and at the season start.
 const BEFORE: Start = {
-	start_date: "2025-12-31T22:59:59Z",
-	start_date_local: "2025-12-31T23:59:59Z",
+	start_date: "2026-08-31T21:59:59Z",
+	start_date_local: "2026-08-31T23:59:59Z",
 };
 const AT_START: Start = {
-	start_date: "2025-12-31T23:00:00Z",
-	start_date_local: "2026-01-01T00:00:00Z",
+	start_date: "2026-08-31T22:00:00Z",
+	start_date_local: "2026-09-01T00:00:00Z",
 };
 // East of Berlin (UTC+3), just after local midnight: before Berlin's.
 const EAST: Start = {
-	start_date: "2025-12-31T21:30:00Z",
-	start_date_local: "2026-01-01T00:30:00Z",
+	start_date: "2026-08-31T21:30:00Z",
+	start_date_local: "2026-09-01T00:30:00Z",
 };
 // West of Berlin (UTC-5), late on the evening before: after Berlin's midnight.
 const WEST: Start = {
-	start_date: "2026-01-01T04:00:00Z",
-	start_date_local: "2025-12-31T23:00:00Z",
+	start_date: "2026-09-01T04:00:00Z",
+	start_date_local: "2026-08-31T23:00:00Z",
 };
 
-const SEASON = "2026-01-01";
+const SEASON = "2026-09-01";
 
 let ctx: TestCtx;
 
@@ -90,8 +90,8 @@ describe("purgePreSeasonActivities", () => {
 		await seedRide(ATHLETE_A, { id: "2", ...AT_START });
 		await seedRide(ATHLETE_B, {
 			id: "3",
-			start_date: "2025-06-01T08:00:00Z",
-			start_date_local: "2025-06-01T10:00:00Z",
+			start_date: "2026-06-01T08:00:00Z",
+			start_date_local: "2026-06-01T10:00:00Z",
 		});
 		await seedRunOrSwim("runs", "4", ATHLETE_A, BEFORE);
 		await seedRunOrSwim("runs", "5", ATHLETE_A, AT_START);

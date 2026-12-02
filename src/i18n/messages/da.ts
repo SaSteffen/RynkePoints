@@ -126,7 +126,11 @@ export const da: Catalog = {
 	"rynke.verdict.missing": "Du mangler stadig:",
 	"rynke.deadline.date": "Kvalifikationsfrist · {date}",
 	"rynke.deadline.daysLeft": "Dage tilbage: {n} ⏳",
-	"rynke.deadline.passed": "Fristen er overskredet",
+	"rynke.deadline.ended": "Kvalifikationen sluttede den {date}.",
+	"rynke.deadline.reached": "Da havde du kvalificeret dig til Paris. 🗼",
+	"rynke.deadline.notReached": "Det rakte ikke til Paris denne gang.",
+	"rynke.deadline.badgesUntil":
+		"Dine ture giver stadig badges indtil den {date}. 🏅",
 	"rynke.deadline.notStarted":
 		"Kvalifikationen begynder den {date}. Indtil da tæller dine ture ikke med i kvalifikationen, men du kan allerede samle badges. 🏅",
 	"rynke.status.push": "Du er bagud i forhold til planen.",
@@ -160,6 +164,7 @@ export const da: Catalog = {
 		"Virtuel tur under {limit}: ingen Rynke for kilometerne. Højdemetrene tæller stadig.",
 	"rynke.ride.doesNotCount": "tæller ikke",
 	"rynke.ride.notYet": "tæller ikke endnu",
+	"rynke.ride.noLonger": "tæller ikke længere",
 	"rynke.ride.beingEvaluated": "Vurderes",
 	"rynke.ride.virtual": "virtuel",
 	"rynke.ride.fixHint":
@@ -204,6 +209,8 @@ export const da: Catalog = {
 	"rynke.reason.outside_window.afterDeadline": "Efter fristen den {date}.",
 	"rynke.reason.before_window":
 		"Kvalifikationen begynder den {date}. Fra da af tæller ture som denne.",
+	"rynke.reason.after_deadline":
+		"Kvalifikationen sluttede den {date}. Turen tæller stadig til badges.",
 	"rynke.reason.overlap":
 		"Registreret to gange: din tur fra {date}, {time}, {distance} tæller i stedet.",
 	"rynke.reason.overlap.noRide":
@@ -216,6 +223,7 @@ export const da: Catalog = {
 	"rynke.unknown.flagged": "Om Strava har markeret turen, vides endnu ikke.",
 	"rynke.unknown.mayChange": "Resultatet kan stadig ændre sig.",
 	"rynke.gauges.heading": "Dine fremskridt 🪙",
+	"rynke.gauges.atDeadline": "Status ved fristen 🪙",
 	"rynke.gauge.caption": "{label}: {value} af {target} · {percent}",
 	"rynke.gauge.elevation":
 		"Højdemeter: {value} af {target}, {missing} til {step}",
@@ -462,6 +470,29 @@ export const da: Catalog = {
 	"organiser.done.attendance": "Deltagelse gemt.",
 	"organiser.done.added": "Rettelse tilføjet.",
 	"organiser.done.removed": "Rettelse fjernet.",
+	"organiser.tourDay.heading": "Etape {n} · Tour de Paris",
+	"organiser.tourDay.lock":
+		"Tourens dage i denne sæson er faste: dato og type ændres ikke, og en tourdag kan ikke slettes.",
+	"organiser.stage.label": "Etape",
+	"organiser.stage.town": "Etapen ender i",
+	"organiser.stage.km": "Kilometer",
+	"organiser.stage.startFirst": "Start: {town}",
+	"organiser.stage.startAfter": "Start: {town}, hvor etape {n} slutter",
+	"organiser.stage.finish": "Tourens mål: velodromen",
+	"organiser.stage.kmHint": "Hele kilometer, som i tourplanen",
+	"organiser.stage.preview": "Sådan står etapen på Hold-siden",
+	"organiser.stage.previewNote":
+		"Navnet kommer fra stedet for etapen før og dette sted.",
+	"organiser.stage.previewNoKm":
+		"Så længe en etape ikke har kilometer, viser kortet ingen kilometersummer.",
+	"organiser.stage.previewCity":
+		"Slutter, hvor den starter: en runde i {town}.",
+	"organiser.stage.readonly": "Admins skriver etapernes sted og kilometer ind.",
+	"organiser.kind.tourDays": "Appen opretter tourdagene selv.",
+	"organiser.error.tour_day":
+		"Appen opretter tourdagene selv. De kan ikke oprettes, ændres eller slettes.",
+	"organiser.error.invalid_stage":
+		"Angiv et sted på højst 60 tegn og hele kilometer over 0.",
 	"organiser.events.heading": "Holdarrangementer i denne sæson",
 	"organiser.events.none": "Ingen holdarrangementer i denne sæson endnu.",
 	"organiser.events.attendees": "Personer: {count}",
@@ -504,6 +535,46 @@ export const da: Catalog = {
 	"team.beforeWindow":
 		"Rynke tæller fra den {date}. Her fyldes der op, når kvalifikationen begynder.",
 	"team.total.beforeWindow": "Rynke tæller fra den {date}",
+	"team.afterDeadline":
+		"Rynke talte indtil den {date}. Det fyldes op igen i den nye sæson.",
+	"team.total.afterDeadline": "Status ved fristen, {date}",
+	"rtp.title.before": "Afsted mod Paris",
+	"rtp.title.during": "På vej til Paris",
+	"rtp.title.after": "Fremme i Paris",
+	"rtp.list.title": "Etaperne",
+	"rtp.sub.toVelodrom": "til velodromen",
+	"rtp.sub.done": "kørt",
+	"rtp.sub.left": "mangler til velodromen",
+	"rtp.sub.starts": "så går det løs",
+	"rtp.sub.arrived": "fremme",
+	"rtp.sub.today": "i dag {km}",
+	"rtp.stages": {
+		one: "{n} etape",
+		other: "{n} etaper",
+	},
+	"rtp.in": {
+		one: "om {n} dag",
+		other: "om {n} dage",
+	},
+	"rtp.dayOf": "Dag {i} af {n}",
+	"rtp.day": "Dag {n}",
+	"rtp.today": "i dag",
+	"stage.unnamed": "Etape {n}",
+	"tour.velodrom": "Velodromen",
+	"rtp.road.start": "Start {date}",
+	"rtp.road.label": "{done} af {total} til velodromen",
+	"rtp.road.labelNoKm": "Fra {town} til velodromen",
+	"rtp.check.done": "kørt",
+	"rtp.you.before": "Sig til i fanen {events}, hvilke dage du kører med.",
+	"rtp.you.days": {
+		one: "Du var med {n} dag: {km}.",
+		other: "Du var med {n} dage: {km}.",
+	},
+	"rtp.you.daysNoKm": {
+		one: "Du var med {n} dag.",
+		other: "Du var med {n} dage.",
+	},
+	"rtp.you.badges": "Dine tur-badges",
 	"team.total.label": "{team}",
 	"team.total.training": "{n} Trænings-Rynke",
 	"team.total.team": "{n} Team-Rynke",

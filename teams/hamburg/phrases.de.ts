@@ -622,10 +622,25 @@ export const SEASON_QUOTES_ON_TRACK: Record<Season, readonly string[]> = {
 	],
 };
 
+/**
+ * For the days of the tour to Paris, and only then (feature 051 FR-025,
+ * FR-026): about the stages, the food and the peloton, never about Rynke or
+ * who is behind.
+ */
+export const QUOTES_TOUR = [
+	"Morgens Startaufstellung, abends Nudeln. Dazwischen Kilometer.",
+	"Windschatten ist keine Schande. Im Peloton ist er der halbe Plan.",
+	"Flaschen füllen, Riegel einpacken, Reifendruck prüfen. Dann kann die Etappe kommen.",
+	"Wer unterwegs isst, bevor der Hunger kommt, hat auch am Nachmittag noch Beine.",
+	"Jeder Tag eine Etappe, jeder Abend ein Bett. Mehr braucht eine Tour nicht.",
+	"Die Etappe von heute vermisst morgen niemand mehr. Hauptsache, alle rollen zusammen ins Ziel.",
+];
+
 /** Hamburg's own set, German in every language (feature 026 FR-025). */
 export const HAMBURG_PHRASES: PhraseSet = {
 	push: QUOTES_PUSH,
 	onTrack: QUOTES_ON_TRACK,
 	seasonPush: SEASON_QUOTES_PUSH,
 	seasonOnTrack: SEASON_QUOTES_ON_TRACK,
+	tour: QUOTES_TOUR,
 };

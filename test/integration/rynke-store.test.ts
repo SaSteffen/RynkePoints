@@ -250,7 +250,8 @@ describe("stored ride results and balance", () => {
 		await deliver(event(A, "create"));
 		expect(await balanceRow()).toMatchObject({ distance_rynke: 7 });
 
-		const window = { ...countingWindow(env), deadline: "2026-08-31" };
+		// The ride is on 5 October: a deadline the day before puts it after.
+		const window = { ...countingWindow(env), deadline: "2026-10-04" };
 		await applyAndEvaluate(
 			env.DB,
 			ATHLETE_A,
@@ -263,7 +264,7 @@ describe("stored ride results and balance", () => {
 
 		expect(await result(A)).toMatchObject({
 			counts: 0,
-			reasons: '["outside_window"]',
+			reasons: '["after_deadline"]',
 		});
 		expect(await balanceRow()).toMatchObject({ distance_rynke: 0 });
 	});

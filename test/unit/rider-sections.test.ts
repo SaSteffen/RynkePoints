@@ -27,6 +27,7 @@ const en = createI18n("en", CATALOGS);
 const de = createI18n("de", CATALOGS);
 // 224 days from 18 November 2026 to the deadline of 30 June 2027.
 const COUNTDOWN = {
+	seasonStart: "2026-09-01",
 	windowStart: "2026-09-01",
 	deadline: "2027-06-30",
 	today: "2026-11-18",
@@ -457,7 +458,7 @@ describe("coins", () => {
 		expect(html).not.toContain("rynke-missing");
 	});
 
-	it("counts the days to the qualification deadline, then says it has passed", () => {
+	it("counts the days to the qualification deadline, then says qualifying ended", () => {
 		const summary = {
 			training: condition(17, 20),
 			team: condition(3, 4),
@@ -481,8 +482,9 @@ describe("coins", () => {
 			today: "2027-07-01",
 		}).toString();
 		expect(after).toContain(
-			`<p class="rynke-deadline-count">The deadline has passed</p>`,
+			`<p class="rynke-deadline-date">${en.t("rynke.deadline.ended", { date: en.formatDate("2027-06-30") })}</p>`,
 		);
+		expect(after).not.toContain("rynke-deadline-count");
 	});
 
 	it("says when qualifying starts instead of counting before the window opens", () => {
@@ -496,6 +498,7 @@ describe("coins", () => {
 			},
 			"on_track",
 			{
+				seasonStart: "2026-09-01",
 				windowStart: "2027-01-01",
 				deadline: "2027-06-30",
 				today: "2026-11-18",
@@ -517,6 +520,7 @@ describe("coins", () => {
 			},
 			"on_track",
 			{
+				seasonStart: "2026-09-01",
 				windowStart: "2027-01-01",
 				deadline: "2027-06-30",
 				today: "2027-01-01",

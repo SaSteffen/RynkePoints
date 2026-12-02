@@ -90,7 +90,7 @@ const pushes = () =>
 
 /** A ride that earns Rynke, on its own day so none overlaps another. */
 function addRide(id: string, day: number) {
-	const date = `2026-05-${String(day).padStart(2, "0")}`;
+	const date = `2026-09-${String(day).padStart(2, "0")}`;
 	fake.addActivity(
 		ATHLETE_A,
 		makeStravaActivity({

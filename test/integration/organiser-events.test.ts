@@ -18,7 +18,7 @@ import { CURRENT_RULES } from "../support/team-rules";
 
 // Organisers manage the season's team events (feature 014 Story 1, FR-010–
 // FR-013, FR-040, contracts/http-routes.md). The test season starts on
-// 2026-01-01 and the clock says 2026-10-06; the current rules have no
+// 2026-09-01 and the clock says 2026-10-06; the current rules have no
 // deadline. Synthetic riders and events only.
 
 const ctx = makeCtx();
@@ -131,7 +131,7 @@ describe("POST /organiser/events", () => {
 	});
 
 	it.each([
-		["before the window", "2025-12-31", "outside_window"],
+		["before the window", "2026-08-31", "outside_window"],
 		["not a date", "2026-02-30", "invalid_date"],
 	])("refuses a date %s", async (_name, date, code) => {
 		const res = await post("/organiser/events", {
@@ -184,7 +184,7 @@ describe("POST /organiser/events/{id}", () => {
 		const before = await events();
 		const res = await post(`/organiser/events/${id}`, {
 			kind: "team_training",
-			date: "2025-06-01",
+			date: "2026-06-01",
 			name: "",
 		});
 		expectRedirect(res, `/organiser/events/${id}?error=outside_window`);
@@ -229,8 +229,8 @@ describe("POST /organiser/events/{id}/delete", () => {
 
 describe("GET /organiser", () => {
 	it("lists the season's events newest first with the attendee count (FR-010)", async () => {
-		const older = await insertEvent("team_training", "2026-03-01", "Older");
-		await insertEvent("technique_training", "2025-12-31", "Last season");
+		const older = await insertEvent("team_training", "2026-09-10", "Older");
+		await insertEvent("technique_training", "2026-08-31", "Last season");
 		const newer = await insertEvent("training_weekend_day", "2026-09-20");
 		// Stands in for an event after a deadline: past today, still listed.
 		const later = await insertEvent("team_training", "2027-03-01", "Later");

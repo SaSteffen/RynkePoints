@@ -99,7 +99,7 @@ beforeEach(async () => {
 	await ride(R2.id, "2026-10-01", 30, 100);
 	await ride(R2.id, "2026-09-20", 80, 1200);
 	await ride(VIEWER.id, "2026-10-06", 20, 200);
-	await ride(VIEWER.id, "2026-05-01", 20, 200);
+	await ride(VIEWER.id, "2026-09-03", 20, 200);
 	// Doesn't count (US1 scenario 4).
 	await ride(VIEWER.id, "2026-10-06", 99, 900, false);
 	await ride(ON_TWO.id, "2026-10-06", 100, 1000);

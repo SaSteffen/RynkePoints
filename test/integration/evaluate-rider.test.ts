@@ -62,7 +62,7 @@ async function seedRides() {
 	await upsertActivity(
 		env.DB,
 		activityRecord("2", {
-			start_date: "2026-05-02T08:00:00Z",
+			start_date: "2026-09-02T08:00:00Z",
 			elevation_gain_m: 1240,
 			moving_time_s: 3 * 3600,
 			elapsed_time_s: 3 * 3600,
@@ -142,7 +142,7 @@ describe("evaluate-rider", () => {
 	it("includes attendance entered by hand, writes nothing the second time and never changes attendance (FR-026)", async () => {
 		await seedRider(ctx);
 		await seedRides();
-		const eventId = await insertEvent("technique_training", "2026-05-05");
+		const eventId = await insertEvent("technique_training", "2026-09-05");
 		await attendRaw(eventId, [ATHLETE_A]);
 		const attendance = await attendanceRows();
 

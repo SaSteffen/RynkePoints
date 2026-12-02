@@ -8,6 +8,7 @@ import {
 	eventInWindow,
 	inBadgeSeason,
 	inCountingWindow,
+	lastBadgeDay,
 	type RynkeRules,
 } from "../rynke/rules";
 import type { Attendance } from "../rynke/team-events";
@@ -105,8 +106,24 @@ export function badgeWindow(
 		: { ...window, today };
 }
 
-/** Only what is dated on or before the window's last day. */
+/**
+ * Only the activities dated on or before the badges' last day: today, at most
+ * the season end (`lastBadgeDay`, feature 051 FR-004).
+ */
 export function notAfter<T extends { date: string }>(
+	items: readonly T[],
+	window: CountingWindow,
+): T[] {
+	const last = lastBadgeDay(window);
+	return items.filter((item) => item.date <= last);
+}
+
+/**
+ * Only what earns Rynke dated on or before the window's deadline (today at the
+ * latest): corrections and attendance, whose badges don't move after it
+ * (feature 051 FR-005).
+ */
+export function notAfterDeadline<T extends { date: string }>(
 	items: readonly T[],
 	window: CountingWindow,
 ): T[] {
@@ -126,7 +143,7 @@ export function evaluateBadges(
 		attendance: all.attendance.filter((a) =>
 			eventInWindow(a.kind, a.date, window),
 		),
-		corrections: notAfter(all.corrections, window),
+		corrections: notAfterDeadline(all.corrections, window),
 	};
 	const series = personalSeries(inputs, rules, window);
 	const { earned, progress } = fromSeries(series, "personal");

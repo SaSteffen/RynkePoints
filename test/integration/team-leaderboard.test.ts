@@ -290,8 +290,8 @@ describe("GET /team with a kind or Everyone", () => {
 });
 
 describe("GET /team, the team's progress (US2)", () => {
-	// The test season starts on 2026-01-01 and today is Tuesday 2026-10-06:
-	// 40 Sundays from 2026-01-04, then today, so 41 weeks. Rides add Training in
+	// The test season starts on 2026-09-01 and today is Tuesday 2026-10-06:
+	// 5 Sundays from 2026-09-06, then today, so 6 weeks. Rides add Training in
 	// the weeks ending 2026-09-27 (10) and 2026-10-04 (5); the current week is
 	// the stored balances (Training 1790, Team 199). The unconsented rider's ride
 	// counts nowhere.
@@ -384,10 +384,10 @@ describe("GET /team, the team's progress (US2)", () => {
 	it("draws one bar per week and names the best week", async () => {
 		const { html } = await riderPage(ctx, VIEWER, "/team");
 		const chart = teamChartOf(html);
-		expect(chart.match(/<rect /g)).toHaveLength(41);
+		expect(chart.match(/<rect /g)).toHaveLength(6);
 		expect(chart.match(/<rect [^>]*class="current"/g)).toHaveLength(1);
 		expect(chart).toContain(
-			`aria-label="${fill(de["team.chart.label"], { kind: de["rynke.training"], weeks: 41, total: "1.790" })}"`,
+			`aria-label="${fill(de["team.chart.label"], { kind: de["rynke.training"], weeks: 6, total: "1.790" })}"`,
 		);
 		expect(chart).toContain(
 			fill(de["team.chart.best"], { date: "06.10.2026", n: "1.775" }),
@@ -397,7 +397,7 @@ describe("GET /team, the team's progress (US2)", () => {
 			`<span class="team-chart-kind"><svg class="coin coin-mini"`,
 		);
 		expect(chart).toContain(
-			`<p class="chart-axis"><span>04.01.2026</span><span>${escapeHtml(de["team.chart.now"])}</span></p>`,
+			`<p class="chart-axis"><span>06.09.2026</span><span>${escapeHtml(de["team.chart.now"])}</span></p>`,
 		);
 	});
 
@@ -410,8 +410,8 @@ describe("GET /team, the team's progress (US2)", () => {
 				/<tr><td>([^<]*)<\/td><td>([^<]*)<\/td><td>([^<]*)<\/td><\/tr>/g,
 			),
 		].map((m) => [m[1], m[2], m[3]]);
-		expect(rows).toHaveLength(41);
-		expect(rows[0]).toEqual(["04.01.2026", "0", ""]);
+		expect(rows).toHaveLength(6);
+		expect(rows[0]).toEqual(["06.09.2026", "0", ""]);
 		expect(rows.slice(-3)).toEqual([
 			["27.09.2026", "10", "10"],
 			["04.10.2026", "15", "5"],

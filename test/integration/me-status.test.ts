@@ -137,7 +137,7 @@ describe("GET /me for a connected rider", () => {
 		);
 		expect(page).toContain(`<h2>${escapeHtml(de["waiting.heading"])}</h2>`);
 		expect(page).toContain(
-			`<p>${escapeHtml(de["waiting.body"].replace("{date}", "01.01.2026"))}</p>`,
+			`<p>${escapeHtml(de["waiting.body"].replace("{date}", "01.09.2026"))}</p>`,
 		);
 	});
 
@@ -311,7 +311,7 @@ describe("GET /me in English", () => {
 		expect(res.headers.get("Content-Language")).toBe("en");
 		expect((await getSettings("en")).page).toContain("Connected to Strava");
 		expect(page).toContain(
-			`<p>${escapeHtml(en["waiting.body"].replace("{date}", "01/01/2026"))}</p>`,
+			`<p>${escapeHtml(en["waiting.body"].replace("{date}", "01/09/2026"))}</p>`,
 		);
 	});
 });

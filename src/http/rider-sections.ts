@@ -4,6 +4,7 @@ import type { MessageId } from "../i18n/catalogs";
 import type { I18n } from "../i18n/i18n";
 import type { RiderStatus } from "../rynke/pace";
 import { FIXABLE_REASONS } from "../rynke/rides";
+import { seasonEnd } from "../rynke/rules";
 import { dayNumber } from "../rynke/weeks";
 import { STRAVA_ORIGIN } from "../strava/result";
 import type { CoinArt, RulesHandout } from "../teams/types";
@@ -44,6 +45,8 @@ const STATUS = {
 	},
 	// Orange, not red: the window hasn't opened yet (feature 040 research R6).
 	"not-yet": { cls: "ride-not-yet", text: "rynke.ride.notYet" },
+	// Orange too: qualifying is over, badges go on (feature 051 research R4).
+	"no-longer": { cls: "ride-no-longer", text: "rynke.ride.noLonger" },
 } as const;
 
 /**
@@ -145,8 +148,18 @@ export function renderSummary(
 	i18n: I18n,
 	summary: Summary,
 	status: RiderStatus,
-	countdown: { windowStart: string; deadline: string; today: string },
+	countdown: {
+		windowStart: string;
+		deadline: string;
+		today: string;
+		seasonStart: string;
+	},
+	/** The kept result at the deadline, once it has passed (FR-007). */
+	reached: boolean | null = null,
 ): SafeHtml {
+	if (countdown.today > countdown.deadline) {
+		return renderEnded(i18n, countdown, reached);
+	}
 	const days = dayNumber(countdown.deadline) - dayNumber(countdown.today);
 	// Before the window opens there is no plan to be on or behind yet.
 	const before = countdown.today < countdown.windowStart;
@@ -180,11 +193,7 @@ ${
 	// Before the window opens, no countdown yet: when it starts instead.
 	before
 		? html`<p class="rynke-deadline-start">${i18n.t("rynke.deadline.notStarted", { date: i18n.formatDate(countdown.windowStart) })}</p>`
-		: html`<p class="rynke-deadline-count">${
-				days < 0
-					? i18n.t("rynke.deadline.passed")
-					: i18n.t("rynke.deadline.daysLeft", { n: whole(i18n, days) })
-			}</p>`
+		: html`<p class="rynke-deadline-count">${i18n.t("rynke.deadline.daysLeft", { n: whole(i18n, days) })}</p>`
 }
 ${before ? null : html`<p class="rynke-status">${i18n.t(STATUS_SENTENCE[status])}</p>\n`}${summary.qualified ? html`<p class="rynke-verdict">${i18n.t("rynke.verdict.in")}</p>\n` : null}
 ${
@@ -196,8 +205,37 @@ ${
 </section>`;
 }
 
+/**
+ * The status box once the deadline has passed (feature 051 FR-007, FR-008):
+ * that qualifying ended, whether the rider had reached their goal then, and
+ * that rides earn badges to the season end. No countdown, plan or what is
+ * missing.
+ */
+function renderEnded(
+	i18n: I18n,
+	window: { deadline: string; seasonStart: string },
+	reached: boolean | null,
+): SafeHtml {
+	return html`<section id="rynke" class="rynke-summary verdict card">
+${statusArt(reached ? "in" : "on_track", "banner")}<div>
+<p class="rynke-deadline-date">${i18n.t("rynke.deadline.ended", { date: i18n.formatDate(window.deadline) })}</p>
+${
+	reached === null
+		? null
+		: html`<p class="rynke-verdict">${i18n.t(reached ? "rynke.deadline.reached" : "rynke.deadline.notReached")}</p>
+`
+}<p class="rynke-status">${i18n.t("rynke.deadline.badgesUntil", { date: i18n.formatDate(seasonEnd(window)) })}</p>
+</div>
+</section>`;
+}
+
 /** One stacked gauge per condition, then the elevation step (FR-020–FR-026). */
-export function renderGauges(i18n: I18n, gauges: Gauges): SafeHtml {
+export function renderGauges(
+	i18n: I18n,
+	gauges: Gauges,
+	/** After the deadline: the Rynke it kept (FR-009). */
+	atDeadline = false,
+): SafeHtml {
 	const conditions = [
 		{
 			label: i18n.t("rynke.training"),
@@ -257,7 +295,7 @@ export function renderGauges(i18n: I18n, gauges: Gauges): SafeHtml {
 		),
 	);
 	return html`<section class="rynke-gauges">
-<h2>${i18n.t("rynke.gauges.heading")}</h2>
+<h2>${i18n.t(atDeadline ? "rynke.gauges.atDeadline" : "rynke.gauges.heading")}</h2>
 ${figures}</section>`;
 }
 
@@ -638,6 +676,10 @@ function reasonText(i18n: I18n, reason: ReasonLine): string {
 			return i18n.t("rynke.reason.before_window", {
 				date: day(i18n, reason.date),
 			});
+		case "after_deadline_badges":
+			return i18n.t("rynke.reason.after_deadline", {
+				date: day(i18n, reason.date),
+			});
 		case "overlap": {
 			const ride = reason.countedInstead;
 			return ride === null
@@ -695,7 +737,9 @@ function explanation(i18n: I18n, ride: RideLine): SafeHtml | null {
 		: null;
 	if (!reasons && !unknown && !fixHint) return null;
 	const open =
-		ride.status === "does-not-count" || ride.status === "not-yet"
+		ride.status === "does-not-count" ||
+		ride.status === "not-yet" ||
+		ride.status === "no-longer"
 			? html` open`
 			: null;
 	return html`<details class="ride-why"${open}><summary class="tap">${i18n.t("rynke.ride.why")}</summary>${reasons}${unknown}${fixHint}</details>
@@ -727,7 +771,9 @@ function rideCard(
 	// Never 0 for a ride still being evaluated (FR-041), nor for one that
 	// can't count yet (feature 040).
 	const pending =
-		ride.status === "being-evaluated" || ride.status === "not-yet";
+		ride.status === "being-evaluated" ||
+		ride.status === "not-yet" ||
+		ride.status === "no-longer";
 	const rynke = pending ? "–" : whole(i18n, ride.distanceRynke);
 	// A mini coin for each ride that earned Training Rynke (feature 012); a
 	// ride that counts without them gets no coin on its status either (020

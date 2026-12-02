@@ -91,7 +91,7 @@ import type { ActivityRow, RunRecord, SwimRecord } from "../strava/activity";
 import {
 	type Evaluation,
 	evaluateRides,
-	isPreWindow,
+	isSeasonOnly,
 	rideFromRow,
 } from "./rides";
 import type { CountingWindow, RynkeRules } from "./rules";
@@ -379,11 +379,11 @@ export async function withCurrentRiders<T>(
 }
 
 /**
- * The rider's counting and pre-window rides, outdoor runs and swims, as the
+ * The rider's counting and season-only rides, outdoor runs and swims, as the
  * badges add them up, and with when they started for the team surprises.
  */
 interface Figures {
-	rides: (CountingRide & { startTime: string; preWindow?: true })[];
+	rides: (CountingRide & { startTime: string; seasonOnly?: true })[];
 	runs: (DatedRun & { startTime: string })[];
 	swims: (DatedSwim & { startTime: string })[];
 }
@@ -445,15 +445,15 @@ function evaluateState(
 
 /**
  * The rider's counting rides and outdoor runs, which their personal badges
- * (R13, R14) and the team's (R15) are worked out from, and their pre-window
- * rides, which count for the badges too (feature 040 FR-014).
+ * (R13, R14) and the team's (R15) are worked out from, and their season-only
+ * rides, which count for the badges too (feature 040 FR-014, feature 051 FR-004).
  */
 function figuresOf(state: RiderState, evaluation: Evaluation): Figures {
 	const rides: Figures["rides"] = [];
 	for (const result of evaluation.results) {
 		const activity = state.activities.get(result.activityId);
-		const preWindow = isPreWindow(result.reasons);
-		if ((!result.counts && !preWindow) || !activity) continue;
+		const seasonOnly = isSeasonOnly(result.reasons);
+		if ((!result.counts && !seasonOnly) || !activity) continue;
 		rides.push({
 			date: activity.start_date_local.slice(0, 10),
 			distanceM: activity.distance_m,
@@ -461,7 +461,7 @@ function figuresOf(state: RiderState, evaluation: Evaluation): Figures {
 			elevationDm: result.elevationDm,
 			virtual: result.isVirtual,
 			startTime: activity.start_date_local.slice(11, 16),
-			...(preWindow ? { preWindow: true as const } : {}),
+			...(seasonOnly ? { seasonOnly: true as const } : {}),
 		});
 	}
 	const dated = (activity: RunRecord | SwimRecord) => ({

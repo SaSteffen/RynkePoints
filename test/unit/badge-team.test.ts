@@ -448,10 +448,12 @@ describe("evaluateTeamBadges for the team surprises", () => {
 
 describe("evaluateTeamBadges and future dates", () => {
 	it("finds no day off before a later activity dated today at the latest", () => {
+		// As `badgeWindow` makes it on 4 May: activities end today.
 		const window = {
 			seasonStart: "2026-01-01",
 			windowStart: "2026-01-01",
 			deadline: "2026-05-04",
+			today: "2026-05-04",
 		};
 		const result = evaluateTeamBadges(
 			{

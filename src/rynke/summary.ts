@@ -69,7 +69,7 @@ interface StartedFigure {
 }
 
 /**
- * A rider's counting and pre-window rides, outdoor runs and swims, from their
+ * A rider's counting and season-only rides, outdoor runs and swims, from their
  * evaluation.
  */
 export interface SummaryFigures {
@@ -78,10 +78,11 @@ export interface SummaryFigures {
 		elevationDm: number;
 		virtual?: boolean;
 		/**
-		 * Dated before the window opens: for the badges, the ride figures and the
-		 * organiser's daily graphs, never for Rynke (feature 040).
+		 * Dated before the window opens or after the deadline: for the badges, the
+		 * ride figures and the organiser's daily graphs, never for Rynke (features
+		 * 040, 051).
 		 */
-		preWindow?: true;
+		seasonOnly?: true;
 	})[];
 	runs: readonly StartedFigure[];
 	swims: readonly StartedFigure[];
@@ -145,7 +146,7 @@ export function summaryOf(
 		}
 		// The team's weeks count only the rides that earned Rynke (feature 040
 		// FR-010); the ride figures below count the season's rides.
-		if (ride.preWindow) continue;
+		if (ride.seasonOnly) continue;
 		const weekEnd = weekEndOf(ride.date);
 		const week = weeks.at(-1);
 		if (week?.[0] === weekEnd) {
@@ -239,7 +240,7 @@ export interface OwnFigures {
 }
 
 /**
- * What the Badges page shows of the rider's rides, up to the deadline, as adding
+ * What the Badges page shows of the rider's rides, up to `last` (`lastBadgeDay`), as adding
  * up their rides gives it (feature 029 research R15). Only these bars: the
  * evaluation still decides earned badges from the rides.
  */
@@ -247,7 +248,7 @@ export function ownFiguresOf(
 	days: readonly DayEntry[],
 	virtualDays: readonly VirtualDayEntry[],
 	ownDays: readonly OwnDayEntry[],
-	deadline: string,
+	last: string,
 ): OwnFigures {
 	const figures: OwnFigures = {
 		distanceM: 0,
@@ -257,15 +258,15 @@ export function ownFiguresOf(
 		winterDays: {},
 	};
 	for (const [date, distanceM, , elevationDm] of days) {
-		if (date > deadline) continue;
+		if (date > last) continue;
 		figures.distanceM += distanceM;
 		figures.elevationDm += elevationDm;
 	}
 	for (const [date, virtualM] of virtualDays) {
-		if (date <= deadline) figures.virtualDistanceM += virtualM;
+		if (date <= last) figures.virtualDistanceM += virtualM;
 	}
 	for (const [date, longestM, outdoor] of ownDays) {
-		if (date > deadline) continue;
+		if (date > last) continue;
 		figures.longestRideM = Math.max(figures.longestRideM, longestM);
 		if (outdoor === 1) {
 			const month = Number(date.slice(5, 7));

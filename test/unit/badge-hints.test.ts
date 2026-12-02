@@ -27,7 +27,11 @@ import { hamburg } from "../../teams/hamburg/team";
 // Feature 034 contracts/hint-candidates.md: the hints in reach, from synthetic
 // riders' figures only.
 
-const SEASON = { seasonStart: "2026-09-01", seasonEnd: "2027-06-30" };
+const SEASON = {
+	seasonStart: "2026-09-01",
+	seasonEnd: "2027-06-30",
+	deadline: "2027-06-30",
+};
 
 type Values = Partial<Record<BadgeCategoryId, number>>;
 
@@ -117,6 +121,18 @@ describe("next-step hints", () => {
 			}),
 		);
 		expect(find(fits, "next:distance")?.values.n).toBe(18);
+	});
+
+	it("after the deadline, ride hints run to the season end and Training Rynke has none (feature 051)", () => {
+		const list = hintCandidates(
+			input("2027-07-02", {
+				seasonEnd: "2027-08-31",
+				values: { distance: 462, training_rynke: 95 },
+				daily: { days: [day("2027-07-01", 40, 0, 4)] },
+			}),
+		);
+		expect(find(list, "next:distance")?.windowEnd).toBe("2027-08-31");
+		expect(find(list, "next:training_rynke")).toBeUndefined();
 	});
 
 	it("no amount hint without a ride day in the season", () => {
@@ -479,7 +495,11 @@ describe("surprise hints", () => {
 	});
 
 	it("Sonnenwende: the week before the solstice when it moves (22 Dec, 20 Jun)", () => {
-		const late = { seasonStart: "2027-09-01", seasonEnd: "2028-06-30" };
+		const late = {
+			seasonStart: "2027-09-01",
+			seasonEnd: "2028-06-30",
+			deadline: "2028-06-30",
+		};
 		window(
 			"solstice",
 			"2027-12-15",
@@ -521,7 +541,11 @@ describe("surprise hints", () => {
 			window("easter", at(-7), at(0), at(-8), at(1));
 		}
 		// Easter 2028 (16/17 April) lies after this season's end.
-		const late = { seasonStart: "2027-09-01", seasonEnd: "2028-06-30" };
+		const late = {
+			seasonStart: "2027-09-01",
+			seasonEnd: "2028-06-30",
+			deadline: "2028-06-30",
+		};
 		expect(has("easter", "2028-04-14", late)).toBe(true);
 		expect(has("easter", "2028-04-18", late)).toBe(false);
 	});

@@ -21,10 +21,11 @@ export interface RideSpec {
 	elapsedUnknown?: boolean;
 }
 
+/** A season of the calendar year 2026, its deadline on its last day. */
 export const WINDOW: CountingWindow = {
 	seasonStart: "2026-01-01",
 	windowStart: "2026-01-01",
-	deadline: "2027-06-30",
+	deadline: "2026-12-31",
 };
 
 export function makeRide(spec: RideSpec): Ride {

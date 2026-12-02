@@ -413,6 +413,34 @@ nav.organiser-switch .segmented svg{flex:none;width:20px;height:20px}
 .peloton-road .road-middle{fill:none;stroke:var(--rp-coin-yellow);stroke-width:2;stroke-dasharray:6 4;opacity:.6}
 .peloton-road .road-gap{fill:var(--md-sys-color-surface-container)}
 .peloton-road .road-gap-edge{fill:none;stroke:var(--rp-coin-yellow);stroke-width:1.5}
+.rtp{display:grid;gap:var(--rp-space-3)}
+.rtp-title{margin:0 0 var(--rp-space-3);font:var(--md-type-title)}
+.rtp-road{margin-bottom:var(--rp-space-3)}
+.rtp-road .rtp-done{fill:none;stroke:var(--rp-coin-yellow);stroke-width:5;stroke-linecap:round}
+.rtp-road .rtp-stop{fill:var(--rp-road);stroke:var(--rp-coin-yellow);stroke-width:1.5;opacity:.7}
+.rtp-road .rtp-stop.done{fill:var(--rp-coin-yellow);opacity:1}
+.rtp-road .rtp-place{fill:var(--rp-coin-face);opacity:.75;font:600 10px var(--md-ref-typeface)}
+.rtp-road .peloton-you path{fill:var(--rp-coin-yellow)}
+.rtp-figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:var(--rp-space-2)}
+.rtp-figure{display:flex;flex-direction:column;padding:10px 9px;border-radius:12px;background:var(--md-sys-color-surface-container-low)}
+.rtp-value{font:700 18px/24px var(--md-ref-typeface);white-space:nowrap}
+.rtp-sub{hyphens:auto;font:var(--md-type-caption);color:var(--md-sys-color-on-surface-variant)}
+.rtp-you{margin:var(--rp-space-3) 0 0;font:var(--md-type-body)}
+.rtp-list-title{margin:0 0 var(--rp-space-2);font:600 14px/20px var(--md-ref-typeface)}
+.rtp-legs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.rtp-leg{display:grid;grid-template-columns:56px 1fr auto 26px;align-items:center;gap:8px;padding:7px 8px;border-radius:10px}
+.rtp-day{display:flex;flex-direction:column;align-items:flex-start;gap:3px;font:600 12px/16px var(--md-ref-typeface);color:var(--md-sys-color-on-surface-variant)}
+.rtp-name{display:flex;flex-direction:column;min-width:0;font:var(--md-type-body)}
+.rtp-name small{font:var(--md-type-caption);color:var(--md-sys-color-on-surface-variant)}
+.rtp-km{font:600 14px/20px var(--md-ref-typeface);white-space:nowrap}
+.rtp-km.muted{font-weight:400;color:var(--md-sys-color-on-surface-variant)}
+.rtp-check{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--rp-coin-yellow);color:var(--rp-coin-ink);font:700 13px/1 var(--md-ref-typeface)}
+.rtp-check.empty{background:none;border:1.5px dashed var(--md-sys-color-outline-variant)}
+.rtp-leg.now{background:var(--rp-coin-yellow);color:var(--rp-coin-ink)}
+.rtp-leg.now .rtp-day,.rtp-leg.now small,.rtp-leg.now .rtp-km.muted{color:var(--rp-coin-ink)}
+.rtp-leg.now .rtp-check.empty{border-color:var(--rp-coin-ink)}
+.rtp-now-tag{padding:2px 6px;border-radius:8px;background:var(--rp-coin-ink);color:var(--rp-coin-yellow);font:700 10px/14px var(--md-ref-typeface)}
+@media (min-width:840px){.rtp{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);column-gap:var(--rp-space-5,28px)}.rtp-value{font-size:20px;line-height:26px}}
 .peloton-you rect{fill:var(--rp-coin-yellow)}
 .peloton-you text{fill:var(--rp-coin-ink);font:700 11px var(--md-ref-typeface)}
 .week-bars{display:block;width:100%;height:120px;border-bottom:1px solid var(--md-sys-color-outline)}
@@ -454,6 +482,14 @@ nav.rank-by .segmented,nav.rank-period .segmented{flex:1 1 auto;display:inline-f
 .organiser-form label{display:grid;gap:var(--rp-space-1);font:var(--md-type-label)}
 .organiser-form input,.organiser-form select,input.rider-search,.org-graphs-panel input[type=search],.org-graphs-date input{box-sizing:border-box;width:100%;min-height:var(--rp-tap);padding:0 var(--rp-space-3);border:1px solid var(--md-sys-color-outline);border-radius:var(--md-shape-xs);background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface);font:var(--md-type-body-large)}
 .organiser-form button{justify-self:start}
+.organiser-form .field-hint{font:var(--md-type-caption);color:var(--md-sys-color-on-surface-variant)}
+.tour-day-facts{display:grid;grid-template-columns:auto 1fr;gap:var(--rp-space-1) var(--rp-space-4);margin:0 0 var(--rp-space-2);font:var(--md-type-body-large);max-width:40rem}
+.tour-day-facts dt{font:var(--md-type-label);color:var(--md-sys-color-on-surface-variant);align-self:center}
+.tour-day-facts dd{margin:0}
+.tour-day-lock{margin:0 0 var(--rp-space-4);font:var(--md-type-caption);color:var(--md-sys-color-on-surface-variant);max-width:40rem}
+.leg-preview{padding:var(--rp-space-3) var(--rp-space-4);border-radius:var(--md-shape-lg);background:var(--md-sys-color-surface-container);display:grid;gap:var(--rp-space-1)}
+.leg-preview span{font:var(--md-type-caption);color:var(--md-sys-color-on-surface-variant)}
+.leg-preview strong{font:var(--md-type-title)}
 ul.organiser-events{margin:0;padding:0;list-style:none}
 .organiser-event{margin:0 0 var(--rp-space-3);padding:var(--rp-space-3) var(--rp-space-4);border-radius:var(--md-shape-lg);background:var(--md-sys-color-surface-container)}
 .organiser-event>a{display:grid;min-height:var(--rp-tap);color:inherit;text-decoration:none}
@@ -471,7 +507,7 @@ ul.attendance-list{margin:0 0 var(--rp-space-4);padding:0;list-style:none}
 .chip,.status-chip{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border-radius:var(--md-shape-sm);font:var(--rp-type-status);background:var(--rp-neutral-container);color:var(--rp-on-neutral-container)}
 .ride-counting .chip{background:var(--rp-ok-container);color:var(--rp-on-ok-container)}
 .ride-not-counting .chip{background:var(--md-sys-color-error-container);color:var(--md-sys-color-on-error-container)}
-.ride-not-yet .chip{background:var(--rp-push-container);color:var(--rp-on-push-container)}
+.ride-not-yet .chip,.ride-no-longer .chip{background:var(--rp-push-container);color:var(--rp-on-push-container)}
 ol.ride-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:var(--rp-space-3)}
 .ride-card{min-width:0;padding:var(--rp-space-3) var(--rp-space-4);border-radius:var(--md-shape-lg);background:var(--md-sys-color-surface-container)}
 .ride-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--rp-space-2)}

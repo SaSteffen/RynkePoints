@@ -84,7 +84,7 @@ describe("rose (contracts/push-delivery.md case table)", () => {
 			upsert(
 				activityRecord("2", {
 					distance_m: 31000,
-					start_date: "2026-05-02T08:00:00Z",
+					start_date: "2026-09-02T08:00:00Z",
 				}),
 			),
 			NOW + 60,
@@ -133,7 +133,7 @@ describe("rose (contracts/push-delivery.md case table)", () => {
 			await rose(
 				upsert(
 					activityRecord("2", {
-						start_date: "2026-05-02T08:00:00Z",
+						start_date: "2026-09-02T08:00:00Z",
 						distance_m: 9000,
 						moving_time_s: 1800,
 						elapsed_time_s: 1800,
@@ -162,7 +162,7 @@ describe("rose (contracts/push-delivery.md case table)", () => {
 			applyTeamEventChange(env.DB, change, CURRENT_RULES, window, NOW);
 
 		it("lists the riders whose Team Rynke rose", async () => {
-			const eventId = await insertEvent("team_training", "2026-05-02");
+			const eventId = await insertEvent("team_training", "2026-09-02");
 			expect(
 				(
 					await apply({
@@ -187,7 +187,7 @@ describe("rose (contracts/push-delivery.md case table)", () => {
 		it("is empty for a new event", async () => {
 			const result = await apply({
 				kind: "create-event",
-				event: { kind: "team_training", date: "2026-05-02", name: null },
+				event: { kind: "team_training", date: "2026-09-02", name: null },
 			});
 			expect(result.rose).toEqual([]);
 		});
@@ -263,7 +263,7 @@ describe("send-notification messages", () => {
 			await upsertActivity(
 				env.DB,
 				activityRecord(id, {
-					start_date: `2026-05-0${id}T08:00:00Z`,
+					start_date: `2026-09-0${id}T08:00:00Z`,
 					distance_m: km * 1000,
 					moving_time_s: km * 180,
 					elapsed_time_s: km * 180,
@@ -276,8 +276,8 @@ describe("send-notification messages", () => {
 			ATHLETE_A,
 			makeStravaActivity({
 				id: "507",
-				start_date: "2026-05-04T08:00:00Z",
-				start_date_local: "2026-05-04T10:00:00Z",
+				start_date: "2026-09-04T08:00:00Z",
+				start_date_local: "2026-09-04T10:00:00Z",
 				distance: 6000,
 				moving_time: 1200,
 				elapsed_time: 1200,
@@ -315,7 +315,7 @@ describe("send-notification messages", () => {
 
 	it("queues none for import, re-read or evaluate-rider (FR-016)", async () => {
 		await devices();
-		const after = seasonStartEpoch("2026-01-01");
+		const after = seasonStartEpoch(env.SEASON_START_DATE);
 		fake.addActivity(ATHLETE_A, makeStravaActivity({ id: "503" }));
 		await deliver({
 			kind: "import-page",
@@ -338,7 +338,7 @@ describe("send-notification messages", () => {
 
 		await upsertActivity(
 			env.DB,
-			activityRecord("505", { start_date: "2026-05-01T08:00:00Z" }),
+			activityRecord("505", { start_date: "2026-09-01T08:00:00Z" }),
 		);
 		await deliver({ kind: "evaluate-rider", athleteId: ATHLETE_A });
 		expect(await balanceRow()).toMatchObject({ distance_rynke: 12 });
@@ -349,7 +349,7 @@ describe("send-notification messages", () => {
 	it("queues one per device for attendance, besides evaluate-rider", async () => {
 		const a = await seedSubscription(ATHLETE_A, pushEndpoint(1));
 		const b = await seedSubscription(ATHLETE_B, pushEndpoint(2));
-		const eventId = await insertEvent("team_training", "2026-05-02");
+		const eventId = await insertEvent("team_training", "2026-09-02");
 
 		await teamEventChange(ctx, {
 			kind: "add-attendance",

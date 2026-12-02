@@ -128,7 +128,11 @@ export const lt: Catalog = {
 	"rynke.verdict.missing": "Tau dar trūksta:",
 	"rynke.deadline.date": "Kvalifikacijos terminas · {date}",
 	"rynke.deadline.daysLeft": "Liko dienų: {n} ⏳",
-	"rynke.deadline.passed": "Terminas praėjo",
+	"rynke.deadline.ended": "Kvalifikacija baigėsi {date}.",
+	"rynke.deadline.reached": "Iki tada buvai kvalifikavęsis į Paryžių. 🗼",
+	"rynke.deadline.notReached": "Šį kartą į Paryžių nepakako.",
+	"rynke.deadline.badgesUntil":
+		"Tavo važiavimai renka ženklelius iki {date}. 🏅",
 	"rynke.deadline.notStarted":
 		"Kvalifikacija prasideda {date}. Iki tol tavo važiavimai kvalifikacijai neskaičiuojami, bet ženklelius gali rinkti jau dabar. 🏅",
 	"rynke.status.push": "Atsilieki nuo plano.",
@@ -163,6 +167,7 @@ export const lt: Catalog = {
 		"Virtualus važiavimas trumpesnis nei {limit}: už kilometrus Rynke negaunama. Aukščio metrai vis tiek skaičiuojami.",
 	"rynke.ride.doesNotCount": "neskaičiuojama",
 	"rynke.ride.notYet": "dar neskaičiuojama",
+	"rynke.ride.noLonger": "nebeskaičiuojama",
 	"rynke.ride.beingEvaluated": "Vertinama",
 	"rynke.ride.virtual": "virtualus",
 	"rynke.ride.fixHint":
@@ -207,6 +212,8 @@ export const lt: Catalog = {
 	"rynke.reason.outside_window.afterDeadline": "Po termino {date}.",
 	"rynke.reason.before_window":
 		"Kvalifikacija prasideda {date}. Nuo tada skaičiuojami tokie važiavimai kaip šis.",
+	"rynke.reason.after_deadline":
+		"Kvalifikacija baigėsi {date}. Važiavimas vis dar skaičiuojamas ženkleliams.",
 	"rynke.reason.overlap":
 		"Užregistruota du kartus: vietoj jo skaičiuojamas tavo važiavimas {date}, {time}, {distance}.",
 	"rynke.reason.overlap.noRide":
@@ -219,6 +226,7 @@ export const lt: Catalog = {
 	"rynke.unknown.flagged": "Dar nežinoma, ar Strava pažymėjo važiavimą.",
 	"rynke.unknown.mayChange": "Rezultatas dar gali pasikeisti.",
 	"rynke.gauges.heading": "Tavo pažanga 🪙",
+	"rynke.gauges.atDeadline": "Būklė termino dieną 🪙",
 	"rynke.gauge.caption": "{label}: {value} iš {target} · {percent}",
 	"rynke.gauge.elevation":
 		"Aukščio prieaugis: {value} iš {target}, iki {step} liko {missing}",
@@ -465,6 +473,30 @@ export const lt: Catalog = {
 	"organiser.done.attendance": "Dalyvavimas išsaugotas.",
 	"organiser.done.added": "Pataisymas pridėtas.",
 	"organiser.done.removed": "Pataisymas pašalintas.",
+	"organiser.tourDay.heading": "{n} etapas · Tour de Paris",
+	"organiser.tourDay.lock":
+		"Šio sezono turo dienos yra nustatytos: data ir rūšis nesikeičia, o turo dienos ištrinti negalima.",
+	"organiser.stage.label": "Etapas",
+	"organiser.stage.town": "Etapas baigiasi",
+	"organiser.stage.km": "Kilometrai",
+	"organiser.stage.startFirst": "Startas: {town}",
+	"organiser.stage.startAfter": "Startas: {town}, kur baigiasi {n} etapas",
+	"organiser.stage.finish": "Turo finišas: velodromas",
+	"organiser.stage.kmHint": "Sveiki kilometrai, kaip turo plane",
+	"organiser.stage.preview": "Taip etapas atrodo komandos puslapyje",
+	"organiser.stage.previewNote":
+		"Pavadinimas sudaromas iš ankstesnio etapo vietos ir šios vietos.",
+	"organiser.stage.previewNoKm":
+		"Kol etapas neturi kilometrų, kortelė nerodo kilometrų sumų.",
+	"organiser.stage.previewCity":
+		"Baigiasi ten, kur prasideda: ratas po {town}.",
+	"organiser.stage.readonly":
+		"Administratoriai įrašo etapų vietą ir kilometrus.",
+	"organiser.kind.tourDays": "Programėlė pati sukuria turo dienas.",
+	"organiser.error.tour_day":
+		"Programėlė pati sukuria turo dienas. Jų negalima pridėti, keisti ar ištrinti.",
+	"organiser.error.invalid_stage":
+		"Įrašyk vietą iki 60 simbolių ir sveikus kilometrus virš 0.",
 	"organiser.events.heading": "Šio sezono komandos renginiai",
 	"organiser.events.none": "Šį sezoną komandos renginių dar nėra.",
 	"organiser.events.attendees": "Dalyviai: {count}",
@@ -507,6 +539,54 @@ export const lt: Catalog = {
 	"team.beforeWindow":
 		"Rynke skaičiuojami nuo {date}. Čia atsiras duomenų, kai prasidės kvalifikacija.",
 	"team.total.beforeWindow": "Rynke skaičiuojami nuo {date}",
+	"team.afterDeadline":
+		"Rynke buvo skaičiuojami iki {date}. Naujame sezone tai vėl prisipildys.",
+	"team.total.afterDeadline": "Būklė termino dieną, {date}",
+	"rtp.title.before": "Link Paryžiaus",
+	"rtp.title.during": "Kelyje į Paryžių",
+	"rtp.title.after": "Atvykome į Paryžių",
+	"rtp.list.title": "Etapai",
+	"rtp.sub.toVelodrom": "iki velodromo",
+	"rtp.sub.done": "nuvažiuota",
+	"rtp.sub.left": "dar iki velodromo",
+	"rtp.sub.starts": "startuojame",
+	"rtp.sub.arrived": "atvykome",
+	"rtp.sub.today": "šiandien {km}",
+	"rtp.stages": {
+		one: "{n} etapas",
+		few: "{n} etapai",
+		many: "{n} etapo",
+		other: "{n} etapų",
+	},
+	"rtp.in": {
+		one: "po {n} dienos",
+		few: "po {n} dienų",
+		many: "po {n} dienos",
+		other: "po {n} dienų",
+	},
+	"rtp.dayOf": "{i} diena iš {n}",
+	"rtp.day": "{n} diena",
+	"rtp.today": "šiandien",
+	"stage.unnamed": "{n} etapas",
+	"tour.velodrom": "Velodromas",
+	"rtp.road.start": "Startas {date}",
+	"rtp.road.label": "{done} iš {total} iki velodromo",
+	"rtp.road.labelNoKm": "Iš {town} į velodromą",
+	"rtp.check.done": "nuvažiuota",
+	"rtp.you.before": "Skiltyje {events} pasakyk, kuriomis dienomis važiuosi.",
+	"rtp.you.days": {
+		one: "Dalyvavai {n} dieną: {km}.",
+		few: "Dalyvavai {n} dienas: {km}.",
+		many: "Dalyvavai {n} dienos: {km}.",
+		other: "Dalyvavai {n} dienų: {km}.",
+	},
+	"rtp.you.daysNoKm": {
+		one: "Dalyvavai {n} dieną.",
+		few: "Dalyvavai {n} dienas.",
+		many: "Dalyvavai {n} dienos.",
+		other: "Dalyvavai {n} dienų.",
+	},
+	"rtp.you.badges": "Tavo turo ženkleliai",
 	"team.total.label": "{team}",
 	"team.total.training": "{n} Treniruočių Rynke",
 	"team.total.team": "{n} Komandos Rynke",

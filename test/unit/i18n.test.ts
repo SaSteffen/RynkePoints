@@ -123,6 +123,15 @@ describe("formatting", () => {
 		expect(de.formatDate("2026-10-06T23:30:00Z")).toBe("06.10.2026");
 	});
 
+	it("formats a day and a range of days without the year", () => {
+		expect(de.formatDay("2027-07-03")).toBe("03.07.");
+		expect(de.formatDays("2027-07-03", "2027-07-10")).toBe("03.–10.07.");
+		expect(de.formatDays("2027-07-03", "2027-07-03")).toBe("03.07.");
+		expect(de.formatDays("2027-06-28", "2027-07-05")).toBe(
+			"28.06.\u00a0–\u00a005.07.",
+		);
+	});
+
 	it("formats times as the UTC wall-clock time", () => {
 		expect(de.formatTime("2026-10-06T08:00:00Z")).toBe("08:00");
 		expect(en.formatTime("2026-10-06T08:00:00Z")).toBe("08:00");

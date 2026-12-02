@@ -33,12 +33,12 @@ import { CURRENT_RULES } from "./team-rules";
 // Stored Rynke rows for the storage tests. Synthetic values only
 // (constitution Principle I).
 
-/** A stored activity in human units; a 2 h, 40 km ride on 2026-05-01. */
+/** A stored activity in human units; a 2 h, 40 km ride on 2026-10-02. */
 export function activityRecord(
 	id: string | number,
 	overrides: Partial<ActivityRecord> = {},
 ): ActivityRecord {
-	const start = overrides.start_date ?? "2026-05-01T08:00:00Z";
+	const start = overrides.start_date ?? "2026-10-02T08:00:00Z";
 	return {
 		strava_activity_id: String(id),
 		athlete_id: ATHLETE_A,

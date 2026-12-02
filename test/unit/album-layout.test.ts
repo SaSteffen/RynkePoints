@@ -41,6 +41,7 @@ function event(i: number): AlbumEvent {
 		date: `2026-${String(9 + Math.floor(i / 28)).padStart(2, "0")}-${day}`,
 		kind: "team_training",
 		name: `Runde ${i + 1}`,
+		stage: null,
 		attendees: 5,
 		attendedByRider: i % 2 === 0,
 	};

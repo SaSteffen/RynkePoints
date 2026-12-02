@@ -189,8 +189,11 @@ describe("rows read with a full-season team (feature 030)", () => {
 		// Ride stats SC-006: a ride figure adds one row per rider and its
 		// consent checks, never their rides.
 		const byKm = await pageRows("/team?by=km&period=week", RIDER);
+		// Against the page as it reads now: the daily job in `measure` has made
+		// the tour's days since (feature 051), which the page reads too.
+		const team = await pageRows("/team", RIDER);
 		// Per rider: the rider, the two consent checks and the summary row.
-		expect(byKm - season.team).toBeLessThanOrEqual(4 * RIDERS + 5);
+		expect(byKm - team).toBeLessThanOrEqual(4 * RIDERS + 5);
 		// Organiser graphs SC-009: from the rider's row, not their rides.
 		expect(season.badges).toBeLessThanOrEqual(500);
 		expect(season.organiserRiders).toBeLessThanOrEqual(1000);

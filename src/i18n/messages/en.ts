@@ -125,7 +125,11 @@ export const en: Catalog = {
 	"rynke.verdict.missing": "You still need:",
 	"rynke.deadline.date": "Qualification deadline · {date}",
 	"rynke.deadline.daysLeft": "{n} days to go ⏳",
-	"rynke.deadline.passed": "The deadline has passed",
+	"rynke.deadline.ended": "Qualifying ended on {date}.",
+	"rynke.deadline.reached": "By then you had qualified for Paris. 🗼",
+	"rynke.deadline.notReached": "It wasn't enough for Paris this time.",
+	"rynke.deadline.badgesUntil":
+		"Your rides keep earning badges until {date}. 🏅",
 	"rynke.deadline.notStarted":
 		"Qualifying starts on {date}. Until then your rides don't count towards qualifying, but you can already earn badges. 🏅",
 	"rynke.status.push": "You're behind the plan.",
@@ -159,6 +163,7 @@ export const en: Catalog = {
 		"Virtual ride under {limit}: no Rynke for the kilometres. Its elevation still counts.",
 	"rynke.ride.doesNotCount": "doesn't count",
 	"rynke.ride.notYet": "doesn't count yet",
+	"rynke.ride.noLonger": "no longer counts",
 	"rynke.ride.beingEvaluated": "Being evaluated",
 	"rynke.ride.virtual": "virtual",
 	"rynke.ride.fixHint":
@@ -203,6 +208,8 @@ export const en: Catalog = {
 	"rynke.reason.outside_window.afterDeadline": "After the deadline on {date}.",
 	"rynke.reason.before_window":
 		"Qualifying starts on {date}. Rides like this one count from then on.",
+	"rynke.reason.after_deadline":
+		"Qualifying ended on {date}. The ride still counts for badges.",
 	"rynke.reason.overlap":
 		"Recorded twice: your ride of {date}, {time}, {distance} counts instead.",
 	"rynke.reason.overlap.noRide":
@@ -217,6 +224,7 @@ export const en: Catalog = {
 	"rynke.unknown.flagged": "Whether Strava flagged the ride isn't known yet.",
 	"rynke.unknown.mayChange": "The result may still change.",
 	"rynke.gauges.heading": "Your progress 🪙",
+	"rynke.gauges.atDeadline": "As at the deadline 🪙",
 	"rynke.gauge.caption": "{label}: {value} of {target} · {percent}",
 	"rynke.gauge.elevation":
 		"Elevation: {value} of {target}, {missing} to go for {step}",
@@ -462,6 +470,28 @@ export const en: Catalog = {
 	"organiser.done.attendance": "Attendance saved.",
 	"organiser.done.added": "Correction added.",
 	"organiser.done.removed": "Correction removed.",
+	"organiser.tourDay.heading": "Stage {n} · Tour de Paris",
+	"organiser.tourDay.lock":
+		"The tour days of this season are fixed: date and kind don't change, and a tour day can't be deleted.",
+	"organiser.stage.label": "Stage",
+	"organiser.stage.town": "Stage ends in",
+	"organiser.stage.km": "Kilometres",
+	"organiser.stage.startFirst": "Start: {town}",
+	"organiser.stage.startAfter": "Start: {town}, where stage {n} ends",
+	"organiser.stage.finish": "Tour finish: the Velodrome",
+	"organiser.stage.kmHint": "Whole kilometres, as in the tour plan",
+	"organiser.stage.preview": "How the stage appears on the Team page",
+	"organiser.stage.previewNote":
+		"The name comes from the town of the stage before and this one.",
+	"organiser.stage.previewNoKm":
+		"While a stage has no kilometres, the card shows no kilometre totals.",
+	"organiser.stage.previewCity": "Ends where it starts: a lap around {town}.",
+	"organiser.stage.readonly": "Admins enter the stages' town and kilometres.",
+	"organiser.kind.tourDays": "The app creates the tour days itself.",
+	"organiser.error.tour_day":
+		"The app creates the tour days itself. They can't be added, changed or deleted.",
+	"organiser.error.invalid_stage":
+		"Please enter a town of at most 60 characters and whole kilometres above 0.",
 	"organiser.events.heading": "Team events this season",
 	"organiser.events.none": "No team events this season yet.",
 	"organiser.events.attendees": "{count} people",
@@ -504,6 +534,46 @@ export const en: Catalog = {
 	"team.beforeWindow":
 		"Rynke count from {date}. This fills up once qualifying starts.",
 	"team.total.beforeWindow": "Rynke count from {date}",
+	"team.afterDeadline":
+		"Rynke counted until {date}. This fills up again in the new season.",
+	"team.total.afterDeadline": "As at the deadline, {date}",
+	"rtp.title.before": "Off to Paris",
+	"rtp.title.during": "On the road to Paris",
+	"rtp.title.after": "Arrived in Paris",
+	"rtp.list.title": "The stages",
+	"rtp.sub.toVelodrom": "to the Velodrome",
+	"rtp.sub.done": "ridden",
+	"rtp.sub.left": "still to the Velodrome",
+	"rtp.sub.starts": "and we're off",
+	"rtp.sub.arrived": "arrived",
+	"rtp.sub.today": "today {km}",
+	"rtp.stages": {
+		one: "{n} stage",
+		other: "{n} stages",
+	},
+	"rtp.in": {
+		one: "in {n} day",
+		other: "in {n} days",
+	},
+	"rtp.dayOf": "Day {i} of {n}",
+	"rtp.day": "Day {n}",
+	"rtp.today": "today",
+	"stage.unnamed": "Stage {n}",
+	"tour.velodrom": "Velodrome",
+	"rtp.road.start": "Start {date}",
+	"rtp.road.label": "{done} of {total} to the Velodrome",
+	"rtp.road.labelNoKm": "From {town} to the Velodrome",
+	"rtp.check.done": "ridden",
+	"rtp.you.before": "Let us know in the {events} tab which days you're riding.",
+	"rtp.you.days": {
+		one: "You were there on {n} day: {km}.",
+		other: "You were there on {n} days: {km}.",
+	},
+	"rtp.you.daysNoKm": {
+		one: "You were there on {n} day.",
+		other: "You were there on {n} days.",
+	},
+	"rtp.you.badges": "Your tour badges",
 	"team.total.label": "{team}",
 	"team.total.training": "{n} Training Rynke",
 	"team.total.team": "{n} Team Rynke",

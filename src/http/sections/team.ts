@@ -15,6 +15,7 @@ import {
 	readTeamRides,
 	type TeamRider,
 } from "../../db/team";
+import { tourDaysStatement } from "../../db/team-events";
 import type { I18n } from "../../i18n/i18n";
 import { breakaway } from "../../rynke/breakaway";
 import {
@@ -46,7 +47,13 @@ import {
 	teamRideTotals,
 	teamWeeksKm,
 } from "../../rynke/ride-figures";
-import { countingWindow, currentRules } from "../../rynke/rules";
+import {
+	type CountingWindow,
+	countingWindow,
+	currentRules,
+	seasonEnd,
+} from "../../rynke/rules";
+import { stagesOf, type TourDayRow, tourOf } from "../../rynke/tour";
 import { dayNumber, lastDay, riderWeeks, weekEnds } from "../../rynke/weeks";
 import { hasTeamRynke } from "../../teams";
 import type { TeamData } from "../../teams/types";
@@ -59,6 +66,7 @@ import { html, type SafeHtml } from "../html";
 import { QUOTE_MONKEYS, SEASONAL_MONKEYS } from "../quote-monkeys";
 import { renderReconnect } from "../rider-sections";
 import { shellPage } from "../shell";
+import { renderRoadToParis } from "./road-to-paris";
 
 // Team at `/team` (feature 011 FR-013, feature 016 US1–US3): how the team is
 // doing and where the viewer stands among 014's listed riders, in Training or
@@ -117,7 +125,7 @@ function teamViewOf(
 	query: URLSearchParams,
 	env: Ctx["env"],
 	team: Pick<TeamData, "rules">,
-	beforeWindow: boolean,
+	quiet: boolean,
 ): TeamView {
 	const rides = rideFigures(env);
 	const rynke = rynkeViews(env);
@@ -127,9 +135,10 @@ function teamViewOf(
 		rynke && hasTeamRynke(team) && query.get("kind") === "team"
 			? "team"
 			: "training";
-	// Before the qualification window opens every Rynke is 0, so the ranking
-	// opens on km while there are ride figures.
-	const defaultBy: RankBy = rynke && !(beforeWindow && rides) ? "rynke" : "km";
+	// Before the qualification window opens every Rynke is 0, and after the
+	// deadline none moves, so the ranking opens on km while there are ride
+	// figures.
+	const defaultBy: RankBy = rynke && !(quiet && rides) ? "rynke" : "km";
 	const asked = (
 		rynke ? ["rynke" as const, ...RIDE_FIGURES] : RIDE_FIGURES
 	).find((by) => by === query.get("by"));
@@ -151,7 +160,7 @@ function renderTeamTotal(
 	kind: RynkeKind,
 	totals: TeamTotals,
 	team: Pick<TeamData, "name" | "art">,
-	windowStart: string | null,
+	quiet: Quiet | null,
 ): SafeHtml {
 	const whole = (n: number) => i18n.formatNumber(n, { fractionDigits: 0 });
 	return html`<section class="team-total card">
@@ -160,8 +169,8 @@ ${coinPair(team.art.coin)}<div class="team-total-text">
 <p class="team-total-value${kind === "team" ? " hero-team" : ""}">${i18n.tHtml(kind === "training" ? "team.total.training" : "team.total.team", { n: amount(i18n, totals.total) })}</p>
 <p class="team-total-kind">${i18n.t("team.total.kind")}</p>
 ${
-	windowStart
-		? html`<p class="team-total-week">${i18n.t("team.total.beforeWindow", { date: i18n.formatDate(windowStart) })}</p>
+	quiet
+		? html`<p class="team-total-week">${i18n.t(quiet.kind === "before" ? "team.total.beforeWindow" : "team.total.afterDeadline", { date: i18n.formatDate(quiet.date) })}</p>
 `
 		: null
 }${
@@ -290,7 +299,7 @@ export function quoteId(text: string): string {
 }
 
 export interface QuotePick {
-	list: "push" | "onTrack";
+	list: "push" | "onTrack" | "tour";
 	text: string;
 	/** The quote's `quoteId`, to mark it as seen. */
 	id: string;
@@ -314,23 +323,39 @@ function randomIndex(length: number): number {
 }
 
 /**
+ * Which quotes the monkey may say (feature 051 research R13): `tour` during
+ * tour week, `after` on the other days after the deadline, `usual` before it.
+ */
+export type QuotePhase = "usual" | "after" | "tour";
+
+/**
  * A random quote from the list for `status`, together with that list's quotes
  * for the season of `date` (FR-021, FR-022, FR-025), among those not in `seen`
- * while there are any (issue #96).
+ * while there are any (issue #96). In tour week, a team with tour quotes says
+ * only those; after the deadline no one is told they are behind, so the
+ * on-track list serves every rider.
  */
 export function pickQuote(
 	phrases: Phrases,
 	status: RiderStatus,
 	date: string,
 	seen: ReadonlySet<string> = new Set(),
+	phase: QuotePhase = "usual",
 ): QuotePick {
-	const list = status === "push" ? "push" : "onTrack";
-	const season = seasonOf(date);
 	const { set } = phrases;
+	const list =
+		phase === "tour" && set.tour.length > 0
+			? "tour"
+			: phase !== "usual" || status !== "push"
+				? "onTrack"
+				: "push";
+	const season = seasonOf(date);
 	const quotes =
-		list === "push"
-			? [...set.push, ...set.seasonPush[season]]
-			: [...set.onTrack, ...set.seasonOnTrack[season]];
+		list === "tour"
+			? set.tour
+			: list === "push"
+				? [...set.push, ...set.seasonPush[season]]
+				: [...set.onTrack, ...set.seasonOnTrack[season]];
 	const ids = quotes.map(quoteId);
 	const unseen = quotes.filter((_, i) => !seen.has(ids[i] ?? ""));
 	const from = unseen.length > 0 ? unseen : quotes;
@@ -382,7 +407,7 @@ function renderQuote(quote: QuotePick, holidays: readonly Holiday[]): SafeHtml {
 	const { list, text, locale } = quote;
 	return html`<div class="quote-monkey">
 <img class="quote-monkey-art" src="${artUrl(quoteArt(quote, QUOTE_MONKEYS, holidays))}" alt="" width="120" height="120">
-<blockquote class="quote ${list === "push" ? "quote-push" : "quote-on-track"}" lang="${locale}">
+<blockquote class="quote ${list === "push" ? "quote-push" : "quote-on-track"}${list === "tour" ? " quote-tour" : ""}" lang="${locale}">
 <p>${text}</p>
 </blockquote>
 </div>
@@ -736,15 +761,30 @@ export function handleTeam(
 ): Promise<Response> {
 	const window = countingWindow(ctx.env);
 	const today = berlinDate(ctx.now());
-	const beforeWindow = today < window.windowStart;
+	const quiet = quietOf(window, today);
 	const view = teamViewOf(
 		new URL(request.url).searchParams,
 		ctx.env,
 		ctx.team,
-		beforeWindow,
+		quiet !== null,
 	);
 	const rides = rideFigures(ctx.env);
+	const tour = tourOf(ctx.env);
 	const figure = view.by === "rynke" ? null : view.by;
+	// The Road to Paris card, first in the page body, while it shows (feature
+	// 051 FR-015).
+	const roadCard = (tourDays: readonly TourDayRow[]) => {
+		const tourView = tour && stagesOf(tour, tourDays, today, window);
+		return tourView?.shows ? renderRoadToParis(i18n, tourView, today) : null;
+	};
+	// Tour quotes in tour week, no "behind" quote after the deadline (feature
+	// 051 FR-026, research R13).
+	const quotePhase: QuotePhase =
+		tour && today >= tour.first && today <= tour.last
+			? "tour"
+			: today > window.deadline
+				? "after"
+				: "usual";
 	// No quote at all while the team has switched phrases off (feature
 	// 026 FR-018).
 	const quoting = phrasesOn(ctx.env);
@@ -756,14 +796,21 @@ export function handleTeam(
 		teamHref(view),
 		async ({ rider }, read) => {
 			if (read.kind === "single") {
-				return singleView(ctx, i18n, view, rider, read.rides);
+				return singleView(
+					ctx,
+					i18n,
+					view,
+					rider,
+					read.rides,
+					roadCard(read.tourDays),
+				);
 			}
 			const { kind, all } = view;
 			// Without Team Rynke: no kind switch, no Team figure in the rows
 			// (feature 039).
 			const teamRynke = hasTeamRynke(ctx.team);
 			const ranksTraining = trainingLeaderboard(ctx.env);
-			const { team, rides: rideRiders, seenQuotes } = read;
+			const { team, rides: rideRiders, seenQuotes, tourDays } = read;
 			const ends = weekEnds(
 				window.windowStart,
 				lastDay(today, window.deadline),
@@ -786,13 +833,11 @@ export function handleTeam(
 				kind,
 			);
 			const waiting = (card: SafeHtml) =>
-				beforeWindow
-					? renderBeforeWindow(i18n, window.windowStart, card)
-					: card;
+				quiet ? renderQuiet(i18n, quiet, card) : card;
 			const phrases = quoting ? phraseSet(ctx.team) : null;
 			const quote =
 				viewer && phrases
-					? pickQuote(phrases, status, today, seenQuotes)
+					? pickQuote(phrases, status, today, seenQuotes, quotePhase)
 					: null;
 			// Only a GET marks the quote as seen, as with `rynke_seen`; after the
 			// answer, so the page doesn't wait for the write.
@@ -802,7 +847,7 @@ export function handleTeam(
 				);
 			}
 			// The quote's monkey stands on the team total, above everything else.
-			const head = html`${renderReconnect(i18n, rider)}${quote ? renderQuote(quote, holidaysOn(today, ctx.team.holidays)) : null}${renderTeamTotal(i18n, kind, totals, ctx.team, beforeWindow ? window.windowStart : null)}${teamRynke ? renderKindSwitch(i18n, view) : null}`;
+			const head = html`${renderReconnect(i18n, rider)}${roadCard(tourDays)}${quote ? renderQuote(quote, holidaysOn(today, ctx.team.holidays)) : null}${renderTeamTotal(i18n, kind, totals, ctx.team, quiet)}${teamRynke ? renderKindSwitch(i18n, view) : null}`;
 			// Team Rynke have no place card and no peloton and put the
 			// leaderboard first (feature 019 FR-045, FR-046); Training keeps
 			// feature 016's page.
@@ -818,17 +863,22 @@ export function handleTeam(
 					// Team rows carry Training as their other figure.
 					ranksTraining,
 				);
-				return html`${head}<div class="team-grid">${leaderboard}${renderTeamChart(i18n, kind, totals)}</div>`;
+				// After the deadline both wait under the note (feature 051 FR-011);
+				// before the window they stay as they were (FR-029).
+				const after = (card: SafeHtml) =>
+					quiet?.kind === "after" ? waiting(card) : card;
+				return html`${head}<div class="team-grid">${after(leaderboard)}${after(renderTeamChart(i18n, kind, totals))}</div>`;
 			}
-			// One chart: before the window the team's km week by week from the
-			// season start, once it opens the Rynke chart.
+			// One chart: before the window and after the deadline the team's km
+			// week by week from the season start to today, in between the Rynke
+			// chart.
 			const chart =
-				beforeWindow && rides
+				quiet && rides
 					? renderKmChart(
 							i18n,
 							teamWeeksKm(
 								rideRiders,
-								weekEnds(window.seasonStart, lastDay(today, window.deadline)),
+								weekEnds(window.seasonStart, lastDay(today, seasonEnd(window))),
 							),
 						)
 					: waiting(renderTeamChart(i18n, kind, totals));
@@ -870,45 +920,54 @@ export function handleTeam(
 				rows.length,
 				ends.map(dayNumber),
 				teamRynke,
-				// The Rynke ranking before the window: everyone on 0, so the
-				// place and the rows wait under the note too.
+				// The Rynke ranking before the window (everyone on 0) and after
+				// the deadline: the place and the rows wait under the note too.
 				waiting,
 			);
 			return html`${head}<div class="team-grid">${pelotonCard}${chart}${rankingGroup(rankBy, viewer ? waiting(renderPlace(i18n, viewer)) : null, leaderboard)}</div>`;
 		},
 		async (athleteId: string): Promise<TeamRead> => {
 			const db = ctx.env.DB;
+			const tourDaysRead = tour
+				? tourDaysStatement(db, tour, athleteId)
+						.all<TourDayRow>()
+						.then((found) => found.results)
+				: Promise.resolve<TourDayRow[]>([]);
 			if (!rynkeViews(ctx.env)) {
-				return {
-					kind: "single",
-					rides: rides ? await readTeamRides(db) : [],
-				};
+				const [riders, tourDays] = await Promise.all([
+					rides ? readTeamRides(db) : [],
+					tourDaysRead,
+				]);
+				return { kind: "single", rides: riders, tourDays };
 			}
 			// The seen quotes alongside the team (issue #184); they only matter
 			// when the rider is on the leaderboard. The ride figures are read
 			// only when one is picked (032 research R2).
-			const [{ team, rides: rideRiders }, seenQuotes] = await Promise.all([
-				figure || (beforeWindow && rides)
-					? readTeamAndRides(db)
-					: readTeam(db).then((listed) => ({
-							team: listed,
-							rides: [] as RideRider[],
-						})),
-				quoting ? readSeenQuotes(db, athleteId) : new Set<string>(),
-			]);
-			return { kind: "rynke", team, rides: rideRiders, seenQuotes };
+			const [{ team, rides: rideRiders }, seenQuotes, tourDays] =
+				await Promise.all([
+					figure || (quiet && rides)
+						? readTeamAndRides(db)
+						: readTeam(db).then((listed) => ({
+								team: listed,
+								rides: [] as RideRider[],
+							})),
+					quoting ? readSeenQuotes(db, athleteId) : new Set<string>(),
+					tourDaysRead,
+				]);
+			return { kind: "rynke", team, rides: rideRiders, seenQuotes, tourDays };
 		},
 	);
 }
 
 /** What the Team page reads: for its Rynke views, or for its single view. */
 type TeamRead =
-	| { kind: "single"; rides: RideRider[] }
+	| { kind: "single"; rides: RideRider[]; tourDays: TourDayRow[] }
 	| {
 			kind: "rynke";
 			team: TeamRider[];
 			rides: RideRider[];
 			seenQuotes: Set<string>;
+			tourDays: TourDayRow[];
 	  };
 
 /**
@@ -923,11 +982,12 @@ function singleView(
 	view: TeamView,
 	rider: Parameters<typeof renderReconnect>[1],
 	riders: RideRider[],
+	roadCard: SafeHtml | null,
 ): SafeHtml {
 	const figure = view.by === "rynke" ? "km" : view.by;
 	const window = countingWindow(ctx.env);
 	const today = berlinDate(ctx.now());
-	const ends = weekEnds(window.seasonStart, lastDay(today, window.deadline));
+	const ends = weekEnds(window.seasonStart, lastDay(today, seasonEnd(window)));
 	const season = periodOf("season", today, window);
 	const ranking = rideRanking(
 		riders,
@@ -937,7 +997,7 @@ function singleView(
 		riders.find((r) => r.athleteId === rider.athleteId),
 	);
 	const weeks = teamWeeksKm(riders, ends);
-	return html`${renderReconnect(i18n, rider)}${renderRideTeamTotal(i18n, teamRideTotals(riders, season), weeks, ctx.team.name)}<div class="team-grid">${renderKmChart(i18n, weeks)}${rankingGroup(renderRankBy(i18n, view), renderRidePlaceCard(i18n, view, ranking), renderRideLeaderboard(i18n, view, figure, ranking.rows, ranking.team))}</div>`;
+	return html`${renderReconnect(i18n, rider)}${roadCard}${renderRideTeamTotal(i18n, teamRideTotals(riders, season), weeks, ctx.team.name)}<div class="team-grid">${renderKmChart(i18n, weeks)}${rankingGroup(renderRankBy(i18n, view), renderRidePlaceCard(i18n, view, ranking), renderRideLeaderboard(i18n, view, figure, ranking.rows, ranking.team))}</div>`;
 }
 
 /**
@@ -953,15 +1013,31 @@ function rankingGroup(
 }
 
 /**
- * A Rynke part before the qualification window opens: it stays in place,
- * faded and out of reach, under a note saying when it fills.
+ * When the Team page's Rynke parts are quiet (feature 051 research R5): before
+ * the qualification window opens, with its first day, and after the deadline,
+ * with the deadline; null in between, the deadline day included.
  */
-function renderBeforeWindow(
-	i18n: I18n,
-	windowStart: string,
-	part: SafeHtml,
-): SafeHtml {
-	return html`<div class="before-window"><div class="before-window-card" inert aria-hidden="true">${part}</div><p class="before-window-note">${i18n.t("team.beforeWindow", { date: i18n.formatDate(windowStart) })}</p></div>
+interface Quiet {
+	kind: "before" | "after";
+	date: string;
+}
+
+function quietOf(window: CountingWindow, today: string): Quiet | null {
+	if (today < window.windowStart) {
+		return { kind: "before", date: window.windowStart };
+	}
+	if (today > window.deadline) return { kind: "after", date: window.deadline };
+	return null;
+}
+
+/**
+ * A quiet Rynke part: it stays in place, faded and out of reach, under a note
+ * saying when it fills, or that it stopped on the deadline.
+ */
+function renderQuiet(i18n: I18n, quiet: Quiet, part: SafeHtml): SafeHtml {
+	const note =
+		quiet.kind === "before" ? "team.beforeWindow" : "team.afterDeadline";
+	return html`<div class="before-window"><div class="before-window-card" inert aria-hidden="true">${part}</div><p class="before-window-note">${i18n.t(note, { date: i18n.formatDate(quiet.date) })}</p></div>
 `;
 }
 

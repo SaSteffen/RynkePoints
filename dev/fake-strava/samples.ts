@@ -181,6 +181,12 @@ export function ordinaryRiders(
 export interface TeamEventRecipe extends EventRecipe {
 	attendees: readonly string[];
 	/**
+	 * A tour day's stage (feature 051): the app makes the day itself, the seed
+	 * only sets the stage an administrator would.
+	 */
+	stageTown?: string;
+	stageKm?: number;
+	/**
 	 * Riders who reported the event themselves (feature 019): "Bin dabei" for
 	 * one still to come (a negative `daysAgo`), "Ich war dabei" for a past one.
 	 */

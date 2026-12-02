@@ -126,7 +126,10 @@ export const fi: Catalog = {
 	"rynke.verdict.missing": "Sinulta puuttuu vielä:",
 	"rynke.deadline.date": "Karsinnan määräaika · {date}",
 	"rynke.deadline.daysLeft": "Päiviä jäljellä: {n} ⏳",
-	"rynke.deadline.passed": "Määräaika on mennyt",
+	"rynke.deadline.ended": "Karsinta päättyi {date}.",
+	"rynke.deadline.reached": "Siihen mennessä olit päässyt Pariisiin. 🗼",
+	"rynke.deadline.notReached": "Pariisiin ei tällä kertaa riittänyt.",
+	"rynke.deadline.badgesUntil": "Lenkkisi keräävät merkkejä {date} asti. 🏅",
 	"rynke.deadline.notStarted":
 		"Karsinta alkaa {date}. Siihen asti lenkkejäsi ei lasketa karsintaan, mutta voit jo kerätä merkkejä. 🏅",
 	"rynke.status.push": "Olet jäljessä suunnitelmasta.",
@@ -160,6 +163,7 @@ export const fi: Catalog = {
 		"Virtuaalilenkki alle {limit}: ei Rynkejä kilometreistä. Nousumetrit lasketaan silti.",
 	"rynke.ride.doesNotCount": "ei lasketa",
 	"rynke.ride.notYet": "ei lasketa vielä",
+	"rynke.ride.noLonger": "ei enää lasketa",
 	"rynke.ride.beingEvaluated": "Arvioidaan",
 	"rynke.ride.virtual": "virtuaalinen",
 	"rynke.ride.fixHint": "Voit korjata ajon Stravassa tai kysyä järjestäjältä.",
@@ -204,6 +208,8 @@ export const fi: Catalog = {
 	"rynke.reason.outside_window.afterDeadline": "Määräajan {date} jälkeen.",
 	"rynke.reason.before_window":
 		"Karsinta alkaa {date}. Siitä lähtien tällaiset lenkit lasketaan.",
+	"rynke.reason.after_deadline":
+		"Karsinta päättyi {date}. Lenkki lasketaan yhä merkkeihin.",
 	"rynke.reason.overlap":
 		"Tallennettu kahdesti: sen sijaan lasketaan ajosi {date}, {time}, {distance}.",
 	"rynke.reason.overlap.noRide":
@@ -216,6 +222,7 @@ export const fi: Catalog = {
 	"rynke.unknown.flagged": "Vielä ei tiedetä, onko Strava merkinnyt ajon.",
 	"rynke.unknown.mayChange": "Tulos voi vielä muuttua.",
 	"rynke.gauges.heading": "Edistymisesi 🪙",
+	"rynke.gauges.atDeadline": "Tilanne määräpäivänä 🪙",
 	"rynke.gauge.caption": "{label}: {value}/{target} · {percent}",
 	"rynke.gauge.elevation":
 		"Nousumetrit: {value}/{target}, {missing} jäljellä {step} varten",
@@ -459,6 +466,31 @@ export const fi: Catalog = {
 	"organiser.done.attendance": "Osallistuminen tallennettu.",
 	"organiser.done.added": "Korjaus lisätty.",
 	"organiser.done.removed": "Korjaus poistettu.",
+	"organiser.tourDay.heading": "Etappi {n} · Tour de Paris",
+	"organiser.tourDay.lock":
+		"Tämän kauden kiertuepäivät ovat kiinteät: päivämäärä ja laji eivät muutu, eikä kiertuepäivää voi poistaa.",
+	"organiser.stage.label": "Etappi",
+	"organiser.stage.town": "Etappi päättyy paikkaan",
+	"organiser.stage.km": "Kilometrit",
+	"organiser.stage.startFirst": "Lähtö: {town}",
+	"organiser.stage.startAfter": "Lähtö: {town}, johon etappi {n} päättyy",
+	"organiser.stage.finish": "Kiertueen maali: velodromi",
+	"organiser.stage.kmHint":
+		"Kokonaisia kilometrejä, kuten kiertueen suunnitelmassa",
+	"organiser.stage.preview": "Näin etappi näkyy Tiimi-sivulla",
+	"organiser.stage.previewNote":
+		"Nimi muodostuu edellisen etapin paikasta ja tästä paikasta.",
+	"organiser.stage.previewNoKm":
+		"Kunnes etapilla on kilometrit, kortti ei näytä kilometrisummia.",
+	"organiser.stage.previewCity":
+		"Päättyy sinne, mistä alkaa: kierros paikassa {town}.",
+	"organiser.stage.readonly":
+		"Ylläpitäjät kirjaavat etappien paikan ja kilometrit.",
+	"organiser.kind.tourDays": "Sovellus luo kiertuepäivät itse.",
+	"organiser.error.tour_day":
+		"Sovellus luo kiertuepäivät itse. Niitä ei voi lisätä, muuttaa tai poistaa.",
+	"organiser.error.invalid_stage":
+		"Anna paikka, jossa on enintään 60 merkkiä, ja kokonaisia kilometrejä yli 0.",
 	"organiser.events.heading": "Tiimitapahtumat tällä kaudella",
 	"organiser.events.none": "Ei vielä tiimitapahtumia tällä kaudella.",
 	"organiser.events.attendees": "Henkilöitä: {count}",
@@ -501,6 +533,46 @@ export const fi: Catalog = {
 	"team.beforeWindow":
 		"Rynkeä lasketaan {date} alkaen. Tämä täyttyy, kun karsinta alkaa.",
 	"team.total.beforeWindow": "Rynkeä lasketaan {date} alkaen",
+	"team.afterDeadline":
+		"Rynket laskettiin {date} asti. Uudella kaudella tämä täyttyy taas.",
+	"team.total.afterDeadline": "Tilanne määräpäivänä, {date}",
+	"rtp.title.before": "Kohti Pariisia",
+	"rtp.title.during": "Matkalla Pariisiin",
+	"rtp.title.after": "Perillä Pariisissa",
+	"rtp.list.title": "Etapit",
+	"rtp.sub.toVelodrom": "velodromille",
+	"rtp.sub.done": "ajettu",
+	"rtp.sub.left": "vielä velodromille",
+	"rtp.sub.starts": "sitten lähdetään",
+	"rtp.sub.arrived": "perillä",
+	"rtp.sub.today": "tänään {km}",
+	"rtp.stages": {
+		one: "{n} etappi",
+		other: "{n} etappia",
+	},
+	"rtp.in": {
+		one: "{n} päivän päästä",
+		other: "{n} päivän päästä",
+	},
+	"rtp.dayOf": "Päivä {i}/{n}",
+	"rtp.day": "Päivä {n}",
+	"rtp.today": "tänään",
+	"stage.unnamed": "Etappi {n}",
+	"tour.velodrom": "Velodromi",
+	"rtp.road.start": "Lähtö {date}",
+	"rtp.road.label": "{done} / {total} velodromille",
+	"rtp.road.labelNoKm": "{town} – velodromi",
+	"rtp.check.done": "ajettu",
+	"rtp.you.before": "Kerro {events}-välilehdellä, minä päivinä olet mukana.",
+	"rtp.you.days": {
+		one: "Olit mukana {n} päivänä: {km}.",
+		other: "Olit mukana {n} päivänä: {km}.",
+	},
+	"rtp.you.daysNoKm": {
+		one: "Olit mukana {n} päivänä.",
+		other: "Olit mukana {n} päivänä.",
+	},
+	"rtp.you.badges": "Kiertueen merkit",
 	"team.total.label": "{team}",
 	"team.total.training": "Harjoitus-Rynke: {n}",
 	"team.total.team": "Tiimi-Rynke: {n}",

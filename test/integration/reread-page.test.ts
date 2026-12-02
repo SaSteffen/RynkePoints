@@ -38,7 +38,7 @@ import { CURRENT_RULES } from "../support/team-rules";
 
 // The one-time re-read of stored activities (research R20).
 
-const SEASON_START = seasonStartEpoch("2026-01-01");
+const SEASON_START = seasonStartEpoch(env.SEASON_START_DATE);
 const FIRST: RereadPageMessage = {
 	kind: "reread-page",
 	athleteId: ATHLETE_A,

@@ -128,7 +128,11 @@ export const is: Catalog = {
 	"rynke.verdict.missing": "Þig vantar enn:",
 	"rynke.deadline.date": "Frestur til að komast áfram · {date}",
 	"rynke.deadline.daysLeft": "Dagar eftir: {n} ⏳",
-	"rynke.deadline.passed": "Fresturinn er liðinn",
+	"rynke.deadline.ended": "Tímabilinu til að komast áfram lauk {date}.",
+	"rynke.deadline.reached": "Þá varstu komin(n) til Parísar. 🗼",
+	"rynke.deadline.notReached": "Það dugði ekki til Parísar að þessu sinni.",
+	"rynke.deadline.badgesUntil":
+		"Ferðirnar þínar safna áfram merkjum til {date}. 🏅",
 	"rynke.deadline.notStarted":
 		"Tímabilið til að komast áfram hefst {date}. Fram að því teljast ferðirnar þínar ekki með, en þú getur þegar safnað merkjum. 🏅",
 	"rynke.status.push": "Þú ert á eftir áætlun.",
@@ -162,6 +166,7 @@ export const is: Catalog = {
 		"Sýndarferð undir {limit}: engin Rynke fyrir kílómetrana. Hækkunin telst samt.",
 	"rynke.ride.doesNotCount": "telst ekki",
 	"rynke.ride.notYet": "telst ekki enn",
+	"rynke.ride.noLonger": "telst ekki lengur",
 	"rynke.ride.beingEvaluated": "Í mati",
 	"rynke.ride.virtual": "sýndar",
 	"rynke.ride.fixHint":
@@ -206,6 +211,8 @@ export const is: Catalog = {
 	"rynke.reason.outside_window.afterDeadline": "Eftir frestinn {date}.",
 	"rynke.reason.before_window":
 		"Tímabilið til að komast áfram hefst {date}. Frá þeim degi teljast ferðir eins og þessi.",
+	"rynke.reason.after_deadline":
+		"Tímabilinu til að komast áfram lauk {date}. Ferðin telst áfram til merkja.",
 	"rynke.reason.overlap":
 		"Skráð tvisvar: ferð þín {date}, {time}, {distance} telst í staðinn.",
 	"rynke.reason.overlap.noRide":
@@ -218,6 +225,7 @@ export const is: Catalog = {
 	"rynke.unknown.flagged": "Ekki er enn vitað hvort Strava merkti ferðina.",
 	"rynke.unknown.mayChange": "Niðurstaðan getur enn breyst.",
 	"rynke.gauges.heading": "Framvinda þín 🪙",
+	"rynke.gauges.atDeadline": "Staðan á lokadegi 🪙",
 	"rynke.gauge.caption": "{label}: {value} af {target} · {percent}",
 	"rynke.gauge.elevation":
 		"Hækkun: {value} af {target}, {missing} eftir í {step}",
@@ -459,6 +467,29 @@ export const is: Catalog = {
 	"organiser.done.attendance": "Mæting vistuð.",
 	"organiser.done.added": "Leiðréttingu bætt við.",
 	"organiser.done.removed": "Leiðrétting fjarlægð.",
+	"organiser.tourDay.heading": "Áfangi {n} · Tour de Paris",
+	"organiser.tourDay.lock":
+		"Ferðadagar þessa tímabils eru fastir: dagsetning og tegund breytast ekki og ekki er hægt að eyða ferðadegi.",
+	"organiser.stage.label": "Áfangi",
+	"organiser.stage.town": "Áfanginn endar í",
+	"organiser.stage.km": "Kílómetrar",
+	"organiser.stage.startFirst": "Upphaf: {town}",
+	"organiser.stage.startAfter": "Upphaf: {town}, þar sem áfangi {n} endar",
+	"organiser.stage.finish": "Mark ferðarinnar: Velodrome",
+	"organiser.stage.kmHint": "Heilir kílómetrar, eins og í ferðaáætluninni",
+	"organiser.stage.preview": "Svona birtist áfanginn á liðssíðunni",
+	"organiser.stage.previewNote":
+		"Nafnið kemur frá stað fyrri áfanga og þessum stað.",
+	"organiser.stage.previewNoKm":
+		"Á meðan áfangi hefur enga kílómetra sýnir spjaldið engar kílómetrasummur.",
+	"organiser.stage.previewCity":
+		"Endar þar sem hann byrjar: hringur um {town}.",
+	"organiser.stage.readonly": "Stjórnendur skrá stað og kílómetra áfanganna.",
+	"organiser.kind.tourDays": "Forritið býr ferðadagana til sjálft.",
+	"organiser.error.tour_day":
+		"Forritið býr ferðadagana til sjálft. Ekki er hægt að bæta þeim við, breyta þeim eða eyða þeim.",
+	"organiser.error.invalid_stage":
+		"Sláðu inn stað með í mesta lagi 60 stöfum og heila kílómetra yfir 0.",
 	"organiser.events.heading": "Liðsviðburðir á þessu tímabili",
 	"organiser.events.none": "Engir liðsviðburðir á þessu tímabili enn.",
 	"organiser.events.attendees": "Fjöldi: {count}",
@@ -501,6 +532,46 @@ export const is: Catalog = {
 	"team.beforeWindow":
 		"Rynke teljast frá {date}. Þetta fyllist þegar tímabilið til að komast áfram hefst.",
 	"team.total.beforeWindow": "Rynke teljast frá {date}",
+	"team.afterDeadline":
+		"Rynke töldust til {date}. Þetta fyllist aftur á nýju tímabili.",
+	"team.total.afterDeadline": "Staðan á lokadegi, {date}",
+	"rtp.title.before": "Af stað til Parísar",
+	"rtp.title.during": "Á leið til Parísar",
+	"rtp.title.after": "Komin til Parísar",
+	"rtp.list.title": "Áfangarnir",
+	"rtp.sub.toVelodrom": "að Velodrome",
+	"rtp.sub.done": "hjólað",
+	"rtp.sub.left": "eftir að Velodrome",
+	"rtp.sub.starts": "svo er lagt af stað",
+	"rtp.sub.arrived": "komin",
+	"rtp.sub.today": "í dag {km}",
+	"rtp.stages": {
+		one: "{n} áfangi",
+		other: "{n} áfangar",
+	},
+	"rtp.in": {
+		one: "eftir {n} dag",
+		other: "eftir {n} daga",
+	},
+	"rtp.dayOf": "Dagur {i} af {n}",
+	"rtp.day": "Dagur {n}",
+	"rtp.today": "í dag",
+	"stage.unnamed": "Áfangi {n}",
+	"tour.velodrom": "Velodrome",
+	"rtp.road.start": "Brottför {date}",
+	"rtp.road.label": "{done} af {total} að Velodrome",
+	"rtp.road.labelNoKm": "Frá {town} að Velodrome",
+	"rtp.check.done": "hjólað",
+	"rtp.you.before": "Láttu vita í flipanum {events} hvaða daga þú hjólar með.",
+	"rtp.you.days": {
+		one: "Þú varst með í {n} dag: {km}.",
+		other: "Þú varst með í {n} daga: {km}.",
+	},
+	"rtp.you.daysNoKm": {
+		one: "Þú varst með í {n} dag.",
+		other: "Þú varst með í {n} daga.",
+	},
+	"rtp.you.badges": "Ferðamerkin þín",
 	"team.total.label": "{team}",
 	"team.total.training": "{n} Æfinga-Rynke",
 	"team.total.team": "{n} Liðs-Rynke",

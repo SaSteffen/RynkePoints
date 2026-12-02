@@ -34,6 +34,7 @@ import { CHECK, CLOSE, PLUS } from "../icons";
 import { redirect } from "../redirect";
 import { isSameOrigin } from "../session";
 import { shellPage } from "../shell";
+import { withStageNames } from "../tour-names";
 import { readViewer, riderConsentState } from "../viewer";
 
 // The Termine tab at `/events` (feature 019 US1–US3, contracts/pages.md,
@@ -198,7 +199,7 @@ export function handleEvents(
 		allPast ? `${PATH}?past=all` : PATH,
 		({ rider }, results) => {
 			if (rider.organiser) return redirect("/organiser", 302);
-			return html`${notice(url, i18n)}${eventsBody(i18n, results, berlinDate(ctx.now()), window.deadline, allPast, currentRules(ctx.team.rules))}`;
+			return html`${notice(url, i18n)}${eventsBody(i18n, withStageNames(i18n, ctx.env, results), berlinDate(ctx.now()), window.deadline, allPast, currentRules(ctx.team.rules))}`;
 		},
 		async (athleteId: string) =>
 			(

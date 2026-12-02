@@ -50,7 +50,7 @@ beforeEach(async () => {
 afterEach(() => fake.restore());
 
 // The import lists from a day before the season start (review L-16).
-const LIST_AFTER = seasonStartEpoch("2026-01-01") - 86_400;
+const LIST_AFTER = seasonStartEpoch(env.SEASON_START_DATE) - 86_400;
 
 async function seedExistingRider(
 	options: Parameters<typeof seedRider>[1] = {},

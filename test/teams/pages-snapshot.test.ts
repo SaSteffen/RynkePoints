@@ -95,6 +95,16 @@ async function pastEvent(kind: string): Promise<number> {
 	return row.event_id;
 }
 
+/** The season's first event of `kind`, past or not (the tour comes in July). */
+async function firstEvent(kind: string): Promise<number> {
+	const [row] = (await rows(
+		"SELECT event_id FROM team_events WHERE kind = ? ORDER BY event_date, event_id LIMIT 1",
+		kind,
+	)) as { event_id: number }[];
+	if (!row) throw new Error(`no ${kind} in the sample season`);
+	return row.event_id;
+}
+
 describe.skipIf(env.TEAM_ID !== TEAMS[0]?.id)(
 	"the founding team's pages (feature 039 SC-001)",
 	() => {
@@ -133,7 +143,7 @@ describe.skipIf(env.TEAM_ID !== TEAMS[0]?.id)(
 		it("pins the organiser's pages", async () => {
 			const cookie = await riderCookie(ORGANISER);
 			const training = await pastEvent("team_training");
-			const tourDay = await pastEvent("tour_de_paris");
+			const tourDay = await firstEvent("tour_de_paris");
 			for (const lang of LANGS) {
 				for (const path of [
 					"/organiser",

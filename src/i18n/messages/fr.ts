@@ -129,7 +129,11 @@ export const fr: Catalog = {
 	"rynke.verdict.missing": "Il te manque encore\u00a0:",
 	"rynke.deadline.date": "Date limite de qualification · {date}",
 	"rynke.deadline.daysLeft": "Jours restants\u00a0: {n} ⏳",
-	"rynke.deadline.passed": "La date limite est passée",
+	"rynke.deadline.ended": "La qualification s'est terminée le {date}.",
+	"rynke.deadline.reached": "À cette date, tu étais qualifié·e pour Paris. 🗼",
+	"rynke.deadline.notReached": "Cette fois, ça n'a pas suffi pour Paris.",
+	"rynke.deadline.badgesUntil":
+		"Tes sorties rapportent encore des badges jusqu'au {date}. 🏅",
 	"rynke.deadline.notStarted":
 		"La qualification commence le {date}. D'ici là, tes sorties ne comptent pas pour la qualification, mais tu peux déjà gagner des badges. 🏅",
 	"rynke.status.push": "Tu es en retard sur le plan.",
@@ -165,6 +169,7 @@ export const fr: Catalog = {
 		"Sortie virtuelle de moins de {limit}\u00a0: pas de Rynke pour les kilomètres. Le dénivelé compte quand même.",
 	"rynke.ride.doesNotCount": "ne compte pas",
 	"rynke.ride.notYet": "ne compte pas encore",
+	"rynke.ride.noLonger": "ne compte plus",
 	"rynke.ride.beingEvaluated": "En cours d'évaluation",
 	"rynke.ride.virtual": "virtuelle",
 	"rynke.ride.fixHint":
@@ -211,6 +216,8 @@ export const fr: Catalog = {
 		"Après la date limite du {date}.",
 	"rynke.reason.before_window":
 		"La qualification commence le {date}. Les sorties comme celle-ci comptent à partir de ce jour-là.",
+	"rynke.reason.after_deadline":
+		"La qualification s'est terminée le {date}. La sortie compte toujours pour les badges.",
 	"rynke.reason.overlap":
 		"Enregistrée deux fois\u00a0: ta sortie du {date}, {time}, {distance} compte à la place.",
 	"rynke.reason.overlap.noRide":
@@ -226,6 +233,7 @@ export const fr: Catalog = {
 		"On ne sait pas encore si Strava a signalé la sortie.",
 	"rynke.unknown.mayChange": "Le résultat peut encore changer.",
 	"rynke.gauges.heading": "Ta progression 🪙",
+	"rynke.gauges.atDeadline": "État à la date limite 🪙",
 	"rynke.gauge.caption": "{label}\u00a0: {value} sur {target} · {percent}",
 	"rynke.gauge.elevation":
 		"Dénivelé\u00a0: {value} sur {target}, encore {missing} pour {step}",
@@ -481,6 +489,31 @@ export const fr: Catalog = {
 	"organiser.done.attendance": "Présence enregistrée.",
 	"organiser.done.added": "Correction ajoutée.",
 	"organiser.done.removed": "Correction retirée.",
+	"organiser.tourDay.heading": "Étape {n} · Tour de Paris",
+	"organiser.tourDay.lock":
+		"Les jours de tour de cette saison sont fixés : la date et le type ne changent pas, et un jour de tour ne peut pas être supprimé.",
+	"organiser.stage.label": "Étape",
+	"organiser.stage.town": "L'étape se termine à",
+	"organiser.stage.km": "Kilomètres",
+	"organiser.stage.startFirst": "Départ : {town}",
+	"organiser.stage.startAfter": "Départ : {town}, où l'étape {n} se termine",
+	"organiser.stage.finish": "Arrivée du tour : le vélodrome",
+	"organiser.stage.kmHint":
+		"Des kilomètres entiers, comme dans le plan du tour",
+	"organiser.stage.preview": "Voici l'étape sur la page Équipe",
+	"organiser.stage.previewNote":
+		"Le nom vient du lieu de l'étape précédente et de celui-ci.",
+	"organiser.stage.previewNoKm":
+		"Tant qu'une étape n'a pas de kilomètres, la carte n'affiche aucun total de kilomètres.",
+	"organiser.stage.previewCity":
+		"Elle se termine là où elle commence : un tour de {town}.",
+	"organiser.stage.readonly":
+		"Les admins saisissent le lieu et les kilomètres des étapes.",
+	"organiser.kind.tourDays": "L'appli crée elle-même les jours de tour.",
+	"organiser.error.tour_day":
+		"L'appli crée elle-même les jours de tour. On ne peut ni les ajouter, ni les modifier, ni les supprimer.",
+	"organiser.error.invalid_stage":
+		"Saisis un lieu de 60 caractères au plus et des kilomètres entiers supérieurs à 0.",
 	"organiser.events.heading": "Événements d'équipe de la saison",
 	"organiser.events.none": "Pas encore d'événement d'équipe cette saison.",
 	"organiser.events.attendees": "Personnes\u00a0: {count}",
@@ -523,6 +556,51 @@ export const fr: Catalog = {
 	"team.beforeWindow":
 		"Les Rynke comptent à partir du {date}. Cette section se remplira quand la qualification commencera.",
 	"team.total.beforeWindow": "Les Rynke comptent à partir du {date}",
+	"team.afterDeadline":
+		"Les Rynke comptaient jusqu'au {date}. Tout se remplit à nouveau la saison prochaine.",
+	"team.total.afterDeadline": "État à la date limite, {date}",
+	"rtp.title.before": "Cap sur Paris",
+	"rtp.title.during": "En route vers Paris",
+	"rtp.title.after": "Arrivés à Paris",
+	"rtp.list.title": "Les étapes",
+	"rtp.sub.toVelodrom": "jusqu'au vélodrome",
+	"rtp.sub.done": "parcourus",
+	"rtp.sub.left": "restants jusqu'au vélodrome",
+	"rtp.sub.starts": "et c'est parti",
+	"rtp.sub.arrived": "arrivés",
+	"rtp.sub.today": "aujourd'hui {km}",
+	"rtp.stages": {
+		one: "{n} étape",
+		many: "{n} étapes",
+		other: "{n} étapes",
+	},
+	"rtp.in": {
+		one: "dans {n} jour",
+		many: "dans {n} jours",
+		other: "dans {n} jours",
+	},
+	"rtp.dayOf": "Jour {i} sur {n}",
+	"rtp.day": "Jour {n}",
+	"rtp.today": "aujourd'hui",
+	"stage.unnamed": "Étape {n}",
+	"tour.velodrom": "Vélodrome",
+	"rtp.road.start": "Départ {date}",
+	"rtp.road.label": "{done} sur {total} jusqu'au vélodrome",
+	"rtp.road.labelNoKm": "De {town} au vélodrome",
+	"rtp.check.done": "parcourue",
+	"rtp.you.before":
+		"Dis dans l'onglet {events} quels jours tu roules avec nous.",
+	"rtp.you.days": {
+		one: "Tu étais là {n} jour : {km}.",
+		many: "Tu étais là {n} jours : {km}.",
+		other: "Tu étais là {n} jours : {km}.",
+	},
+	"rtp.you.daysNoKm": {
+		one: "Tu étais là {n} jour.",
+		many: "Tu étais là {n} jours.",
+		other: "Tu étais là {n} jours.",
+	},
+	"rtp.you.badges": "Tes badges du Tour",
 	"team.total.label": "{team}",
 	"team.total.training": "{n} Rynke d'entraînement",
 	"team.total.team": "{n} Rynke d'équipe",

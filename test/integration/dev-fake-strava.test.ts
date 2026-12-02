@@ -54,6 +54,8 @@ const TINA = "990004";
 const ALL_SCOPES = ["read", "activity:read", "activity:read_all"];
 
 let ctx: TestCtx;
+/** The day the fake clock pretends, `clock` sets it; null: the tests' today. */
+let pretended: string | null = null;
 let logs: string[];
 let logSpy: MockInstance<typeof console.log>;
 
@@ -132,7 +134,13 @@ async function count(sql: string, ...params: unknown[]): Promise<number> {
 
 /** The Overview, Rides and the badges, which split the old `/me` (feature 011). */
 async function mePage(athleteId: string): Promise<string> {
-	const cookies = await sessionCookie(ctx, athleteId);
+	// Signed on the pretended day, so the session isn't months old on it.
+	const at = pretended;
+	const signer =
+		at === null
+			? ctx
+			: { ...ctx, now: () => Date.parse(`${at}T12:00:00Z`) / 1000 };
+	const cookies = await sessionCookie(signer, athleteId);
 	let page = "";
 	for (const path of ["/me", "/me/rides", "/me/badges"]) {
 		const res = await get(path, cookies);
@@ -144,6 +152,7 @@ async function mePage(athleteId: string): Promise<string> {
 
 beforeEach(async () => {
 	await resetDb();
+	pretended = null;
 	// No fake tables: the first request seeds.
 	await env.DB.batch([
 		env.DB.prepare("DROP TABLE IF EXISTS fake_strava_activities"),
@@ -386,6 +395,14 @@ describe("sample riders in every state (US2)", { timeout: 20_000 }, () => {
 		await drain();
 	}
 
+	/** Sets the fake clock, then runs the evaluations it queued. */
+	async function clock(field: [string, string]) {
+		const res = await post("/_dev/clock", [field]);
+		expect(res.status).toBe(303);
+		pretended = field[0] === "day" ? field[1] : null;
+		await drain();
+	}
+
 	async function riderRow(athleteId: string) {
 		return env.DB.prepare(
 			"SELECT status, import_status, scope_read_all FROM riders WHERE athlete_id = ?",
@@ -522,34 +539,26 @@ describe("sample riders in every state (US2)", { timeout: 20_000 }, () => {
 		expect((await balance(FIONA))?.training_rynke).toBeLessThan(50);
 	});
 
-	// Feature 021: pretending a day before and in the tour, which is over by
-	// the tests' today (their season starts on 1 January); Fiona rides every
-	// tour day.
+	// Feature 021: pretending a day before, in and after the tour, which lies
+	// after the tests' today (6 October 2026); Fiona rides every tour day.
 	it("gives each rider their own tour days, up to a pretended day (021)", async () => {
 		await seeded();
 		const tourBadge = async (athleteId: string, day: number) =>
 			(await mePage(athleteId)).includes(
 				`<div popover id="badge-tour-de-paris-${day}"`,
 			);
-		/** Sets the clock, then runs the evaluations it queued. */
-		const clock = async (field: [string, string]) => {
-			const res = await post("/_dev/clock", [field]);
-			expect(res.status).toBe(303);
-			await drain();
-		};
 
-		await clock(["day", "2026-07-01"]);
+		await clock(["day", "2027-07-01"]);
 		expect(await (await get("/_dev/")).text()).toContain(
-			"The app pretends today is 2026-07-01.",
+			"The app pretends today is 2027-07-01.",
 		);
 		expect(await tourBadge(FIONA, 1)).toBe(false);
 
-		await clock(["day", "2026-07-06"]);
+		await clock(["day", "2027-07-05"]);
 		expect(await tourBadge(FIONA, 3)).toBe(true);
 		expect(await tourBadge(FIONA, 4)).toBe(false);
 
-		await clock(["real", "1"]);
-		expect(await (await get("/_dev/")).text()).toContain("the real day");
+		await clock(["day", "2027-07-20"]);
 		expect(await tourBadge(FIONA, 8)).toBe(true);
 		// Olga rode the first two days, Vera the first five: only those.
 		expect(await tourBadge(OLGA, 2)).toBe(true);
@@ -727,6 +736,9 @@ describe("sample riders in every state (US2)", { timeout: 20_000 }, () => {
 
 	it("gives Wanda Winter the part C badges (013 US5)", async () => {
 		await seeded();
+		// 5 January: November, December and the turn of the year are behind
+		// her, her January and February rides still to come.
+		await clock(["day", "2027-01-05"]);
 		const { results } = await env.DB.prepare(
 			"SELECT badge_id FROM rider_badges WHERE athlete_id = ? ORDER BY badge_id",
 		)
@@ -738,11 +750,12 @@ describe("sample riders in every state (US2)", { timeout: 20_000 }, () => {
 				"ride-length-50",
 				"ride-length-100",
 				"virtual-rides-50",
+				"winter-november-1",
+				"winter-december-1",
 				"winter-january-1",
-				"winter-february-1",
-				"winter-february-5",
 				"swim-length-500",
 				"swim-length-1000",
+				"surprise-christmas-eve",
 				"surprise-new-year",
 				"surprise-night-owl",
 				"surprise-early-bird",
@@ -750,13 +763,8 @@ describe("sample riders in every state (US2)", { timeout: 20_000 }, () => {
 			]),
 		);
 		expect(ids).not.toContain("surprise-christmas");
-		// Her November, December and Christmas Eve rides lie after the test
-		// clock's today (6 October 2026): nothing for them yet.
-		for (const id of [
-			"winter-november-1",
-			"winter-december-1",
-			"surprise-christmas-eve",
-		]) {
+		// Her February rides lie after the pretended day: nothing for them yet.
+		for (const id of ["winter-february-1", "winter-february-5"]) {
 			expect(ids).not.toContain(id);
 		}
 		expect(ids).not.toContain("swim-length-1900");
@@ -768,36 +776,37 @@ describe("sample riders in every state (US2)", { timeout: 20_000 }, () => {
 		).toBe(2);
 		const page = await mePage("990016");
 		expect(page).toContain('data-category="winter_february"');
-		// November and December count nothing before their days; January and
-		// February are over, so their cards show no bar.
+		// February counts nothing before its days; November and December are
+		// over, so their cards show no bar.
 		expect(page).toContain("Noch 1\u00a0Tag");
 	});
 
 	it("gives Fritz Festtag the part F surprises whose days have passed (013 US8)", async () => {
 		await seeded();
+		// After Easter and May, before the summer solstice.
+		await clock(["day", "2027-06-01"]);
 		const { results } = await env.DB.prepare(
 			"SELECT badge_id, earned_on FROM rider_badges WHERE athlete_id = ? AND badge_id LIKE 'surprise-%' ORDER BY badge_id",
 		)
 			.bind(990017)
 			.all<{ badge_id: string; earned_on: string }>();
 		const earned = new Map(results.map((r) => [r.badge_id, r.earned_on]));
-		// The test season starts on 1 January 2026, so Easter Monday is 6 April.
-		expect(earned.get("surprise-easter")).toBe("2026-04-06");
-		expect(earned.get("surprise-pi-day")).toBe("2026-03-14");
-		expect(earned.get("surprise-everesting")).toBe("2026-05-09");
-		for (const id of ["surprise-stage-rider", "surprise-triathlon"]) {
+		// In the 2026/27 season Easter Monday is 29 March 2027.
+		expect(earned.get("surprise-easter")).toBe("2027-03-29");
+		expect(earned.get("surprise-pi-day")).toBe("2027-03-14");
+		expect(earned.get("surprise-everesting")).toBe("2027-05-09");
+		for (const id of [
+			"surprise-stage-rider",
+			"surprise-triathlon",
+			"surprise-festive-500",
+		]) {
 			expect(earned.has(id)).toBe(true);
 		}
-		// His Christmas week and 21 December lie after the test clock's today
-		// (6 October 2026): nothing for them yet.
-		for (const id of ["surprise-festive-500", "surprise-solstice"]) {
-			expect(earned.has(id)).toBe(false);
-		}
+		// The summer solstice is still to come: nothing for both yet.
+		expect(earned.has("surprise-solstice")).toBe(false);
 		const page = await mePage("990017");
 		expect(page).toContain(escapeHtml(de["badges.surprise.easter.for"]));
-		expect(page).not.toContain(
-			escapeHtml(de["badges.surprise.festive-500.for"]),
-		);
+		expect(page).not.toContain(escapeHtml(de["badges.surprise.solstice.for"]));
 	});
 
 	it("shows every sample rider the team's badges and progress (013 US4)", async () => {

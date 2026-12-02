@@ -1,10 +1,12 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { COMMON_EN } from "../../src/content/phrases/common.en";
 import type { Phrases, Season } from "../../src/content/types";
 import { pickQuote, quoteId, seasonOf } from "../../src/http/sections/team";
 import {
 	HAMBURG_PHRASES,
 	QUOTES_ON_TRACK,
 	QUOTES_PUSH,
+	QUOTES_TOUR,
 	SEASON_QUOTES_ON_TRACK,
 	SEASON_QUOTES_PUSH,
 } from "../../teams/hamburg/phrases.de";
@@ -123,6 +125,90 @@ describe("pickQuote", () => {
 	);
 });
 
+describe("quotes around the tour (feature 051 FR-025, FR-026, research R13)", () => {
+	afterEach(() => {
+		vi.restoreAllMocks();
+	});
+
+	/** Every quote pickQuote gives in `phase`, trying every random pick. */
+	function picks(
+		phrases: Phrases,
+		status: "push" | "on_track",
+		date: string,
+		phase: "usual" | "after" | "tour",
+	) {
+		const random = vi.spyOn(crypto, "getRandomValues");
+		const all = new Map<string, string>();
+		for (let value = 0; value < 1200; value++) {
+			random.mockImplementationOnce((array) => {
+				if (array instanceof Uint32Array) array[0] = value;
+				return array;
+			});
+			const pick = pickQuote(phrases, status, date, new Set(), phase);
+			all.set(pick.text, pick.list);
+		}
+		return all;
+	}
+
+	it("gives Hamburg at least four tour quotes of their own, and the common set none", () => {
+		expect(HAMBURG_PHRASES.tour.length).toBeGreaterThanOrEqual(4);
+		expect(new Set(QUOTES_TOUR).size).toBe(QUOTES_TOUR.length);
+		expect(COMMON_EN.tour).toEqual([]);
+		const others = new Set([
+			...everyQuote(QUOTES_PUSH, SEASON_QUOTES_PUSH),
+			...everyQuote(QUOTES_ON_TRACK, SEASON_QUOTES_ON_TRACK),
+		]);
+		expect(QUOTES_TOUR.filter((q) => others.has(q))).toEqual([]);
+	});
+
+	it.each(["push", "on_track"] as const)(
+		"says only a tour quote to a %s rider in tour week",
+		(status) => {
+			const found = picks(HAMBURG, status, "2027-07-05", "tour");
+			expect([...found.keys()].sort()).toEqual([...QUOTES_TOUR].sort());
+			expect(new Set(found.values())).toEqual(new Set(["tour"]));
+		},
+	);
+
+	it("says no tour quote on any other day", () => {
+		for (const phase of ["usual", "after"] as const) {
+			const found = picks(HAMBURG, "on_track", "2027-07-11", phase);
+			expect(QUOTES_TOUR.filter((q) => found.has(q))).toEqual([]);
+		}
+	});
+
+	it("tells no rider they are behind after the deadline", () => {
+		const found = picks(HAMBURG, "push", "2027-07-11", "after");
+		const onTrack = new Set([
+			...QUOTES_ON_TRACK,
+			...SEASON_QUOTES_ON_TRACK.summer,
+		]);
+		expect([...found.keys()].every((q) => onTrack.has(q))).toBe(true);
+		expect(new Set(found.values())).toEqual(new Set(["onTrack"]));
+	});
+
+	it("keeps the usual quotes before the deadline", () => {
+		const found = picks(HAMBURG, "push", "2027-06-20", "usual");
+		expect(new Set(found.values())).toEqual(new Set(["push"]));
+	});
+
+	it("keeps a team with a tour but no tour quotes to its usual quotes in tour week", () => {
+		const bare: Phrases = {
+			locale: "de",
+			set: { ...HAMBURG_PHRASES, tour: [] },
+		};
+		const found = picks(bare, "on_track", "2027-07-05", "tour");
+		expect(new Set(found.values())).toEqual(new Set(["onTrack"]));
+	});
+
+	it("counts a tour quote as seen like any other, and restarts its list with the last", () => {
+		const seen = new Set(QUOTES_TOUR.slice(1).map(quoteId));
+		const pick = pickQuote(HAMBURG, "on_track", "2027-07-05", seen, "tour");
+		expect(pick.text).toBe(QUOTES_TOUR[0]);
+		expect(pick.restart).toEqual(QUOTES_TOUR.map(quoteId));
+	});
+});
+
 describe("quoteId", () => {
 	it("is the 32-bit FNV-1a hash of the UTF-8 text, as 8 hex digits", () => {
 		expect(quoteId("")).toBe("811c9dc5");
@@ -134,6 +220,7 @@ describe("quoteId", () => {
 		const all = [
 			...everyQuote(QUOTES_PUSH, SEASON_QUOTES_PUSH),
 			...everyQuote(QUOTES_ON_TRACK, SEASON_QUOTES_ON_TRACK),
+			...QUOTES_TOUR,
 		];
 		expect(new Set(all.map(quoteId)).size).toBe(all.length);
 	});
