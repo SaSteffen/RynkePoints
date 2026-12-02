@@ -697,6 +697,9 @@ export const nb: Catalog = {
 	"organiser.overview.toGo.short": "{n} igjen",
 	"organiser.overview.behind": "bak tempoet",
 	"organiser.overview.breakdown": "Hvor Rynke-ene kommer fra",
+	"organiser.overview.correct": "Korriger Rynke",
+	"organiser.overview.correct.label": "Korriger Rynke for {name}",
+	"organiser.overview.profile.opens": "(på Strava, åpnes i et nytt vindu)",
 	"organiser.overview.distance": "Distanse {n}",
 	"organiser.overview.elevation": "Høydemeter {n}",
 	"organiser.overview.event":

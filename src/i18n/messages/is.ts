@@ -700,6 +700,9 @@ export const is: Catalog = {
 	"organiser.overview.toGo.short": "{n} eftir",
 	"organiser.overview.behind": "á eftir hraða",
 	"organiser.overview.breakdown": "Hvaðan Rynke koma",
+	"organiser.overview.correct": "Leiðrétta Rynke",
+	"organiser.overview.correct.label": "Leiðrétta Rynke: {name}",
+	"organiser.overview.profile.opens": "(á Strava, opnast í nýjum glugga)",
 	"organiser.overview.distance": "Vegalengd {n}",
 	"organiser.overview.elevation": "Hækkun {n}",
 	"organiser.overview.event":

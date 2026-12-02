@@ -9,6 +9,19 @@ const icon = (paths: string): SafeHtml =>
 		`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths}</svg>`,
 	);
 
+/**
+ * The arrow-out-of-a-box after a link that opens Strava in a new tab: the start
+ * page's club link and the rider names on Orga › Rider (feature 052).
+ */
+export const OPENS_ELSEWHERE = new SafeHtml(
+	`<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14 3h7v7h-2V6.4l-9.3 9.3-1.4-1.4L17.6 5H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>`,
+);
+
+/** A pencil, for correcting a rider's Rynke (feature 052). */
+export const PENCIL = icon(
+	'<path d="M4 20h4L18.5 9.5a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/>',
+);
+
 /** One rider: the larger figure of PEOPLE, centred, for the "you" tab. */
 export const PERSON = icon(
 	'<circle cx="12" cy="8" r="3.75"/><path d="M5 20c0-3.9 3.1-6.5 7-6.5s7 2.6 7 6.5"/>',

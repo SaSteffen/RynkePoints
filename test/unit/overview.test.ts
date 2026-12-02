@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { stravaProfileUrl } from "../../src/db/organiser";
 import type { TeamRider } from "../../src/db/team";
 import { artUrl } from "../../src/http/art";
 import {
@@ -174,6 +175,12 @@ describe("overviewRiders", () => {
 		expect(byId("2")?.profileLink).toBe("https://www.strava.com/athletes/2");
 		expect(byId("3")?.profileLink).toBe("https://www.strava.com/athletes/3");
 		expect(byId("1")?.profileLink).toBeNull();
+	});
+
+	it("builds the Strava profile address from the athlete ID (feature 052)", () => {
+		expect(stravaProfileUrl("9007199254740993")).toBe(
+			"https://www.strava.com/athletes/9007199254740993",
+		);
 	});
 
 	it("has no even pace and no one on track once the deadline has passed", () => {

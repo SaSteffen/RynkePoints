@@ -835,6 +835,12 @@ button.org-legend-entry[aria-pressed=true]{background:var(--md-sys-color-surface
 .rider-head h3{flex:1}
 .rider-head h3 a{color:inherit}
 .rider-profile{display:inline-flex;align-items:center;min-height:var(--rp-tap);font:700 13px/18px var(--md-ref-typeface)}
+.strava-name{display:inline-flex;align-items:center;gap:4px}
+.strava-name>svg{flex:none;width:14px;height:14px;opacity:.7}
+.correction-cell{display:inline-flex;align-items:center;justify-content:flex-end;gap:8px;vertical-align:middle}
+.correction-cell .coin-pair{width:auto;height:auto}
+.correction-cell .icon-button{margin:-10px -6px -10px 0}
+.rider-correct{margin-top:var(--rp-space-3)}
 .status-chip{flex:none;gap:4px;padding-left:2px;white-space:nowrap;background:var(--rp-push-container);color:var(--rp-on-push-container)}
 .status-on_track .status-chip{background:var(--rp-ok-container);color:var(--rp-on-ok-container)}
 .status-in .status-chip{background:var(--rp-coin-ink);color:var(--rp-coin-yellow)}

@@ -6,7 +6,7 @@ import {
 	organiserRideFigures,
 } from "../../config";
 import type { Ctx } from "../../ctx";
-import { withProfileLinks } from "../../db/organiser";
+import { stravaProfileUrl, withProfileLinks } from "../../db/organiser";
 import {
 	type GraphRow,
 	organiserGraphsStatement,
@@ -45,6 +45,7 @@ import { thresholdBars } from "../charts";
 import { coinArt, miniCoin } from "../coin";
 import { FUN_BURSTS, FUN_SPARKLES } from "../fun";
 import { html, type SafeHtml } from "../html";
+import { OPENS_ELSEWHERE, PENCIL } from "../icons";
 import { CHART_SCRIPTS } from "../progress-section";
 import { renderExampleNote } from "../rider-sections";
 import { statusArt } from "../status-art";
@@ -420,12 +421,12 @@ function amounts(
 	});
 }
 
-function nameLinks(i18n: I18n, rider: OverviewRider): SafeHtml {
-	return html`<a href="/organiser/riders/${rider.athleteId}"><span class="rider-name">${rider.firstName}</span></a>${
-		rider.profileLink === null
-			? null
-			: html` <a class="rider-profile" href="${rider.profileLink}">${i18n.t("organiser.attendance.profile")}</a>`
-	}`;
+/**
+ * The rider's name as the link to their Strava profile, in a new tab, for every
+ * rider (feature 052 research R2); corrections have their own control.
+ */
+function stravaName(i18n: I18n, rider: OverviewRider): SafeHtml {
+	return html`<a class="strava-name" href="${stravaProfileUrl(rider.athleteId)}" target="_blank" rel="noopener" title="${i18n.t("organiser.attendance.profile")}"><span class="rider-name">${rider.firstName}</span>${OPENS_ELSEWHERE}<span class="visually-hidden"> ${i18n.t("organiser.overview.profile.opens")}</span></a>`;
 }
 
 function statusChip(
@@ -508,7 +509,7 @@ function percentBody(
 	const reasons = percentReasons(i18n, rider);
 	const teamLine = percentLine(i18n, "team", rider, rules);
 	const { corrections } = rider.breakdown;
-	return html`<div class="rider-head"><h3>${nameLinks(i18n, rider)}</h3>${statusChip(i18n, rider, passed)}</div>
+	return html`<div class="rider-head"><h3>${stravaName(i18n, rider)}</h3>${statusChip(i18n, rider, passed)}</div>
 <div class="rider-bars">
 ${percentLine(i18n, "training", rider, rules)}${
 	teamLine
@@ -527,7 +528,7 @@ ${
 		? html`<p class="rider-corrections">${correctionsLine(i18n, wording, rider)}</p>
 `
 		: null
-}${lines}`;
+}${lines}${correctButton(i18n, rider)}`;
 }
 
 function fullBody(
@@ -590,7 +591,7 @@ function fullBody(
 		rider.team === null || rules.teamThreshold === null
 			? null
 			: html`<div class="amount amount-team"><p>${miniCoin("team")}${i18n.t("organiser.overview.team", { n: whole(rider.team), threshold: whole(rules.teamThreshold) })}</p>${thresholdBars(rider.team, rules.teamThreshold, rider.pace?.team ?? null)}</div>`;
-	return html`<div class="rider-head"><h3>${nameLinks(i18n, rider)}</h3>${statusChip(i18n, rider, passed)}</div>
+	return html`<div class="rider-head"><h3>${stravaName(i18n, rider)}</h3>${statusChip(i18n, rider, passed)}</div>
 <div class="rider-bars">
 <div class="amount amount-training"><p>${miniCoin("training")}${i18n.t("organiser.overview.training", { n: whole(rider.training), threshold: whole(rules.trainingThreshold) })}</p>${thresholdBars(rider.training, rules.trainingThreshold, rider.pace?.training ?? null)}</div>${
 		team
@@ -612,7 +613,7 @@ ${
 }${lines}<details class="rider-breakdown"><summary class="tap">${i18n.t("organiser.overview.breakdown")}</summary>
 <ul>${parts.map((part) => html`<li>${part}</li>`)}</ul>
 </details>
-`;
+${correctButton(i18n, rider)}`;
 }
 
 /**
@@ -741,18 +742,30 @@ function barBlock(
 	return html`<div class="bar-block bar-${kind}"><span class="bar-figures"><span class="figure"><span class="visually-hidden">${i18n.t(`organiser.overview.column.${kind}`)} </span>${whole(value)}</span>${toGo}</span>${thresholdBars(value, threshold, pace)}</div>`;
 }
 
+/** The way to a rider's corrections page (feature 052 research R4). */
+const correctionsPath = (rider: OverviewRider) =>
+	`/organiser/riders/${rider.athleteId}`;
+
 /**
- * Training and Team amounts as the two mini coins, read out in words; the
- * Training coin alone without Team Rynke.
+ * The Korrekturen cell: Training and Team corrections as the two mini coins,
+ * read out in words, the Training coin alone without Team Rynke; then the
+ * pencil to the rider's corrections, in every row (feature 052 research R4).
  */
-function coinPair(
+function correctionCell(
 	i18n: I18n,
 	wording: Wording,
-	training: number,
-	team: number | null,
+	rider: OverviewRider,
 ): SafeHtml {
 	const whole = (n: number) => i18n.formatNumber(n, { fractionDigits: 0 });
-	return html`<td class="number"><span class="coin-pair" aria-hidden="true"><span>${miniCoin("training")}${whole(training)}</span>${team === null ? null : html`<span>${miniCoin("team")}${whole(team)}</span>`}</span><span class="visually-hidden">${amounts(i18n, wording, training, team)}</span></td>`;
+	const { training } = rider.breakdown.corrections;
+	const team = rider.team === null ? null : rider.breakdown.corrections.team;
+	return html`<td class="number"><span class="correction-cell"><span class="coin-pair" aria-hidden="true"><span>${miniCoin("training")}${whole(training)}</span>${team === null ? null : html`<span>${miniCoin("team")}${whole(team)}</span>`}</span><span class="visually-hidden">${amounts(i18n, wording, training, team)}</span><a class="icon-button" href="${correctionsPath(rider)}" title="${i18n.t("organiser.overview.correct")}" aria-label="${i18n.t("organiser.overview.correct.label", { name: rider.firstName })}">${PENCIL}</a></span></td>`;
+}
+
+/** The end of an opened phone row: the way to the rider's corrections. */
+function correctButton(i18n: I18n, rider: OverviewRider): SafeHtml {
+	return html`<p class="rider-correct"><a class="button-outlined" href="${correctionsPath(rider)}">${PENCIL}${i18n.t("organiser.overview.correct")}</a></p>
+`;
 }
 
 /** The Sessions cell: the season count and typical ride, "–" below 3. */
@@ -817,13 +830,13 @@ function renderTable(
 						rider.missing.team,
 					);
 		return html`<tr class="status-${rider.status}">
-<th scope="row">${nameLinks(i18n, rider)}</th>
+<th scope="row">${stravaName(i18n, rider)}</th>
 <td>${statusChip(i18n, rider, passed)}</td>
 <td class="bar-cell">${training}${team}</td>
 <td class="number">${i18n.t("organiser.overview.percent", { n: whole(rider.breakdown.virtualShare) })}</td>
 ${sessionsOf ? sessionsCell(i18n, sessionsOf(rider)) : null}<td class="number">${whole(rider.breakdown.distanceRynke)}</td>
 <td class="number">${whole(rider.breakdown.elevationRynke)}</td>
-${coinPair(i18n, wording, rider.breakdown.corrections.training, rider.team === null ? null : rider.breakdown.corrections.team)}
+${correctionCell(i18n, wording, rider)}
 ${
 	hasEvents(wording)
 		? html`<td class="requests-cell">${lines(rider)}</td>
@@ -903,10 +916,10 @@ function renderPercentTable(
 				? html`<p class="to-go${rider.missing.outdoor.behind ? " behind" : ""}">${i18n.t("organiser.overview.reason.outdoor")}</p>`
 				: null;
 		return html`<tr class="status-${rider.status}">
-<th scope="row">${nameLinks(i18n, rider)}</th>
+<th scope="row">${stravaName(i18n, rider)}</th>
 <td>${statusChip(i18n, rider, passed)}${outdoor}</td>
 <td class="bar-cell">${training}${team}</td>
-${coinPair(i18n, wording, rider.breakdown.corrections.training, rider.team === null ? null : rider.breakdown.corrections.team)}
+${correctionCell(i18n, wording, rider)}
 ${
 	hasEvents(wording)
 		? html`<td class="requests-cell">${lines(rider)}</td>

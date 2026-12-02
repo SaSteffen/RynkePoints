@@ -241,7 +241,14 @@ for (const lang of LANGS) {
 				"11-organiser-riders",
 				"Organisers: the riders by first name, with their points status",
 			);
-			await visit(page, await firstLink(page, "/organiser/riders/", "Tina"));
+			// Tina's name leads to Strava; her athlete ID in that link leads to
+			// her corrections, whatever the page's language (feature 052).
+			const tina = await firstLink(
+				page,
+				"https://www.strava.com/athletes/",
+				"Tina",
+			);
+			await visit(page, `/organiser/riders/${tina.split("/").pop()}`);
 			await shoot(
 				page,
 				lang,
