@@ -154,10 +154,10 @@ examples, the tour is 3–10 July 2027).
 
 ## Phase 9: Polish & Cross-Cutting
 
-- [ ] T053 Run `pnpm vitest run test/teams/pages-snapshot.test.ts -u` (whole file, never `-t`) and check the `.snap` diff: only tour days' names and dates change (organiser list, Termine); anything else is a bug to fix, not to accept (FR-029, SC-001)
-- [ ] T054 [P] Run `pnpm vitest run test/teams/no-other-team.test.ts test/unit/dev-guard.test.ts test/unit/catalogs.test.ts test/unit/messages.test.ts`; fix any missing key or team leak
-- [ ] T055 Check the onboarding tour (`src/http/tour.ts`, `src/http/tour-example.ts`) after the deadline: a step on a faded part shows it faded with its note (spec Edge Cases); adjust the example data if it hard-codes the deadline state
-- [ ] T056 Run `node scripts/team-check.mjs`, `pnpm typecheck` and `pnpm lint`
+- [X] T053 Run `pnpm vitest run test/teams/pages-snapshot.test.ts -u` (whole file, never `-t`) and check the `.snap` diff: only tour days' names and dates change (organiser list, Termine); anything else is a bug to fix, not to accept (FR-029, SC-001)
+- [X] T054 [P] Run `pnpm vitest run test/teams/no-other-team.test.ts test/unit/dev-guard.test.ts test/unit/catalogs.test.ts test/unit/messages.test.ts`; fix any missing key or team leak
+- [X] T055 Check the onboarding tour (`src/http/tour.ts`, `src/http/tour-example.ts`) after the deadline: a step on a faded part shows it faded with its note (spec Edge Cases); adjust the example data if it hard-codes the deadline state
+- [X] T056 Run `node scripts/team-check.mjs`, `pnpm typecheck` and `pnpm lint`
 
 Version and changelog are not part of this feature: they go in the release's own pull request (`release` skill).
 
