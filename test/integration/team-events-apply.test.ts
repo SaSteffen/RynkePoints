@@ -775,3 +775,167 @@ describe("participation reports (feature 019 research R3)", () => {
 		expect(await reportedBy(eventId)).toEqual([]);
 	});
 });
+
+describe("tour days (feature 051 FR-013–FR-014b, FR-023)", () => {
+	const day = (eventId: number | null) =>
+		db
+			.prepare(
+				"SELECT kind, event_date, stage_town, stage_km, changed_by FROM team_events WHERE event_id = ?",
+			)
+			.bind(eventId)
+			.first();
+
+	it("create-event, update-event and delete-event refuse a Tour de Paris event", async () => {
+		const tour = await insertEvent("tour_de_paris", "2027-07-03");
+		const training = await insertEvent("team_training", "2026-09-02");
+		const before = await tableCounts();
+		expect(
+			await refusal(
+				change({
+					kind: "create-event",
+					event: { kind: "tour_de_paris", date: "2027-07-03", name: null },
+				}),
+			),
+		).toBe("tour_day");
+		expect(
+			await refusal(
+				change({
+					kind: "update-event",
+					eventId: tour,
+					event: { kind: "tour_de_paris", date: "2027-07-04", name: null },
+				}),
+			),
+		).toBe("tour_day");
+		expect(
+			await refusal(
+				change({
+					kind: "update-event",
+					eventId: training,
+					event: { kind: "tour_de_paris", date: "2026-09-02", name: null },
+				}),
+			),
+		).toBe("tour_day");
+		expect(await refusal(change({ kind: "delete-event", eventId: tour }))).toBe(
+			"tour_day",
+		);
+		expect(await tableCounts()).toEqual(before);
+	});
+
+	it("create-tour-day inserts a Tour de Paris event with no name and no stage", async () => {
+		const { eventId } = await change({
+			kind: "create-tour-day",
+			date: "2027-07-03",
+		});
+		expect(await day(eventId)).toEqual({
+			kind: "tour_de_paris",
+			event_date: "2027-07-03",
+			stage_town: null,
+			stage_km: null,
+			changed_by: null,
+		});
+		expect(
+			await refusal(change({ kind: "create-tour-day", date: "2027-7-3" })),
+		).toBe("invalid_date");
+	});
+
+	it("delete-tour-day deletes a tour day and refuses an event that isn't one", async () => {
+		const { eventId } = await change({
+			kind: "create-tour-day",
+			date: "2027-07-03",
+		});
+		await change({ kind: "delete-tour-day", eventId: eventId as number });
+		expect(await day(eventId)).toBeNull();
+		const training = await insertEvent("team_training", "2026-09-02");
+		expect(
+			await refusal(change({ kind: "delete-tour-day", eventId: training })),
+		).toBe("tour_day");
+		expect(
+			await refusal(change({ kind: "delete-tour-day", eventId: 999_999 })),
+		).toBe("event_missing");
+	});
+
+	it("set-stage sets town and km, trims the town and writes the change record", async () => {
+		const { eventId } = await change({
+			kind: "create-tour-day",
+			date: "2027-07-03",
+		});
+		const before = await snapshots();
+		const result = await change({
+			kind: "set-stage",
+			eventId: eventId as number,
+			town: "  Bremen ",
+			km: 120,
+			by: ATHLETE_C,
+		});
+		expect(result).toEqual({
+			eventId: null,
+			affected: [],
+			rose: [],
+			earned: [],
+		});
+		expect(await day(eventId)).toMatchObject({
+			stage_town: "Bremen",
+			stage_km: 120,
+			changed_by: Number(ATHLETE_C),
+		});
+		// Nobody is re-evaluated.
+		expect(await snapshots()).toEqual(before);
+	});
+
+	it("set-stage clears each field with null", async () => {
+		const { eventId } = await change({
+			kind: "create-tour-day",
+			date: "2027-07-03",
+		});
+		await change({
+			kind: "set-stage",
+			eventId: eventId as number,
+			town: "Bremen",
+			km: 120,
+		});
+		await change({
+			kind: "set-stage",
+			eventId: eventId as number,
+			town: null,
+			km: null,
+		});
+		expect(await day(eventId)).toMatchObject({
+			stage_town: null,
+			stage_km: null,
+		});
+	});
+
+	it.each([
+		["a town of 61 characters", { town: "x".repeat(61), km: 100 }],
+		["a blank town", { town: "   ", km: 100 }],
+		["a km of 0", { town: "Bremen", km: 0 }],
+		["a negative km", { town: "Bremen", km: -5 }],
+		["a km that isn't whole", { town: "Bremen", km: 12.5 }],
+	])("set-stage refuses %s", async (_, fields) => {
+		const { eventId } = await change({
+			kind: "create-tour-day",
+			date: "2027-07-03",
+		});
+		const before = await day(eventId);
+		expect(
+			await refusal(
+				change({ kind: "set-stage", eventId: eventId as number, ...fields }),
+			),
+		).toBe("invalid_stage");
+		expect(await day(eventId)).toEqual(before);
+	});
+
+	it("set-stage refuses an event that isn't a tour day, and a missing one", async () => {
+		const training = await insertEvent("team_training", "2026-09-02");
+		expect(
+			await refusal(
+				change({ kind: "set-stage", eventId: training, town: "Bremen", km: 1 }),
+			),
+		).toBe("tour_day");
+		expect(
+			await refusal(
+				change({ kind: "set-stage", eventId: 999_999, town: "Bremen", km: 1 }),
+			),
+		).toBe("event_missing");
+	});
+});

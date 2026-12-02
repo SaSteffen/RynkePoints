@@ -123,6 +123,28 @@ export function tourDaysStatement(
 		.bind(tour.first, tour.last, viewer);
 }
 
+/**
+ * The season's `tour_de_paris` events with whether anything is recorded at
+ * each (attendance or a participation report): what the daily step plans the
+ * tour's days from (`PlanEvent`, feature 051 research R8).
+ */
+export function listTourPlanEventsStatement(
+	db: D1Database,
+	seasonStart: string,
+) {
+	return db
+		.prepare(
+			`SELECT e.event_id, e.event_date,
+				(EXISTS (SELECT 1 FROM attendances a WHERE a.event_id = e.event_id)
+					OR EXISTS (SELECT 1 FROM participation_reports p
+						WHERE p.event_id = e.event_id)) AS recorded
+			FROM team_events e
+			WHERE e.kind = 'tour_de_paris' AND e.event_date >= ?
+			ORDER BY e.event_date, e.event_id`,
+		)
+		.bind(seasonStart);
+}
+
 export interface TourEventRow {
 	event_id: number;
 	event_date: string;
@@ -228,6 +250,24 @@ export function updateTeamEventStatement(
 			WHERE event_id = ?`,
 		)
 		.bind(event.kind, event.date, event.name, by, now, eventId);
+}
+
+/** A tour day's stage; `null` clears one (feature 051). */
+export function setStageStatement(
+	db: D1Database,
+	eventId: number,
+	town: string | null,
+	km: number | null,
+	by: string | null,
+	now: number,
+) {
+	return db
+		.prepare(
+			`UPDATE team_events SET stage_town = ?, stage_km = ?,
+				changed_by = ?, changed_at = ?
+			WHERE event_id = ?`,
+		)
+		.bind(town, km, by, now, eventId);
 }
 
 /** The event's attendances go by cascade. */

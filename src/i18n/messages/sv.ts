@@ -465,6 +465,28 @@ export const sv: Catalog = {
 	"organiser.done.attendance": "Närvaro sparad.",
 	"organiser.done.added": "Korrigering tillagd.",
 	"organiser.done.removed": "Korrigering borttagen.",
+	"organiser.tourDay.heading": "Etapp {n} · Tour de Paris",
+	"organiser.tourDay.lock":
+		"Turens dagar den här säsongen är fasta: datum och typ ändras inte, och en turdag kan inte tas bort.",
+	"organiser.stage.label": "Etapp",
+	"organiser.stage.town": "Etappen slutar i",
+	"organiser.stage.km": "Kilometer",
+	"organiser.stage.startFirst": "Start: {town}",
+	"organiser.stage.startAfter": "Start: {town}, där etapp {n} slutar",
+	"organiser.stage.finish": "Turens mål: velodromen",
+	"organiser.stage.kmHint": "Hela kilometer, som i turplanen",
+	"organiser.stage.preview": "Så står etappen på Lag-sidan",
+	"organiser.stage.previewNote":
+		"Namnet kommer från orten för etappen före och den här orten.",
+	"organiser.stage.previewNoKm":
+		"Så länge en etapp saknar kilometer visar kortet inga kilometersummor.",
+	"organiser.stage.previewCity": "Slutar där den börjar: en runda i {town}.",
+	"organiser.stage.readonly": "Admins skriver in etappernas ort och kilometer.",
+	"organiser.kind.tourDays": "Appen skapar turdagarna själv.",
+	"organiser.error.tour_day":
+		"Appen skapar turdagarna själv. De kan inte läggas till, ändras eller tas bort.",
+	"organiser.error.invalid_stage":
+		"Ange en ort på högst 60 tecken och hela kilometer över 0.",
 	"organiser.events.heading": "Lagaktiviteter den här säsongen",
 	"organiser.events.none": "Inga lagaktiviteter den här säsongen än.",
 	"organiser.events.attendees": "Personer: {count}",

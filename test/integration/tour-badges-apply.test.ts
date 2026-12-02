@@ -31,10 +31,11 @@ function change(c: TeamEventChange) {
 }
 
 async function day(date: string, kind = "tour_de_paris"): Promise<number> {
-	const { eventId } = await change({
-		kind: "create-event",
-		event: { kind, date, name: null },
-	});
+	const { eventId } = await change(
+		kind === "tour_de_paris"
+			? { kind: "create-tour-day", date }
+			: { kind: "create-event", event: { kind, date, name: null } },
+	);
 	if (eventId === null) throw new Error("no event id");
 	return eventId;
 }
@@ -95,8 +96,8 @@ describe("tour badges (021 US2)", () => {
 
 	it("renumbers every rider's days when one is added before them", async () => {
 		const result = await change({
-			kind: "create-event",
-			event: { kind: "tour_de_paris", date: "2027-07-03", name: null },
+			kind: "create-tour-day",
+			date: "2027-07-03",
 		});
 		expect(result.affected).toEqual([ATHLETE_A, ATHLETE_B].sort(compareIds));
 		expect(await tour(ATHLETE_A)).toEqual([
@@ -116,31 +117,34 @@ describe("tour badges (021 US2)", () => {
 	});
 
 	it("renumbers when a day is deleted", async () => {
-		await change({ kind: "delete-event", eventId: days[0] as number });
+		await change({ kind: "delete-tour-day", eventId: days[0] as number });
 		expect(await tour(ATHLETE_A)).toEqual(["tour-de-paris-1@2027-07-05"]);
 		expect(await tour(ATHLETE_B)).toEqual(["tour-de-paris-2@2027-07-06"]);
 	});
 
-	it("renumbers when a day moves, or stops being a tour day", async () => {
-		await change({
-			kind: "update-event",
-			eventId: days[2] as number,
-			event: { kind: "tour_de_paris", date: "2027-07-01", name: null },
-		});
-		expect(await tour(ATHLETE_B)).toEqual(["tour-de-paris-1@2027-07-01"]);
-		expect(await tour(ATHLETE_A)).toEqual([
-			"tour-de-paris-2@2027-07-04",
-			"tour-de-paris-3@2027-07-05",
-		]);
-		await change({
-			kind: "update-event",
-			eventId: days[2] as number,
-			event: { kind: "team_training", date: "2027-07-01", name: null },
-		});
-		expect(await tour(ATHLETE_B)).toEqual([]);
-		expect(await tour(ATHLETE_A)).toEqual([
-			"tour-de-paris-1@2027-07-04",
-			"tour-de-paris-2@2027-07-05",
-		]);
+	it("leaves a tour day where it is: organisers can't move, re-kind or delete one", async () => {
+		const refused = (c: TeamEventChange) =>
+			change(c).then(
+				() => "done",
+				(e: unknown) => (e as { code?: string }).code,
+			);
+		expect(
+			await refused({
+				kind: "update-event",
+				eventId: days[2] as number,
+				event: { kind: "tour_de_paris", date: "2027-07-01", name: null },
+			}),
+		).toBe("tour_day");
+		expect(
+			await refused({
+				kind: "update-event",
+				eventId: days[2] as number,
+				event: { kind: "team_training", date: "2027-07-06", name: null },
+			}),
+		).toBe("tour_day");
+		expect(
+			await refused({ kind: "delete-event", eventId: days[2] as number }),
+		).toBe("tour_day");
+		expect(await tour(ATHLETE_B)).toEqual(["tour-de-paris-3@2027-07-06"]);
 	});
 });

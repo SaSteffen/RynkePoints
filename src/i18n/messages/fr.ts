@@ -489,6 +489,31 @@ export const fr: Catalog = {
 	"organiser.done.attendance": "Présence enregistrée.",
 	"organiser.done.added": "Correction ajoutée.",
 	"organiser.done.removed": "Correction retirée.",
+	"organiser.tourDay.heading": "Étape {n} · Tour de Paris",
+	"organiser.tourDay.lock":
+		"Les jours de tour de cette saison sont fixés : la date et le type ne changent pas, et un jour de tour ne peut pas être supprimé.",
+	"organiser.stage.label": "Étape",
+	"organiser.stage.town": "L'étape se termine à",
+	"organiser.stage.km": "Kilomètres",
+	"organiser.stage.startFirst": "Départ : {town}",
+	"organiser.stage.startAfter": "Départ : {town}, où l'étape {n} se termine",
+	"organiser.stage.finish": "Arrivée du tour : le vélodrome",
+	"organiser.stage.kmHint":
+		"Des kilomètres entiers, comme dans le plan du tour",
+	"organiser.stage.preview": "Voici l'étape sur la page Équipe",
+	"organiser.stage.previewNote":
+		"Le nom vient du lieu de l'étape précédente et de celui-ci.",
+	"organiser.stage.previewNoKm":
+		"Tant qu'une étape n'a pas de kilomètres, la carte n'affiche aucun total de kilomètres.",
+	"organiser.stage.previewCity":
+		"Elle se termine là où elle commence : un tour de {town}.",
+	"organiser.stage.readonly":
+		"Les admins saisissent le lieu et les kilomètres des étapes.",
+	"organiser.kind.tourDays": "L'appli crée elle-même les jours de tour.",
+	"organiser.error.tour_day":
+		"L'appli crée elle-même les jours de tour. On ne peut ni les ajouter, ni les modifier, ni les supprimer.",
+	"organiser.error.invalid_stage":
+		"Saisis un lieu de 60 caractères au plus et des kilomètres entiers supérieurs à 0.",
 	"organiser.events.heading": "Événements d'équipe de la saison",
 	"organiser.events.none": "Pas encore d'événement d'équipe cette saison.",
 	"organiser.events.attendees": "Personnes\u00a0: {count}",

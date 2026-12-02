@@ -42,6 +42,7 @@ import {
 	handleOrganiserEvent,
 	handleOrganiserEvents,
 	handleSelfAttendance,
+	handleSetStage,
 	handleUpdateEvent,
 } from "./organiser/events";
 import { handleOrganiserOverview } from "./organiser/overview";
@@ -86,11 +87,11 @@ const HELD_PREFIX = "/strava/held/";
 const LET_GO_PREFIX = "/strava/let-go/";
 
 /**
- * `/organiser/events/{id}`, its `/delete` and its `/attendance`; `id` is a
- * stored event's.
+ * `/organiser/events/{id}`, its `/delete`, `/attendance`, `/self` and `/stage`;
+ * `id` is a stored event's.
  */
 const ORGANISER_EVENT =
-	/^\/organiser\/events\/(\d{1,15})(?:\/(delete|attendance|self))?$/;
+	/^\/organiser\/events\/(\d{1,15})(?:\/(delete|attendance|self|stage))?$/;
 
 /** A rider's report at an event and its withdrawal (feature 019). */
 const EVENT_REPORT = /^\/events\/(\d{1,15})\/report(\/delete)?$/;
@@ -235,6 +236,8 @@ export async function route(request: Request, ctx: Ctx): Promise<Response> {
 					return handleSaveAttendance(request, ctx, i18n, eventId);
 				case "self":
 					return handleSelfAttendance(request, ctx, i18n, eventId);
+				case "stage":
+					return handleSetStage(request, ctx, i18n, eventId);
 				default:
 					return handleUpdateEvent(request, ctx, i18n, eventId);
 			}

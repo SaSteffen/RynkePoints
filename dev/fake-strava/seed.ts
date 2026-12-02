@@ -22,6 +22,7 @@ import {
 } from "../../src/usage/allowances";
 import { seasonOf } from "../../src/usage/cpu";
 import { SHARED } from "../../src/usage/split";
+import { syncTourDays } from "../../src/work/scheduled";
 import { samplesFor } from "./sample-sets";
 import {
 	eventDay,
@@ -220,17 +221,31 @@ export async function seed(
 			});
 		}
 	}
+	// The tour's days are the app's own: the daily step makes them, then the
+	// recipes below set their stages as an administrator would (feature 051).
+	await syncTourDays(ctx);
 	for (const recipe of teamEvents) {
-		const { eventId } = await teamEventChange(ctx, {
-			kind: "create-event",
-			event: {
-				kind: recipe.kind,
-				date: eventDay(recipe, day, ctx.env.SEASON_START_DATE),
-				name: recipe.name,
-			},
-			by: organiser,
-		});
+		const date = eventDay(recipe, day, ctx.env.SEASON_START_DATE);
+		const eventId =
+			recipe.kind === "tour_de_paris"
+				? await tourDayOn(db, date)
+				: (
+						await teamEventChange(ctx, {
+							kind: "create-event",
+							event: { kind: recipe.kind, date, name: recipe.name },
+							by: organiser,
+						})
+					).eventId;
 		if (eventId === null) throw new Error("No event ID");
+		if (recipe.stageTown !== undefined || recipe.stageKm !== undefined) {
+			await teamEventChange(ctx, {
+				kind: "set-stage",
+				eventId,
+				town: recipe.stageTown ?? null,
+				km: recipe.stageKm ?? null,
+				by: organiser,
+			});
+		}
 		if (recipe.attendees.length > 0) {
 			await teamEventChange(ctx, {
 				kind: "add-attendance",
@@ -264,6 +279,16 @@ export async function seed(
 	}
 	await seedUsage(ctx);
 	await markSeeded(db, await sampleFingerprint(ctx.team.id));
+}
+
+/** The tour day on `date`, made by the daily step; null when there is none. */
+function tourDayOn(db: D1Database, date: string): Promise<number | null> {
+	return db
+		.prepare(
+			"SELECT MIN(event_id) AS event_id FROM team_events WHERE kind = 'tour_de_paris' AND event_date = ?",
+		)
+		.bind(date)
+		.first<number>("event_id");
 }
 
 /** Today's share of Cloudflare's limits: one figure at each level (025 T016). */

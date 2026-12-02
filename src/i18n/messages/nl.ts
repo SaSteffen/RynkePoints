@@ -474,6 +474,30 @@ export const nl: Catalog = {
 	"organiser.done.attendance": "Aanwezigheid opgeslagen.",
 	"organiser.done.added": "Correctie toegevoegd.",
 	"organiser.done.removed": "Correctie verwijderd.",
+	"organiser.tourDay.heading": "Etappe {n} · Tour de Paris",
+	"organiser.tourDay.lock":
+		"De tourdagen van dit seizoen liggen vast: datum en soort veranderen niet en een tourdag kan niet worden verwijderd.",
+	"organiser.stage.label": "Etappe",
+	"organiser.stage.town": "Etappe eindigt in",
+	"organiser.stage.km": "Kilometers",
+	"organiser.stage.startFirst": "Start: {town}",
+	"organiser.stage.startAfter": "Start: {town}, waar etappe {n} eindigt",
+	"organiser.stage.finish": "Finish van de tour: de velodroom",
+	"organiser.stage.kmHint": "Hele kilometers, zoals in het tourplan",
+	"organiser.stage.preview": "Zo staat de etappe op de Team-pagina",
+	"organiser.stage.previewNote":
+		"De naam komt van de plaats van de etappe ervoor en van deze plaats.",
+	"organiser.stage.previewNoKm":
+		"Zolang een etappe geen kilometers heeft, toont de kaart geen kilometertotalen.",
+	"organiser.stage.previewCity":
+		"Eindigt waar hij begint: een rondje door {town}.",
+	"organiser.stage.readonly":
+		"Beheerders vullen plaats en kilometers van de etappes in.",
+	"organiser.kind.tourDays": "De app maakt de tourdagen zelf aan.",
+	"organiser.error.tour_day":
+		"De app maakt de tourdagen zelf aan. Ze kunnen niet worden toegevoegd, gewijzigd of verwijderd.",
+	"organiser.error.invalid_stage":
+		"Vul een plaats in van hooguit 60 tekens en hele kilometers boven 0.",
 	"organiser.events.heading": "Teamevenementen dit seizoen",
 	"organiser.events.none": "Nog geen teamevenementen dit seizoen.",
 	"organiser.events.attendees": "Personen: {count}",

@@ -32,7 +32,7 @@ the quote, the team total and the Training/Team switch, in both views.
   <ol class="rtp-stages">
     <li class="rtp-stage done|today"><span class="rtp-day">Tag 3<span>heute</span></span><span class="rtp-name">Osnabrück – Arnheim<small>05.07.</small></span><span class="rtp-km">131 km</span><span class="rtp-check">…</span></li>
   </ol>
-  <p class="rtp-you">Du warst an 2 Tagen dabei: 300 km. <a href="/badges#tour_de_paris">…</a></p>
+  <p class="rtp-you">Du warst an 2 Tagen dabei: 300 km. <a href="/me/badges#badge-card-tour_de_paris">…</a></p>
 </section>
 ```
 

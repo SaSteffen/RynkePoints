@@ -35,6 +35,7 @@ import {
 	seasonEnd,
 } from "../src/rynke/rules";
 import type { EventKind } from "../src/rynke/team-events";
+import { tourOf, tourStages } from "../src/rynke/tour";
 import { lastDay, riderCurve, riderDays } from "../src/rynke/weeks";
 import { hasEvents, hasTeamRynke, teamFor } from "../src/teams";
 import type { ArtMap, CoinArt } from "../src/teams/types";
@@ -44,6 +45,8 @@ export interface AlbumEvent {
 	date: string;
 	kind: EventKind;
 	name: string | null;
+	/** A tour day's stage, shown instead of `name` (feature 051 FR-014c). */
+	stage: { day: number; name: string | null } | null;
 	/** Listed riders who attended; never who. */
 	attendees: number;
 	attendedByRider: boolean;
@@ -194,6 +197,21 @@ export async function loadAlbum(
 	const listedAttendees = new Map(
 		sums.events.map((event) => [event.eventId, event.attendees]),
 	);
+	const tour = tourOf(env);
+	const stages = new Map(
+		(tour
+			? tourStages(
+					tour,
+					(eventRows.results as TeamEventListRow[])
+						.filter((row) => row.kind === "tour_de_paris")
+						.map((row) => ({ ...row, attended: 0 })),
+					today,
+				)
+			: []
+		).flatMap((s) =>
+			s.eventId === null ? [] : [[s.eventId, { day: s.day, name: s.name }]],
+		),
+	);
 	const events = (eventRows.results as TeamEventListRow[])
 		.filter((row) => row.event_date <= until)
 		.map((row) => ({
@@ -201,6 +219,7 @@ export async function loadAlbum(
 			date: row.event_date,
 			kind: row.kind,
 			name: row.name,
+			stage: stages.get(row.event_id) ?? null,
 			attendees: listedAttendees.get(row.event_id) ?? 0,
 			attendedByRider: attended.has(row.event_id),
 		}))

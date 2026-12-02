@@ -103,16 +103,15 @@ function stageName(from: string, town: string | null): string | null {
 	return town === from ? town : `${from} – ${town}`;
 }
 
-/** The stages of `tour` on `today` (Berlin), from its tour days. */
-export function stagesOf(
+/** The stages of `tour`, one per date, from its tour days; `today` is Berlin's. */
+export function tourStages(
 	tour: Tour,
 	tourDays: readonly TourDayRow[],
 	today: string,
-	window: CountingWindow,
-): TourView {
+): Stage[] {
 	const byDate = tourDaysByDate(tour, tourDays);
 	let from = tour.startTown;
-	const stages = tourDates(tour).map((date, i): Stage => {
+	return tourDates(tour).map((date, i): Stage => {
 		const row = byDate.get(date);
 		const town = row?.stage_town ?? null;
 		const name = stageName(from, town);
@@ -129,6 +128,16 @@ export function stagesOf(
 			today: date === today,
 		};
 	});
+}
+
+/** The stages of `tour` on `today` (Berlin), from its tour days. */
+export function stagesOf(
+	tour: Tour,
+	tourDays: readonly TourDayRow[],
+	today: string,
+	window: CountingWindow,
+): TourView {
+	const stages = tourStages(tour, tourDays, today);
 	const allKm = stages.every((s) => s.km !== null);
 	const sum = (list: Stage[]) => list.reduce((km, s) => km + (s.km ?? 0), 0);
 	const phase =
@@ -143,5 +152,41 @@ export function stagesOf(
 			today >= addDays(tour.first, -7) &&
 			today > window.deadline &&
 			today <= seasonEnd(window),
+	};
+}
+
+/** A season `tour_de_paris` event, as `tourDayPlan` reads it. */
+export interface PlanEvent {
+	event_id: number;
+	event_date: string;
+	/** It has attendance or a participation report. */
+	recorded: boolean;
+}
+
+/**
+ * What the daily step does with the season's Tour de Paris events (research
+ * R8): `create` the dates of the tour that have no tour day, `delete` the
+ * events that aren't one (off the dates, or a second on a date) and hold no
+ * record. Anything recorded stays, with its badges. A team without a tour
+ * creates nothing. Events of other seasons are left alone.
+ */
+export function tourDayPlan(
+	tour: Tour | null,
+	events: readonly PlanEvent[],
+	window: CountingWindow,
+): { create: string[]; delete: number[] } {
+	const season = events.filter(
+		(e) =>
+			e.event_date >= window.seasonStart && e.event_date <= seasonEnd(window),
+	);
+	const days = tour
+		? tourDaysByDate(tour, season)
+		: new Map<string, PlanEvent>();
+	const dayIds = new Set([...days.values()].map((e) => e.event_id));
+	return {
+		create: tour ? tourDates(tour).filter((date) => !days.has(date)) : [],
+		delete: season
+			.filter((e) => !dayIds.has(e.event_id) && !e.recorded)
+			.map((e) => e.event_id),
 	};
 }

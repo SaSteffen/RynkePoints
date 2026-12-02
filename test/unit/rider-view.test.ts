@@ -1055,18 +1055,26 @@ describe("buildRiderView team events (US3b)", () => {
 		);
 		expect(view.breakdown.events).toEqual([
 			{
+				eventId: 3,
 				date: "2026-06-02",
 				kind: "technique_training",
 				name: "Kurventechnik",
 				counts: true,
 			},
 			{
+				eventId: 2,
 				date: "2026-05-12",
 				kind: "team_training",
 				name: "Ausfahrt Nord",
 				counts: true,
 			},
-			{ date: "2026-04-28", kind: "team_training", name: null, counts: true },
+			{
+				eventId: 1,
+				date: "2026-04-28",
+				kind: "team_training",
+				name: null,
+				counts: true,
+			},
 		]);
 	});
 

@@ -467,6 +467,29 @@ export const nb: Catalog = {
 	"organiser.done.attendance": "Deltakelse lagret.",
 	"organiser.done.added": "Korrigering lagt til.",
 	"organiser.done.removed": "Korrigering fjernet.",
+	"organiser.tourDay.heading": "Etappe {n} · Tour de Paris",
+	"organiser.tourDay.lock":
+		"Turdagene denne sesongen er faste: dato og type endres ikke, og en turdag kan ikke slettes.",
+	"organiser.stage.label": "Etappe",
+	"organiser.stage.town": "Etappen ender i",
+	"organiser.stage.km": "Kilometer",
+	"organiser.stage.startFirst": "Start: {town}",
+	"organiser.stage.startAfter": "Start: {town}, der etappe {n} slutter",
+	"organiser.stage.finish": "Turens mål: velodromen",
+	"organiser.stage.kmHint": "Hele kilometer, som i turplanen",
+	"organiser.stage.preview": "Slik står etappen på Lag-siden",
+	"organiser.stage.previewNote":
+		"Navnet kommer fra stedet for etappen før og dette stedet.",
+	"organiser.stage.previewNoKm":
+		"Så lenge en etappe ikke har kilometer, viser kortet ingen kilometersummer.",
+	"organiser.stage.previewCity": "Slutter der den starter: en runde i {town}.",
+	"organiser.stage.readonly":
+		"Admins fører inn stedet og kilometerne for etappene.",
+	"organiser.kind.tourDays": "Appen oppretter turdagene selv.",
+	"organiser.error.tour_day":
+		"Appen oppretter turdagene selv. De kan ikke opprettes, endres eller slettes.",
+	"organiser.error.invalid_stage":
+		"Skriv inn et sted på maks. 60 tegn og hele kilometer over 0.",
 	"organiser.events.heading": "Lagarrangementer denne sesongen",
 	"organiser.events.none": "Ingen lagarrangementer denne sesongen ennå.",
 	"organiser.events.attendees": "Personer: {count}",

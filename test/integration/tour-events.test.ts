@@ -14,10 +14,11 @@ import {
 import { ATHLETE_A, ATHLETE_B, ATHLETE_C } from "../support/fixtures";
 
 // Organisers record the Tour de Paris (feature 021 US1, FR-001–FR-004): tour
-// days are created after the qualification deadline, take attendance and
-// reports, show no Rynke and earn none. The test season starts on 2026-09-01
-// and ends on 2027-08-31; the deadline is moved to 2026-09-30 here, and the
-// clock says 2026-10-06. Synthetic riders and events only.
+// days take attendance and reports, show no Rynke and earn none; the app makes
+// them itself and organisers can't (feature 051 FR-023). The test season starts
+// on 2026-09-01 and ends on 2027-08-31; the deadline is moved to 2026-09-30
+// here, the tour runs 4 and 5 October from Hamburg, and the clock says
+// 2026-10-06. Synthetic riders and events only.
 
 const DEADLINE = "2026-09-30";
 const TOUR_DAY = "2026-10-04";
@@ -28,7 +29,13 @@ const { de } = CATALOGS;
 
 const ctx: TestCtx = {
 	...makeCtx(),
-	env: { ...env, QUALIFICATION_DEADLINE: DEADLINE },
+	env: {
+		...env,
+		QUALIFICATION_DEADLINE: DEADLINE,
+		TOUR_START_DATE: TOUR_DAY,
+		TOUR_END_DATE: "2026-10-05",
+		TOUR_START_TOWN: "Hamburg",
+	},
 };
 
 async function post(
@@ -115,31 +122,37 @@ beforeEach(async () => {
 	await seedRider(ctx, { athleteId: BEN, firstName: "Ben" });
 });
 
-/** Creates a tour day through the organiser form and returns its id. */
-async function createTourDay(date = TOUR_DAY, name = "Hamburg – Bremen") {
-	const res = await post("/organiser/events", {
-		kind: "tour_de_paris",
-		date,
-		name,
-	});
-	const [eventId] = (await eventIds("tour_de_paris")).slice(-1);
-	expect(res.status).toBe(303);
-	expect(res.headers.get("Location")).toBe(
-		`/organiser/events/${eventId}?done=created`,
-	);
-	return eventId as number;
+/** A tour day as the daily step makes it, with its stage; returns its id. */
+async function createTourDay(date = TOUR_DAY, town = "Bremen") {
+	const eventId = await env.DB.prepare(
+		"INSERT INTO team_events (kind, event_date, name, stage_town, stage_km) VALUES ('tour_de_paris', ?, NULL, ?, 120) RETURNING event_id",
+	)
+		.bind(date, town)
+		.first<number>("event_id");
+	if (eventId === null) throw new Error("no event_id returned");
+	return eventId;
 }
 
 describe("Tour de Paris days", () => {
-	it("offers the kind in the organiser's form", async () => {
+	it("offers no tour day to make in the organiser's form, and says the app makes them", async () => {
 		const html = await page("/organiser", ORGANISER);
-		expect(html).toContain(
-			`<option value="tour_de_paris">${de["rynke.source.tour_de_paris"]}</option>`,
-		);
+		expect(html).not.toContain('<option value="tour_de_paris">');
+		expect(html).toContain(de["organiser.kind.tourDays"]);
 	});
 
-	it("takes a tour day after the deadline, and refuses other kinds then (FR-003)", async () => {
-		await createTourDay();
+	it("refuses to make one, with a tour day's date or any other (FR-023)", async () => {
+		for (const date of [TOUR_DAY, "2027-09-01"]) {
+			const res = await post("/organiser/events", {
+				kind: "tour_de_paris",
+				date,
+				name: "",
+			});
+			expect(res.headers.get("Location")).toBe("/organiser?error=tour_day");
+		}
+		expect(await eventIds("tour_de_paris")).toEqual([]);
+	});
+
+	it("refuses other kinds after the deadline (FR-003)", async () => {
 		const res = await post("/organiser/events", {
 			kind: "team_training",
 			date: TOUR_DAY,
@@ -147,16 +160,6 @@ describe("Tour de Paris days", () => {
 		});
 		expect(res.headers.get("Location")).toBe("/organiser?error=outside_window");
 		expect(await eventIds("team_training")).toEqual([]);
-	});
-
-	it("refuses a tour day after the season end", async () => {
-		const res = await post("/organiser/events", {
-			kind: "tour_de_paris",
-			date: "2027-09-01",
-			name: "",
-		});
-		expect(res.headers.get("Location")).toBe("/organiser?error=outside_season");
-		expect(await eventIds("tour_de_paris")).toEqual([]);
 	});
 
 	it("records attendance that earns no Rynke and no qualification (FR-002)", async () => {

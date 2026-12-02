@@ -23,10 +23,11 @@ import {
 	renderSummary,
 	renderWaiting,
 } from "../rider-sections";
-import { buildRiderView } from "../rider-view";
+import { buildRiderView, type RiderView } from "../rider-view";
 import { renderRoleCard } from "../role-card";
 import { shellPage } from "../shell";
 import { exampleRiderView } from "../tour-example";
+import { readTourDayNames } from "../tour-names";
 
 // The Overview at `/me`, labelled "You" (feature 011 FR-010, issue #73): the greeting first, then what
 // needs the rider's attention (015 FR-008, FR-009), and the rider's Rynke
@@ -113,12 +114,30 @@ export function handleOverview(
 				: own;
 			// After the deadline the box says how qualifying ended (feature 051).
 			const ended = today > window.deadline;
-			const view = buildRiderView(
+			const built = buildRiderView(
 				read,
 				read.balance ? rulesFor(read.balance.rulesVersion) : null,
 				inEffect,
 				{ ...window, rulesFor },
 			);
+			// A tour day is listed by its stage's name (feature 051 FR-014c); the
+			// days are read only for a rider recorded at one.
+			const stageNames = read.attendance.some((a) => a.kind === "tour_de_paris")
+				? await readTourDayNames(ctx.env.DB, i18n, ctx.env)
+				: new Map<number, string>();
+			const view: RiderView =
+				built.state === "ready" && stageNames.size > 0
+					? {
+							...built,
+							breakdown: {
+								...built.breakdown,
+								events: built.breakdown.events.map((e) => ({
+									...e,
+									name: stageNames.get(e.eventId) ?? e.name,
+								})),
+							},
+						}
+					: built;
 			// The same rule as the Team quote and the organiser groups (016 FR-030).
 			const status = riderStatus(
 				read.balance,

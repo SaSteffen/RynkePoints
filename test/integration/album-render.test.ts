@@ -123,6 +123,7 @@ describe("the summary", () => {
 				date: "2026-09-20",
 				kind: "team_training",
 				name: "Hafenrunde",
+				stage: null,
 				attendees: 2,
 				attendedByRider: true,
 			},
@@ -130,6 +131,7 @@ describe("the summary", () => {
 				date: "2026-09-27",
 				kind: "technique_training",
 				name: null,
+				stage: null,
 				attendees: 1,
 				attendedByRider: false,
 			},
@@ -137,10 +139,31 @@ describe("the summary", () => {
 				date: "2026-10-01",
 				kind: "tour_de_paris",
 				name: "Etappe 1",
+				stage: null,
 				attendees: 1,
 				attendedByRider: true,
 			},
 		]);
+	});
+
+	it("names a tour day by its stage (feature 051 FR-014c)", async () => {
+		const day = await insertEvent("tour_de_paris", "2027-07-03");
+		const next = await insertEvent("tour_de_paris", "2027-07-04");
+		await env.DB.prepare(
+			"UPDATE team_events SET stage_town = 'Bremen', stage_km = 120 WHERE event_id = ?",
+		)
+			.bind(day)
+			.run();
+		const data = await load(ANNA, "Anna", "2027-07-31");
+		const stages = (data.team.events ?? []).filter((e) => e.stage !== null);
+		expect(stages.map((e) => [e.date, e.stage])).toEqual([
+			["2027-07-03", { day: 1, name: "Hamburg – Bremen" }],
+			["2027-07-04", { day: 2, name: null }],
+		]);
+		expect(next).toBeGreaterThan(day);
+		const page = renderAlbum(data);
+		expect(page).toContain("Hamburg – Bremen");
+		expect(page).toContain("Etappe 2");
 	});
 
 	it("renders page 1 and 2 with the figures and the event table", async () => {

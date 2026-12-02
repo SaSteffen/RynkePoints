@@ -470,6 +470,28 @@ export const en: Catalog = {
 	"organiser.done.attendance": "Attendance saved.",
 	"organiser.done.added": "Correction added.",
 	"organiser.done.removed": "Correction removed.",
+	"organiser.tourDay.heading": "Stage {n} · Tour de Paris",
+	"organiser.tourDay.lock":
+		"The tour days of this season are fixed: date and kind don't change, and a tour day can't be deleted.",
+	"organiser.stage.label": "Stage",
+	"organiser.stage.town": "Stage ends in",
+	"organiser.stage.km": "Kilometres",
+	"organiser.stage.startFirst": "Start: {town}",
+	"organiser.stage.startAfter": "Start: {town}, where stage {n} ends",
+	"organiser.stage.finish": "Tour finish: the Velodrome",
+	"organiser.stage.kmHint": "Whole kilometres, as in the tour plan",
+	"organiser.stage.preview": "How the stage appears on the Team page",
+	"organiser.stage.previewNote":
+		"The name comes from the town of the stage before and this one.",
+	"organiser.stage.previewNoKm":
+		"While a stage has no kilometres, the card shows no kilometre totals.",
+	"organiser.stage.previewCity": "Ends where it starts: a lap around {town}.",
+	"organiser.stage.readonly": "Admins enter the stages' town and kilometres.",
+	"organiser.kind.tourDays": "The app creates the tour days itself.",
+	"organiser.error.tour_day":
+		"The app creates the tour days itself. They can't be added, changed or deleted.",
+	"organiser.error.invalid_stage":
+		"Please enter a town of at most 60 characters and whole kilometres above 0.",
 	"organiser.events.heading": "Team events this season",
 	"organiser.events.none": "No team events this season yet.",
 	"organiser.events.attendees": "{count} people",

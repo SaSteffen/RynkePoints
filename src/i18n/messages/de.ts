@@ -495,6 +495,30 @@ export const de = {
 	"organiser.done.attendance": "Teilnahme gespeichert.",
 	"organiser.done.added": "Korrektur hinzugefügt.",
 	"organiser.done.removed": "Korrektur entfernt.",
+	"organiser.tourDay.heading": "Etappe {n} · Tour de Paris",
+	"organiser.tourDay.lock":
+		"Die Tour-Tage dieser Saison stehen fest: Datum und Art ändern sich nicht, und löschen lässt sich ein Tour-Tag nicht.",
+	"organiser.stage.label": "Etappe",
+	"organiser.stage.town": "Etappe endet in",
+	"organiser.stage.km": "Kilometer",
+	"organiser.stage.startFirst": "Start: {town}",
+	"organiser.stage.startAfter": "Start: {town}, wo Etappe {n} endet",
+	"organiser.stage.finish": "Ziel der Tour: das Velodrom",
+	"organiser.stage.kmHint": "Ganze Kilometer, wie im Tourplan",
+	"organiser.stage.preview": "So steht die Etappe auf der Team-Seite",
+	"organiser.stage.previewNote":
+		"Der Name kommt aus dem Ort der Etappe davor und diesem Ort.",
+	"organiser.stage.previewNoKm":
+		"Solange eine Etappe keine Kilometer hat, zeigt die Karte keine Kilometer-Summen.",
+	"organiser.stage.previewCity":
+		"Endet, wo sie beginnt: eine Runde durch {town}.",
+	"organiser.stage.readonly":
+		"Ort und Kilometer der Etappen tragen Admins ein.",
+	"organiser.kind.tourDays": "Die Tour-Tage legt die App selbst an.",
+	"organiser.error.tour_day":
+		"Die Tour-Tage legt die App selbst an. Sie lassen sich nicht anlegen, ändern oder löschen.",
+	"organiser.error.invalid_stage":
+		"Bitte einen Ort mit höchstens 60 Zeichen und ganze Kilometer über 0 eingeben.",
 	"organiser.events.heading": "Teamtermine dieser Saison",
 	"organiser.events.none": "In dieser Saison gibt es noch keine Teamtermine.",
 	"organiser.events.attendees": "{count}\u00a0Personen",

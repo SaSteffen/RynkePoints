@@ -16,6 +16,7 @@ import {
 	readTeamEventStatement,
 	type TeamEventListRow,
 	type TeamEventRecordRow,
+	tourDaysStatement,
 } from "../../db/team-events";
 import type { I18n } from "../../i18n/i18n";
 import { hasTakenPlace } from "../../rynke/participation";
@@ -30,12 +31,17 @@ import {
 	teamEventChange,
 } from "../../rynke/team-event-change";
 import {
-	EVENT_KINDS,
 	type EventKind,
 	isEventKind,
 	TEAM_EVENT_KINDS,
 } from "../../rynke/team-events";
-import { notFound } from "../errors";
+import {
+	type Stage,
+	stagesOf,
+	type TourDayRow,
+	tourOf,
+} from "../../rynke/tour";
+import { forbidden, notFound } from "../errors";
 import { html, type SafeHtml } from "../html";
 import { CHECK, PLUS } from "../icons";
 import { redirect } from "../redirect";
@@ -45,6 +51,7 @@ import {
 	EXAMPLE_UPCOMING_EVENT_ID,
 	exampleTeam,
 } from "../tour-example";
+import { withStageNames } from "../tour-names";
 import type { TourTarget } from "../tour-targets";
 import {
 	changeRecord,
@@ -89,31 +96,41 @@ async function eventForm(request: Request) {
 }
 
 /**
- * The refusal of a valid `date` outside the days an event of `kind` may have
- * (R5), `null` inside them: the qualification window, but for a tour day the
- * season, after the deadline too (feature 021 FR-003). An unknown kind is
- * 003's to refuse.
+ * The refusal of a valid `date` outside the qualification window (R5), `null`
+ * inside it. An unknown kind is 003's to refuse, and so is a tour day, which
+ * only the app makes (feature 051 FR-023).
  */
 function outsideRefusal(
 	ctx: Ctx,
 	kind: string,
 	date: string,
-): "outside_season" | "outside_window" | null {
-	if (!isCalendarDate(date) || !isEventKind(kind)) return null;
-	if (eventInWindow(kind, date, countingWindow(ctx.env))) return null;
-	return kind === "tour_de_paris" ? "outside_season" : "outside_window";
+): "outside_window" | null {
+	if (!isCalendarDate(date) || !isEventKind(kind) || kind === "tour_de_paris") {
+		return null;
+	}
+	return eventInWindow(kind, date, countingWindow(ctx.env))
+		? null
+		: "outside_window";
 }
 
-/** The kind, date and name fields, filled with `event`. */
+/**
+ * The kind, date and name fields, filled with `event`. The Tour de Paris is
+ * no kind to pick: the app makes the tour's days, and `tour` says so when the
+ * team has one (feature 051 FR-023).
+ */
 function eventFields(
 	i18n: I18n,
 	event: { kind: EventKind; event_date: string; name: string | null },
+	tour: boolean,
 ): SafeHtml {
-	const options = EVENT_KINDS.map(
+	const options = TEAM_EVENT_KINDS.map(
 		(kind) =>
 			html`<option value="${kind}"${kind === event.kind ? html` selected` : ""}>${i18n.t(`rynke.source.${kind}`)}</option>`,
 	);
-	return html`<label>${i18n.t("organiser.field.kind")}<select name="kind" required>${options}</select></label>
+	const hint = tour
+		? html`<span class="field-hint">${i18n.t("organiser.kind.tourDays")}</span>`
+		: null;
+	return html`<label>${i18n.t("organiser.field.kind")}<select name="kind" required>${options}</select>${hint}</label>
 <label>${i18n.t("organiser.field.date")}<input type="date" name="date" value="${event.event_date}" required></label>
 <label>${i18n.t("organiser.field.name")}<input type="text" name="name" value="${event.name ?? ""}" maxlength="100"></label>`;
 }
@@ -234,7 +251,8 @@ export function handleOrganiserEvents(
 		const read: EventsRead = example
 			? exampleTeam(countingWindow(ctx.env), day, currentRules(ctx.team.rules))
 			: await readEvents(ctx, rider.athleteId, day);
-		const { events, requests, intents, attended, listed } = read;
+		const { requests, intents, attended, listed } = read;
+		const events = withStageNames(i18n, ctx.env, read.events);
 		const inert = example ? html` inert` : null;
 		const item = (e: TeamEventListRow) =>
 			listItem(
@@ -273,7 +291,7 @@ export function handleOrganiserEvents(
 <section class="organiser">
 <h2>${i18n.t("organiser.events.new")}</h2>
 <form method="post" action="/organiser/events" class="organiser-form" id="tour-new-event">
-${eventFields(i18n, today)}
+${eventFields(i18n, today, tourOf(ctx.env) !== null)}
 <button class="button">${i18n.t("organiser.add")}</button>
 </form>
 <h2>${i18n.t("organiser.events.heading")}</h2>
@@ -282,9 +300,119 @@ ${list}
 	});
 }
 
+/** The tour day `eventId` is, with the stage before it's town, when it is one. */
+async function tourStageOf(
+	ctx: Ctx,
+	eventId: number,
+): Promise<{ stage: Stage; stages: readonly Stage[] } | null> {
+	const tour = tourOf(ctx.env);
+	if (tour === null) return null;
+	const { results } = await tourDaysStatement(
+		ctx.env.DB,
+		tour,
+	).all<TourDayRow>();
+	const { stages } = stagesOf(
+		tour,
+		results,
+		berlinDate(ctx.now()),
+		countingWindow(ctx.env),
+	);
+	const stage = stages.find((s) => s.eventId === eventId);
+	return stage ? { stage, stages } : null;
+}
+
+/** The facts every tour day page opens with: heading, date and kind, lock. */
+function tourDayHead(
+	i18n: I18n,
+	heading: string,
+	event: TeamEventRecordRow,
+): SafeHtml {
+	return html`<h2>${heading}</h2>
+<dl class="tour-day-facts"><dt>${i18n.t("organiser.field.date")}</dt><dd>${i18n.formatDate(`${event.event_date}T00:00:00Z`)}</dd><dt>${i18n.t("organiser.field.kind")}</dt><dd>${i18n.t("rynke.source.tour_de_paris")}</dd></dl>
+<p class="tour-day-lock">${i18n.t("organiser.tourDay.lock")}</p>`;
+}
+
+/**
+ * A tour day's stage for an administrator: town and km, with where the stage
+ * starts and how it will read on the Team page (feature 051 contracts/
+ * tour-day-page.md). The name comes from the nearest earlier stage's town, else
+ * the tour's start town.
+ */
+function stageForm(
+	i18n: I18n,
+	path: string,
+	stage: Stage,
+	stages: readonly Stage[],
+	startTown: string,
+): SafeHtml {
+	const before = stages.slice(0, stage.day - 1).reverse();
+	const earlier = before.find((s) => s.town !== null);
+	const from = earlier?.town ?? startTown;
+	const last = stage.day === stages.length;
+	const start = earlier
+		? i18n.t("organiser.stage.startAfter", { town: from, n: earlier.day })
+		: i18n.t("organiser.stage.startFirst", { town: from });
+	const hint = last ? `${start} · ${i18n.t("organiser.stage.finish")}` : start;
+	const km =
+		stage.km === null
+			? i18n.t("units.km", { value: "–" })
+			: i18n.t("units.km", {
+					value: i18n.formatNumber(stage.km, { fractionDigits: 0 }),
+				});
+	const name = stage.name ?? i18n.t("stage.unnamed", { n: stage.day });
+	const note =
+		stage.km === null
+			? i18n.t("organiser.stage.previewNoKm")
+			: stage.town !== null && stage.town === from
+				? i18n.t("organiser.stage.previewCity", { town: from })
+				: i18n.t("organiser.stage.previewNote");
+	return html`<form method="post" action="${path}/stage" class="organiser-form">
+<label>${i18n.t("organiser.stage.town")}<input type="text" name="town" value="${stage.town ?? ""}" maxlength="60"><span class="field-hint">${hint}</span></label>
+<label>${i18n.t("organiser.stage.km")}<input type="number" name="km" value="${stage.km ?? ""}" min="1" step="1" inputmode="numeric"><span class="field-hint">${i18n.t("organiser.stage.kmHint")}</span></label>
+<div class="stage-preview"><span>${i18n.t("organiser.stage.preview")}</span><strong>${name} · ${km}</strong><span>${note}</span></div>
+<button class="button">${i18n.t("organiser.save")}</button>
+</form>`;
+}
+
+/**
+ * A tour day: its date and kind as text, no way to move or delete it, and an
+ * administrator's stage form; an organiser sees the stage without fields. An
+ * old Tour de Paris event off the tour's dates has the facts only.
+ */
+async function tourDayPanel(
+	ctx: Ctx,
+	i18n: I18n,
+	path: string,
+	event: TeamEventRecordRow,
+	administrator: boolean,
+): Promise<SafeHtml> {
+	const found = await tourStageOf(ctx, event.event_id);
+	if (!found)
+		return tourDayHead(i18n, i18n.t("rynke.source.tour_de_paris"), event);
+	const { stage, stages } = found;
+	const head = tourDayHead(
+		i18n,
+		i18n.t("organiser.tourDay.heading", { n: stage.day }),
+		event,
+	);
+	if (administrator) {
+		const startTown = tourOf(ctx.env)?.startTown ?? "";
+		return html`${head}${stageForm(i18n, path, stage, stages, startTown)}`;
+	}
+	const km =
+		stage.km === null
+			? "–"
+			: i18n.t("units.km", {
+					value: i18n.formatNumber(stage.km, { fractionDigits: 0 }),
+				});
+	return html`${head}
+<dl class="tour-day-facts"><dt>${i18n.t("organiser.stage.label")}</dt><dd>${stage.name ?? i18n.t("stage.unnamed", { n: stage.day })}</dd><dt>${i18n.t("organiser.stage.km")}</dt><dd>${km}</dd></dl>
+<p class="tour-day-lock">${i18n.t("organiser.stage.readonly")}</p>`;
+}
+
 /**
  * `GET /organiser/events/{id}`: the edit form, the attendance checklist and the
- * delete confirmation.
+ * delete confirmation; a tour day has its own panel and no delete.
  */
 export function handleOrganiserEvent(
 	request: Request,
@@ -293,7 +421,7 @@ export function handleOrganiserEvent(
 	eventId: number,
 ): Promise<Response> {
 	const path = eventPath(eventId);
-	return organiserPage(request, ctx, i18n, path, async () => {
+	return organiserPage(request, ctx, i18n, path, async ({ rider }) => {
 		const event = await readTeamEventStatement(
 			ctx.env.DB,
 			eventId,
@@ -301,21 +429,28 @@ export function handleOrganiserEvent(
 		if (!event) return notFound(ctx, i18n, path);
 		const { riders, attendees, reports } = await readAttendance(ctx, eventId);
 		const future = isFutureEvent(ctx, event.event_date);
-		return html`${attendanceNotice(new URL(request.url), i18n)}
-<section class="organiser">
-<p><a href="${LIST}">${i18n.t("organiser.back")}</a></p>
-<h2>${i18n.t("organiser.event.heading")}</h2>
+		const tourDay = event.kind === "tour_de_paris";
+		const edit = tourDay
+			? await tourDayPanel(ctx, i18n, path, event, rider.administrator)
+			: html`<h2>${i18n.t("organiser.event.heading")}</h2>
 <form method="post" action="${path}" class="organiser-form">
-${eventFields(i18n, event)}
+${eventFields(i18n, event, tourOf(ctx.env) !== null)}
 <button class="button">${i18n.t("organiser.save")}</button>
-</form>
-${changeRecord(i18n, event.changed_by_name, event.changed_at)}
-${attendanceSection(i18n, { eventId, future }, riders, attendees, reports)}
-<details class="organiser-confirm">
+</form>`;
+		const remove = tourDay
+			? null
+			: html`<details class="organiser-confirm">
 <summary>${i18n.t("organiser.event.delete")}</summary>
 <p>${i18n.t("organiser.event.deleteWarning")}</p>
 <form method="post" action="${path}/delete"><button class="danger">${i18n.t("organiser.event.deleteConfirm")}</button></form>
-</details>
+</details>`;
+		return html`${attendanceNotice(new URL(request.url), i18n)}
+<section class="organiser">
+<p><a href="${LIST}">${i18n.t("organiser.back")}</a></p>
+${edit}
+${changeRecord(i18n, event.changed_by_name, event.changed_at)}
+${attendanceSection(i18n, { eventId, future }, riders, attendees, reports)}
+${remove}
 </section>`;
 	});
 }
@@ -405,6 +540,57 @@ export async function handleDeleteEvent(
 	} catch (error) {
 		if (error instanceof TeamEventRefused) {
 			return redirectWith(LIST, "error", error.code);
+		}
+		throw error;
+	}
+}
+
+/**
+ * `POST /organiser/events/{id}/stage`: an administrator's town and km of a tour
+ * day, each emptied to clear it (feature 051 FR-014a).
+ */
+export async function handleSetStage(
+	request: Request,
+	ctx: Ctx,
+	i18n: I18n,
+	eventId: number,
+): Promise<Response> {
+	const path = eventPath(eventId);
+	const rider = await requireOrganiserPost(request, ctx, i18n, `${path}/stage`);
+	if (rider instanceof Response) return rider;
+	if (!rider.administrator) return forbidden(ctx, i18n, `${path}/stage`);
+	const event = await readTeamEventStatement(
+		ctx.env.DB,
+		eventId,
+	).first<TeamEventRecordRow>();
+	if (!event) return redirectWith(LIST, "error", "event_missing");
+	if (!(await tourStageOf(ctx, eventId))) {
+		return redirectWith(path, "error", "tour_day");
+	}
+	const form = await request.formData();
+	const field = (key: string) => {
+		const value = form.get(key);
+		return typeof value === "string" ? value.trim() : "";
+	};
+	const town = field("town");
+	const kmText = field("km");
+	if (kmText !== "" && !/^\d{1,6}$/.test(kmText)) {
+		return redirectWith(path, "error", "invalid_stage");
+	}
+	try {
+		await teamEventChange(ctx, {
+			kind: "set-stage",
+			eventId,
+			town: town === "" ? null : town,
+			km: kmText === "" ? null : Number(kmText),
+			by: rider.athleteId,
+		});
+		return redirectWith(path, "done", "saved");
+	} catch (error) {
+		if (error instanceof TeamEventRefused) {
+			return error.code === "event_missing"
+				? redirectWith(LIST, "error", error.code)
+				: redirectWith(path, "error", error.code);
 		}
 		throw error;
 	}

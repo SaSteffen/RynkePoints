@@ -473,6 +473,30 @@ export const lt: Catalog = {
 	"organiser.done.attendance": "Dalyvavimas išsaugotas.",
 	"organiser.done.added": "Pataisymas pridėtas.",
 	"organiser.done.removed": "Pataisymas pašalintas.",
+	"organiser.tourDay.heading": "{n} etapas · Tour de Paris",
+	"organiser.tourDay.lock":
+		"Šio sezono turo dienos yra nustatytos: data ir rūšis nesikeičia, o turo dienos ištrinti negalima.",
+	"organiser.stage.label": "Etapas",
+	"organiser.stage.town": "Etapas baigiasi",
+	"organiser.stage.km": "Kilometrai",
+	"organiser.stage.startFirst": "Startas: {town}",
+	"organiser.stage.startAfter": "Startas: {town}, kur baigiasi {n} etapas",
+	"organiser.stage.finish": "Turo finišas: velodromas",
+	"organiser.stage.kmHint": "Sveiki kilometrai, kaip turo plane",
+	"organiser.stage.preview": "Taip etapas atrodo komandos puslapyje",
+	"organiser.stage.previewNote":
+		"Pavadinimas sudaromas iš ankstesnio etapo vietos ir šios vietos.",
+	"organiser.stage.previewNoKm":
+		"Kol etapas neturi kilometrų, kortelė nerodo kilometrų sumų.",
+	"organiser.stage.previewCity":
+		"Baigiasi ten, kur prasideda: ratas po {town}.",
+	"organiser.stage.readonly":
+		"Administratoriai įrašo etapų vietą ir kilometrus.",
+	"organiser.kind.tourDays": "Programėlė pati sukuria turo dienas.",
+	"organiser.error.tour_day":
+		"Programėlė pati sukuria turo dienas. Jų negalima pridėti, keisti ar ištrinti.",
+	"organiser.error.invalid_stage":
+		"Įrašyk vietą iki 60 simbolių ir sveikus kilometrus virš 0.",
 	"organiser.events.heading": "Šio sezono komandos renginiai",
 	"organiser.events.none": "Šį sezoną komandos renginių dar nėra.",
 	"organiser.events.attendees": "Dalyviai: {count}",

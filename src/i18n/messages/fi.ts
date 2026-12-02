@@ -466,6 +466,31 @@ export const fi: Catalog = {
 	"organiser.done.attendance": "Osallistuminen tallennettu.",
 	"organiser.done.added": "Korjaus lisätty.",
 	"organiser.done.removed": "Korjaus poistettu.",
+	"organiser.tourDay.heading": "Etappi {n} · Tour de Paris",
+	"organiser.tourDay.lock":
+		"Tämän kauden kiertuepäivät ovat kiinteät: päivämäärä ja laji eivät muutu, eikä kiertuepäivää voi poistaa.",
+	"organiser.stage.label": "Etappi",
+	"organiser.stage.town": "Etappi päättyy paikkaan",
+	"organiser.stage.km": "Kilometrit",
+	"organiser.stage.startFirst": "Lähtö: {town}",
+	"organiser.stage.startAfter": "Lähtö: {town}, johon etappi {n} päättyy",
+	"organiser.stage.finish": "Kiertueen maali: velodromi",
+	"organiser.stage.kmHint":
+		"Kokonaisia kilometrejä, kuten kiertueen suunnitelmassa",
+	"organiser.stage.preview": "Näin etappi näkyy Tiimi-sivulla",
+	"organiser.stage.previewNote":
+		"Nimi muodostuu edellisen etapin paikasta ja tästä paikasta.",
+	"organiser.stage.previewNoKm":
+		"Kunnes etapilla on kilometrit, kortti ei näytä kilometrisummia.",
+	"organiser.stage.previewCity":
+		"Päättyy sinne, mistä alkaa: kierros paikassa {town}.",
+	"organiser.stage.readonly":
+		"Ylläpitäjät kirjaavat etappien paikan ja kilometrit.",
+	"organiser.kind.tourDays": "Sovellus luo kiertuepäivät itse.",
+	"organiser.error.tour_day":
+		"Sovellus luo kiertuepäivät itse. Niitä ei voi lisätä, muuttaa tai poistaa.",
+	"organiser.error.invalid_stage":
+		"Anna paikka, jossa on enintään 60 merkkiä, ja kokonaisia kilometrejä yli 0.",
 	"organiser.events.heading": "Tiimitapahtumat tällä kaudella",
 	"organiser.events.none": "Ei vielä tiimitapahtumia tällä kaudella.",
 	"organiser.events.attendees": "Henkilöitä: {count}",

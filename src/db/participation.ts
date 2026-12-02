@@ -48,6 +48,9 @@ export interface RiderEventRow {
 	kind: EventKind;
 	event_date: string;
 	name: string | null;
+	/** A tour day's stage (feature 051), else null. */
+	stage_town: string | null;
+	stage_km: number | null;
 	/** 0 or 1 */
 	attended: number;
 	/** 0 or 1 */
@@ -151,7 +154,7 @@ export function listRiderEventsStatement(
 ) {
 	return db
 		.prepare(
-			`SELECT e.event_id, e.kind, e.event_date, e.name,
+			`SELECT e.event_id, e.kind, e.event_date, e.name, e.stage_town, e.stage_km,
 				EXISTS (SELECT 1 FROM attendances a
 					WHERE a.event_id = e.event_id AND a.athlete_id = ?1) AS attended,
 				EXISTS (SELECT 1 FROM participation_reports p

@@ -8,7 +8,7 @@ Same page, same attendance section. The edit form is replaced (German shown):
 
 ```html
 <h2>Etappe 2 · Tour de Paris</h2>
-<dl class="tour-day-facts"><dt>Datum</dt><dd>Sonntag, 04.07.2027</dd><dt>Art</dt><dd>Tour de Paris</dd></dl>
+<dl class="tour-day-facts"><dt>Datum</dt><dd>04.07.2027</dd><dt>Art</dt><dd>Tour de Paris</dd></dl>
 <p class="tour-day-lock">Die Tour-Tage dieser Saison stehen fest: …</p>
 <!-- admin -->
 <form method="post" action="/organiser/events/{id}/stage" class="organiser-form">
@@ -25,8 +25,10 @@ Same page, same attendance section. The edit form is replaced (German shown):
 - The preview shows the derived name and km, `Etappe {n} · – km` when empty, and says when a stage
   ends where it starts (city tour) or when a missing km hides the card's totals.
 - No delete section. No kind, date or name field.
-- A `tour_de_paris` event that isn't a tour day (an old one off the dates) shows as today, minus
-  the kind option and delete (R9).
+- A `tour_de_paris` event that isn't a tour day (an old one off the dates) shows the facts only,
+  with its attendance checklist: no fields, no delete (R9). The domain refuses every edit and delete
+  of a Tour de Paris event.
+- The preview shows the saved stage, not the typing.
 
 ## `POST /organiser/events/{id}/stage`
 
@@ -34,10 +36,10 @@ Same page, same attendance section. The edit form is replaced (German shown):
 |---|---|
 | not same origin, not signed in, consent missing, not an organiser | 403, as `requireOrganiserPost` |
 | organiser but not an admin | 403 |
-| event missing | 404 |
+| event missing | redirect to the list with notice `event_missing`, as the other event posts |
 | not a tour day | redirect back with notice `tour_day` |
 | town over 60 characters, km not a whole number > 0 | redirect back with notice `invalid_stage` |
-| ok | `set-stage`; empty field clears it; redirect back with the saved notice (`data-swap` form) |
+| ok | `set-stage`; empty field clears it; redirect back with the saved notice |
 
 ## Kind select, list and Termine
 

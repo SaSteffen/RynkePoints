@@ -708,14 +708,14 @@ Teamtraining 2× dabei 10 2
 Tag Trainingswochenende 0× dabei 0 0
 Techniktraining 0× dabei 0 0
 Deine Teamtermine
-11.07.2027 · Tour de Paris · Compiègne – Paris
-10.07.2027 · Tour de Paris · Arras – Compiègne
-09.07.2027 · Tour de Paris · Lille – Arras
-08.07.2027 · Tour de Paris · Antwerpen – Lille
-07.07.2027 · Tour de Paris · Arnheim – Antwerpen
-06.07.2027 · Tour de Paris · Osnabrück – Arnheim
-05.07.2027 · Tour de Paris · Bremen – Osnabrück
-04.07.2027 · Tour de Paris · Hamburg – Bremen
+10.07.2027 · Tour de Paris · Paris
+09.07.2027 · Tour de Paris · Compiègne – Paris
+08.07.2027 · Tour de Paris · Lille – Compiègne
+07.07.2027 · Tour de Paris · Antwerpen – Lille
+06.07.2027 · Tour de Paris · Arnheim – Antwerpen
+05.07.2027 · Tour de Paris · Osnabrück – Arnheim
+04.07.2027 · Tour de Paris · Bremen – Osnabrück
+03.07.2027 · Tour de Paris · Hamburg – Bremen
 01.10.2026 · Teamtraining · Sample team ride
 29.09.2026 · Teamtraining · Sample big training
 Dein Saisonverlauf
@@ -2050,11 +2050,11 @@ Teamtraining 2× dabei 10 2
 Tag Trainingswochenende 1× dabei 10 5
 Techniktraining 0× dabei 0 0
 Deine Teamtermine
-08.07.2027 · Tour de Paris · Antwerpen – Lille
-07.07.2027 · Tour de Paris · Arnheim – Antwerpen
-06.07.2027 · Tour de Paris · Osnabrück – Arnheim
-05.07.2027 · Tour de Paris · Bremen – Osnabrück
-04.07.2027 · Tour de Paris · Hamburg – Bremen
+07.07.2027 · Tour de Paris · Antwerpen – Lille
+06.07.2027 · Tour de Paris · Arnheim – Antwerpen
+05.07.2027 · Tour de Paris · Osnabrück – Arnheim
+04.07.2027 · Tour de Paris · Bremen – Osnabrück
+03.07.2027 · Tour de Paris · Hamburg – Bremen
 01.10.2026 · Teamtraining · Sample team ride
 29.09.2026 · Teamtraining · Sample big training
 24.09.2026 · Tag Trainingswochenende · Sample training weekend
@@ -5033,8 +5033,8 @@ Teamtraining 2× dabei 10 2
 Tag Trainingswochenende 1× dabei 10 5
 Techniktraining 0× dabei 0 0
 Deine Teamtermine
-05.07.2027 · Tour de Paris · Bremen – Osnabrück
-04.07.2027 · Tour de Paris · Hamburg – Bremen
+04.07.2027 · Tour de Paris · Bremen – Osnabrück
+03.07.2027 · Tour de Paris · Hamburg – Bremen
 01.10.2026 · Teamtraining · Sample team ride
 29.09.2026 · Teamtraining · Sample big training
 24.09.2026 · Tag Trainingswochenende · Sample training weekend

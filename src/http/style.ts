@@ -482,6 +482,14 @@ nav.rank-by .segmented,nav.rank-period .segmented{flex:1 1 auto;display:inline-f
 .organiser-form label{display:grid;gap:var(--rp-space-1);font:var(--md-type-label)}
 .organiser-form input,.organiser-form select,input.rider-search,.org-graphs-panel input[type=search],.org-graphs-date input{box-sizing:border-box;width:100%;min-height:var(--rp-tap);padding:0 var(--rp-space-3);border:1px solid var(--md-sys-color-outline);border-radius:var(--md-shape-xs);background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface);font:var(--md-type-body-large)}
 .organiser-form button{justify-self:start}
+.organiser-form .field-hint{font:var(--md-type-caption);color:var(--md-sys-color-on-surface-variant)}
+.tour-day-facts{display:grid;grid-template-columns:auto 1fr;gap:var(--rp-space-1) var(--rp-space-4);margin:0 0 var(--rp-space-2);font:var(--md-type-body-large);max-width:40rem}
+.tour-day-facts dt{font:var(--md-type-label);color:var(--md-sys-color-on-surface-variant);align-self:center}
+.tour-day-facts dd{margin:0}
+.tour-day-lock{margin:0 0 var(--rp-space-4);font:var(--md-type-caption);color:var(--md-sys-color-on-surface-variant);max-width:40rem}
+.stage-preview{padding:var(--rp-space-3) var(--rp-space-4);border-radius:var(--md-shape-lg);background:var(--md-sys-color-surface-container);display:grid;gap:var(--rp-space-1)}
+.stage-preview span{font:var(--md-type-caption);color:var(--md-sys-color-on-surface-variant)}
+.stage-preview strong{font:var(--md-type-title)}
 ul.organiser-events{margin:0;padding:0;list-style:none}
 .organiser-event{margin:0 0 var(--rp-space-3);padding:var(--rp-space-3) var(--rp-space-4);border-radius:var(--md-shape-lg);background:var(--md-sys-color-surface-container)}
 .organiser-event>a{display:grid;min-height:var(--rp-tap);color:inherit;text-decoration:none}

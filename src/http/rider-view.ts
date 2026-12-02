@@ -179,6 +179,7 @@ export interface Breakdown {
 }
 
 export interface EventLine {
+	eventId: number;
 	/** `YYYY-MM-DD` */
 	date: string;
 	kind: EventKind;
@@ -344,7 +345,8 @@ function breakdown(
 		trainingTotal: balance.trainingRynke,
 		teamTotal: rules?.teamThreshold === null ? null : balance.teamRynke,
 		kinds: balance.teamEvents,
-		events: attendance.map(({ date, kind, name }) => ({
+		events: attendance.map(({ eventId, date, kind, name }) => ({
+			eventId,
 			date,
 			kind,
 			name,

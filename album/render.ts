@@ -117,7 +117,7 @@ function eventTable(
 	const attended = i18n.t("album.events.attended");
 	const rows = page.events.map(
 		(e) =>
-			html`<tr class="${e.kind === "tour_de_paris" ? "tour" : null}" style="height:${mm(EVENT_ROW)}"><td>${i18n.formatDate(e.date)}</td><td class="kind">${i18n.t(`rynke.source.${e.kind}`)}</td><td class="name">${e.name ?? ""}</td><td class="riders">${e.attendees}</td><td class="you">${e.attendedByRider ? tick(attended) : null}</td></tr>`,
+			html`<tr class="${e.kind === "tour_de_paris" ? "tour" : null}" style="height:${mm(EVENT_ROW)}"><td>${i18n.formatDate(e.date)}</td><td class="kind">${i18n.t(`rynke.source.${e.kind}`)}</td><td class="name">${e.stage ? (e.stage.name ?? i18n.t("stage.unnamed", { n: e.stage.day })) : (e.name ?? "")}</td><td class="riders">${e.attendees}</td><td class="you">${e.attendedByRider ? tick(attended) : null}</td></tr>`,
 	);
 	const footer = !page.last
 		? null

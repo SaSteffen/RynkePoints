@@ -554,7 +554,7 @@ describe("sample riders in every state (US2)", { timeout: 20_000 }, () => {
 		);
 		expect(await tourBadge(FIONA, 1)).toBe(false);
 
-		await clock(["day", "2027-07-06"]);
+		await clock(["day", "2027-07-05"]);
 		expect(await tourBadge(FIONA, 3)).toBe(true);
 		expect(await tourBadge(FIONA, 4)).toBe(false);
 

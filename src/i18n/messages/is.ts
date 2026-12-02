@@ -467,6 +467,29 @@ export const is: Catalog = {
 	"organiser.done.attendance": "Mæting vistuð.",
 	"organiser.done.added": "Leiðréttingu bætt við.",
 	"organiser.done.removed": "Leiðrétting fjarlægð.",
+	"organiser.tourDay.heading": "Áfangi {n} · Tour de Paris",
+	"organiser.tourDay.lock":
+		"Ferðadagar þessa tímabils eru fastir: dagsetning og tegund breytast ekki og ekki er hægt að eyða ferðadegi.",
+	"organiser.stage.label": "Áfangi",
+	"organiser.stage.town": "Áfanginn endar í",
+	"organiser.stage.km": "Kílómetrar",
+	"organiser.stage.startFirst": "Upphaf: {town}",
+	"organiser.stage.startAfter": "Upphaf: {town}, þar sem áfangi {n} endar",
+	"organiser.stage.finish": "Mark ferðarinnar: Velodrome",
+	"organiser.stage.kmHint": "Heilir kílómetrar, eins og í ferðaáætluninni",
+	"organiser.stage.preview": "Svona birtist áfanginn á liðssíðunni",
+	"organiser.stage.previewNote":
+		"Nafnið kemur frá stað fyrri áfanga og þessum stað.",
+	"organiser.stage.previewNoKm":
+		"Á meðan áfangi hefur enga kílómetra sýnir spjaldið engar kílómetrasummur.",
+	"organiser.stage.previewCity":
+		"Endar þar sem hann byrjar: hringur um {town}.",
+	"organiser.stage.readonly": "Stjórnendur skrá stað og kílómetra áfanganna.",
+	"organiser.kind.tourDays": "Forritið býr ferðadagana til sjálft.",
+	"organiser.error.tour_day":
+		"Forritið býr ferðadagana til sjálft. Ekki er hægt að bæta þeim við, breyta þeim eða eyða þeim.",
+	"organiser.error.invalid_stage":
+		"Sláðu inn stað með í mesta lagi 60 stöfum og heila kílómetra yfir 0.",
 	"organiser.events.heading": "Liðsviðburðir á þessu tímabili",
 	"organiser.events.none": "Engir liðsviðburðir á þessu tímabili enn.",
 	"organiser.events.attendees": "Fjöldi: {count}",
