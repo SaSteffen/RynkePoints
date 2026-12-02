@@ -716,6 +716,9 @@ export const lt: Catalog = {
 	"organiser.overview.toGo.short": "Liko: {n}",
 	"organiser.overview.behind": "atsilieka nuo tempo",
 	"organiser.overview.breakdown": "Iš kur Rynke",
+	"organiser.overview.correct": "Taisyti Rynke",
+	"organiser.overview.correct.label": "Taisyti Rynke: {name}",
+	"organiser.overview.profile.opens": "Stravoje, atsidaro naujame lange",
 	"organiser.overview.distance": "Atstumas {n}",
 	"organiser.overview.elevation": "Aukščio prieaugis {n}",
 	"organiser.overview.event":

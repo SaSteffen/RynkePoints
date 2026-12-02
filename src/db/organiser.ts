@@ -42,6 +42,11 @@ export function listListedRidersStatement(db: D1Database) {
 	);
 }
 
+/** A rider's Strava profile, a plain link that reads nothing from Strava. */
+export function stravaProfileUrl(athleteId: string): string {
+	return `https://www.strava.com/athletes/${athleteId}`;
+}
+
 /** Tells riders with the same first name apart, case-insensitively (004 FR-022). */
 export function withProfileLinks(rows: ListedRiderRow[]): ListedRider[] {
 	const counts = new Map<string, number>();
@@ -53,7 +58,7 @@ export function withProfileLinks(rows: ListedRiderRow[]): ListedRider[] {
 		...row,
 		profileLink:
 			(counts.get(row.first_name.toLowerCase()) ?? 0) > 1
-				? `https://www.strava.com/athletes/${row.athlete_id}`
+				? stravaProfileUrl(row.athlete_id)
 				: null,
 	}));
 }

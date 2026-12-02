@@ -700,6 +700,9 @@ export const da: Catalog = {
 	"organiser.overview.toGo.short": "{n} tilbage",
 	"organiser.overview.behind": "bagud i tempo",
 	"organiser.overview.breakdown": "Hvor Rynke kommer fra",
+	"organiser.overview.correct": "Ret Rynke",
+	"organiser.overview.correct.label": "Ret Rynke for {name}",
+	"organiser.overview.profile.opens": "på Strava, åbner i et nyt vindue",
 	"organiser.overview.distance": "Distance {n}",
 	"organiser.overview.elevation": "Højdemeter {n}",
 	"organiser.overview.event":

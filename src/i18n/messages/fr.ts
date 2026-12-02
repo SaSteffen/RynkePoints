@@ -734,6 +734,10 @@ export const fr: Catalog = {
 	"organiser.overview.toGo.short": "encore {n}",
 	"organiser.overview.behind": "en retard sur le rythme",
 	"organiser.overview.breakdown": "D'où viennent les Rynke",
+	"organiser.overview.correct": "Corriger les Rynke",
+	"organiser.overview.correct.label": "Corriger les Rynke de {name}",
+	"organiser.overview.profile.opens":
+		"sur Strava, s'ouvre dans une nouvelle fenêtre",
 	"organiser.overview.distance": "Distance {n}",
 	"organiser.overview.elevation": "Dénivelé {n}",
 	"organiser.overview.event":

@@ -200,6 +200,12 @@ describe("the team overview", () => {
 			true,
 		);
 		expect(html).not.toContain(", 0 Team");
+		// The pencil beside Training's coin alone (feature 052).
+		expect(html).toMatch(
+			new RegExp(
+				`<span class="correction-cell"><span class="coin-pair" aria-hidden="true"><span>[^]*?</span></span><span class="visually-hidden">[^<]*</span><a class="icon-button" href="/organiser/riders/${JONAS}" title="${text("organiser.overview.correct")}"`,
+			),
+		);
 		// The pace tick explained with Training alone.
 		expect(html).toMatch(
 			/<p class="team-hint" id="tour-pace">The tick on each bar marks the even pace to the deadline: today [^<]* Training\.<\/p>/,

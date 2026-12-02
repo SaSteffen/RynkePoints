@@ -700,6 +700,9 @@ export const en: Catalog = {
 	"organiser.overview.toGo.short": "{n} to go",
 	"organiser.overview.behind": "behind pace",
 	"organiser.overview.breakdown": "Where the Rynke come from",
+	"organiser.overview.correct": "Correct Rynke",
+	"organiser.overview.correct.label": "Correct Rynke for {name}",
+	"organiser.overview.profile.opens": "on Strava, opens in a new window",
 	"organiser.overview.distance": "Distance {n}",
 	"organiser.overview.elevation": "Elevation {n}",
 	"organiser.overview.event":
