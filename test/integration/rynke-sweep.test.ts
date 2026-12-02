@@ -87,7 +87,7 @@ describe("listRidersNeedingEvaluation", () => {
 			db,
 			activityRecord("66", {
 				athlete_id: "900006",
-				start_date: "2026-05-03T08:00:00Z",
+				start_date: "2026-09-03T08:00:00Z",
 			}),
 		);
 		// An activity refreshed after its result.
@@ -138,10 +138,10 @@ describe("listRidersNeedingEvaluation", () => {
 describe("listRidersNeedingEvaluation with attendance (research R22)", () => {
 	const RIDER = "900001";
 
-	/** An evaluated rider attending a team training on 2026-05-02. */
+	/** An evaluated rider attending a team training on 2026-09-02. */
 	async function attending() {
 		await evaluatedRider(RIDER, "1");
-		const eventId = await insertEvent("team_training", "2026-05-02");
+		const eventId = await insertEvent("team_training", "2026-09-02");
 		await attendRaw(eventId, [RIDER]);
 		expect(await needing()).toEqual([RIDER]);
 		await evaluate(RIDER);
@@ -182,7 +182,7 @@ describe("listRidersNeedingEvaluation with attendance (research R22)", () => {
 	it("finds an event moved before the season start", async () => {
 		const eventId = await attending();
 		await sql(
-			"UPDATE team_events SET event_date = '2025-12-31' WHERE event_id = ?",
+			"UPDATE team_events SET event_date = '2026-08-31' WHERE event_id = ?",
 			eventId,
 		);
 		expect(await needing()).toEqual([RIDER]);
@@ -191,15 +191,15 @@ describe("listRidersNeedingEvaluation with attendance (research R22)", () => {
 	});
 
 	it("finds an event moved past the deadline", async () => {
-		const window = { ...WINDOW, deadline: "2026-08-31" };
+		const window = { ...WINDOW, deadline: "2026-09-30" };
 		await evaluatedRider(RIDER, "1");
-		const eventId = await insertEvent("team_training", "2026-08-31");
+		const eventId = await insertEvent("team_training", "2026-09-30");
 		await attendRaw(eventId, [RIDER]);
 		await evaluate(RIDER, CURRENT_RULES, window);
 		expect(await needing(VERSION, window)).toEqual([]);
 
 		await sql(
-			"UPDATE team_events SET event_date = '2026-09-01' WHERE event_id = ?",
+			"UPDATE team_events SET event_date = '2026-10-01' WHERE event_id = ?",
 			eventId,
 		);
 		expect(await needing(VERSION, window)).toEqual([RIDER]);
@@ -218,7 +218,7 @@ describe("listRidersNeedingEvaluation with attendance (research R22)", () => {
 
 	it("finds attendance moved to another team training until the rider is evaluated (feature 030 R7)", async () => {
 		const eventId = await attending();
-		const other = await insertEvent("team_training", "2026-05-09");
+		const other = await insertEvent("team_training", "2026-09-09");
 		await sql(
 			"UPDATE attendances SET event_id = ? WHERE event_id = ? AND athlete_id = ?",
 			other,
@@ -232,7 +232,7 @@ describe("listRidersNeedingEvaluation with attendance (research R22)", () => {
 
 	it("finds attendance outside the window once, for the rider's summary (feature 030 R7)", async () => {
 		await evaluatedRider(RIDER, "1");
-		await attendRaw(await insertEvent("team_training", "2025-12-31"), [RIDER]);
+		await attendRaw(await insertEvent("team_training", "2026-08-31"), [RIDER]);
 		expect(await needing()).toEqual([RIDER]);
 		await evaluate(RIDER);
 		expect(await needing()).toEqual([]);
@@ -249,7 +249,7 @@ describe("listRidersNeedingEvaluation with attendance (research R22)", () => {
 
 	it("ignores a needs_reconnect rider with attendance", async () => {
 		await seedRider(ctx, { athleteId: "900002", status: "needs_reconnect" });
-		await attendRaw(await insertEvent("team_training", "2026-05-02"), [
+		await attendRaw(await insertEvent("team_training", "2026-09-02"), [
 			"900002",
 		]);
 		expect(await needing()).toEqual([]);
@@ -257,7 +257,7 @@ describe("listRidersNeedingEvaluation with attendance (research R22)", () => {
 
 	it("fanOutEvaluations uses the counting window of the current rules", async () => {
 		await evaluatedRider(RIDER, "1");
-		await attendRaw(await insertEvent("team_training", "2026-05-02"), [RIDER]);
+		await attendRaw(await insertEvent("team_training", "2026-09-02"), [RIDER]);
 		await fanOutEvaluations(ctx);
 		expect(evaluations()).toEqual([
 			{ kind: "evaluate-rider", athleteId: RIDER },
@@ -298,7 +298,7 @@ describe("listRidersNeedingEvaluation with summaries (feature 030 US5)", () => {
 	it("finds attendance the row doesn't name", async () => {
 		await evaluatedRider(RIDER, "1");
 		// Outside the window, so only the summary can notice it.
-		await attendRaw(await insertEvent("team_training", "2025-12-31"), [RIDER]);
+		await attendRaw(await insertEvent("team_training", "2026-08-31"), [RIDER]);
 		expect(await needing()).toEqual([RIDER]);
 	});
 

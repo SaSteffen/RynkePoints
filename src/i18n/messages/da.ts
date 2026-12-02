@@ -22,14 +22,22 @@ export const da: Catalog = {
 		"Forbind din Strava-konto, og hver cykeltur giver dig Rynke, holdets point. Du samler også badges og ser, hvor langt du er nået, og hvordan det går for holdet.",
 	"landing.club.heading": "Bliv medlem af vores holdklub på Strava",
 	"landing.club.text":
-		"RynkePoints er kun for medlemmer af vores holdklub. Ikke med endnu? Anmod om at blive medlem på Strava, og forbind dig her, når holdet har optaget dig.",
+		"RynkePoints er *kun for medlemmer* af vores holdklub. Ikke med endnu? *Anmod om at blive medlem* på Strava. En klubadministrator skal først godkende dig. *Kom tilbage hertil, når du er med.*",
 	"landing.club.button": "Åbn klubben på Strava",
-	"landing.step.agree.heading": "Sæt flueben",
+	"landing.club.next": "Jeg er med i klubben",
 	"landing.step.agree.text":
 		"Dermed tillader du RynkePoints at læse dine aktiviteter på Strava og dele dine Rynke og daglige summer som beskrevet ovenfor. Uden det kan du ikke være med.",
 	"landing.step.connect.heading": "Tryk på „Connect with Strava“",
-	"landing.step.connect.text":
-		"Strava åbner. Log ind der, og giv adgang. Derefter sender Strava dig tilbage hertil, og RynkePoints henter dine ture.",
+	"landing.wizard.progress": "Trin {step} af {total}",
+	"landing.wizard.next": "Næste",
+	"landing.wizard.back": "Tilbage",
+	"landing.wizard.tickFirst": "Sæt flueben i feltet for at gå videre.",
+	"landing.strava.heading": "På Stravas side",
+	"landing.strava.signIn": "*Log ind* med din Strava-konto.",
+	"landing.strava.noApp": "*Du behøver ikke downloade appen.*",
+	"landing.strava.authorize": "*Giv RynkePoints adgang* til dine aktiviteter.",
+	"landing.strava.back": "Strava *sender dig tilbage hertil* af sig selv.",
+	"landing.strava.ok": "OK",
 	"club.linkText": "vores holdklub på Strava",
 	"landing.dataRead":
 		"Fra hver tur læser vi kun navn, sportstype, starttidspunkt, distance, bevægelsestid, samlet tid inklusive pauser, højdemeter, om den er indtastet manuelt eller kørt på hometrainer, og om Strava har markeret den.",
@@ -52,7 +60,7 @@ export const da: Catalog = {
 	"consent.short.notRead":
 		"Vi læser ikke GPS-spor, kort, fotos eller helbredsdata.",
 	"consent.short.read":
-		"Vi læser kun nøgletallene for dine ture, løb og svømmeture, som distance, tid og højdemeter, og gør dem til Rynke og badges.",
+		"Vi læser kun nøgletallene for dine ture, løb og svømmeture, som distance, tid og højdemeter. Kun cykelture giver Rynke; løb og svømmeture tæller kun til badges.",
 	"consent.short.shown":
 		"Holdet ser dine Rynke og, i ranglisten, dine ture, kilometer og højdemeter, uden dit navn. Arrangørerne ser dem med dit fornavn, plus dine kilometer og højdemeter pr. dag. Administratorer ser dit fornavn og din forbindelsesstatus.",
 	"consent.details": "Alle detaljer",
@@ -114,19 +122,25 @@ export const da: Catalog = {
 	"rynke.training": "Trænings-Rynke",
 	"rynke.team": "Team-Rynke",
 	"rynke.withoutVirtual": "Trænings-Rynke udendørs",
-	"waiting.heading": "Dine ture hentes",
+	"waiting.heading": "Forbundet med Strava ✅",
 	"waiting.body":
-		"Vi henter dine ture siden {date} fra Strava, én gang. Det tager omkring 5 minutter; siden opdaterer sig selv.",
+		"Nu henter vi dine ture siden {date}, én gang. Det tager omkring 5\u00a0minutter; siden opdaterer sig selv.",
 	"fetching.events": "{done} af {total} aktiviteter hentet",
 	"fetching.import": {
-		one: "{n} aktivitet hentet indtil nu, flere følger",
-		other: "{n} aktiviteter hentet indtil nu, flere følger",
+		one: "Henter fra Strava: {n} aktivitet indtil nu, flere følger",
+		other: "Henter fra Strava: {n} aktiviteter indtil nu, flere følger",
 	},
+	"fetching.done": "Alle dine ture siden {date} er hentet ✅",
 	"rynke.verdict.in": "Kvalificeret til Paris! 🗼",
 	"rynke.verdict.missing": "Du mangler stadig:",
 	"rynke.deadline.date": "Kvalifikationsfrist · {date}",
 	"rynke.deadline.daysLeft": "Dage tilbage: {n} ⏳",
-	"rynke.deadline.passed": "Fristen er overskredet",
+	"rynke.deadline.ended": "Kvalifikationen sluttede den {date}.",
+	"rynke.deadline.reached": "Da havde du kvalificeret dig til Paris. 🗼",
+	"rynke.deadline.notReached":
+		"Kravene til Paris var ikke opfyldt på det tidspunkt.",
+	"rynke.deadline.badgesUntil":
+		"Dine ture giver stadig badges indtil den {date}. 🏅",
 	"rynke.deadline.notStarted":
 		"Kvalifikationen begynder den {date}. Indtil da tæller dine ture ikke med i kvalifikationen, men du kan allerede samle badges. 🏅",
 	"rynke.status.push": "Du er bagud i forhold til planen.",
@@ -160,6 +174,7 @@ export const da: Catalog = {
 		"Virtuel tur under {limit}: ingen Rynke for kilometerne. Højdemetrene tæller stadig.",
 	"rynke.ride.doesNotCount": "tæller ikke",
 	"rynke.ride.notYet": "tæller ikke endnu",
+	"rynke.ride.noLonger": "tæller ikke længere",
 	"rynke.ride.beingEvaluated": "Vurderes",
 	"rynke.ride.virtual": "virtuel",
 	"rynke.ride.fixHint":
@@ -204,6 +219,8 @@ export const da: Catalog = {
 	"rynke.reason.outside_window.afterDeadline": "Efter fristen den {date}.",
 	"rynke.reason.before_window":
 		"Kvalifikationen begynder den {date}. Fra da af tæller ture som denne.",
+	"rynke.reason.after_deadline":
+		"Kvalifikationen sluttede den {date}. Turen tæller stadig til badges.",
 	"rynke.reason.overlap":
 		"Registreret to gange: din tur fra {date}, {time}, {distance} tæller i stedet.",
 	"rynke.reason.overlap.noRide":
@@ -216,6 +233,7 @@ export const da: Catalog = {
 	"rynke.unknown.flagged": "Om Strava har markeret turen, vides endnu ikke.",
 	"rynke.unknown.mayChange": "Resultatet kan stadig ændre sig.",
 	"rynke.gauges.heading": "Dine fremskridt 🪙",
+	"rynke.gauges.atDeadline": "Status ved fristen 🪙",
 	"rynke.gauge.caption": "{label}: {value} af {target} · {percent}",
 	"rynke.gauge.elevation":
 		"Højdemeter: {value} af {target}, {missing} til {step}",
@@ -336,7 +354,7 @@ export const da: Catalog = {
 	"tour.organiser.groups.noEvents":
 		"Grupperne: »Har brug for et skub« er bagud i tempoet, »På sporet« følger planen, »Træningsmål nået« har det hele. Tryk på en flise for kun at se dens ryttere.",
 	"tour.organiser.pace":
-		"Mærket på hver bjælke er det jævne tempo frem til fristen. Ryttere til venstre for det har brug for et skub. Tryk på et navn for at åbne deres rettelser: Rynke lagt til eller trukket fra, med en begrundelse.",
+		"Mærket på hver bjælke er det jævne tempo frem til fristen. Ryttere til venstre for det har brug for et skub. Tryk på et navn for at se profilen på Strava. Blyanten eller „Ret Rynke“ åbner rettelserne: Rynke lagt til eller trukket fra, med en begrundelse.",
 	"tour.organiser.graphs":
 		"Fremskridt: kilometer og højdemeter over sæsonen, for enkelte ryttere og hele holdet. Kun ryttere, der har sagt ja til de daglige tal, har en linje. På mobilen skifter du øverst mellem ryttere og grafer.",
 	"tour.organiser.requests":
@@ -462,6 +480,29 @@ export const da: Catalog = {
 	"organiser.done.attendance": "Deltagelse gemt.",
 	"organiser.done.added": "Rettelse tilføjet.",
 	"organiser.done.removed": "Rettelse fjernet.",
+	"organiser.tourDay.heading": "Etape {n} · Tour de Paris",
+	"organiser.tourDay.lock":
+		"Tourens dage i denne sæson er faste: dato og type ændres ikke, og en tourdag kan ikke slettes.",
+	"organiser.stage.label": "Etape",
+	"organiser.stage.town": "Etapen ender i",
+	"organiser.stage.km": "Kilometer",
+	"organiser.stage.startFirst": "Start: {town}",
+	"organiser.stage.startAfter": "Start: {town}, hvor etape {n} slutter",
+	"organiser.stage.finish": "Tourens mål: velodromen",
+	"organiser.stage.kmHint": "Hele kilometer, som i tourplanen",
+	"organiser.stage.preview": "Sådan står etapen på Hold-siden",
+	"organiser.stage.previewNote":
+		"Navnet kommer fra stedet for etapen før og dette sted.",
+	"organiser.stage.previewNoKm":
+		"Så længe en etape ikke har kilometer, viser kortet ingen kilometersummer.",
+	"organiser.stage.previewCity":
+		"Slutter, hvor den starter: en runde i {town}.",
+	"organiser.stage.readonly": "Admins skriver etapernes sted og kilometer ind.",
+	"organiser.kind.tourDays": "Appen opretter tourdagene selv.",
+	"organiser.error.tour_day":
+		"Appen opretter tourdagene selv. De kan ikke oprettes, ændres eller slettes.",
+	"organiser.error.invalid_stage":
+		"Angiv et sted på højst 60 tegn og hele kilometer over 0.",
 	"organiser.events.heading": "Holdarrangementer i denne sæson",
 	"organiser.events.none": "Ingen holdarrangementer i denne sæson endnu.",
 	"organiser.events.attendees": "Personer: {count}",
@@ -504,6 +545,46 @@ export const da: Catalog = {
 	"team.beforeWindow":
 		"Rynke tæller fra den {date}. Her fyldes der op, når kvalifikationen begynder.",
 	"team.total.beforeWindow": "Rynke tæller fra den {date}",
+	"team.afterDeadline":
+		"Rynke talte indtil den {date}. Det fyldes op igen i den nye sæson.",
+	"team.total.afterDeadline": "Status ved fristen, {date}",
+	"rtp.title.before": "Afsted mod Paris",
+	"rtp.title.during": "På vej til Paris",
+	"rtp.title.after": "Fremme i Paris",
+	"rtp.list.title": "Etaperne",
+	"rtp.sub.toVelodrom": "til velodromen",
+	"rtp.sub.done": "kørt",
+	"rtp.sub.left": "mangler til velodromen",
+	"rtp.sub.starts": "så går det løs",
+	"rtp.sub.arrived": "fremme",
+	"rtp.sub.today": "i dag {km}",
+	"rtp.stages": {
+		one: "{n} etape",
+		other: "{n} etaper",
+	},
+	"rtp.in": {
+		one: "om {n} dag",
+		other: "om {n} dage",
+	},
+	"rtp.dayOf": "Dag {i} af {n}",
+	"rtp.day": "Dag {n}",
+	"rtp.today": "i dag",
+	"stage.unnamed": "Etape {n}",
+	"tour.velodrom": "Velodromen",
+	"rtp.road.start": "Start {date}",
+	"rtp.road.label": "{done} af {total} til velodromen",
+	"rtp.road.labelNoKm": "Fra {town} til velodromen",
+	"rtp.check.done": "kørt",
+	"rtp.you.before": "Sig til i fanen {events}, hvilke dage du kører med.",
+	"rtp.you.days": {
+		one: "Du var med {n} dag: {km}.",
+		other: "Du var med {n} dage: {km}.",
+	},
+	"rtp.you.daysNoKm": {
+		one: "Du var med {n} dag.",
+		other: "Du var med {n} dage.",
+	},
+	"rtp.you.badges": "Dine tur-badges",
 	"team.total.label": "{team}",
 	"team.total.training": "{n} Trænings-Rynke",
 	"team.total.team": "{n} Team-Rynke",
@@ -629,6 +710,10 @@ export const da: Catalog = {
 	"organiser.overview.toGo.short": "{n} tilbage",
 	"organiser.overview.behind": "bagud i tempo",
 	"organiser.overview.breakdown": "Hvor Rynke kommer fra",
+	"organiser.overview.correct": "Ret Rynke",
+	"organiser.overview.correct.label": "Ret Rynke for {name}",
+	"organiser.overview.profile.opens": "(på Strava, åbner i et nyt vindue)",
+	"organiser.overview.importing": "Import kører stadig",
 	"organiser.overview.distance": "Distance {n}",
 	"organiser.overview.elevation": "Højdemeter {n}",
 	"organiser.overview.event":

@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { deleteRider } from "../../src/db/riders";
 import { artUrl } from "../../src/http/art";
 import { escapeHtml } from "../../src/http/html";
+import { OPENS_ELSEWHERE, PENCIL } from "../../src/http/icons";
 import { CATALOGS } from "../../src/i18n/catalogs";
 import { handleFetch } from "../../src/index";
 import { evaluateChange } from "../../src/rynke/apply";
@@ -65,6 +66,45 @@ async function overview(path = "/organiser/riders") {
 	return riderPage(ctx, ORGANISER.id, path);
 }
 
+async function withEnv<T>(
+	settings: Partial<typeof ctx.env>,
+	use: () => Promise<T>,
+): Promise<T> {
+	const before = ctx.env;
+	ctx.env = { ...before, ...settings };
+	try {
+		return await use();
+	} finally {
+		ctx.env = before;
+	}
+}
+
+/** Every phone row, those outside the group included, and every table row. */
+const everyCardOf = (page: string) =>
+	page.match(
+		/<li class="rider-row [^"]*"[^>]*>[\s\S]*?<\/details>\s*<\/li>/g,
+	) ?? [];
+const everyRowOf = (page: string) =>
+	tableOf(page).match(/<tr class="status-[\s\S]*?<\/tr>/g) ?? [];
+
+/** The rider's name as the link to their Strava profile (feature 052). */
+const stravaName = (id: string, name: string) =>
+	`<a class="strava-name" href="https://www.strava.com/athletes/${id}" target="_blank" rel="noopener" title="${escapeHtml(de["organiser.attendance.profile"])}"><span class="rider-name">${name}</span>${OPENS_ELSEWHERE}<span class="visually-hidden"> ${escapeHtml(de["organiser.overview.profile.opens"])}</span></a>`;
+
+/** The pencil beside the correction coins, in a table row (feature 052). */
+const pencil = (id: string, name: string) =>
+	`<a class="icon-button" href="/organiser/riders/${id}" title="${escapeHtml(de["organiser.overview.correct"])}" aria-label="${fill(de["organiser.overview.correct.label"], { name })}">${PENCIL}</a></span></td>`;
+
+/** The button at the end of an opened phone row (feature 052). */
+const correctButton = (id: string) =>
+	`<p class="rider-correct"><a class="button-outlined" href="/organiser/riders/${id}">${PENCIL}${escapeHtml(de["organiser.overview.correct"])}</a></p>`;
+
+const LISTED = [ORGANISER, QUALIFIED, JONAS_ON_TRACK, JONAS_BEHIND];
+const VIEWS = [
+	["figures", {}],
+	["percent", { ORGANISER_FIGURES: "percent" }],
+] as const;
+
 beforeEach(async () => {
 	await resetDb();
 	await seedRider(ctx, {
@@ -101,14 +141,14 @@ beforeEach(async () => {
 		virtualShareMissing: 17,
 	});
 	await seedBalance(JONAS_BEHIND.id, {
-		distanceRynke: 41,
-		elevationRynke: 5,
-		trainingRynke: 50,
-		trainingMissing: 200,
-		teamRynke: 5,
-		teamMissing: 20,
-		trainingWithoutVirtual: 40,
-		virtualShareMissing: 127,
+		distanceRynke: 16,
+		elevationRynke: 4,
+		trainingRynke: 20,
+		trainingMissing: 230,
+		teamRynke: 1,
+		teamMissing: 24,
+		trainingWithoutVirtual: 16,
+		virtualShareMissing: 151,
 	});
 	await seedBalance(UNCONSENTED.id, { trainingRynke: 999, teamRynke: 99 });
 });
@@ -251,52 +291,100 @@ describe("GET /organiser/riders, the overview", () => {
 		expect(tableOf(onTrack).match(/<tr class="status-/g)).toHaveLength(1);
 	});
 
-	it("links both Jonas to Strava and nobody else (US4 #3)", async () => {
-		const { html } = await overview();
-		for (const { id } of [JONAS_ON_TRACK, JONAS_BEHIND]) {
-			expect(cardOf(html, id)).toContain(
-				`href="https://www.strava.com/athletes/${id}"`,
-			);
-		}
-		for (const { id } of [QUALIFIED, ORGANISER]) {
-			expect(cardOf(html, id)).not.toContain("strava.com/athletes");
-		}
-		expect(html.match(/strava\.com\/athletes\//g)).toHaveLength(
-			// Row, table row and the graphs' list, for both.
-			6,
-		);
+	it.each(VIEWS)(
+		"links every name to the rider's own Strava profile, %s view (feature 052 US1)",
+		async (_, settings) => {
+			await withEnv(settings, async () => {
+				const { html } = await overview("/organiser/riders?group=all");
+				const cards = everyCardOf(html);
+				const rows = everyRowOf(html);
+				expect(cards).toHaveLength(LISTED.length);
+				expect(rows).toHaveLength(LISTED.length);
+				// Both Jonas too, each to their own profile.
+				for (const { id, name } of LISTED) {
+					const link = stravaName(id, name);
+					expect(cards.filter((card) => card.includes(link))).toHaveLength(1);
+					expect(rows.filter((row) => row.includes(link))).toHaveLength(1);
+				}
+				for (const part of [...cards, ...rows]) {
+					expect(part).not.toContain("rider-profile");
+					expect(part.match(/strava\.com\/athletes\//g)).toHaveLength(1);
+				}
+			});
+		},
+	);
+
+	it("says by the name while a rider's first import is still running", async () => {
+		await ctx.env.DB.prepare(
+			"UPDATE riders SET import_status = 'running' WHERE athlete_id = ?",
+		)
+			.bind(JONAS_BEHIND.id)
+			.run();
+		const { html } = await overview("/organiser/riders?group=all");
+		const note = `${stravaName(JONAS_BEHIND.id, JONAS_BEHIND.name)} <span class="import-note">${escapeHtml(de["organiser.overview.importing"])}</span>`;
+		expect(rowOf(html, JONAS_BEHIND.id)).toContain(note);
+		expect(cardOf(html, JONAS_BEHIND.id)).toContain(note);
+		expect(rowOf(html, JONAS_ON_TRACK.id)).not.toContain("import-note");
 	});
 
-	it("links each name to the rider's corrections", async () => {
-		const { html } = await overview();
-		for (const { id, name } of [ORGANISER, QUALIFIED, JONAS_BEHIND]) {
-			expect(cardOf(html, id)).toContain(
-				`<a href="/organiser/riders/${id}"><span class="rider-name">${name}</span></a>`,
-			);
-			expect(rowOf(html, id)).toContain(`href="/organiser/riders/${id}"`);
+	it("keeps the phone row's one line a plain name (feature 052)", async () => {
+		const { html } = await overview("/organiser/riders?group=all");
+		for (const card of everyCardOf(html)) {
+			expect(sectionOf(card, "<summary", "</summary>")).not.toContain("<a ");
 		}
 	});
+
+	it.each(VIEWS)(
+		"leads to the corrections by the pencil and the phone row's button only, %s view (feature 052 US2)",
+		async (_, settings) => {
+			await withEnv(settings, async () => {
+				const { html } = await overview("/organiser/riders?group=all");
+				for (const { id, name } of LISTED) {
+					const row = rowOf(html, id);
+					// Coins, their text and the pencil together in the Korrekturen cell.
+					expect(row).toMatch(
+						/<td class="number"><span class="correction-cell"><span class="coin-pair" aria-hidden="true">.*?<\/span><span class="visually-hidden">[^<]*<\/span><a class="icon-button"/,
+					);
+					expect(row).toContain(pencil(id, name));
+					// The button ends the opened row.
+					expect(cardOf(html, id)).toMatch(
+						new RegExp(
+							`${correctButton(id).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*</div>\\s*</details>\\s*</li>$`,
+						),
+					);
+				}
+				// Nothing else on the page goes there (SC-003).
+				const links = html.match(/href="\/organiser\/riders\/\d+"/g) ?? [];
+				expect(links).toHaveLength(LISTED.length * 2);
+				expect(
+					html.match(
+						/class="(?:icon-button|button-outlined)" href="\/organiser\/riders\/\d+"/g,
+					),
+				).toHaveLength(LISTED.length * 2);
+			});
+		},
+	);
 
 	it("shows the stored balance in the card and the table row (US4 #2, FR-033)", async () => {
 		const { html } = await overview();
 		const card = cardOf(html, JONAS_BEHIND.id);
 		expect(card).toContain(
-			fill(de["organiser.overview.training"], { n: 50, threshold: 250 }),
+			fill(de["organiser.overview.training"], { n: 20, threshold: 250 }),
 		);
 		expect(card).toContain(
-			fill(de["organiser.overview.team"], { n: 5, threshold: 25 }),
+			fill(de["organiser.overview.team"], { n: 1, threshold: 25 }),
 		);
 		expect(card).toContain(
-			fill(de["organiser.overview.outdoor"], { n: 40, required: 167 }),
+			fill(de["organiser.overview.outdoor"], { n: 16, required: 167 }),
 		);
 		expect(card).toContain(
-			`${fill(de["organiser.overview.toGo.training"], { n: 200 })} · ${escapeHtml(de["organiser.overview.behind"])}`,
+			`${fill(de["organiser.overview.toGo.training"], { n: 230 })} · ${escapeHtml(de["organiser.overview.behind"])}`,
 		);
-		expect(card).toContain(fill(de["organiser.overview.distance"], { n: 41 }));
-		expect(card).toContain(fill(de["organiser.overview.elevation"], { n: 5 }));
+		expect(card).toContain(fill(de["organiser.overview.distance"], { n: 16 }));
+		expect(card).toContain(fill(de["organiser.overview.elevation"], { n: 4 }));
 		expect(card).toContain(fill(de["organiser.overview.virtual"], { n: 20 }));
 		const row = rowOf(html, JONAS_BEHIND.id);
-		for (const figure of ["50", "5", "41", "20 %"]) {
+		for (const figure of ["20", "4", "16", "20 %"]) {
 			expect(row).toContain(`>${figure}<`);
 		}
 		// One Rynke column, Training above Team (019 follow-up).
@@ -305,7 +393,7 @@ describe("GET /organiser/riders, the overview", () => {
 		);
 		expect(row).toContain(escapeHtml(de["organiser.overview.group.push"]));
 		expect(row).toContain(
-			`<span class="to-go behind">${fill(de["organiser.overview.toGo.short"], { n: 200 })}<span class="visually-hidden"> · ${escapeHtml(de["organiser.overview.behind"])}</span></span>`,
+			`<span class="to-go behind">${fill(de["organiser.overview.toGo.short"], { n: 230 })}<span class="visually-hidden"> · ${escapeHtml(de["organiser.overview.behind"])}</span></span>`,
 		);
 	});
 
@@ -316,9 +404,9 @@ describe("GET /organiser/riders, the overview", () => {
 
 	it("names the even pace for the bars (FR-033, FR-041)", async () => {
 		const { html } = await overview();
-		// ⌊250 × 278 ÷ 545⌋ and ⌊25 × 278 ÷ 545⌋ on 6 October 2026.
+		// ⌊250 × 35 ÷ 302⌋ and ⌊25 × 35 ÷ 302⌋ on 6 October 2026.
 		expect(html).toContain(
-			fill(de["organiser.overview.hint"], { training: 127, team: 12 }),
+			fill(de["organiser.overview.hint"], { training: 28, team: 2 }),
 		);
 	});
 
@@ -456,8 +544,8 @@ describe("GET /organiser/riders, the graphs (feature 029)", () => {
 		activityRecord(id, {
 			athlete_id: athleteId,
 			name: "Morning loop Synthetic",
-			start_date: "2026-05-02T07:30:00Z",
-			start_date_local: "2026-05-02T09:30:00Z",
+			start_date: "2026-09-12T07:30:00Z",
+			start_date_local: "2026-09-12T09:30:00Z",
 			...overrides,
 		});
 	const agree = (id: string, version: number) =>
@@ -472,18 +560,6 @@ describe("GET /organiser/riders, the graphs (feature 029)", () => {
 			.bind(id)
 			.run();
 		await agree(id, 2);
-	};
-	const withEnv = async <T>(
-		settings: Partial<typeof ctx.env>,
-		use: () => Promise<T>,
-	): Promise<T> => {
-		const before = ctx.env;
-		ctx.env = { ...before, ...settings };
-		try {
-			return await use();
-		} finally {
-			ctx.env = before;
-		}
 	};
 
 	it("gives the section an organiser, with who agreed and who hasn't", async () => {
@@ -539,8 +615,8 @@ describe("GET /organiser/riders, the graphs (feature 029)", () => {
 				ride("7000004", QUALIFIED.id),
 				ride("7000005", QUALIFIED.id, {
 					sport_type: "VirtualRide",
-					start_date: "2026-05-02T15:00:00Z",
-					start_date_local: "2026-05-02T17:00:00Z",
+					start_date: "2026-09-12T15:00:00Z",
+					start_date_local: "2026-09-12T17:00:00Z",
 				}),
 			],
 		});
@@ -740,15 +816,15 @@ describe("GET /organiser/riders, sessions (ride stats ranking US2)", () => {
 		await evaluateChange(ctx, QUALIFIED.id, {
 			kind: "upsert",
 			records: [
-				ride("7100001", QUALIFIED.id, "2026-05-02", 40),
-				ride("7100002", QUALIFIED.id, "2026-05-02", 20, 15),
-				ride("7100003", QUALIFIED.id, "2026-05-09", 60),
+				ride("7100001", QUALIFIED.id, "2026-09-12", 40),
+				ride("7100002", QUALIFIED.id, "2026-09-12", 20, 15),
+				ride("7100003", QUALIFIED.id, "2026-09-19", 60),
 			],
 		});
 		// Jonas, behind, on version 2: in the table, in no figure.
 		await evaluateChange(ctx, JONAS_BEHIND.id, {
 			kind: "upsert",
-			records: [ride("7100004", JONAS_BEHIND.id, "2026-05-02", 30)],
+			records: [ride("7100004", JONAS_BEHIND.id, "2026-09-12", 30)],
 		});
 		await toVersion2(JONAS_BEHIND.id);
 	});

@@ -1,6 +1,6 @@
 {
 	"name": "rynke-points",
-	"version": "1.5.3",
+	"version": "1.6.1",
 	"private": true,
 	"description": "Strava integration for Team Rynkeby Hamburg: collects riders' activities (with consent), detects event participation, and awards gamified Rynke Points.",
 	"license": "Unlicense",
@@ -40,9 +40,9 @@
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.6.9",
-		"@cloudflare/vitest-plugin": "^1.9.2",
-		"@commitlint/cli": "^21.2.4",
-		"@commitlint/config-conventional": "^21.2.4",
+		"@cloudflare/vitest-plugin": "^1.10.0",
+		"@commitlint/cli": "^21.3.0",
+		"@commitlint/config-conventional": "^21.3.0",
 		"@playwright/test": "^1.65.1",
 		"@types/node": "^26.6.11",
 		"chart.js": "4.6.2",
@@ -52,7 +52,7 @@
 		"pdf-lib": "^1.17.1",
 		"typescript": "^7.0.2",
 		"vitest": "^4.1.12",
-		"wrangler": "^4.168.0"
+		"wrangler": "^4.169.0"
 	},
 	"packageManager": "pnpm@10.34.5",
 	"pnpm": {

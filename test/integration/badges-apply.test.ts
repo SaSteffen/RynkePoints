@@ -18,6 +18,9 @@ import { CURRENT_RULES } from "../support/team-rules";
 
 const db = env.DB;
 
+/** In March 2027: the season's winter and New Year are over. */
+const WINTER = Date.UTC(2027, 2, 1, 10) / 1000;
+
 function apply(change: ActivityChange, now = NOW) {
 	return applyAndEvaluate(
 		db,
@@ -52,7 +55,7 @@ async function seedRides() {
 		await upsertActivity(
 			db,
 			activityRecord(day, {
-				start_date: `2026-05-0${day}T08:00:00Z`,
+				start_date: `2026-09-0${day}T08:00:00Z`,
 				elevation_gain_m: 0,
 			}),
 		);
@@ -71,7 +74,7 @@ describe("badges in applyAndEvaluate", () => {
 		await seedRides();
 		await apply({ kind: "none" });
 
-		expect(await badges()).toContainEqual(["distance-100", "2026-05-03"]);
+		expect(await badges()).toContainEqual(["distance-100", "2026-09-03"]);
 		expect(await badgesVersion()).toBe(BADGE_CATALOG_VERSION);
 		expect(await badges(ATHLETE_B)).toEqual([]);
 	});
@@ -112,7 +115,7 @@ describe("badges in applyAndEvaluate", () => {
 
 		await apply({ kind: "delete", activityIds: ["3"] });
 
-		expect(await badges()).not.toContainEqual(["distance-100", "2026-05-03"]);
+		expect(await badges()).not.toContainEqual(["distance-100", "2026-09-03"]);
 		expect((await badges()).map(([id]) => id)).not.toContain("distance-100");
 	});
 
@@ -123,14 +126,15 @@ describe("badges in applyAndEvaluate", () => {
 		await apply({
 			kind: "upsert",
 			records: [
+				// Earlier on the first day, before ride 1 starts.
 				activityRecord("4", {
-					start_date: "2026-04-20T08:00:00Z",
+					start_date: "2026-09-01T05:00:00Z",
 					elevation_gain_m: 0,
 				}),
 			],
 		});
 
-		expect(await badges()).toContainEqual(["distance-100", "2026-05-02"]);
+		expect(await badges()).toContainEqual(["distance-100", "2026-09-02"]);
 	});
 
 	it("tells whether the figures the team badges add up changed", async () => {
@@ -141,7 +145,7 @@ describe("badges in applyAndEvaluate", () => {
 				kind: "upsert",
 				records: [
 					activityRecord("3", {
-						start_date: "2026-05-03T08:00:00Z",
+						start_date: "2026-09-03T08:00:00Z",
 						elevation_gain_m: 0,
 						...overrides,
 					}),
@@ -169,13 +173,16 @@ describe("ride length, virtual rides and winter in applyAndEvaluate", () => {
 		});
 
 	it("counts virtual and trainer rides as virtual, not as winter days", async () => {
-		await apply({
-			kind: "upsert",
-			records: [
-				winterRide("1", "2026-01-05", { sport_type: "VirtualRide" }),
-				winterRide("2", "2026-01-06", { is_trainer: 1 }),
-			],
-		});
+		await apply(
+			{
+				kind: "upsert",
+				records: [
+					winterRide("1", "2027-01-05", { sport_type: "VirtualRide" }),
+					winterRide("2", "2027-01-06", { is_trainer: 1 }),
+				],
+			},
+			WINTER,
+		);
 		const ids = (await badges()).map(([id]) => id);
 		expect(ids).toContain("virtual-rides-100");
 		expect(ids.some((id) => id?.startsWith("winter-january"))).toBe(false);
@@ -183,21 +190,27 @@ describe("ride length, virtual rides and winter in applyAndEvaluate", () => {
 	});
 
 	it("counts a ride with an unknown trainer flag as outdoor (003 R6)", async () => {
-		await apply({
-			kind: "upsert",
-			records: [winterRide("1", "2026-01-05", { is_trainer: null })],
-		});
-		expect(await badges()).toContainEqual(["winter-january-1", "2026-01-05"]);
+		await apply(
+			{
+				kind: "upsert",
+				records: [winterRide("1", "2027-01-05", { is_trainer: null })],
+			},
+			WINTER,
+		);
+		expect(await badges()).toContainEqual(["winter-january-1", "2027-01-05"]);
 		expect((await badges()).map(([id]) => id)).not.toContain(
 			"virtual-rides-50",
 		);
 	});
 
 	it("counts no excluded ride for any of the new categories", async () => {
-		await apply({
-			kind: "upsert",
-			records: [winterRide("1", "2026-01-05", { is_manual: 1 })],
-		});
+		await apply(
+			{
+				kind: "upsert",
+				records: [winterRide("1", "2027-01-05", { is_manual: 1 })],
+			},
+			WINTER,
+		);
 		expect(
 			(await badges()).filter(
 				([id]) =>
@@ -209,13 +222,16 @@ describe("ride length, virtual rides and winter in applyAndEvaluate", () => {
 	});
 
 	it("takes the winter badge back when the day's ride is deleted", async () => {
-		await apply({
-			kind: "upsert",
-			records: [winterRide("1", "2026-02-14")],
-		});
-		expect(await badges()).toContainEqual(["winter-february-1", "2026-02-14"]);
+		await apply(
+			{
+				kind: "upsert",
+				records: [winterRide("1", "2027-02-14")],
+			},
+			WINTER,
+		);
+		expect(await badges()).toContainEqual(["winter-february-1", "2027-02-14"]);
 
-		await apply({ kind: "delete", activityIds: ["1"] });
+		await apply({ kind: "delete", activityIds: ["1"] }, WINTER);
 		expect((await badges()).map(([id]) => id)).not.toContain(
 			"winter-february-1",
 		);
@@ -254,22 +270,27 @@ describe("badges and the clock", () => {
 // Part D: surprise badges from the stored rides' local start (research R33).
 describe("surprise badges in applyAndEvaluate", () => {
 	it("awards New Year and night owl, and takes them back with the ride", async () => {
-		await apply({
-			kind: "upsert",
-			records: [
-				activityRecord("1", {
-					start_date: "2026-01-01T21:45:00Z",
-				}),
-			],
-		});
+		await apply(
+			{
+				kind: "upsert",
+				records: [
+					activityRecord("1", {
+						start_date: "2027-01-01T21:45:00Z",
+					}),
+				],
+			},
+			WINTER,
+		);
 		expect(
 			(await badges()).filter(([id]) => id?.startsWith("surprise-")),
 		).toEqual([
-			["surprise-new-year", "2026-01-01"],
-			["surprise-night-owl", "2026-01-01"],
+			["surprise-new-year", "2027-01-01"],
+			["surprise-night-owl", "2027-01-01"],
+			// The season's first ride is its first of the new year too.
+			["surprise-winter-sleep", "2027-01-01"],
 		]);
 
-		await apply({ kind: "delete", activityIds: ["1"] });
+		await apply({ kind: "delete", activityIds: ["1"] }, WINTER);
 		expect(
 			(await badges()).filter(([id]) => id?.startsWith("surprise-")),
 		).toEqual([]);
@@ -312,7 +333,7 @@ describe("part F surprise badges in applyAndEvaluate", () => {
 
 describe("badges in team-event and correction changes", () => {
 	it("awards and takes back a team-event badge", async () => {
-		const eventId = await insertEvent("technique_training", "2026-05-09");
+		const eventId = await insertEvent("technique_training", "2026-09-09");
 		const change = (kind: "add-attendance" | "remove-attendance") =>
 			applyTeamEventChange(
 				db,
@@ -324,9 +345,9 @@ describe("badges in team-event and correction changes", () => {
 
 		await change("add-attendance");
 		expect(await badges()).toEqual([
-			["team-events-1", "2026-05-09"],
-			["technique-1", "2026-05-09"],
-			["training-rynke-1", "2026-05-09"],
+			["team-events-1", "2026-09-09"],
+			["technique-1", "2026-09-09"],
+			["training-rynke-1", "2026-09-09"],
 		]);
 
 		await change("remove-attendance");
@@ -343,7 +364,7 @@ describe("badges in team-event and correction changes", () => {
 					training: 30,
 					team: 0,
 					reason: "Test",
-					date: "2026-05-04",
+					date: "2026-09-04",
 				},
 				by: ATHLETE_B,
 			},
@@ -353,8 +374,8 @@ describe("badges in team-event and correction changes", () => {
 		);
 		expect(athleteId).toBe(ATHLETE_A);
 		expect(await badges()).toEqual([
-			["training-rynke-1", "2026-05-04"],
-			["training-rynke-25", "2026-05-04"],
+			["training-rynke-1", "2026-09-04"],
+			["training-rynke-25", "2026-09-04"],
 		]);
 
 		const correctionId = await db
@@ -395,7 +416,7 @@ describe("new badges (US2, research R16 to R18)", () => {
 			await upsertActivity(
 				db,
 				activityRecord(day, {
-					start_date: `2026-05-0${day}T08:00:00Z`,
+					start_date: `2026-09-0${day}T08:00:00Z`,
 					elevation_gain_m: 0,
 				}),
 			);
@@ -407,7 +428,7 @@ describe("new badges (US2, research R16 to R18)", () => {
 				kind: "upsert",
 				records: [
 					activityRecord("3", {
-						start_date: "2026-05-03T08:00:00Z",
+						start_date: "2026-09-03T08:00:00Z",
 						distance_m: 30000,
 						elevation_gain_m: 0,
 					}),
@@ -442,7 +463,7 @@ describe("new badges (US2, research R16 to R18)", () => {
 
 		expect((await apply({ kind: "none" })).badges).toEqual([]);
 		expect(await rise()).toBeNull();
-		expect(await reveals()).toContainEqual(["distance-100", "2026-05-03"]);
+		expect(await reveals()).toContainEqual(["distance-100", "2026-09-03"]);
 	});
 
 	it("awards silently for a rider on an older badge catalog", async () => {
@@ -452,7 +473,7 @@ describe("new badges (US2, research R16 to R18)", () => {
 
 		expect((await apply({ kind: "none" })).badges).toEqual([]);
 		expect(await rise()).toBeNull();
-		expect(await reveals()).toContainEqual(["distance-100", "2026-05-03"]);
+		expect(await reveals()).toContainEqual(["distance-100", "2026-09-03"]);
 		expect(await badgesVersion()).toBe(BADGE_CATALOG_VERSION);
 	});
 
@@ -462,7 +483,7 @@ describe("new badges (US2, research R16 to R18)", () => {
 			await upsertActivity(
 				db,
 				activityRecord(day, {
-					start_date: `2026-05-0${day}T08:00:00Z`,
+					start_date: `2026-09-0${day}T08:00:00Z`,
 					elevation_gain_m: 0,
 				}),
 			);
@@ -473,7 +494,7 @@ describe("new badges (US2, research R16 to R18)", () => {
 			kind: "upsert",
 			records: [
 				activityRecord("3", {
-					start_date: "2026-05-03T08:00:00Z",
+					start_date: "2026-09-03T08:00:00Z",
 					distance_m: 30000,
 					elevation_gain_m: 0,
 				}),
@@ -494,7 +515,7 @@ describe("new badges (US2, research R16 to R18)", () => {
 		await db.prepare("UPDATE riders SET badges_version = 0").run();
 		const records = [1, 2, 3].map((day) =>
 			activityRecord(day, {
-				start_date: `2026-05-0${day}T08:00:00Z`,
+				start_date: `2026-09-0${day}T08:00:00Z`,
 				elevation_gain_m: 0,
 			}),
 		);
@@ -506,7 +527,7 @@ describe("new badges (US2, research R16 to R18)", () => {
 	});
 
 	it("names the riders with a new badge after a team-event change", async () => {
-		const eventId = await insertEvent("technique_training", "2026-05-09");
+		const eventId = await insertEvent("technique_training", "2026-09-09");
 		const result = await applyTeamEventChange(
 			db,
 			{ kind: "add-attendance", eventId, athleteIds: [ATHLETE_A] },
@@ -525,7 +546,7 @@ describe("new badges (US2, research R16 to R18)", () => {
 	it("never writes a rise for a team badge itself (FR-032; teamBadgeNews does, #125)", async () => {
 		const team = ["900011", "900012", "900013", "900014"];
 		for (const athleteId of team) await seedRider(makeCtx(), { athleteId });
-		const eventId = await insertEvent("team_training", "2026-05-09");
+		const eventId = await insertEvent("team_training", "2026-09-09");
 		await applyTeamEventChange(
 			db,
 			{ kind: "add-attendance", eventId, athleteIds: [ATHLETE_A, ...team] },

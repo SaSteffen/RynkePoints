@@ -73,6 +73,52 @@ test("landing page", { tag: "@cross-browser" }, async ({ page }) => {
 	await expect(page.locator("h1")).toBeVisible();
 });
 
+test("the start page's dialog leads to the Connect button", {
+	tag: "@cross-browser",
+}, async ({ page }) => {
+	await page.goto("/");
+	const screens = page.locator("[data-wizard-step]");
+	const next = page.locator("[data-wizard-step]:visible [data-wizard-next]");
+	const ok = page.locator("[data-wizard-ok]");
+	const connect = page.locator("button:has(> img.cws)");
+	await expect(screens.first()).toBeVisible();
+	await expect(screens.nth(1)).toBeHidden();
+	await next.click();
+	// Next waits for the box, with a hint; the Connect button waits for OK.
+	await expect(screens.nth(1)).toBeVisible();
+	await expect(page).toHaveURL(/#agree$/);
+	await expect(next).toBeDisabled();
+	await expect(page.locator("[data-wizard-hint]")).toBeVisible();
+	await page.locator("label.consent-tick").click();
+	await expect(next).toBeEnabled();
+	await expect(page.locator("[data-wizard-hint]")).toBeHidden();
+	await next.click();
+	await expect(screens.nth(2)).toBeVisible();
+	await expect(connect).toBeDisabled();
+	await ok.click();
+	await expect(ok).toBeHidden();
+	await expect(connect).toBeEnabled();
+	await expect(connect).toBeFocused();
+	// Back keeps the tick.
+	await page.locator("[data-wizard-step]:visible [data-wizard-back]").click();
+	await expect(screens.nth(1)).toBeVisible();
+	await expect(page.locator('input[name="consent"]')).toBeChecked();
+});
+
+test("a link back to the start page's consent step opens it", async ({
+	page,
+}) => {
+	await page.goto("/#agree");
+	await expect(page.locator("[data-wizard-step]").nth(1)).toBeVisible();
+	await expect(page.locator("[data-wizard-step]").first()).toBeHidden();
+	// Switching the language stays on it.
+	await page.locator(".lang-button").click();
+	await page.locator('.lang-option[value="en"]').click();
+	await expect(page.locator("html")).toHaveAttribute("lang", "en");
+	await expect(page).toHaveURL(/#agree$/);
+	await expect(page.locator("[data-wizard-step]").nth(1)).toBeVisible();
+});
+
 test.describe("a rider", () => {
 	test.beforeEach(async ({ page }) => {
 		await signIn(page, "Tina TrainingDone");

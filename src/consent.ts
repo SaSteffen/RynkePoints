@@ -28,6 +28,8 @@ import type { MessageId } from "./i18n/catalogs";
 // organisers. The text and the privacy notice name them; new acceptances record
 // the revision, and riders who accepted 3 aren't asked again. Only a new scope,
 // a new kind of Strava request or new data read from Strava is a new version.
+// Saying that only bike rides earn Rynke, and runs and swims only badges,
+// changed no version: it spells out what the text already allowed.
 
 export interface ConsentVersion {
 	version: number;

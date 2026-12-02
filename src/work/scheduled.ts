@@ -21,6 +21,7 @@ import {
 import { pruneRoutingCounts } from "../db/routing";
 import { listRidersNeedingEvaluation } from "../db/rynke";
 import { pruneStravaCalls } from "../db/strava-calls";
+import { listTourPlanEventsStatement } from "../db/team-events";
 import {
 	pruneDismissals,
 	pruneUsageAlerts,
@@ -32,9 +33,12 @@ import {
 	countingWindow,
 	currentRules,
 } from "../rynke/rules";
+import { teamEventChange } from "../rynke/team-event-change";
+import { tourDayPlan, tourOf } from "../rynke/tour";
 import { ACTIVITY_FIGURES_VERSION } from "../strava/activity";
 import { firstCallDay } from "../strava/calls";
 import { settleWithdrawals } from "../strava/withdraw";
+import { hasEvents } from "../teams";
 import { daysBefore, historyStart, utcDay } from "../usage/allowances";
 import { recordUsage } from "../usage/record";
 import { parseWorkMessage, sendAll, type WorkMessage } from "./messages";
@@ -184,6 +188,37 @@ export async function recordDeadlineResults(ctx: Ctx): Promise<void> {
 }
 
 /**
+ * The tour's days: one Tour de Paris event per tour date, made here, so no one
+ * has to (feature 051 FR-023). A day nobody is recorded at that is no longer
+ * one is removed, each logged; anything with records stays. A second run
+ * changes nothing.
+ */
+export async function syncTourDays(ctx: Ctx): Promise<void> {
+	const tour = tourOf(ctx.env);
+	if (tour === null && !hasEvents(ctx.team)) return;
+	const window = countingWindow(ctx.env);
+	const { results } = await listTourPlanEventsStatement(
+		ctx.env.DB,
+		window.seasonStart,
+	).all<{ event_id: number; event_date: string; recorded: number }>();
+	const plan = tourDayPlan(
+		tour,
+		results.map((e) => ({ ...e, recorded: e.recorded === 1 })),
+		window,
+	);
+	for (const date of plan.create) {
+		await teamEventChange(ctx, { kind: "create-tour-day", date });
+	}
+	for (const eventId of plan.delete) {
+		const gone = results.find((e) => e.event_id === eventId);
+		console.log(
+			`Removing tour day ${eventId} (${gone?.event_date ?? "?"}): not a day of the tour, nothing recorded`,
+		);
+		await teamEventChange(ctx, { kind: "delete-tour-day", eventId });
+	}
+}
+
+/**
  * Whether the deadline record should wait for the evaluations this run has
  * just queued: a stored result may still be stale. It waits at most a week, as
  * long as failed work is retried, so an evaluation that keeps failing can't
@@ -293,6 +328,7 @@ export async function handleScheduled(
 		purgePreSeasonActivities,
 		fanOutEvaluations,
 		recordDeadlineResults,
+		syncTourDays,
 		pruneUsage,
 	]);
 }

@@ -420,25 +420,31 @@ export const SAMPLE_TEAM_EVENTS: readonly TeamEventRecipe[] = [
 		attendees: [],
 		reports: ["990012"],
 	},
-	// Feature 021: the eight days of the Tour de Paris, after the qualification
-	// deadline. Fiona rides all of them, Vera the first five, Olga the first
-	// two, so each has the tour badges of their own days; they earn no Rynke,
-	// and badges only once their day has come (the /_dev/ clock pretends it).
-	...[
-		"Hamburg – Bremen",
-		"Bremen – Osnabrück",
-		"Osnabrück – Arnheim",
-		"Arnheim – Antwerpen",
-		"Antwerpen – Lille",
-		"Lille – Arras",
-		"Arras – Compiègne",
-		"Compiègne – Paris",
-	].map(
-		(name, i): TeamEventRecipe => ({
+	// Feature 021: the eight days of the Tour de Paris, 3 to 10 July, after the
+	// qualification deadline, with the stages of feature 051 (1,244 km, the last
+	// day a 40 km round through Paris). Fiona rides all of them, Vera the first
+	// five, Olga the first two, so each has the tour badges of their own days;
+	// they earn no Rynke, and badges only once their day has come (the /_dev/
+	// clock pretends it).
+	...(
+		[
+			["Bremen", 120],
+			["Osnabrück", 180],
+			["Arnheim", 131],
+			["Antwerpen", 190],
+			["Lille", 140],
+			["Compiègne", 160],
+			["Paris", 80],
+			["Paris", 40],
+		] as const
+	).map(
+		([stageTown, stageKm], i): TeamEventRecipe => ({
 			daysAgo: null,
-			onDate: `07-${String(4 + i).padStart(2, "0")}`,
+			onDate: `07-${String(3 + i).padStart(2, "0")}`,
 			kind: "tour_de_paris",
-			name,
+			name: null,
+			stageTown,
+			stageKm,
 			attendees: [
 				"990003",
 				...(i < 5 ? ["990005"] : []),

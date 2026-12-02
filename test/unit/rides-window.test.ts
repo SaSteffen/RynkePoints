@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
+import { SEASON_RIDE } from "../../src/db/badges";
 import {
 	evaluateRides,
-	isPreWindow,
+	isSeasonOnly,
 	type Ride,
 	type RideResult,
 } from "../../src/rynke/rides";
@@ -51,7 +52,7 @@ describe("evaluateRides before the window opens (040 US3)", () => {
 			distanceRynke: 0,
 			elevationDm: 4000,
 		});
-		expect(isPreWindow(resultFor(results, "1").reasons)).toBe(true);
+		expect(isSeasonOnly(resultFor(results, "1").reasons)).toBe(true);
 	});
 
 	it("lists every other reason too, and then keeps no elevation (FR-013)", () => {
@@ -67,7 +68,7 @@ describe("evaluateRides before the window opens (040 US3)", () => {
 		const result = resultFor(results, "1");
 		expect(result.reasons).toEqual(["before_window", "too_short"]);
 		expect(result.elevationDm).toBe(0);
-		expect(isPreWindow(result.reasons)).toBe(false);
+		expect(isSeasonOnly(result.reasons)).toBe(false);
 	});
 
 	it("counts from the window's first day", () => {
@@ -83,13 +84,11 @@ describe("evaluateRides before the window opens (040 US3)", () => {
 		});
 	});
 
-	it("keeps outside_window for before the season and after the deadline", () => {
+	it("keeps outside_window for before the season", () => {
 		const { results } = evaluate([
 			makeRide({ id: "1", km: 50, movingH: 2, start: at("2026-08-31") }),
-			makeRide({ id: "2", km: 50, movingH: 2, start: at("2027-07-01") }),
 		]);
 		expect(resultFor(results, "1").reasons).toEqual(["outside_window"]);
-		expect(resultFor(results, "2").reasons).toEqual(["outside_window"]);
 	});
 
 	it("keeps the larger of two overlapping pre-window rides", () => {
@@ -112,6 +111,36 @@ describe("evaluateRides before the window opens (040 US3)", () => {
 			overlapsActivityId: "2",
 			elevationDm: 0,
 		});
+	});
+
+	it("keeps the recording that earns Rynke over a larger season-only one across midnight", () => {
+		// Watch from 23:58 on the deadline, longer phone recording from 00:01
+		// on 1 July (Berlin, summer time).
+		const { results, riding } = evaluate([
+			makeRide({
+				id: "1",
+				km: 40,
+				movingH: 2,
+				start: "2027-06-30T21:58:00Z",
+				startLocal: "2027-06-30T23:58:00Z",
+			}),
+			makeRide({
+				id: "2",
+				km: 42,
+				movingH: 2,
+				start: "2027-06-30T22:01:00Z",
+				startLocal: "2027-07-01T00:01:00Z",
+			}),
+		]);
+		expect(resultFor(results, "1")).toMatchObject({
+			counts: true,
+			reasons: [],
+		});
+		expect(resultFor(results, "2")).toMatchObject({
+			reasons: ["overlap"],
+			overlapsActivityId: "1",
+		});
+		expect(riding.distanceRynke).toBeGreaterThan(0);
 	});
 
 	it("adds nothing to the riding sums", () => {
@@ -144,5 +173,116 @@ describe("evaluateRides before the window opens (040 US3)", () => {
 		);
 		expect(resultFor(results, "1").reasons).toEqual(["outside_window"]);
 		expect(resultFor(results, "2").counts).toBe(true);
+	});
+});
+
+// Post-deadline rides (feature 051 US1, research R1): dated after the deadline
+// and on or before the season end, they count for no Rynke but feed the badges,
+// as pre-window rides do.
+describe("evaluateRides after the deadline (051 US1)", () => {
+	it("marks a ride meeting every rule as post-deadline, with its real elevation", () => {
+		const { results } = evaluate([
+			makeRide({
+				id: "1",
+				km: 60,
+				movingH: 2.5,
+				elevationM: 400,
+				start: at("2027-07-01"),
+			}),
+		]);
+		expect(resultFor(results, "1")).toMatchObject({
+			counts: false,
+			reasons: ["after_deadline"],
+			distanceRynke: 0,
+			elevationDm: 4000,
+		});
+		expect(isSeasonOnly(resultFor(results, "1").reasons)).toBe(true);
+	});
+
+	it("counts on the deadline day", () => {
+		const { results } = evaluate([
+			makeRide({ id: "1", km: 50, movingH: 2, start: at("2027-06-30") }),
+		]);
+		expect(resultFor(results, "1")).toMatchObject({
+			counts: true,
+			reasons: [],
+		});
+	});
+
+	it("is post-deadline up to the season end, outside the window after it", () => {
+		const { results } = evaluate([
+			makeRide({ id: "1", km: 50, movingH: 2, start: at("2027-08-31") }),
+			makeRide({ id: "2", km: 50, movingH: 2, start: at("2027-09-01") }),
+		]);
+		expect(resultFor(results, "1").reasons).toEqual(["after_deadline"]);
+		expect(resultFor(results, "2").reasons).toEqual(["outside_window"]);
+	});
+
+	it("lists every other reason too, and then keeps no elevation (FR-003)", () => {
+		const { results } = evaluate([
+			makeRide({
+				id: "1",
+				km: 5,
+				movingH: 0.25,
+				elevationM: 30,
+				start: at("2027-07-02"),
+			}),
+		]);
+		const result = resultFor(results, "1");
+		expect(result.reasons).toEqual(["after_deadline", "too_short"]);
+		expect(result.elevationDm).toBe(0);
+		expect(isSeasonOnly(result.reasons)).toBe(false);
+	});
+
+	it("keeps the larger of two overlapping post-deadline rides", () => {
+		const { results } = evaluate([
+			makeRide({ id: "1", km: 40, movingH: 2, start: at("2027-07-02") }),
+			makeRide({
+				id: "2",
+				km: 42,
+				movingH: 2,
+				elevationM: 100,
+				start: at("2027-07-02", "08:10:00"),
+			}),
+		]);
+		expect(resultFor(results, "2")).toMatchObject({
+			reasons: ["after_deadline"],
+			elevationDm: 1000,
+		});
+		expect(resultFor(results, "1")).toMatchObject({
+			reasons: ["overlap"],
+			overlapsActivityId: "2",
+			elevationDm: 0,
+		});
+	});
+
+	it("adds nothing to the riding sums", () => {
+		const { riding } = evaluate([
+			makeRide({
+				id: "1",
+				km: 100,
+				movingH: 4,
+				elevationM: 900,
+				start: at("2027-07-02"),
+			}),
+		]);
+		expect(riding.distanceRynke).toBe(0);
+		expect(riding.elevationDm).toBe(0);
+	});
+});
+
+describe("isSeasonOnly", () => {
+	it("is exactly a pre-window or a post-deadline ride", () => {
+		expect(isSeasonOnly(["before_window"])).toBe(true);
+		expect(isSeasonOnly(["after_deadline"])).toBe(true);
+		expect(isSeasonOnly([])).toBe(false);
+		expect(isSeasonOnly(["outside_window"])).toBe(false);
+		expect(isSeasonOnly(["after_deadline", "too_short"])).toBe(false);
+	});
+
+	it("matches the stored JSON the badge queries read (SEASON_RIDE)", () => {
+		for (const reasons of [["before_window"], ["after_deadline"]]) {
+			expect(SEASON_RIDE).toContain(`'${JSON.stringify(reasons)}'`);
+		}
 	});
 });

@@ -158,8 +158,8 @@ describe("scheduled: figures re-read", () => {
 					sport_type: "Run",
 					type: "Run",
 					distance: 10400,
-					start_date: "2026-05-02T06:00:00Z",
-					start_date_local: "2026-05-02T08:00:00Z",
+					start_date: "2026-09-02T06:00:00Z",
+					start_date_local: "2026-09-02T08:00:00Z",
 				}),
 			);
 
@@ -209,8 +209,8 @@ describe("scheduled: figures re-read", () => {
 					type: "Swim",
 					distance: 1200,
 					total_elevation_gain: 0,
-					start_date: "2026-05-02T06:00:00Z",
-					start_date_local: "2026-05-02T08:00:00Z",
+					start_date: "2026-09-02T06:00:00Z",
+					start_date_local: "2026-09-02T08:00:00Z",
 				}),
 			);
 

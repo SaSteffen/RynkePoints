@@ -115,8 +115,8 @@ describe("organiserGraphsView", () => {
 		]);
 	});
 
-	it("leaves out days before the season and after the deadline", () => {
-		const { riders } = view(
+	it("leaves out days outside the season and keeps those after the deadline", () => {
+		const { riders, lastDay } = view(
 			[
 				{
 					athleteId: "1",
@@ -124,13 +124,18 @@ describe("organiserGraphsView", () => {
 						["2025-12-31", 1000, 1, 10],
 						["2026-07-01", 1000, 1, 10],
 						["2026-06-30", 2000, 1, 10],
+						["2027-01-01", 3000, 1, 10],
 					],
 				},
 			],
 			undefined,
-			"2026-08-01",
+			"2027-02-01",
 		);
-		expect(riders[0]?.days).toEqual([[180, 2000, 0, 10, 0]]);
+		expect(lastDay).toBe("2026-12-31");
+		expect(riders[0]?.days).toEqual([
+			[180, 2000, 0, 10, 0],
+			[181, 1000, 0, 10, 0],
+		]);
 	});
 
 	it("clamps a day past today to the last day, so the sums stay complete", () => {

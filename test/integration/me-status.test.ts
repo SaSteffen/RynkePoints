@@ -69,7 +69,8 @@ describe("GET /me for a connected rider", () => {
 		await seedRider(ctx);
 		const { page } = await getMe();
 		for (const hidden of [
-			de["me.status.connected"],
+			// Settings' chip; the waiting state's heading says it too, on its own.
+			`<span class="settings-chip">${de["me.status.connected"]}</span>`,
 			escapeHtml(de["me.scope.readAll"]),
 			escapeHtml(de["me.changePermissions"]),
 			escapeHtml(de["me.consent.heading"]),
@@ -137,7 +138,7 @@ describe("GET /me for a connected rider", () => {
 		);
 		expect(page).toContain(`<h2>${escapeHtml(de["waiting.heading"])}</h2>`);
 		expect(page).toContain(
-			`<p>${escapeHtml(de["waiting.body"].replace("{date}", "01.01.2026"))}</p>`,
+			`<p>${escapeHtml(de["waiting.body"].replace("{date}", "01.09.2026"))}</p>`,
 		);
 	});
 
@@ -311,7 +312,7 @@ describe("GET /me in English", () => {
 		expect(res.headers.get("Content-Language")).toBe("en");
 		expect((await getSettings("en")).page).toContain("Connected to Strava");
 		expect(page).toContain(
-			`<p>${escapeHtml(en["waiting.body"].replace("{date}", "01/01/2026"))}</p>`,
+			`<p>${escapeHtml(en["waiting.body"].replace("{date}", "01/09/2026"))}</p>`,
 		);
 	});
 });

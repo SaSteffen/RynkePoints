@@ -57,13 +57,13 @@ describe("tHtml", () => {
 describe("plural messages (feature 026 research R3)", () => {
 	it("picks the form for n and formats n", () => {
 		expect(de.t("fetching.import", { n: 1 })).toBe(
-			"Bisher 1 Aktivität geholt, weitere folgen",
+			"Import von Strava läuft: bisher 1 Aktivität, weitere folgen",
 		);
 		expect(de.t("fetching.import", { n: 1234 })).toBe(
-			"Bisher 1.234 Aktivitäten geholt, weitere folgen",
+			"Import von Strava läuft: bisher 1.234 Aktivitäten, weitere folgen",
 		);
 		expect(en.t("fetching.import", { n: 2 })).toBe(
-			"2 activities fetched so far, more to come",
+			"Importing from Strava: 2 activities so far, more to come",
 		);
 	});
 
@@ -121,6 +121,15 @@ describe("formatting", () => {
 		expect(de.formatDate("2026-10-06T07:30:00Z")).toBe("06.10.2026");
 		expect(en.formatDate("2026-10-06T07:30:00Z")).toBe("06/10/2026");
 		expect(de.formatDate("2026-10-06T23:30:00Z")).toBe("06.10.2026");
+	});
+
+	it("formats a day and a range of days without the year", () => {
+		expect(de.formatDay("2027-07-03")).toBe("03.07.");
+		expect(de.formatDays("2027-07-03", "2027-07-10")).toBe("03.–10.07.");
+		expect(de.formatDays("2027-07-03", "2027-07-03")).toBe("03.07.");
+		expect(de.formatDays("2027-06-28", "2027-07-05")).toBe(
+			"28.06.\u00a0–\u00a005.07.",
+		);
 	});
 
 	it("formats times as the UTC wall-clock time", () => {

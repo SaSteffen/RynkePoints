@@ -62,7 +62,7 @@ async function seedEvaluated(athleteId = ATHLETE_A) {
 		env.DB,
 		activityRecord(athleteId === ATHLETE_A ? PRIVATE : `${PRIVATE}0`, {
 			athlete_id: athleteId,
-			start_date: "2026-05-02T08:00:00Z",
+			start_date: "2026-09-02T08:00:00Z",
 			distance_m: 50000,
 			is_private: 1,
 			name: "Synthetic private ride",
@@ -167,7 +167,7 @@ describe("deleting Rynke rows", () => {
 	it("delete-rider removes their attendances and keeps the events", async () => {
 		await seedRider(ctx, { athleteId: ATHLETE_A });
 		await seedRider(ctx, { athleteId: ATHLETE_B });
-		const eventId = await insertEvent("team_training", "2026-05-02");
+		const eventId = await insertEvent("team_training", "2026-09-02");
 		await attendRaw(eventId, [ATHLETE_A, ATHLETE_B]);
 		await seedEvaluated(ATHLETE_A);
 		await seedEvaluated(ATHLETE_B);
@@ -192,7 +192,7 @@ describe("deleting Rynke rows", () => {
 
 	it("delete-event leaves no attendance of the event", async () => {
 		await seedRider(ctx, { athleteId: ATHLETE_A });
-		const eventId = await insertEvent("team_training", "2026-05-02");
+		const eventId = await insertEvent("team_training", "2026-09-02");
 		await attendRaw(eventId, [ATHLETE_A]);
 		await seedEvaluated(ATHLETE_A);
 

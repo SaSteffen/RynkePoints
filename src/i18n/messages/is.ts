@@ -24,14 +24,22 @@ export const is: Catalog = {
 		"Tengdu Strava-aðganginn þinn og hver hjólaferð gefur þér Rynke, stig liðsins. Þú safnar líka merkjum og sérð hvar þú stendur og hvernig liðinu gengur.",
 	"landing.club.heading": "Gakktu í liðsklúbbinn okkar á Strava",
 	"landing.club.text":
-		"RynkePoints er aðeins fyrir meðlimi liðsklúbbsins okkar. Ekki í klúbbnum enn? Sæktu um aðild á Strava og tengstu hér þegar liðið hefur samþykkt þig.",
+		"RynkePoints er *aðeins fyrir meðlimi* liðsklúbbsins okkar. Ekki í klúbbnum enn? *Sæktu um aðild* á Strava. Stjórnandi klúbbsins þarf fyrst að samþykkja umsóknina. *Komdu aftur hingað þegar hún hefur verið samþykkt.*",
 	"landing.club.button": "Opna klúbbinn á Strava",
-	"landing.step.agree.heading": "Hakaðu í reitinn",
+	"landing.club.next": "Ég er í klúbbnum",
 	"landing.step.agree.text":
 		"Þannig leyfir þú RynkePoints að lesa æfingarnar þínar á Strava og deila Rynke-stigunum og dagssamtölunum eins og lýst er hér að ofan. Án þess getur þú ekki verið með.",
 	"landing.step.connect.heading": "Ýttu á „Connect with Strava“",
-	"landing.step.connect.text":
-		"Strava opnast. Skráðu þig inn þar og veittu aðgang. Síðan sendir Strava þig hingað aftur og RynkePoints sækir ferðirnar þínar.",
+	"landing.wizard.progress": "Skref {step} af {total}",
+	"landing.wizard.next": "Áfram",
+	"landing.wizard.back": "Til baka",
+	"landing.wizard.tickFirst": "Hakaðu við reitinn til að halda áfram.",
+	"landing.strava.heading": "Á síðu Strava",
+	"landing.strava.signIn": "*Skráðu þig inn* með Strava-aðganginum þínum.",
+	"landing.strava.noApp": "*Óþarfi að sækja appið.*",
+	"landing.strava.authorize": "*Leyfðu* RynkePoints að lesa æfingarnar þínar.",
+	"landing.strava.back": "Strava *sendir þig sjálfkrafa hingað aftur*.",
+	"landing.strava.ok": "OK",
 	"club.linkText": "liðsklúbbnum okkar á Strava",
 	"landing.dataRead":
 		"Úr hverri ferð lesum við aðeins heiti, íþróttagrein, upphafstíma, vegalengd, hreyfitíma, heildartíma með hléum, hækkun, hvort hún var skráð handvirkt eða hjóluð á þjálfara og hvort Strava hafi merkt hana.",
@@ -54,7 +62,7 @@ export const is: Catalog = {
 	"consent.short.notRead":
 		"Við lesum ekki GPS-ferla, kort, myndir eða heilsufarsgögn.",
 	"consent.short.read":
-		"Við lesum aðeins lykiltölur hjólaferða, hlaupa og sundæfinga, svo sem vegalengd, tíma og hækkun, og breytum þeim í Rynke og merki.",
+		"Við lesum aðeins lykiltölur hjólaferða, hlaupa og sundæfinga, svo sem vegalengd, tíma og hækkun. Aðeins hjólaferðir gefa Rynke; hlaup og sund telja aðeins til merkja.",
 	"consent.short.shown":
 		"Liðið sér Rynke-stigin þín og, í röðuninni, æfingarnar, kílómetrana og hækkunina, án nafns. Skipuleggjendur sjá þau með fornafni þínu, auk kílómetra og hækkunar á dag. Stjórnendur sjá fornafn þitt og tengistöðu.",
 	"consent.details": "Öll smáatriðin",
@@ -116,19 +124,24 @@ export const is: Catalog = {
 	"rynke.training": "Æfinga-Rynke",
 	"rynke.team": "Liðs-Rynke",
 	"rynke.withoutVirtual": "Æfinga-Rynke úti",
-	"waiting.heading": "Verið er að sækja ferðirnar þínar",
+	"waiting.heading": "Tengt við Strava ✅",
 	"waiting.body":
-		"Við sækjum ferðirnar þínar frá {date} af Strava, einu sinni. Það tekur um 5 mínútur; síðan uppfærist sjálf.",
+		"Nú sækjum við ferðirnar þínar frá {date}, einu sinni. Það tekur um 5\u00a0mínútur; síðan uppfærist sjálf.",
 	"fetching.events": "{done} af {total} æfingum sóttar",
 	"fetching.import": {
-		one: "Sótt hingað til: {n} æfing, fleiri koma",
-		other: "Sótt hingað til: {n} æfingar, fleiri koma",
+		one: "Sótt af Strava hingað til: {n} æfing, fleiri koma",
+		other: "Sótt af Strava hingað til: {n} æfingar, fleiri koma",
 	},
+	"fetching.done": "Allar ferðirnar þínar frá {date} eru komnar ✅",
 	"rynke.verdict.in": "Komst til Parísar! 🗼",
 	"rynke.verdict.missing": "Þig vantar enn:",
 	"rynke.deadline.date": "Frestur til að komast áfram · {date}",
 	"rynke.deadline.daysLeft": "Dagar eftir: {n} ⏳",
-	"rynke.deadline.passed": "Fresturinn er liðinn",
+	"rynke.deadline.ended": "Tímabilinu til að komast áfram lauk {date}.",
+	"rynke.deadline.reached": "Þá varstu komin(n) til Parísar. 🗼",
+	"rynke.deadline.notReached": "Skilyrðin fyrir París voru ekki uppfyllt þá.",
+	"rynke.deadline.badgesUntil":
+		"Ferðirnar þínar safna áfram merkjum til {date}. 🏅",
 	"rynke.deadline.notStarted":
 		"Tímabilið til að komast áfram hefst {date}. Fram að því teljast ferðirnar þínar ekki með, en þú getur þegar safnað merkjum. 🏅",
 	"rynke.status.push": "Þú ert á eftir áætlun.",
@@ -162,6 +175,7 @@ export const is: Catalog = {
 		"Sýndarferð undir {limit}: engin Rynke fyrir kílómetrana. Hækkunin telst samt.",
 	"rynke.ride.doesNotCount": "telst ekki",
 	"rynke.ride.notYet": "telst ekki enn",
+	"rynke.ride.noLonger": "telst ekki lengur",
 	"rynke.ride.beingEvaluated": "Í mati",
 	"rynke.ride.virtual": "sýndar",
 	"rynke.ride.fixHint":
@@ -206,6 +220,8 @@ export const is: Catalog = {
 	"rynke.reason.outside_window.afterDeadline": "Eftir frestinn {date}.",
 	"rynke.reason.before_window":
 		"Tímabilið til að komast áfram hefst {date}. Frá þeim degi teljast ferðir eins og þessi.",
+	"rynke.reason.after_deadline":
+		"Tímabilinu til að komast áfram lauk {date}. Ferðin telst áfram til merkja.",
 	"rynke.reason.overlap":
 		"Skráð tvisvar: ferð þín {date}, {time}, {distance} telst í staðinn.",
 	"rynke.reason.overlap.noRide":
@@ -218,6 +234,7 @@ export const is: Catalog = {
 	"rynke.unknown.flagged": "Ekki er enn vitað hvort Strava merkti ferðina.",
 	"rynke.unknown.mayChange": "Niðurstaðan getur enn breyst.",
 	"rynke.gauges.heading": "Framvinda þín 🪙",
+	"rynke.gauges.atDeadline": "Staðan á lokadegi 🪙",
 	"rynke.gauge.caption": "{label}: {value} af {target} · {percent}",
 	"rynke.gauge.elevation":
 		"Hækkun: {value} af {target}, {missing} eftir í {step}",
@@ -334,7 +351,7 @@ export const is: Catalog = {
 	"tour.organiser.groups.noEvents":
 		"Hóparnir: „Þarf hvatningu“ er á eftir hraðanum, „Á réttri leið“ er á áætlun, „Æfingamarkmiði náð“ hefur allt. Ýttu á flís til að sjá aðeins hjólreiðamenn hennar.",
 	"tour.organiser.pace":
-		"Merkið á hverri stiku er jafn hraði fram að fresti. Hjólreiðamenn vinstra megin við það þurfa hvatningu. Ýttu á nafn til að opna leiðréttingar: Rynke bætt við eða dregin frá, með ástæðu.",
+		"Merkið á hverri stiku er jafn hraði fram að fresti. Hjólreiðamenn vinstra megin við það þurfa hvatningu. Ýttu á nafn til að sjá prófílinn á Strava. Blýanturinn eða „Leiðrétta Rynke“ opnar leiðréttingar: Rynke bætt við eða dregin frá, með ástæðu.",
 	"tour.organiser.graphs":
 		"Framvinda: kílómetrar og hækkun yfir tímabilið, fyrir einstaka hjólreiðamenn og allt liðið. Aðeins þeir sem hafa samþykkt dagstölurnar fá línu. Í síma skiptir þú efst á milli hjólreiðamanna og grafa.",
 	"tour.organiser.requests":
@@ -459,6 +476,29 @@ export const is: Catalog = {
 	"organiser.done.attendance": "Mæting vistuð.",
 	"organiser.done.added": "Leiðréttingu bætt við.",
 	"organiser.done.removed": "Leiðrétting fjarlægð.",
+	"organiser.tourDay.heading": "Áfangi {n} · Tour de Paris",
+	"organiser.tourDay.lock":
+		"Ferðadagar þessa tímabils eru fastir: dagsetning og tegund breytast ekki og ekki er hægt að eyða ferðadegi.",
+	"organiser.stage.label": "Áfangi",
+	"organiser.stage.town": "Áfanginn endar í",
+	"organiser.stage.km": "Kílómetrar",
+	"organiser.stage.startFirst": "Upphaf: {town}",
+	"organiser.stage.startAfter": "Upphaf: {town}, þar sem áfangi {n} endar",
+	"organiser.stage.finish": "Mark ferðarinnar: Velodrome",
+	"organiser.stage.kmHint": "Heilir kílómetrar, eins og í ferðaáætluninni",
+	"organiser.stage.preview": "Svona birtist áfanginn á liðssíðunni",
+	"organiser.stage.previewNote":
+		"Nafnið kemur frá stað fyrri áfanga og þessum stað.",
+	"organiser.stage.previewNoKm":
+		"Á meðan áfangi hefur enga kílómetra sýnir spjaldið engar kílómetrasummur.",
+	"organiser.stage.previewCity":
+		"Endar þar sem hann byrjar: hringur um {town}.",
+	"organiser.stage.readonly": "Stjórnendur skrá stað og kílómetra áfanganna.",
+	"organiser.kind.tourDays": "Forritið býr ferðadagana til sjálft.",
+	"organiser.error.tour_day":
+		"Forritið býr ferðadagana til sjálft. Ekki er hægt að bæta þeim við, breyta þeim eða eyða þeim.",
+	"organiser.error.invalid_stage":
+		"Sláðu inn stað með í mesta lagi 60 stöfum og heila kílómetra yfir 0.",
 	"organiser.events.heading": "Liðsviðburðir á þessu tímabili",
 	"organiser.events.none": "Engir liðsviðburðir á þessu tímabili enn.",
 	"organiser.events.attendees": "Fjöldi: {count}",
@@ -501,6 +541,46 @@ export const is: Catalog = {
 	"team.beforeWindow":
 		"Rynke teljast frá {date}. Þetta fyllist þegar tímabilið til að komast áfram hefst.",
 	"team.total.beforeWindow": "Rynke teljast frá {date}",
+	"team.afterDeadline":
+		"Rynke töldust til {date}. Þetta fyllist aftur á nýju tímabili.",
+	"team.total.afterDeadline": "Staðan á lokadegi, {date}",
+	"rtp.title.before": "Af stað til Parísar",
+	"rtp.title.during": "Á leið til Parísar",
+	"rtp.title.after": "Komin til Parísar",
+	"rtp.list.title": "Áfangarnir",
+	"rtp.sub.toVelodrom": "að Velodrome",
+	"rtp.sub.done": "hjólað",
+	"rtp.sub.left": "eftir að Velodrome",
+	"rtp.sub.starts": "svo er lagt af stað",
+	"rtp.sub.arrived": "komin",
+	"rtp.sub.today": "í dag {km}",
+	"rtp.stages": {
+		one: "{n} áfangi",
+		other: "{n} áfangar",
+	},
+	"rtp.in": {
+		one: "eftir {n} dag",
+		other: "eftir {n} daga",
+	},
+	"rtp.dayOf": "Dagur {i} af {n}",
+	"rtp.day": "Dagur {n}",
+	"rtp.today": "í dag",
+	"stage.unnamed": "Áfangi {n}",
+	"tour.velodrom": "Velodrome",
+	"rtp.road.start": "Brottför {date}",
+	"rtp.road.label": "{done} af {total} að Velodrome",
+	"rtp.road.labelNoKm": "Frá {town} að Velodrome",
+	"rtp.check.done": "hjólað",
+	"rtp.you.before": "Láttu vita í flipanum {events} hvaða daga þú hjólar með.",
+	"rtp.you.days": {
+		one: "Þú varst með í {n} dag: {km}.",
+		other: "Þú varst með í {n} daga: {km}.",
+	},
+	"rtp.you.daysNoKm": {
+		one: "Þú varst með í {n} dag.",
+		other: "Þú varst með í {n} daga.",
+	},
+	"rtp.you.badges": "Ferðamerkin þín",
 	"team.total.label": "{team}",
 	"team.total.training": "{n} Æfinga-Rynke",
 	"team.total.team": "{n} Liðs-Rynke",
@@ -629,6 +709,10 @@ export const is: Catalog = {
 	"organiser.overview.toGo.short": "{n} eftir",
 	"organiser.overview.behind": "á eftir hraða",
 	"organiser.overview.breakdown": "Hvaðan Rynke koma",
+	"organiser.overview.correct": "Leiðrétta Rynke",
+	"organiser.overview.correct.label": "Leiðrétta Rynke: {name}",
+	"organiser.overview.profile.opens": "(á Strava, opnast í nýjum glugga)",
+	"organiser.overview.importing": "Innflutningur enn í gangi",
 	"organiser.overview.distance": "Vegalengd {n}",
 	"organiser.overview.elevation": "Hækkun {n}",
 	"organiser.overview.event":

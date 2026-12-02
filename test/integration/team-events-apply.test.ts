@@ -112,7 +112,7 @@ describe("create-event", () => {
 		const before = await snapshots();
 		const result = await change({
 			kind: "create-event",
-			event: { kind: "team_training", date: "2026-05-02", name: NAME },
+			event: { kind: "team_training", date: "2026-09-02", name: NAME },
 		});
 		expect(result.affected).toEqual([]);
 		expect(result.eventId).toBeGreaterThan(0);
@@ -123,14 +123,14 @@ describe("create-event", () => {
 				)
 				.bind(result.eventId)
 				.first(),
-		).toEqual({ kind: "team_training", event_date: "2026-05-02", name: NAME });
+		).toEqual({ kind: "team_training", event_date: "2026-09-02", name: NAME });
 		expect(await snapshots()).toEqual(before);
 	});
 
 	it("stores an event without a name", async () => {
 		const { eventId } = await change({
 			kind: "create-event",
-			event: { kind: "technique_training", date: "2026-05-02", name: null },
+			event: { kind: "technique_training", date: "2026-09-02", name: null },
 		});
 		expect(
 			await db
@@ -141,13 +141,13 @@ describe("create-event", () => {
 	});
 
 	it.each([
-		["unknown_kind", { kind: "ride", date: "2026-05-02", name: null }],
+		["unknown_kind", { kind: "ride", date: "2026-09-02", name: null }],
 		["invalid_date", { kind: "team_training", date: "2026-5-1", name: null }],
 		["invalid_date", { kind: "team_training", date: "2026-02-30", name: null }],
-		["invalid_name", { kind: "team_training", date: "2026-05-02", name: "" }],
+		["invalid_name", { kind: "team_training", date: "2026-09-02", name: "" }],
 		[
 			"invalid_name",
-			{ kind: "team_training", date: "2026-05-02", name: "x".repeat(101) },
+			{ kind: "team_training", date: "2026-09-02", name: "x".repeat(101) },
 		],
 	])("is refused with %s for %j", async (code, event) => {
 		const before = await tableCounts();
@@ -158,7 +158,7 @@ describe("create-event", () => {
 
 describe("add-attendance", () => {
 	it("adds the event's Rynke to every listed rider and changes no ride result", async () => {
-		const eventId = await insertEvent("team_training", "2026-05-02");
+		const eventId = await insertEvent("team_training", "2026-09-02");
 		const before = {
 			a: await balance(ATHLETE_A),
 			b: await balance(ATHLETE_B),
@@ -192,7 +192,7 @@ describe("add-attendance", () => {
 	});
 
 	it("US3-4: adding a rider who already attends writes nothing", async () => {
-		const eventId = await insertEvent("team_training", "2026-05-02");
+		const eventId = await insertEvent("team_training", "2026-09-02");
 		await change({ kind: "add-attendance", eventId, athleteIds: [ATHLETE_A] });
 		const before = await snapshots();
 
@@ -209,7 +209,7 @@ describe("add-attendance", () => {
 		["a needs_reconnect rider", ATHLETE_C],
 		["an unknown rider", UNKNOWN],
 	])("refuses %s and writes nothing for the others", async (_case, other) => {
-		const eventId = await insertEvent("team_training", "2026-05-02");
+		const eventId = await insertEvent("team_training", "2026-09-02");
 		const before = await snapshots();
 		expect(
 			await refusal(
@@ -224,12 +224,12 @@ describe("add-attendance", () => {
 	});
 
 	it("counts an event dated before the rider connected (FR-006a)", async () => {
-		const eventId = await insertEvent("team_training", "2026-02-01");
+		const eventId = await insertEvent("team_training", "2026-09-15");
 		const connectedAt = await db
 			.prepare("SELECT connected_at FROM riders WHERE athlete_id = ?")
 			.bind(ATHLETE_A)
 			.first<number>("connected_at");
-		expect(Date.UTC(2026, 1, 1) / 1000).toBeLessThan(connectedAt as number);
+		expect(Date.UTC(2026, 8, 15) / 1000).toBeLessThan(connectedAt as number);
 
 		await change({ kind: "add-attendance", eventId, athleteIds: [ATHLETE_A] });
 
@@ -240,7 +240,7 @@ describe("add-attendance", () => {
 
 describe("update-event", () => {
 	async function attended() {
-		const eventId = await insertEvent("team_training", "2026-05-02", NAME);
+		const eventId = await insertEvent("team_training", "2026-09-02", NAME);
 		await change({
 			kind: "add-attendance",
 			eventId,
@@ -256,7 +256,7 @@ describe("update-event", () => {
 		const result = await change({
 			kind: "update-event",
 			eventId,
-			event: { kind: "technique_training", date: "2026-05-02", name: NAME },
+			event: { kind: "technique_training", date: "2026-09-02", name: NAME },
 		});
 
 		expect(result).toMatchObject({
@@ -280,7 +280,7 @@ describe("update-event", () => {
 			{
 				kind: "update-event",
 				eventId,
-				event: { kind: "team_training", date: "2026-05-02", name: "Renamed" },
+				event: { kind: "team_training", date: "2026-09-02", name: "Renamed" },
 			},
 			NOW + 60,
 		);
@@ -305,14 +305,14 @@ describe("update-event", () => {
 				event: { kind: "team_training", date, name: NAME },
 			});
 
-		await move("2025-12-31");
+		await move("2026-08-31");
 		expect(await balance(ATHLETE_A)).toMatchObject({
 			teamRynke: 0,
 			trainingRynke: withEvent.trainingRynke - 5,
 		});
 		await expectConsistent(ATHLETE_A);
 
-		await move("2026-05-02");
+		await move("2026-09-02");
 		expect(await balance(ATHLETE_A)).toMatchObject({
 			teamRynke: 1,
 			trainingRynke: withEvent.trainingRynke,
@@ -321,8 +321,8 @@ describe("update-event", () => {
 	});
 
 	it("moving the event past the deadline takes its Rynke away", async () => {
-		const window = { ...countingWindow(env), deadline: "2026-08-31" };
-		const eventId = await insertEvent("team_training", "2026-08-31");
+		const window = { ...countingWindow(env), deadline: "2026-09-30" };
+		const eventId = await insertEvent("team_training", "2026-09-30");
 		await change(
 			{ kind: "add-attendance", eventId, athleteIds: [ATHLETE_A] },
 			NOW,
@@ -334,7 +334,7 @@ describe("update-event", () => {
 			{
 				kind: "update-event",
 				eventId,
-				event: { kind: "team_training", date: "2026-09-01", name: null },
+				event: { kind: "team_training", date: "2026-10-01", name: null },
 			},
 			NOW,
 			window,
@@ -351,7 +351,7 @@ describe("update-event", () => {
 				change({
 					kind: "update-event",
 					eventId,
-					event: { kind: "ride", date: "2026-05-02", name: NAME },
+					event: { kind: "ride", date: "2026-09-02", name: NAME },
 				}),
 			),
 		).toBe("unknown_kind");
@@ -360,7 +360,7 @@ describe("update-event", () => {
 
 describe("remove-attendance", () => {
 	it("takes the event's Rynke from the rider; removing again writes nothing", async () => {
-		const eventId = await insertEvent("team_training", "2026-05-02");
+		const eventId = await insertEvent("team_training", "2026-09-02");
 		await change({
 			kind: "add-attendance",
 			eventId,
@@ -404,7 +404,7 @@ describe("remove-attendance", () => {
 				db,
 				activityRecord(String(400 + i), {
 					athlete_id: ATHLETE_D,
-					start_date: new Date(Date.UTC(2026, 4, 1 + i, 8)).toISOString(),
+					start_date: new Date(Date.UTC(2026, 8, 1 + i, 8)).toISOString(),
 					distance_m: 250000,
 					moving_time_s: 9 * 3600,
 					elapsed_time_s: 9 * 3600,
@@ -417,7 +417,7 @@ describe("remove-attendance", () => {
 		for (let i = 0; i < 5; i++) {
 			const eventId = await insertEvent(
 				"technique_training",
-				`2026-07-0${i + 1}`,
+				`2026-09-1${i + 1}`,
 			);
 			events.push(eventId);
 			await change({
@@ -449,8 +449,8 @@ describe("remove-attendance", () => {
 
 describe("delete-event", () => {
 	it("re-evaluates every attendee and removes the event's attendances", async () => {
-		const eventId = await insertEvent("training_weekend_day", "2026-06-13");
-		const kept = await insertEvent("team_training", "2026-05-02");
+		const eventId = await insertEvent("training_weekend_day", "2026-09-26");
+		const kept = await insertEvent("team_training", "2026-09-02");
 		await change({
 			kind: "add-attendance",
 			eventId,
@@ -488,7 +488,7 @@ describe("a missing event", () => {
 		{
 			kind: "update-event",
 			eventId: 4242,
-			event: { kind: "team_training", date: "2026-05-02", name: null },
+			event: { kind: "team_training", date: "2026-09-02", name: null },
 		},
 		{ kind: "delete-event", eventId: 4242 },
 		{ kind: "add-attendance", eventId: 4242, athleteIds: [ATHLETE_A] },
@@ -533,7 +533,7 @@ describe("scenarios for rider D (one ride of 60 km, 2.5 h and 1000 m)", () => {
 	});
 
 	it("US3-5: with a team training, 1 Team and 16 Training Rynke", async () => {
-		const eventId = await insertEvent("team_training", "2026-05-01");
+		const eventId = await insertEvent("team_training", "2026-09-01");
 		await change({ kind: "add-attendance", eventId, athleteIds: [ATHLETE_D] });
 		expect(await balance(ATHLETE_D)).toMatchObject({
 			teamRynke: 1,
@@ -544,9 +544,9 @@ describe("scenarios for rider D (one ride of 60 km, 2.5 h and 1000 m)", () => {
 
 	it("S4-9: the breakdown lists every kind, the training weekend with 0", async () => {
 		for (const [kind, date] of [
-			["team_training", "2026-05-01"],
-			["team_training", "2026-05-08"],
-			["technique_training", "2026-05-15"],
+			["team_training", "2026-09-01"],
+			["team_training", "2026-09-08"],
+			["technique_training", "2026-09-15"],
 		] as const) {
 			const eventId = await insertEvent(kind, date);
 			await change({
@@ -576,7 +576,7 @@ describe("order independence (SC-003)", () => {
 	}
 
 	it("gives the same balances for the same final attendance", async () => {
-		let eventId = await insertEvent("team_training", "2026-05-02");
+		let eventId = await insertEvent("team_training", "2026-09-02");
 		await change({
 			kind: "add-attendance",
 			eventId,
@@ -592,7 +592,7 @@ describe("order independence (SC-003)", () => {
 
 		await resetDb();
 		await seed();
-		eventId = await insertEvent("team_training", "2026-05-02");
+		eventId = await insertEvent("team_training", "2026-09-02");
 		await change({ kind: "add-attendance", eventId, athleteIds: [ATHLETE_B] });
 		await change({ kind: "add-attendance", eventId, athleteIds: [ATHLETE_B] });
 		await change({ kind: "add-attendance", eventId, athleteIds: [ATHLETE_A] });
@@ -605,12 +605,12 @@ describe("stale rows", () => {
 	it("an affected rider evaluated under version 1 gets every row at the current version", async () => {
 		await upsertActivity(
 			db,
-			activityRecord("3", { start_date: "2026-05-03T08:00:00Z" }),
+			activityRecord("3", { start_date: "2026-09-03T08:00:00Z" }),
 		);
 		await evaluate(ATHLETE_A, rulesForVersion(1) as RynkeRules);
 		expect((await resultRows()).map((r) => r.rules_version)).toEqual([1, 1]);
 
-		const eventId = await insertEvent("team_training", "2026-05-02");
+		const eventId = await insertEvent("team_training", "2026-09-02");
 		await change({ kind: "add-attendance", eventId, athleteIds: [ATHLETE_A] });
 
 		expect((await resultRows()).map((r) => r.rules_version)).toEqual([
@@ -637,7 +637,7 @@ describe("many attendees", () => {
 				);
 			}
 		}
-		const eventId = await insertEvent("training_weekend_day", "2026-06-13");
+		const eventId = await insertEvent("training_weekend_day", "2026-09-26");
 		await change({ kind: "add-attendance", eventId, athleteIds: riders });
 		for (const athleteId of riders) {
 			expect((await balance(athleteId)).teamRynke).toBe(5);
@@ -681,7 +681,7 @@ describe("teamEventChange", () => {
 	}
 
 	it("sends one evaluate-rider per affected rider, ascending, after its batch", async () => {
-		const eventId = await insertEvent("team_training", "2026-05-02");
+		const eventId = await insertEvent("team_training", "2026-09-02");
 		const result = await teamEventChange(ctx, {
 			kind: "add-attendance",
 			eventId,
@@ -698,13 +698,13 @@ describe("teamEventChange", () => {
 	it("sends nothing for a create, a new name or a refusal", async () => {
 		const { eventId } = await teamEventChange(ctx, {
 			kind: "create-event",
-			event: { kind: "team_training", date: "2026-05-02", name: null },
+			event: { kind: "team_training", date: "2026-09-02", name: null },
 		});
 		await attendRaw(eventId as number, [ATHLETE_A]);
 		await teamEventChange(ctx, {
 			kind: "update-event",
 			eventId: eventId as number,
-			event: { kind: "team_training", date: "2026-05-02", name: NAME },
+			event: { kind: "team_training", date: "2026-09-02", name: NAME },
 		});
 		expect(
 			await refusal(
@@ -737,14 +737,14 @@ describe("participation reports (feature 019 research R3)", () => {
 	}
 
 	it("add-attendance deletes the reports of the riders it records, and only theirs", async () => {
-		const eventId = await insertEvent("team_training", "2026-05-02");
+		const eventId = await insertEvent("team_training", "2026-09-02");
 		await report(eventId, [ATHLETE_A, ATHLETE_B]);
 		await change({ kind: "add-attendance", eventId, athleteIds: [ATHLETE_A] });
 		expect(await reportedBy(eventId)).toEqual([ATHLETE_B]);
 	});
 
 	it("add-attendance deletes the report of a rider already attending", async () => {
-		const eventId = await insertEvent("team_training", "2026-05-02");
+		const eventId = await insertEvent("team_training", "2026-09-02");
 		await attendRaw(eventId, [ATHLETE_A]);
 		await report(eventId, [ATHLETE_A]);
 		const result = await change({
@@ -757,7 +757,7 @@ describe("participation reports (feature 019 research R3)", () => {
 	});
 
 	it("remove-attendance recreates no report", async () => {
-		const eventId = await insertEvent("team_training", "2026-05-02");
+		const eventId = await insertEvent("team_training", "2026-09-02");
 		await report(eventId, [ATHLETE_A]);
 		await change({ kind: "add-attendance", eventId, athleteIds: [ATHLETE_A] });
 		await change({
@@ -769,9 +769,173 @@ describe("participation reports (feature 019 research R3)", () => {
 	});
 
 	it("delete-event deletes the event's reports", async () => {
-		const eventId = await insertEvent("team_training", "2026-05-02");
+		const eventId = await insertEvent("team_training", "2026-09-02");
 		await report(eventId, [ATHLETE_A, ATHLETE_B]);
 		await change({ kind: "delete-event", eventId });
 		expect(await reportedBy(eventId)).toEqual([]);
+	});
+});
+
+describe("tour days (feature 051 FR-013–FR-014b, FR-023)", () => {
+	const day = (eventId: number | null) =>
+		db
+			.prepare(
+				"SELECT kind, event_date, stage_town, stage_km, changed_by FROM team_events WHERE event_id = ?",
+			)
+			.bind(eventId)
+			.first();
+
+	it("create-event, update-event and delete-event refuse a Tour de Paris event", async () => {
+		const tour = await insertEvent("tour_de_paris", "2027-07-03");
+		const training = await insertEvent("team_training", "2026-09-02");
+		const before = await tableCounts();
+		expect(
+			await refusal(
+				change({
+					kind: "create-event",
+					event: { kind: "tour_de_paris", date: "2027-07-03", name: null },
+				}),
+			),
+		).toBe("tour_day");
+		expect(
+			await refusal(
+				change({
+					kind: "update-event",
+					eventId: tour,
+					event: { kind: "tour_de_paris", date: "2027-07-04", name: null },
+				}),
+			),
+		).toBe("tour_day");
+		expect(
+			await refusal(
+				change({
+					kind: "update-event",
+					eventId: training,
+					event: { kind: "tour_de_paris", date: "2026-09-02", name: null },
+				}),
+			),
+		).toBe("tour_day");
+		expect(await refusal(change({ kind: "delete-event", eventId: tour }))).toBe(
+			"tour_day",
+		);
+		expect(await tableCounts()).toEqual(before);
+	});
+
+	it("create-tour-day inserts a Tour de Paris event with no name and no stage", async () => {
+		const { eventId } = await change({
+			kind: "create-tour-day",
+			date: "2027-07-03",
+		});
+		expect(await day(eventId)).toEqual({
+			kind: "tour_de_paris",
+			event_date: "2027-07-03",
+			stage_town: null,
+			stage_km: null,
+			changed_by: null,
+		});
+		expect(
+			await refusal(change({ kind: "create-tour-day", date: "2027-7-3" })),
+		).toBe("invalid_date");
+	});
+
+	it("delete-tour-day deletes a tour day and refuses an event that isn't one", async () => {
+		const { eventId } = await change({
+			kind: "create-tour-day",
+			date: "2027-07-03",
+		});
+		await change({ kind: "delete-tour-day", eventId: eventId as number });
+		expect(await day(eventId)).toBeNull();
+		const training = await insertEvent("team_training", "2026-09-02");
+		expect(
+			await refusal(change({ kind: "delete-tour-day", eventId: training })),
+		).toBe("tour_day");
+		expect(
+			await refusal(change({ kind: "delete-tour-day", eventId: 999_999 })),
+		).toBe("event_missing");
+	});
+
+	it("set-stage sets town and km, trims the town and writes the change record", async () => {
+		const { eventId } = await change({
+			kind: "create-tour-day",
+			date: "2027-07-03",
+		});
+		const before = await snapshots();
+		const result = await change({
+			kind: "set-stage",
+			eventId: eventId as number,
+			town: "  Bremen ",
+			km: 120,
+			by: ATHLETE_C,
+		});
+		expect(result).toEqual({
+			eventId: null,
+			affected: [],
+			rose: [],
+			earned: [],
+		});
+		expect(await day(eventId)).toMatchObject({
+			stage_town: "Bremen",
+			stage_km: 120,
+			changed_by: Number(ATHLETE_C),
+		});
+		// Nobody is re-evaluated.
+		expect(await snapshots()).toEqual(before);
+	});
+
+	it("set-stage clears each field with null", async () => {
+		const { eventId } = await change({
+			kind: "create-tour-day",
+			date: "2027-07-03",
+		});
+		await change({
+			kind: "set-stage",
+			eventId: eventId as number,
+			town: "Bremen",
+			km: 120,
+		});
+		await change({
+			kind: "set-stage",
+			eventId: eventId as number,
+			town: null,
+			km: null,
+		});
+		expect(await day(eventId)).toMatchObject({
+			stage_town: null,
+			stage_km: null,
+		});
+	});
+
+	it.each([
+		["a town of 61 characters", { town: "x".repeat(61), km: 100 }],
+		["a blank town", { town: "   ", km: 100 }],
+		["a km of 0", { town: "Bremen", km: 0 }],
+		["a negative km", { town: "Bremen", km: -5 }],
+		["a km that isn't whole", { town: "Bremen", km: 12.5 }],
+	])("set-stage refuses %s", async (_, fields) => {
+		const { eventId } = await change({
+			kind: "create-tour-day",
+			date: "2027-07-03",
+		});
+		const before = await day(eventId);
+		expect(
+			await refusal(
+				change({ kind: "set-stage", eventId: eventId as number, ...fields }),
+			),
+		).toBe("invalid_stage");
+		expect(await day(eventId)).toEqual(before);
+	});
+
+	it("set-stage refuses an event that isn't a tour day, and a missing one", async () => {
+		const training = await insertEvent("team_training", "2026-09-02");
+		expect(
+			await refusal(
+				change({ kind: "set-stage", eventId: training, town: "Bremen", km: 1 }),
+			),
+		).toBe("tour_day");
+		expect(
+			await refusal(
+				change({ kind: "set-stage", eventId: 999_999, town: "Bremen", km: 1 }),
+			),
+		).toBe("event_missing");
 	});
 });

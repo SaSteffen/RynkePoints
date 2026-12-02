@@ -47,7 +47,7 @@ async function seedThree() {
 	await upsertActivity(
 		db,
 		activityRecord("2", {
-			start_date: "2026-05-02T08:00:00Z",
+			start_date: "2026-09-02T08:00:00Z",
 			moving_time_s: 4 * 3600,
 			elapsed_time_s: 11 * 3600,
 			distance_m: 100000,
@@ -110,7 +110,7 @@ describe("applyAndEvaluate", () => {
 				kind: "upsert",
 				records: [
 					activityRecord("4", {
-						start_date: "2026-05-03T08:00:00Z",
+						start_date: "2026-09-03T08:00:00Z",
 						distance_m: 20000,
 						elevation_gain_m: 0,
 						refreshed_at: NOW + 60,
@@ -144,7 +144,7 @@ describe("applyAndEvaluate", () => {
 				kind: "upsert",
 				records: [
 					activityRecord("5", {
-						start_date: "2026-05-04T08:00:00Z",
+						start_date: "2026-09-04T08:00:00Z",
 						elapsed_time_s: 24 * 3600,
 					}),
 				],
@@ -242,7 +242,7 @@ describe("applyAndEvaluate", () => {
 		await upsertActivity(
 			db,
 			activityRecord("2", {
-				start_date: "2026-05-02T08:00:00Z",
+				start_date: "2026-09-02T08:00:00Z",
 				distance_m: 50000,
 				is_private: 1,
 			}),
@@ -264,7 +264,7 @@ describe("applyAndEvaluate", () => {
 		const records = Array.from({ length: 300 }, (_, i) =>
 			activityRecord(String(10000 + i), {
 				start_date: new Date(
-					Date.UTC(2026, 0, 2) + i * 12 * 3600 * 1000,
+					Date.UTC(2026, 8, 2) + i * 12 * 3600 * 1000,
 				).toISOString(),
 				distance_m: 20000 + i * 100,
 			}),
@@ -330,7 +330,7 @@ describe("readRynke", () => {
 describe("applyAndEvaluate with attendance (Story 3)", () => {
 	/** A attends two team trainings, entered by hand (research R22). */
 	async function twoTrainings(athleteIds = [ATHLETE_A]) {
-		for (const date of ["2026-05-02", "2026-05-09"]) {
+		for (const date of ["2026-09-02", "2026-09-09"]) {
 			await attendRaw(await insertEvent("team_training", date), athleteIds);
 		}
 	}
@@ -362,7 +362,7 @@ describe("applyAndEvaluate with attendance (Story 3)", () => {
 
 	it("stores the breakdown as a JSON array in kind order", async () => {
 		await twoTrainings();
-		await attendRaw(await insertEvent("technique_training", "2026-05-03"), [
+		await attendRaw(await insertEvent("technique_training", "2026-09-03"), [
 			ATHLETE_A,
 		]);
 		await apply({ kind: "none" });
@@ -422,7 +422,7 @@ describe("a change stored while another was evaluated (review L-18)", () => {
 					training: 5,
 					team: 0,
 					reason: "Ride lost",
-					date: "2026-05-03",
+					date: "2026-09-03",
 				},
 				by: ATHLETE_B,
 			},
@@ -448,7 +448,7 @@ describe("a change stored while another was evaluated (review L-18)", () => {
 	});
 
 	it("keeps a ride stored between an attendance's read and its store", async () => {
-		const eventId = await insertEvent("team_training", "2026-05-02");
+		const eventId = await insertEvent("team_training", "2026-09-02");
 		const ride = () =>
 			applyAndEvaluate(
 				db,

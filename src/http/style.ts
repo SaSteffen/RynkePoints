@@ -413,6 +413,34 @@ nav.organiser-switch .segmented svg{flex:none;width:20px;height:20px}
 .peloton-road .road-middle{fill:none;stroke:var(--rp-coin-yellow);stroke-width:2;stroke-dasharray:6 4;opacity:.6}
 .peloton-road .road-gap{fill:var(--md-sys-color-surface-container)}
 .peloton-road .road-gap-edge{fill:none;stroke:var(--rp-coin-yellow);stroke-width:1.5}
+.rtp{display:grid;gap:var(--rp-space-3)}
+.rtp-title{margin:0 0 var(--rp-space-3);font:var(--md-type-title)}
+.rtp-road{margin-bottom:var(--rp-space-3)}
+.rtp-road .rtp-done{fill:none;stroke:var(--rp-coin-yellow);stroke-width:5;stroke-linecap:round}
+.rtp-road .rtp-stop{fill:var(--rp-road);stroke:var(--rp-coin-yellow);stroke-width:1.5;opacity:.7}
+.rtp-road .rtp-stop.done{fill:var(--rp-coin-yellow);opacity:1}
+.rtp-road .rtp-place{fill:var(--rp-coin-face);opacity:.75;font:600 10px var(--md-ref-typeface)}
+.rtp-road .peloton-you path{fill:var(--rp-coin-yellow)}
+.rtp-figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:var(--rp-space-2)}
+.rtp-figure{display:flex;flex-direction:column;min-width:0;padding:10px 9px;border-radius:12px;background:var(--md-sys-color-surface-container-low)}
+.rtp-value{font:700 18px/24px var(--md-ref-typeface);overflow-wrap:break-word;hyphens:auto}
+.rtp-sub{hyphens:auto;font:var(--md-type-caption);color:var(--md-sys-color-on-surface-variant)}
+.rtp-you{margin:var(--rp-space-3) 0 0;font:var(--md-type-body)}
+.rtp-list-title{margin:0 0 var(--rp-space-2);font:600 14px/20px var(--md-ref-typeface)}
+.rtp-legs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(56px,max-content) 1fr auto 26px;gap:2px 8px}
+.rtp-leg{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center;gap:8px;padding:7px 8px;border-radius:10px}
+.rtp-day{display:flex;flex-direction:column;align-items:flex-start;gap:3px;font:600 12px/16px var(--md-ref-typeface);color:var(--md-sys-color-on-surface-variant)}
+.rtp-name{display:flex;flex-direction:column;min-width:0;font:var(--md-type-body)}
+.rtp-name small{font:var(--md-type-caption);color:var(--md-sys-color-on-surface-variant)}
+.rtp-km{font:600 14px/20px var(--md-ref-typeface);white-space:nowrap}
+.rtp-km.muted{font-weight:400;color:var(--md-sys-color-on-surface-variant)}
+.rtp-check{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--rp-coin-yellow);color:var(--rp-coin-ink);font:700 13px/1 var(--md-ref-typeface)}
+.rtp-check.empty{background:none;border:1.5px dashed var(--md-sys-color-outline-variant)}
+.rtp-leg.now{background:var(--rp-coin-yellow);color:var(--rp-coin-ink)}
+.rtp-leg.now .rtp-day,.rtp-leg.now small,.rtp-leg.now .rtp-km.muted{color:var(--rp-coin-ink)}
+.rtp-leg.now .rtp-check.empty{border-color:var(--rp-coin-ink)}
+.rtp-now-tag{padding:2px 6px;border-radius:8px;background:var(--rp-coin-ink);color:var(--rp-coin-yellow);font:700 10px/14px var(--md-ref-typeface)}
+@media (min-width:840px){.rtp{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);column-gap:var(--rp-space-5,28px)}.rtp-value{font-size:20px;line-height:26px}}
 .peloton-you rect{fill:var(--rp-coin-yellow)}
 .peloton-you text{fill:var(--rp-coin-ink);font:700 11px var(--md-ref-typeface)}
 .week-bars{display:block;width:100%;height:120px;border-bottom:1px solid var(--md-sys-color-outline)}
@@ -454,6 +482,14 @@ nav.rank-by .segmented,nav.rank-period .segmented{flex:1 1 auto;display:inline-f
 .organiser-form label{display:grid;gap:var(--rp-space-1);font:var(--md-type-label)}
 .organiser-form input,.organiser-form select,input.rider-search,.org-graphs-panel input[type=search],.org-graphs-date input{box-sizing:border-box;width:100%;min-height:var(--rp-tap);padding:0 var(--rp-space-3);border:1px solid var(--md-sys-color-outline);border-radius:var(--md-shape-xs);background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface);font:var(--md-type-body-large)}
 .organiser-form button{justify-self:start}
+.organiser-form .field-hint{font:var(--md-type-caption);color:var(--md-sys-color-on-surface-variant)}
+.tour-day-facts{display:grid;grid-template-columns:auto 1fr;gap:var(--rp-space-1) var(--rp-space-4);margin:0 0 var(--rp-space-2);font:var(--md-type-body-large);max-width:40rem}
+.tour-day-facts dt{font:var(--md-type-label);color:var(--md-sys-color-on-surface-variant);align-self:center}
+.tour-day-facts dd{margin:0}
+.tour-day-lock{margin:0 0 var(--rp-space-4);font:var(--md-type-caption);color:var(--md-sys-color-on-surface-variant);max-width:40rem}
+.leg-preview{padding:var(--rp-space-3) var(--rp-space-4);border-radius:var(--md-shape-lg);background:var(--md-sys-color-surface-container);display:grid;gap:var(--rp-space-1)}
+.leg-preview span{font:var(--md-type-caption);color:var(--md-sys-color-on-surface-variant)}
+.leg-preview strong{font:var(--md-type-title)}
 ul.organiser-events{margin:0;padding:0;list-style:none}
 .organiser-event{margin:0 0 var(--rp-space-3);padding:var(--rp-space-3) var(--rp-space-4);border-radius:var(--md-shape-lg);background:var(--md-sys-color-surface-container)}
 .organiser-event>a{display:grid;min-height:var(--rp-tap);color:inherit;text-decoration:none}
@@ -471,7 +507,7 @@ ul.attendance-list{margin:0 0 var(--rp-space-4);padding:0;list-style:none}
 .chip,.status-chip{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border-radius:var(--md-shape-sm);font:var(--rp-type-status);background:var(--rp-neutral-container);color:var(--rp-on-neutral-container)}
 .ride-counting .chip{background:var(--rp-ok-container);color:var(--rp-on-ok-container)}
 .ride-not-counting .chip{background:var(--md-sys-color-error-container);color:var(--md-sys-color-on-error-container)}
-.ride-not-yet .chip{background:var(--rp-push-container);color:var(--rp-on-push-container)}
+.ride-not-yet .chip,.ride-no-longer .chip{background:var(--rp-push-container);color:var(--rp-on-push-container)}
 ol.ride-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:var(--rp-space-3)}
 .ride-card{min-width:0;padding:var(--rp-space-3) var(--rp-space-4);border-radius:var(--md-shape-lg);background:var(--md-sys-color-surface-container)}
 .ride-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--rp-space-2)}
@@ -623,19 +659,27 @@ dl.ride-figures dd .coin-mini{width:18px;height:18px;vertical-align:-3px}
 .coin-pair .coin-art{position:absolute;width:160px;height:160px;filter:var(--rp-coin-pair-shadow)}
 .coin-pair-front{left:0;top:0}
 .coin-pair-back{right:0;top:10px}
-.step{display:grid;grid-template-columns:32px 1fr;column-gap:var(--rp-space-3);align-items:start}
-.step+.step{margin-top:var(--rp-space-4)}
-.step-no{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:var(--md-shape-full);background:var(--rp-coin-ink);color:var(--rp-coin-yellow);font:700 16px/1 var(--md-ref-typeface)}
-.step h2,.step h3{margin:4px 0 var(--rp-space-1);font:var(--md-type-title);font-weight:700}
-.step p{margin:0}
-.step-action{grid-column:1/-1;margin-top:var(--rp-space-3)}
-.club-step{margin:0 0 var(--rp-space-3);padding:var(--rp-space-4);border:2px solid var(--rp-coin-rim);border-radius:var(--md-shape-lg)}
+.wizard{scroll-margin-top:calc(var(--rp-topbar-height) + env(safe-area-inset-top) + var(--rp-space-3))}
+.wizard-progress{margin:0 0 var(--rp-space-1);font:var(--md-type-label-small);color:var(--md-sys-color-on-surface-variant)}
+.wizard h2{margin:0 0 var(--rp-space-3)}
+.wizard h2:focus{outline:0}
+.wizard-nav{display:flex;gap:var(--rp-space-2);margin-top:var(--rp-space-4)}
+.wizard-nav:empty{display:none}
+.wizard-nav [data-wizard-next]{margin-left:auto}
+.wizard-nav .button:disabled{opacity:.38;cursor:default;box-shadow:none}
+.strava-notice{margin:0 0 var(--rp-space-4);padding:var(--rp-space-4);border:2px solid var(--rp-coin-ink);border-radius:var(--md-shape-lg);background:var(--rp-coin-yellow);color:var(--rp-coin-ink)}
+.strava-notice h3{margin:0 0 var(--rp-space-2);font:var(--md-type-title);font-weight:700}
+.strava-notice ol{margin:0;padding-left:20px}
+.strava-notice li+li{margin-top:var(--rp-space-2)}
+.strava-notice [data-wizard-ok][hidden]{display:none}
+button:disabled:has(>img.cws){opacity:.38;filter:grayscale(1);cursor:default}
+.strava-notice [data-wizard-ok]{display:flex;width:100%;margin-top:var(--rp-space-4);background:var(--rp-coin-ink);color:var(--rp-coin-yellow)}
 .club-link{display:flex;align-items:center;justify-content:center;gap:var(--rp-space-2);box-sizing:border-box;width:100%;min-height:var(--rp-tap);padding:0 20px;border:2px solid var(--rp-coin-ink);border-radius:var(--md-shape-full);background:var(--rp-coin-yellow);color:var(--rp-coin-ink);font:700 15px/1.2 var(--md-ref-typeface);text-align:center;text-decoration:none}
 .club-link svg{flex:none}
 .reference-note{margin:var(--rp-space-2) 0;color:var(--md-sys-color-on-surface-variant);font-size:13px;line-height:18px}
-.consent-steps{margin-top:var(--rp-space-4);padding-top:var(--rp-space-4);border-top:1px solid var(--md-sys-color-outline-variant)}
 .consent-tick{display:flex;gap:var(--rp-space-3);align-items:flex-start;padding:var(--rp-space-3);border:2px solid var(--md-sys-color-outline-variant);border-radius:12px;background:var(--md-sys-color-surface);cursor:pointer}
 .consent-tick:has(input:checked){border-color:var(--md-sys-color-primary);background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container)}
+.wizard-hint{margin:var(--rp-space-2) 0 0;color:var(--md-sys-color-on-surface-variant);font:var(--md-type-caption)}
 .consent-tick input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--rp-coin-ink)}
 .rides-total,.rides-newest{margin:0 0 var(--rp-space-2)}
 .rides-more{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--rp-space-2);min-height:var(--rp-tap);margin-top:var(--rp-space-3)}
@@ -799,6 +843,13 @@ button.org-legend-entry[aria-pressed=true]{background:var(--md-sys-color-surface
 .rider-head h3{flex:1}
 .rider-head h3 a{color:inherit}
 .rider-profile{display:inline-flex;align-items:center;min-height:var(--rp-tap);font:700 13px/18px var(--md-ref-typeface)}
+.strava-name{display:inline-flex;align-items:center;gap:4px}
+.strava-name>svg{flex:none;width:14px;height:14px;opacity:.7}
+.import-note{display:inline-block;padding:1px var(--rp-space-2);border-radius:var(--md-shape-full);background:var(--md-sys-color-surface-container-high);color:var(--md-sys-color-on-surface-variant);font:var(--md-type-label-small);white-space:nowrap;vertical-align:middle}
+.correction-cell{display:inline-flex;align-items:center;justify-content:flex-end;gap:8px;vertical-align:middle}
+.correction-cell .coin-pair{width:auto;height:auto}
+.correction-cell .icon-button{margin:-10px -6px -10px 0}
+.rider-correct{margin-top:var(--rp-space-3)}
 .status-chip{flex:none;gap:4px;padding-left:2px;white-space:nowrap;background:var(--rp-push-container);color:var(--rp-on-push-container)}
 .status-on_track .status-chip{background:var(--rp-ok-container);color:var(--rp-on-ok-container)}
 .status-in .status-chip{background:var(--rp-coin-ink);color:var(--rp-coin-yellow)}

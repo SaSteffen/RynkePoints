@@ -24,13 +24,23 @@ export function fetchingText(
 			});
 }
 
+/**
+ * The line a page shows: its text, and whether it counts the first import,
+ * whose end the page script announces instead of just dropping the line.
+ */
+export type FetchingLine = { text: string; importing: boolean };
+
 /** The signed-in rider's line, read for a page (FR-021: only their own). */
-export async function riderFetchingText(
+export async function riderFetchingLine(
 	ctx: Ctx,
 	i18n: I18n,
 	athleteId: string,
-): Promise<string | null> {
-	return fetchingText(i18n, await readFetchProgress(ctx.env.DB, athleteId));
+): Promise<FetchingLine | null> {
+	const progress = await readFetchProgress(ctx.env.DB, athleteId);
+	const text = fetchingText(i18n, progress);
+	return text === null
+		? null
+		: { text, importing: progress?.kind === "import" };
 }
 
 export async function handleFetching(
@@ -44,7 +54,10 @@ export async function handleFetching(
 		resolveLocale(request, ctx.catalogs, ctx.team),
 		ctx.catalogs,
 	);
-	const text = await riderFetchingText(ctx, i18n, athleteId);
+	const text = fetchingText(
+		i18n,
+		await readFetchProgress(ctx.env.DB, athleteId),
+	);
 	const body = request.method === "HEAD" ? null : JSON.stringify({ text });
 	return new Response(body, {
 		headers: {

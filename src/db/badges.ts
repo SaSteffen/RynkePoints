@@ -4,7 +4,7 @@
 
 import type { EarnedBadge } from "../badges/evaluate";
 import type { DailyFigures } from "../badges/hints";
-import type { CountingWindow } from "../rynke/rules";
+import { type CountingWindow, lastBadgeDay } from "../rynke/rules";
 import {
 	OWN_SUMMARY_SINCE,
 	type OwnFigures,
@@ -20,12 +20,13 @@ import { LISTED_RIDER_IDS } from "./organiser";
 
 /**
  * For a query over `ride_results r`: a ride of the season, its result
- * counting or a pre-window ride (feature 040 research R4). The badges, the ride
+ * counting or a season-only ride, before the window opens (feature 040 research
+ * R4) or after the deadline (feature 051 research R2). The badges, the ride
  * figures and the organiser's daily graphs count these; every Rynke sum keeps
- * `r.counts = 1`. `evaluateRides` writes the reasons, so a pre-window ride's are
- * exactly this JSON (test/teams/pre-window.test.ts).
+ * `r.counts = 1`. `evaluateRides` writes the reasons, so a season-only ride's
+ * are exactly this JSON (test/unit/rides-window.test.ts).
  */
-export const SEASON_RIDE = `(r.counts = 1 OR r.reasons = '["before_window"]')`;
+export const SEASON_RIDE = `(r.counts = 1 OR r.reasons IN ('["before_window"]', '["after_deadline"]'))`;
 
 export interface RiderBadgeRow {
 	athlete_id: string;
@@ -236,7 +237,7 @@ export function riderBadgesStatements(
 				FROM runs WHERE athlete_id = ?1
 					AND substr(start_date_local, 1, 10) BETWEEN ?2 AND ?3`,
 			)
-			.bind(athleteId, window.seasonStart, window.deadline),
+			.bind(athleteId, window.seasonStart, lastBadgeDay(window)),
 		db
 			.prepare(
 				`SELECT coalesce(max(distance_m), 0) AS longest_m,
@@ -244,7 +245,7 @@ export function riderBadgesStatements(
 				FROM swims WHERE athlete_id = ?1
 					AND substr(start_date_local, 1, 10) BETWEEN ?2 AND ?3`,
 			)
-			.bind(athleteId, window.seasonStart, window.deadline),
+			.bind(athleteId, window.seasonStart, lastBadgeDay(window)),
 	];
 }
 
@@ -267,7 +268,7 @@ async function ownFiguresFromRides(
 				WHERE r.athlete_id = ?1 AND ${SEASON_RIDE}
 					AND substr(a.start_date_local, 1, 10) <= ?2`,
 			)
-			.bind(athleteId, window.deadline),
+			.bind(athleteId, lastBadgeDay(window)),
 		// Days with an outdoor counting ride, per calendar month, by the local
 		// start date as the evaluation counts them (research R24).
 		db
@@ -280,7 +281,7 @@ async function ownFiguresFromRides(
 					AND substr(a.start_date_local, 1, 10) <= ?2
 				GROUP BY month`,
 			)
-			.bind(athleteId, window.deadline),
+			.bind(athleteId, lastBadgeDay(window)),
 	]);
 	if (!sums || !days) throw new Error("D1 batch returned too few results");
 	const sum = (
@@ -341,7 +342,7 @@ export async function toRiderBadges(
 				daily.days,
 				daily.virtualDays,
 				daily.ownDays,
-				window.deadline,
+				lastBadgeDay(window),
 			)
 		: await ownFiguresFromRides(db, athleteId, window);
 	const run = (runs.results as { longest_m: number; distance_m: number }[])[0];

@@ -36,8 +36,8 @@ const swim = (id: string, overrides = {}) =>
 		moving_time: 1800,
 		elapsed_time: 2000,
 		total_elevation_gain: 0,
-		start_date: "2026-05-02T06:00:00Z",
-		start_date_local: "2026-05-02T08:00:00Z",
+		start_date: "2026-09-02T06:00:00Z",
+		start_date_local: "2026-09-02T08:00:00Z",
 		...overrides,
 	});
 
@@ -161,7 +161,7 @@ describe("swims from list pages and scope changes", () => {
 			kind: "import-page",
 			athleteId: ATHLETE_A,
 			page: 1,
-			after: seasonStartEpoch("2026-01-01"),
+			after: seasonStartEpoch(env.SEASON_START_DATE),
 		});
 		expect(await count("activities")).toBe(1);
 		expect((await swims()).map((r) => r.strava_activity_id)).toEqual([POOL]);
@@ -225,8 +225,8 @@ describe("swims change nothing but the swim badges and team surprises (SC-004, F
 			ATHLETE_A,
 			swim(OPEN, {
 				distance: 800,
-				start_date: "2026-05-05T06:00:00Z",
-				start_date_local: "2026-05-05T08:00:00Z",
+				start_date: "2026-09-05T06:00:00Z",
+				start_date_local: "2026-09-05T08:00:00Z",
 			}),
 		);
 		await deliver(event(POOL));
@@ -235,8 +235,8 @@ describe("swims change nothing but the swim badges and team surprises (SC-004, F
 			"SELECT badge_id, earned_on FROM rider_badges ORDER BY badge_id",
 		).all();
 		expect(results).toEqual([
-			{ badge_id: "swim-length-1000", earned_on: "2026-05-02" },
-			{ badge_id: "swim-length-500", earned_on: "2026-05-02" },
+			{ badge_id: "swim-length-1000", earned_on: "2026-09-02" },
+			{ badge_id: "swim-length-500", earned_on: "2026-09-02" },
 		]);
 	});
 });

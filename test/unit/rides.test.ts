@@ -155,9 +155,10 @@ describe("counting window (FR-011)", () => {
 	});
 
 	it("counts a ride on the deadline, not after it", () => {
+		// The deadline on the season's last day: the next day is the next season.
 		const window = {
-			seasonStart: "2026-01-01",
-			windowStart: "2026-01-01",
+			seasonStart: "2025-09-01",
+			windowStart: "2025-09-01",
 			deadline: "2026-08-31",
 		};
 		const { results } = evaluate(

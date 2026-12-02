@@ -53,3 +53,20 @@ export function recordDeadlineResultsStatements(
 			: []),
 	];
 }
+
+/**
+ * Whether `athleteId` had qualified when `deadline` passed: one row of
+ * `{ qualified }`, none for a rider who has no kept result (connected after it,
+ * or the daily run hasn't recorded yet; feature 051 FR-008).
+ */
+export function readKeptResultStatement(
+	db: D1Database,
+	athleteId: string,
+	deadline: string,
+) {
+	return db
+		.prepare(
+			"SELECT qualified FROM deadline_results WHERE athlete_id = ? AND deadline = ?",
+		)
+		.bind(athleteId, deadline);
+}

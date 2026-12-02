@@ -22,14 +22,22 @@ export const fr: Catalog = {
 		"Connecte ton compte Strava : chaque sortie à vélo te rapporte des Rynke, les points de l'équipe. Tu collectionnes aussi des badges et tu vois où tu en es et comment avance l'équipe.",
 	"landing.club.heading": "Rejoins notre club d'équipe sur Strava",
 	"landing.club.text":
-		"RynkePoints est réservé aux membres de notre club d'équipe. Pas encore membre ? Demande à rejoindre le club sur Strava, puis connecte-toi ici une fois ta demande acceptée par l'équipe.",
+		"RynkePoints est *réservé aux membres* de notre club d'équipe. Pas encore membre ? *Demande à rejoindre* le club sur Strava. Un admin du club doit d'abord accepter ta demande. *Reviens ici une fois ta demande acceptée.*",
 	"landing.club.button": "Ouvrir le club sur Strava",
-	"landing.step.agree.heading": "Coche la case",
+	"landing.club.next": "Je suis dans le club",
 	"landing.step.agree.text":
 		"Tu autorises ainsi RynkePoints à lire tes activités sur Strava et à partager tes Rynke et totaux journaliers comme décrit ci-dessus. Sans cela, tu ne peux pas participer.",
 	"landing.step.connect.heading": "Appuie sur « Connect with Strava »",
-	"landing.step.connect.text":
-		"Strava s'ouvre. Connecte-toi et autorise l'accès. Strava te renvoie ensuite ici et RynkePoints charge tes sorties.",
+	"landing.wizard.progress": "Étape {step} sur {total}",
+	"landing.wizard.next": "Suivant",
+	"landing.wizard.back": "Retour",
+	"landing.wizard.tickFirst": "Coche la case pour continuer.",
+	"landing.strava.heading": "Sur la page de Strava",
+	"landing.strava.signIn": "*Connecte-toi* avec ton compte Strava.",
+	"landing.strava.noApp": "*Pas besoin de télécharger l'appli.*",
+	"landing.strava.authorize": "*Autorise* RynkePoints à lire tes activités.",
+	"landing.strava.back": "Strava *te ramène ici* tout seul.",
+	"landing.strava.ok": "OK",
 	"club.linkText": "notre club d'équipe sur Strava",
 	"landing.dataRead":
 		"De chaque sortie, nous ne lisons que le nom, le type de sport, l'heure de départ, la distance, le temps en mouvement, le temps total pauses comprises, le dénivelé, si elle a été saisie à la main ou faite sur home trainer, et si Strava l'a signalée.",
@@ -52,7 +60,7 @@ export const fr: Catalog = {
 	"consent.short.notRead":
 		"Nous ne lisons ni traces GPS, ni cartes, ni photos, ni données de santé.",
 	"consent.short.read":
-		"Nous ne lisons que les chiffres clés de tes sorties vélo, courses et nages, comme la distance, le temps et le dénivelé, et les transformons en Rynke et en badges.",
+		"Nous ne lisons que les chiffres clés de tes sorties vélo, courses et nages, comme la distance, le temps et le dénivelé. Seules les sorties vélo rapportent des Rynke ; les courses et les nages ne comptent que pour les badges.",
 	"consent.short.shown":
 		"L'équipe voit tes Rynke et, dans le classement, tes séances, kilomètres et dénivelé, sans ton nom. Les organisateurs les voient avec ton prénom, ainsi que tes kilomètres et ton dénivelé par jour. Les administrateurs voient ton prénom et l'état de ta connexion.",
 	"consent.details": "Tous les détails",
@@ -116,20 +124,27 @@ export const fr: Catalog = {
 	"rynke.training": "Rynke d'entraînement",
 	"rynke.team": "Rynke d'équipe",
 	"rynke.withoutVirtual": "Rynke d'entraînement en extérieur",
-	"waiting.heading": "Récupération de tes sorties",
+	"waiting.heading": "Connexion à Strava réussie ✅",
 	"waiting.body":
-		"Nous récupérons une fois tes sorties depuis le {date} sur Strava. Cela prend environ 5 minutes\u00a0; cette page se met à jour toute seule.",
+		"Nous importons maintenant une fois tes sorties depuis le {date}. Cela prend environ 5\u00a0minutes\u00a0; cette page se met à jour toute seule.",
 	"fetching.events": "{done} activités récupérées sur {total}",
 	"fetching.import": {
-		one: "{n} activité récupérée pour l'instant, d'autres suivent",
-		many: "{n} activités récupérées pour l'instant, d'autres suivent",
-		other: "{n} activités récupérées pour l'instant, d'autres suivent",
+		one: "Import depuis Strava\u00a0: {n} activité pour l'instant, d'autres suivent",
+		many: "Import depuis Strava\u00a0: {n} activités pour l'instant, d'autres suivent",
+		other:
+			"Import depuis Strava\u00a0: {n} activités pour l'instant, d'autres suivent",
 	},
+	"fetching.done": "Toutes tes sorties depuis le {date} sont là ✅",
 	"rynke.verdict.in": "Qualifié·e pour Paris\u00a0! 🗼",
 	"rynke.verdict.missing": "Il te manque encore\u00a0:",
 	"rynke.deadline.date": "Date limite de qualification · {date}",
 	"rynke.deadline.daysLeft": "Jours restants\u00a0: {n} ⏳",
-	"rynke.deadline.passed": "La date limite est passée",
+	"rynke.deadline.ended": "La qualification s'est terminée le {date}.",
+	"rynke.deadline.reached": "À cette date, tu étais qualifié·e pour Paris. 🗼",
+	"rynke.deadline.notReached":
+		"Les conditions pour Paris n'étaient pas remplies à cette date.",
+	"rynke.deadline.badgesUntil":
+		"Tes sorties rapportent encore des badges jusqu'au {date}. 🏅",
 	"rynke.deadline.notStarted":
 		"La qualification commence le {date}. D'ici là, tes sorties ne comptent pas pour la qualification, mais tu peux déjà gagner des badges. 🏅",
 	"rynke.status.push": "Tu es en retard sur le plan.",
@@ -165,6 +180,7 @@ export const fr: Catalog = {
 		"Sortie virtuelle de moins de {limit}\u00a0: pas de Rynke pour les kilomètres. Le dénivelé compte quand même.",
 	"rynke.ride.doesNotCount": "ne compte pas",
 	"rynke.ride.notYet": "ne compte pas encore",
+	"rynke.ride.noLonger": "ne compte plus",
 	"rynke.ride.beingEvaluated": "En cours d'évaluation",
 	"rynke.ride.virtual": "virtuelle",
 	"rynke.ride.fixHint":
@@ -211,6 +227,8 @@ export const fr: Catalog = {
 		"Après la date limite du {date}.",
 	"rynke.reason.before_window":
 		"La qualification commence le {date}. Les sorties comme celle-ci comptent à partir de ce jour-là.",
+	"rynke.reason.after_deadline":
+		"La qualification s'est terminée le {date}. La sortie compte toujours pour les badges.",
 	"rynke.reason.overlap":
 		"Enregistrée deux fois\u00a0: ta sortie du {date}, {time}, {distance} compte à la place.",
 	"rynke.reason.overlap.noRide":
@@ -226,6 +244,7 @@ export const fr: Catalog = {
 		"On ne sait pas encore si Strava a signalé la sortie.",
 	"rynke.unknown.mayChange": "Le résultat peut encore changer.",
 	"rynke.gauges.heading": "Ta progression 🪙",
+	"rynke.gauges.atDeadline": "État à la date limite 🪙",
 	"rynke.gauge.caption": "{label}\u00a0: {value} sur {target} · {percent}",
 	"rynke.gauge.elevation":
 		"Dénivelé\u00a0: {value} sur {target}, encore {missing} pour {step}",
@@ -350,7 +369,7 @@ export const fr: Catalog = {
 	"tour.organiser.groups.noEvents":
 		"Les groupes\u00a0: «\u00a0Besoin d'un coup de pouce\u00a0» est en retard sur le rythme, «\u00a0Dans le rythme\u00a0» suit le plan, «\u00a0Objectif atteint\u00a0» a tout. Touche une tuile pour ne voir que ses cyclistes.",
 	"tour.organiser.pace":
-		"La marque sur chaque barre est le rythme régulier jusqu'à la date limite. Les cyclistes à sa gauche ont besoin d'un coup de pouce. Touche un nom pour ouvrir ses corrections\u00a0: Rynke ajoutés ou retirés, avec une raison.",
+		"La marque sur chaque barre est le rythme régulier jusqu'à la date limite. Les cyclistes à sa gauche ont besoin d'un coup de pouce. Touche un nom pour voir son profil sur Strava. Le crayon ou «\u00a0Corriger les Rynke\u00a0» ouvre ses corrections\u00a0: Rynke ajoutés ou retirés, avec une raison.",
 	"tour.organiser.graphs":
 		"Progression\u00a0: kilomètres et dénivelé sur la saison, par cycliste et pour toute l'équipe. Seuls les cyclistes qui ont accepté les chiffres journaliers ont une ligne. Sur un téléphone, passe des cyclistes aux graphiques en haut.",
 	"tour.organiser.requests":
@@ -481,6 +500,31 @@ export const fr: Catalog = {
 	"organiser.done.attendance": "Présence enregistrée.",
 	"organiser.done.added": "Correction ajoutée.",
 	"organiser.done.removed": "Correction retirée.",
+	"organiser.tourDay.heading": "Étape {n} · Tour de Paris",
+	"organiser.tourDay.lock":
+		"Les jours de tour de cette saison sont fixés : la date et le type ne changent pas, et un jour de tour ne peut pas être supprimé.",
+	"organiser.stage.label": "Étape",
+	"organiser.stage.town": "L'étape se termine à",
+	"organiser.stage.km": "Kilomètres",
+	"organiser.stage.startFirst": "Départ : {town}",
+	"organiser.stage.startAfter": "Départ : {town}, où l'étape {n} se termine",
+	"organiser.stage.finish": "Arrivée du tour : le vélodrome",
+	"organiser.stage.kmHint":
+		"Des kilomètres entiers, comme dans le plan du tour",
+	"organiser.stage.preview": "Voici l'étape sur la page Équipe",
+	"organiser.stage.previewNote":
+		"Le nom vient du lieu de l'étape précédente et de celui-ci.",
+	"organiser.stage.previewNoKm":
+		"Tant qu'une étape n'a pas de kilomètres, la carte n'affiche aucun total de kilomètres.",
+	"organiser.stage.previewCity":
+		"Elle se termine là où elle commence : un tour de {town}.",
+	"organiser.stage.readonly":
+		"Les admins saisissent le lieu et les kilomètres des étapes.",
+	"organiser.kind.tourDays": "L'appli crée elle-même les jours de tour.",
+	"organiser.error.tour_day":
+		"L'appli crée elle-même les jours de tour. On ne peut ni les ajouter, ni les modifier, ni les supprimer.",
+	"organiser.error.invalid_stage":
+		"Saisis un lieu de 60 caractères au plus et des kilomètres entiers supérieurs à 0.",
 	"organiser.events.heading": "Événements d'équipe de la saison",
 	"organiser.events.none": "Pas encore d'événement d'équipe cette saison.",
 	"organiser.events.attendees": "Personnes\u00a0: {count}",
@@ -523,6 +567,51 @@ export const fr: Catalog = {
 	"team.beforeWindow":
 		"Les Rynke comptent à partir du {date}. Cette section se remplira quand la qualification commencera.",
 	"team.total.beforeWindow": "Les Rynke comptent à partir du {date}",
+	"team.afterDeadline":
+		"Les Rynke comptaient jusqu'au {date}. Tout se remplit à nouveau la saison prochaine.",
+	"team.total.afterDeadline": "État à la date limite, {date}",
+	"rtp.title.before": "Cap sur Paris",
+	"rtp.title.during": "En route vers Paris",
+	"rtp.title.after": "Arrivés à Paris",
+	"rtp.list.title": "Les étapes",
+	"rtp.sub.toVelodrom": "jusqu'au vélodrome",
+	"rtp.sub.done": "parcourus",
+	"rtp.sub.left": "restants jusqu'au vélodrome",
+	"rtp.sub.starts": "et c'est parti",
+	"rtp.sub.arrived": "arrivés",
+	"rtp.sub.today": "aujourd'hui {km}",
+	"rtp.stages": {
+		one: "{n} étape",
+		many: "{n} étapes",
+		other: "{n} étapes",
+	},
+	"rtp.in": {
+		one: "dans {n} jour",
+		many: "dans {n} jours",
+		other: "dans {n} jours",
+	},
+	"rtp.dayOf": "Jour {i} sur {n}",
+	"rtp.day": "Jour {n}",
+	"rtp.today": "aujourd'hui",
+	"stage.unnamed": "Étape {n}",
+	"tour.velodrom": "Vélodrome",
+	"rtp.road.start": "Départ {date}",
+	"rtp.road.label": "{done} sur {total} jusqu'au vélodrome",
+	"rtp.road.labelNoKm": "De {town} au vélodrome",
+	"rtp.check.done": "parcourue",
+	"rtp.you.before":
+		"Dis dans l'onglet {events} quels jours tu roules avec nous.",
+	"rtp.you.days": {
+		one: "Tu étais là {n} jour : {km}.",
+		many: "Tu étais là {n} jours : {km}.",
+		other: "Tu étais là {n} jours : {km}.",
+	},
+	"rtp.you.daysNoKm": {
+		one: "Tu étais là {n} jour.",
+		many: "Tu étais là {n} jours.",
+		other: "Tu étais là {n} jours.",
+	},
+	"rtp.you.badges": "Tes badges du Tour",
 	"team.total.label": "{team}",
 	"team.total.training": "{n} Rynke d'entraînement",
 	"team.total.team": "{n} Rynke d'équipe",
@@ -656,6 +745,11 @@ export const fr: Catalog = {
 	"organiser.overview.toGo.short": "encore {n}",
 	"organiser.overview.behind": "en retard sur le rythme",
 	"organiser.overview.breakdown": "D'où viennent les Rynke",
+	"organiser.overview.correct": "Corriger les Rynke",
+	"organiser.overview.correct.label": "Corriger les Rynke de {name}",
+	"organiser.overview.profile.opens":
+		"(sur Strava, s'ouvre dans une nouvelle fenêtre)",
+	"organiser.overview.importing": "Import encore en cours",
 	"organiser.overview.distance": "Distance {n}",
 	"organiser.overview.elevation": "Dénivelé {n}",
 	"organiser.overview.event":

@@ -202,6 +202,10 @@ async function startWorker() {
 		`QUALIFICATION_START_DATE:${windowStart}`,
 		"--var",
 		`QUALIFICATION_DEADLINE:${deadline}`,
+		// The tour (feature 051), only when the team has one: the album names its days.
+		...["TOUR_START_DATE", "TOUR_END_DATE", "TOUR_START_TOWN"].flatMap(
+			(name) => (setting(name) ? ["--var", `${name}:${setting(name)}`] : []),
+		),
 		"--var",
 		`TEAM_ID:${setting("TEAM_ID")}`,
 		"--var",

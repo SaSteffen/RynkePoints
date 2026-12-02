@@ -40,7 +40,7 @@ beforeEach(async () => {
 	for (const day of [1, 2, 3]) {
 		await upsertActivity(
 			env.DB,
-			activityRecord(day, { start_date: `2026-05-0${day}T08:00:00Z` }),
+			activityRecord(day, { start_date: `2026-09-0${day}T08:00:00Z` }),
 		);
 	}
 });
@@ -95,7 +95,7 @@ describe("the badge catalog's cron evaluation", () => {
 		await upsertActivity(
 			env.DB,
 			activityRecord("4", {
-				start_date: "2026-05-04T08:00:00Z",
+				start_date: "2026-09-04T08:00:00Z",
 				distance_m: 60000,
 			}),
 		);
@@ -141,7 +141,7 @@ describe("the badge catalog's cron evaluation", () => {
 		await upsertActivity(
 			env.DB,
 			activityRecord("5", {
-				start_date: "2026-05-05T22:15:00Z",
+				start_date: "2026-09-05T22:15:00Z",
 			}),
 		);
 		await deliver({ kind: "evaluate-rider", athleteId: ATHLETE_A });
@@ -183,10 +183,11 @@ describe("the badge catalog's cron evaluation", () => {
 	});
 
 	it("gives riders on catalog version 4 part F's badges once, silently (FR-017b)", async () => {
-		// 40 km on Pi Day: Kreiszahl.
+		// 40 km on Pi Day: Kreiszahl, evaluated a week later.
+		ctx = makeCtx({ now: Date.UTC(2027, 2, 21, 10) / 1000 });
 		await upsertActivity(
 			env.DB,
-			activityRecord("6", { start_date: "2026-03-14T08:00:00Z" }),
+			activityRecord("6", { start_date: "2027-03-14T08:00:00Z" }),
 		);
 		await deliver({ kind: "evaluate-rider", athleteId: ATHLETE_A });
 		await deliver({ kind: "evaluate-rider", athleteId: ATHLETE_B });
@@ -220,7 +221,7 @@ describe("the badge catalog's cron evaluation", () => {
 			.bind(ATHLETE_A)
 			.all();
 		expect(results).toEqual([
-			{ badge_id: "surprise-pi-day", earned_on: "2026-03-14" },
+			{ badge_id: "surprise-pi-day", earned_on: "2027-03-14" },
 		]);
 		expect(
 			await env.DB.prepare("SELECT count(*) AS n FROM badge_rises").first("n"),

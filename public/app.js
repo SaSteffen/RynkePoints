@@ -1104,10 +1104,12 @@ function waitForFirstData(signal) {
  * The line saying how far the rider's activities are (feature 024
  * contracts/http-routes.md): asks /me/fetching every data-poll-seconds while
  * the page is visible and puts the server's text in; once it answers null,
- * brings the page up to date so the new rides show. A 401, a network error or
- * a bad answer just waits for the next tick.
+ * brings the page up to date so the new rides show. The first import's line
+ * then says it's done (`data-done`) where it was, until the next refresh.
+ * A 401, a network error or a bad answer just waits for the next tick.
  */
 function followFetching(signal) {
+	showFetchDone();
 	const line = document.querySelector("[data-fetching]");
 	const text = line?.querySelector("p");
 	if (!line || !text) return;
@@ -1125,6 +1127,7 @@ function followFetching(signal) {
 			const answer = await res.json();
 			if (answer.text === null) {
 				clearInterval(timer);
+				rememberFetchDone(line);
 				refreshPage();
 			} else if (typeof answer.text === "string") {
 				text.textContent = answer.text;
@@ -1134,6 +1137,54 @@ function followFetching(signal) {
 		}
 	}, seconds * 1000);
 	signal.addEventListener("abort", () => clearInterval(timer));
+}
+
+/** The first import's end, carried across the refresh it causes. */
+const FETCH_DONE = "rp-fetch-done";
+
+/**
+ * Keeps the line's done text and the element after it that has an id, so the
+ * refreshed page shows the text in the same place (a reload on the ride list
+ * too, hence sessionStorage).
+ */
+function rememberFetchDone(line) {
+	const text = line.dataset.done;
+	if (!text) return;
+	let next = line.nextElementSibling;
+	while (next && !next.id) next = next.nextElementSibling;
+	if (!next) return;
+	try {
+		sessionStorage.setItem(
+			FETCH_DONE,
+			JSON.stringify({ text, before: next.id }),
+		);
+	} catch {
+		// No storage: the line just goes, as before.
+	}
+}
+
+/** Shows a done text `rememberFetchDone` kept, once, unless a line is back. */
+function showFetchDone() {
+	let saved;
+	try {
+		saved = JSON.parse(sessionStorage.getItem(FETCH_DONE) ?? "null");
+		sessionStorage.removeItem(FETCH_DONE);
+	} catch {
+		return;
+	}
+	if (typeof saved?.text !== "string" || typeof saved.before !== "string") {
+		return;
+	}
+	if (document.querySelector("[data-fetching]")) return;
+	const before = document.getElementById(saved.before);
+	if (!before) return;
+	const section = document.createElement("section");
+	section.className = "notice fetching";
+	section.setAttribute("role", "status");
+	const text = document.createElement("p");
+	text.textContent = saved.text;
+	section.append(text);
+	before.before(section);
 }
 
 /** Ends the listeners of the content shown now, when other content replaces it. */
@@ -5692,7 +5743,76 @@ function usageRows(signal) {
 	addEventListener("hashchange", () => open(location.hash), { signal });
 }
 
+/**
+ * The start page's dialog: one screen at a time, Next and Back turn them, and
+ * Next waits for a required box on its screen, with a hint until it's ticked.
+ * Every screen stays in the form, so the box ticked on one is sent with the
+ * button on the last. The step is kept in the address (`#agree`, `#connect`),
+ * so a reload, a language switch or a link back from a notice opens the
+ * consent step instead of the club; the tick has to be given again there.
+ */
+function landingWizard() {
+	const form = document.querySelector("form.wizard");
+	if (!form) return;
+	const screens = [...form.querySelectorAll("[data-wizard-step]")];
+	const fragments = ["", "#agree", "#connect"];
+	const sync = () => {
+		for (const screen of screens) {
+			const next = screen.querySelector("[data-wizard-next]");
+			const box = screen.querySelector("input[required]");
+			if (!next || !box) continue;
+			next.disabled = !box.checked;
+			const hint = screen.querySelector("[data-wizard-hint]");
+			if (hint) hint.hidden = box.checked;
+		}
+	};
+	const show = (index) => {
+		const screen = screens[index];
+		if (!screen) return;
+		for (const other of screens) other.hidden = other !== screen;
+		history.replaceState(
+			history.state,
+			"",
+			location.pathname + location.search + (fragments[index] ?? ""),
+		);
+		// Back to the dialog's top when it is under the top bar or above it.
+		const bar =
+			document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
+		if (form.getBoundingClientRect().top < bar) form.scrollIntoView();
+		screen.querySelector("h2")?.focus({ preventScroll: true });
+	};
+	form.addEventListener("click", (event) => {
+		const ok = event.target.closest?.("[data-wizard-ok]");
+		if (ok) {
+			// Strava's button only once the notice above it is confirmed.
+			const connect = form.querySelector("[data-wizard-connect]");
+			if (connect) connect.disabled = false;
+			ok.hidden = true;
+			connect?.focus();
+			return;
+		}
+		const button = event.target.closest?.(
+			"[data-wizard-next],[data-wizard-back]",
+		);
+		if (!button) return;
+		const index = screens.indexOf(button.closest("[data-wizard-step]"));
+		show(button.hasAttribute("data-wizard-next") ? index + 1 : index - 1);
+	});
+	form.addEventListener("change", sync);
+	// The language picker returns here on the same step.
+	document.querySelector("form.lang-list")?.addEventListener("submit", (e) => {
+		e.currentTarget.action = `/lang${location.hash}`;
+	});
+	sync();
+	const box = form.querySelector("input[required]");
+	const at = fragments.indexOf(location.hash);
+	// The consent step, or the last one if the browser kept the tick.
+	if (at > 0) show(at === 2 && box?.checked ? 2 : 1);
+}
+
 function enhance(signal) {
+	// First, so an error further down can't keep a new rider from connecting.
+	landingWizard();
 	lazyRides(signal);
 	installSettings(signal);
 	showsSetting();

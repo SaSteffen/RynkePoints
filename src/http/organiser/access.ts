@@ -50,6 +50,8 @@ const ERROR_CODES = [
 	"correction_missing",
 	"request_settled",
 	"undo_expired",
+	"tour_day",
+	"invalid_stage",
 ] as const;
 
 export type DoneCode = (typeof DONE_CODES)[number];

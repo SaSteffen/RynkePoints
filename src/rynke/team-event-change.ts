@@ -16,6 +16,7 @@ import {
 	listTourRidersStatement,
 	readTeamEventStatement,
 	riderStatusesStatement,
+	setStageStatement,
 	type TeamEventFields,
 	type TeamEventRow,
 	updateTeamEventStatement,
@@ -59,6 +60,17 @@ export type TeamEventChange =
 			by?: string;
 	  }
 	| { kind: "delete-event"; eventId: number }
+	/** The daily step makes and removes the tour's days (feature 051). */
+	| { kind: "create-tour-day"; date: string }
+	| { kind: "delete-tour-day"; eventId: number }
+	/** An administrator's stage of a tour day: town and km, each `null` to clear. */
+	| {
+			kind: "set-stage";
+			eventId: number;
+			town: string | null;
+			km: number | null;
+			by?: string;
+	  }
 	| {
 			kind: "add-attendance";
 			eventId: number;
@@ -74,7 +86,9 @@ export class TeamEventRefused extends Error {
 		| "invalid_date"
 		| "invalid_name"
 		| "event_missing"
-		| "rider_not_connected";
+		| "rider_not_connected"
+		| "tour_day"
+		| "invalid_stage";
 
 	constructor(code: TeamEventRefused["code"]) {
 		super(`team-event change refused: ${code}`);
@@ -107,17 +121,29 @@ export async function applyTeamEventChange(
 ): Promise<TeamEventResult> {
 	if (change.kind === "create-event") {
 		const event = validEvent(change.event);
+		// The tour's days are the app's own (feature 051 FR-023).
+		if (event.kind === "tour_de_paris") throw new TeamEventRefused("tour_day");
 		const eventId = await insertTeamEventStatement(
 			db,
 			event,
 			change.by ?? null,
 			now,
 		).first<number>("event_id");
-		if (event.kind !== "tour_de_paris" || eventId === null) {
-			return { eventId, affected: [], rose: [], earned: [] };
-		}
+		return { eventId, affected: [], rose: [], earned: [] };
+	}
+	if (change.kind === "create-tour-day") {
+		if (!isCalendarDate(change.date))
+			throw new TeamEventRefused("invalid_date");
+		const date = change.date;
+		const eventId = await insertTeamEventStatement(
+			db,
+			{ kind: "tour_de_paris", date, name: null },
+			null,
+			now,
+		).first<number>("event_id");
+		if (eventId === null) throw new Error("no event_id returned");
 		// A new tour day numbers the later ones anew (feature 021 FR-012).
-		const day = { eventId, date: event.date };
+		const day = { eventId, date };
 		return withCurrentRiders(async () => {
 			const others = await tourRiders(db, window);
 			const { riders } = await readRiders(db, others, []);
@@ -147,6 +173,7 @@ export async function applyTeamEventChange(
 			};
 		});
 	}
+	if (change.kind === "set-stage") return setStage(db, change, now);
 	const event =
 		change.kind === "update-event" ? validEvent(change.event) : null;
 	return withCurrentRiders(() =>
@@ -160,7 +187,10 @@ export async function applyTeamEventChange(
  */
 async function storeEventChange(
 	db: D1Database,
-	change: Exclude<TeamEventChange, { kind: "create-event" }>,
+	change: Exclude<
+		TeamEventChange,
+		{ kind: "create-event" | "create-tour-day" | "set-stage" }
+	>,
 	event: TeamEventFields | null,
 	rules: RynkeRules,
 	window: CountingWindow,
@@ -187,6 +217,20 @@ async function storeEventChange(
 	const attendees = new Set(
 		(attendeeRows.results as { athlete_id: string }[]).map((r) => r.athlete_id),
 	);
+	// Organisers neither move nor remove a tour day, nor make an event one;
+	// only the daily step removes one (feature 051 FR-023).
+	const tourKind =
+		stored.kind === "tour_de_paris" ||
+		(change.kind === "update-event" && event?.kind === "tour_de_paris");
+	if (
+		(change.kind === "update-event" || change.kind === "delete-event") &&
+		tourKind
+	) {
+		throw new TeamEventRefused("tour_day");
+	}
+	if (change.kind === "delete-tour-day" && stored.kind !== "tour_de_paris") {
+		throw new TeamEventRefused("tour_day");
+	}
 
 	let affected: string[];
 	let statement: D1PreparedStatement | null;
@@ -204,15 +248,6 @@ async function storeEventChange(
 			const counted =
 				next.kind !== stored.kind || next.date !== stored.event_date;
 			affected = counted ? [...attendees] : [];
-			if (
-				counted &&
-				(stored.kind === "tour_de_paris" || next.kind === "tour_de_paris")
-			) {
-				editTour = (tour) =>
-					next.kind === "tour_de_paris"
-						? [...withoutDay(tour), { eventId, date: next.date }]
-						: withoutDay(tour);
-			}
 			statement =
 				counted || next.name !== stored.name
 					? updateTeamEventStatement(db, eventId, next, change.by ?? null, now)
@@ -227,7 +262,12 @@ async function storeEventChange(
 			affected = [...attendees];
 			statement = deleteTeamEventStatement(db, eventId);
 			edit = without;
-			if (stored.kind === "tour_de_paris") editTour = withoutDay;
+			break;
+		case "delete-tour-day":
+			affected = [...attendees];
+			statement = deleteTeamEventStatement(db, eventId);
+			edit = without;
+			editTour = withoutDay;
 			break;
 		case "add-attendance": {
 			const statuses = new Map(
@@ -405,6 +445,40 @@ export async function teamEventChange(
 
 function isTeamKind(ctx: Ctx, kind: string): boolean {
 	return (ctx.team.eventKinds as readonly string[]).includes(kind);
+}
+
+/**
+ * An administrator's stage on a tour day: town and km set or cleared, with the
+ * change record. No rider's figures change, so nothing is re-evaluated.
+ */
+async function setStage(
+	db: D1Database,
+	change: Extract<TeamEventChange, { kind: "set-stage" }>,
+	now: number,
+): Promise<TeamEventResult> {
+	const town = change.town === null ? null : change.town.trim();
+	// Characters as SQLite's length() counts them.
+	if (town !== null && ([...town].length < 1 || [...town].length > 60)) {
+		throw new TeamEventRefused("invalid_stage");
+	}
+	if (change.km !== null && !(Number.isInteger(change.km) && change.km > 0)) {
+		throw new TeamEventRefused("invalid_stage");
+	}
+	const stored = await readTeamEventStatement(
+		db,
+		change.eventId,
+	).first<TeamEventRow>();
+	if (!stored) throw new TeamEventRefused("event_missing");
+	if (stored.kind !== "tour_de_paris") throw new TeamEventRefused("tour_day");
+	await setStageStatement(
+		db,
+		change.eventId,
+		town,
+		change.km,
+		change.by ?? null,
+		now,
+	).run();
+	return { eventId: null, affected: [], rose: [], earned: [] };
 }
 
 function validEvent(event: TeamEventInput): TeamEventFields {

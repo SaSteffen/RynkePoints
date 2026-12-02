@@ -64,7 +64,7 @@ describe("GET /me Overview", () => {
 			'<section class="waiting" role="status" data-waiting data-poll-seconds="10">',
 			'<span class="coin coin-large coin-flip" aria-hidden="true">',
 			`<h2>${escapeHtml(de["waiting.heading"])}</h2>`,
-			`<p>${escapeHtml(de["waiting.body"].replace("{date}", "01.01.2026"))}</p>`,
+			`<p>${escapeHtml(de["waiting.body"].replace("{date}", "01.09.2026"))}</p>`,
 		]);
 		for (const absent of [
 			"hero-total",

@@ -22,14 +22,22 @@ export const fi: Catalog = {
 		"Yhdistä Strava-tilisi, niin jokainen pyöräily tuo sinulle Rynkeä, tiimimme pisteitä. Keräät myös merkkejä ja näet, kuinka pitkällä olet ja miten tiimillä menee.",
 	"landing.club.heading": "Liity Stravan tiimiklubiimme",
 	"landing.club.text":
-		"RynkePoints on vain tiimiklubimme jäsenille. Etkö ole vielä mukana? Pyydä liittymistä Stravassa ja yhdistä täällä, kun tiimi on hyväksynyt sinut.",
+		"RynkePoints on *vain tiimiklubimme jäsenille*. Etkö ole vielä mukana? *Pyydä liittymistä* Stravassa. Klubin ylläpitäjän täytyy ensin hyväksyä sinut. *Palaa tänne, kun olet mukana.*",
 	"landing.club.button": "Avaa klubi Stravassa",
-	"landing.step.agree.heading": "Rastita ruutu",
+	"landing.club.next": "Olen klubissa",
 	"landing.step.agree.text":
 		"Näin annat RynkePointsille luvan lukea Strava-aktiviteettisi ja jakaa Rynkesi ja päiväsummasi yllä kuvatulla tavalla. Ilman sitä et voi osallistua.",
 	"landing.step.connect.heading": "Napauta ”Connect with Strava”",
-	"landing.step.connect.text":
-		"Strava avautuu. Kirjaudu sisään ja salli pääsy. Sen jälkeen Strava palauttaa sinut tänne, ja RynkePoints hakee ajosi.",
+	"landing.wizard.progress": "Vaihe {step}/{total}",
+	"landing.wizard.next": "Seuraava",
+	"landing.wizard.back": "Takaisin",
+	"landing.wizard.tickFirst": "Rastita ruutu jatkaaksesi.",
+	"landing.strava.heading": "Stravan sivulla",
+	"landing.strava.signIn": "*Kirjaudu* Strava-tililläsi.",
+	"landing.strava.noApp": "*Sovellusta ei tarvitse ladata.*",
+	"landing.strava.authorize": "*Salli* RynkePointsin lukea aktiviteettisi.",
+	"landing.strava.back": "Strava *palauttaa sinut tänne* itsestään.",
+	"landing.strava.ok": "OK",
 	"club.linkText": "Stravan tiimiklubimme",
 	"landing.dataRead":
 		"Jokaisesta ajosta luemme vain nimen, lajin, aloitusajan, matkan, liikkumisajan, kokonaisajan taukoineen, nousumetrit, onko se syötetty käsin tai ajettu trainerilla, ja onko Strava merkinnyt sen.",
@@ -52,7 +60,7 @@ export const fi: Catalog = {
 	"consent.short.notRead":
 		"Emme lue GPS-jälkiä, karttoja, kuvia emmekä terveystietoja.",
 	"consent.short.read":
-		"Luemme vain ajojesi, juoksujesi ja uintiesi tunnusluvut, kuten matkan, ajan ja nousun, ja muutamme ne Rynkeiksi ja merkeiksi.",
+		"Luemme vain ajojesi, juoksujesi ja uintiesi tunnusluvut, kuten matkan, ajan ja nousun. Rynkejä saa vain pyöräilystä; juoksut ja uinnit lasketaan vain merkkeihin.",
 	"consent.short.shown":
 		"Tiimi näkee Rynkesi ja rankingissa harjoituksesi, kilometrisi ja nousumetrisi ilman nimeäsi. Järjestäjät näkevät ne etunimelläsi sekä kilometrisi ja nousumetrisi päivittäin. Ylläpitäjät näkevät etunimesi ja yhteytesi tilan.",
 	"consent.details": "Kaikki tiedot",
@@ -114,19 +122,24 @@ export const fi: Catalog = {
 	"rynke.training": "Harjoitus-Rynke",
 	"rynke.team": "Tiimi-Rynke",
 	"rynke.withoutVirtual": "Harjoitus-Rynke ulkona",
-	"waiting.heading": "Ajojasi haetaan",
+	"waiting.heading": "Yhdistetty Stravaan ✅",
 	"waiting.body":
-		"Haemme ajosi {date} alkaen Stravasta, kerran. Se kestää noin 5 minuuttia; sivu päivittyy itsestään.",
+		"Nyt haemme ajosi {date} alkaen, kerran. Se kestää noin 5\u00a0minuuttia; sivu päivittyy itsestään.",
 	"fetching.events": "Haettu {done}/{total} suoritusta",
 	"fetching.import": {
-		one: "Haettu tähän mennessä {n} suoritus, lisää tulossa",
-		other: "Haettu tähän mennessä {n} suoritusta, lisää tulossa",
+		one: "Haetaan Stravasta: tähän mennessä {n} suoritus, lisää tulossa",
+		other: "Haetaan Stravasta: tähän mennessä {n} suoritusta, lisää tulossa",
 	},
+	"fetching.done": "Kaikki ajosi {date} alkaen on haettu ✅",
 	"rynke.verdict.in": "Pariisin paikka varmistui! 🗼",
 	"rynke.verdict.missing": "Sinulta puuttuu vielä:",
 	"rynke.deadline.date": "Karsinnan määräaika · {date}",
 	"rynke.deadline.daysLeft": "Päiviä jäljellä: {n} ⏳",
-	"rynke.deadline.passed": "Määräaika on mennyt",
+	"rynke.deadline.ended": "Karsinta päättyi {date}.",
+	"rynke.deadline.reached": "Siihen mennessä olit päässyt Pariisiin. 🗼",
+	"rynke.deadline.notReached":
+		"Pariisin ehdot eivät siihen mennessä täyttyneet.",
+	"rynke.deadline.badgesUntil": "Lenkkisi keräävät merkkejä {date} asti. 🏅",
 	"rynke.deadline.notStarted":
 		"Karsinta alkaa {date}. Siihen asti lenkkejäsi ei lasketa karsintaan, mutta voit jo kerätä merkkejä. 🏅",
 	"rynke.status.push": "Olet jäljessä suunnitelmasta.",
@@ -160,6 +173,7 @@ export const fi: Catalog = {
 		"Virtuaalilenkki alle {limit}: ei Rynkejä kilometreistä. Nousumetrit lasketaan silti.",
 	"rynke.ride.doesNotCount": "ei lasketa",
 	"rynke.ride.notYet": "ei lasketa vielä",
+	"rynke.ride.noLonger": "ei enää lasketa",
 	"rynke.ride.beingEvaluated": "Arvioidaan",
 	"rynke.ride.virtual": "virtuaalinen",
 	"rynke.ride.fixHint": "Voit korjata ajon Stravassa tai kysyä järjestäjältä.",
@@ -204,6 +218,8 @@ export const fi: Catalog = {
 	"rynke.reason.outside_window.afterDeadline": "Määräajan {date} jälkeen.",
 	"rynke.reason.before_window":
 		"Karsinta alkaa {date}. Siitä lähtien tällaiset lenkit lasketaan.",
+	"rynke.reason.after_deadline":
+		"Karsinta päättyi {date}. Lenkki lasketaan yhä merkkeihin.",
 	"rynke.reason.overlap":
 		"Tallennettu kahdesti: sen sijaan lasketaan ajosi {date}, {time}, {distance}.",
 	"rynke.reason.overlap.noRide":
@@ -216,6 +232,7 @@ export const fi: Catalog = {
 	"rynke.unknown.flagged": "Vielä ei tiedetä, onko Strava merkinnyt ajon.",
 	"rynke.unknown.mayChange": "Tulos voi vielä muuttua.",
 	"rynke.gauges.heading": "Edistymisesi 🪙",
+	"rynke.gauges.atDeadline": "Tilanne määräpäivänä 🪙",
 	"rynke.gauge.caption": "{label}: {value}/{target} · {percent}",
 	"rynke.gauge.elevation":
 		"Nousumetrit: {value}/{target}, {missing} jäljellä {step} varten",
@@ -332,7 +349,7 @@ export const fi: Catalog = {
 	"tour.organiser.groups.noEvents":
 		"Ryhmät: ”Tarvitsee tsemppiä” on tahdista jäljessä, ”Raiteillaan” on suunnitelmassa, ”Harjoitustavoite saavutettu” on valmis. Napauta ruutua nähdäksesi vain sen ajajat.",
 	"tour.organiser.pace":
-		"Jokaisen palkin merkki on tasainen tahti määräaikaan. Sen vasemmalla puolella olevat tarvitsevat tsemppiä. Napauta nimeä avataksesi korjaukset: lisätyt tai vähennetyt Rynket perusteluineen.",
+		"Jokaisen palkin merkki on tasainen tahti määräaikaan. Sen vasemmalla puolella olevat tarvitsevat tsemppiä. Napauta nimeä nähdäksesi profiilin Stravassa. Kynä tai ”Korjaa Rynket” avaa korjaukset: lisätyt tai vähennetyt Rynket perusteluineen.",
 	"tour.organiser.graphs":
 		"Edistyminen: kilometrit ja nousumetrit kauden ajalta, yksittäisille ajajille ja koko tiimille. Viiva on vain niillä, jotka ovat hyväksyneet päivälukujen näyttämisen. Puhelimessa vaihdat ylhäältä ajajien ja kaavioiden välillä.",
 	"tour.organiser.requests":
@@ -459,6 +476,31 @@ export const fi: Catalog = {
 	"organiser.done.attendance": "Osallistuminen tallennettu.",
 	"organiser.done.added": "Korjaus lisätty.",
 	"organiser.done.removed": "Korjaus poistettu.",
+	"organiser.tourDay.heading": "Etappi {n} · Tour de Paris",
+	"organiser.tourDay.lock":
+		"Tämän kauden kiertuepäivät ovat kiinteät: päivämäärä ja laji eivät muutu, eikä kiertuepäivää voi poistaa.",
+	"organiser.stage.label": "Etappi",
+	"organiser.stage.town": "Etappi päättyy paikkaan",
+	"organiser.stage.km": "Kilometrit",
+	"organiser.stage.startFirst": "Lähtö: {town}",
+	"organiser.stage.startAfter": "Lähtö: {town}, johon etappi {n} päättyy",
+	"organiser.stage.finish": "Kiertueen maali: velodromi",
+	"organiser.stage.kmHint":
+		"Kokonaisia kilometrejä, kuten kiertueen suunnitelmassa",
+	"organiser.stage.preview": "Näin etappi näkyy Tiimi-sivulla",
+	"organiser.stage.previewNote":
+		"Nimi muodostuu edellisen etapin paikasta ja tästä paikasta.",
+	"organiser.stage.previewNoKm":
+		"Kunnes etapilla on kilometrit, kortti ei näytä kilometrisummia.",
+	"organiser.stage.previewCity":
+		"Päättyy sinne, mistä alkaa: kierros paikassa {town}.",
+	"organiser.stage.readonly":
+		"Ylläpitäjät kirjaavat etappien paikan ja kilometrit.",
+	"organiser.kind.tourDays": "Sovellus luo kiertuepäivät itse.",
+	"organiser.error.tour_day":
+		"Sovellus luo kiertuepäivät itse. Niitä ei voi lisätä, muuttaa tai poistaa.",
+	"organiser.error.invalid_stage":
+		"Anna paikka, jossa on enintään 60 merkkiä, ja kokonaisia kilometrejä yli 0.",
 	"organiser.events.heading": "Tiimitapahtumat tällä kaudella",
 	"organiser.events.none": "Ei vielä tiimitapahtumia tällä kaudella.",
 	"organiser.events.attendees": "Henkilöitä: {count}",
@@ -501,6 +543,46 @@ export const fi: Catalog = {
 	"team.beforeWindow":
 		"Rynkeä lasketaan {date} alkaen. Tämä täyttyy, kun karsinta alkaa.",
 	"team.total.beforeWindow": "Rynkeä lasketaan {date} alkaen",
+	"team.afterDeadline":
+		"Rynket laskettiin {date} asti. Uudella kaudella tämä täyttyy taas.",
+	"team.total.afterDeadline": "Tilanne määräpäivänä, {date}",
+	"rtp.title.before": "Kohti Pariisia",
+	"rtp.title.during": "Matkalla Pariisiin",
+	"rtp.title.after": "Perillä Pariisissa",
+	"rtp.list.title": "Etapit",
+	"rtp.sub.toVelodrom": "velodromille",
+	"rtp.sub.done": "ajettu",
+	"rtp.sub.left": "vielä velodromille",
+	"rtp.sub.starts": "sitten lähdetään",
+	"rtp.sub.arrived": "perillä",
+	"rtp.sub.today": "tänään {km}",
+	"rtp.stages": {
+		one: "{n} etappi",
+		other: "{n} etappia",
+	},
+	"rtp.in": {
+		one: "{n} päivän päästä",
+		other: "{n} päivän päästä",
+	},
+	"rtp.dayOf": "Päivä {i}/{n}",
+	"rtp.day": "Päivä {n}",
+	"rtp.today": "tänään",
+	"stage.unnamed": "Etappi {n}",
+	"tour.velodrom": "Velodromi",
+	"rtp.road.start": "Lähtö {date}",
+	"rtp.road.label": "{done} / {total} velodromille",
+	"rtp.road.labelNoKm": "{town} – velodromi",
+	"rtp.check.done": "ajettu",
+	"rtp.you.before": "Kerro {events}-välilehdellä, minä päivinä olet mukana.",
+	"rtp.you.days": {
+		one: "Olit mukana {n} päivänä: {km}.",
+		other: "Olit mukana {n} päivänä: {km}.",
+	},
+	"rtp.you.daysNoKm": {
+		one: "Olit mukana {n} päivänä.",
+		other: "Olit mukana {n} päivänä.",
+	},
+	"rtp.you.badges": "Kiertueen merkit",
 	"team.total.label": "{team}",
 	"team.total.training": "Harjoitus-Rynke: {n}",
 	"team.total.team": "Tiimi-Rynke: {n}",
@@ -627,6 +709,10 @@ export const fi: Catalog = {
 	"organiser.overview.toGo.short": "jäljellä {n}",
 	"organiser.overview.behind": "jäljessä tahdista",
 	"organiser.overview.breakdown": "Mistä Rynket tulevat",
+	"organiser.overview.correct": "Korjaa Rynket",
+	"organiser.overview.correct.label": "Korjaa Rynket: {name}",
+	"organiser.overview.profile.opens": "(Stravassa, avautuu uuteen ikkunaan)",
+	"organiser.overview.importing": "Tuonti on vielä käynnissä",
 	"organiser.overview.distance": "Matka {n}",
 	"organiser.overview.elevation": "Nousumetrit {n}",
 	"organiser.overview.event":

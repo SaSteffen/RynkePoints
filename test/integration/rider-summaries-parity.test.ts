@@ -44,7 +44,7 @@ function run(athleteId: string, date: string, distance: number): RunRecord {
 async function seedSeason(athleteId: string, seed: number): Promise<void> {
 	const records = [];
 	for (let day = 1; day <= 40; day++) {
-		const date = new Date(Date.UTC(2026, 3, day)).toISOString().slice(0, 10);
+		const date = new Date(Date.UTC(2026, 8, day)).toISOString().slice(0, 10);
 		records.push(
 			activityRecord(String(++nextId), {
 				athlete_id: athleteId,
@@ -86,11 +86,11 @@ async function seedSeason(athleteId: string, seed: number): Promise<void> {
 		}
 	}
 	const runs = [
-		run(athleteId, "2026-04-02", 5000.1 + seed),
-		run(athleteId, "2026-04-02", 3000.2),
-		run(athleteId, "2026-04-05", 10000.7),
+		run(athleteId, "2026-09-02", 5000.1 + seed),
+		run(athleteId, "2026-09-02", 3000.2),
+		run(athleteId, "2026-09-05", 10000.7),
 	];
-	const swims = [run(athleteId, "2026-04-06", 1500.5)];
+	const swims = [run(athleteId, "2026-09-06", 1500.5)];
 	await evaluateChange(ctx, athleteId, {
 		kind: "upsert",
 		records,
@@ -173,8 +173,8 @@ beforeEach(async () => {
 		firstName: "Private",
 		consentVersion: null,
 	});
-	const training = await insertEvent("team_training", "2026-04-11");
-	const late = await insertEvent("team_training", "2026-04-20");
+	const training = await insertEvent("team_training", "2026-09-11");
+	const late = await insertEvent("team_training", "2026-09-20");
 	const tour = await insertEvent("tour_de_paris", "2027-07-04");
 	await attendRaw(training, [...RIDERS, NEEDS_RECONNECT, NO_CONSENT]);
 	await attendRaw(late, [ATHLETE_A]);
@@ -182,14 +182,14 @@ beforeEach(async () => {
 	await insertCorrectionStatement(
 		env.DB,
 		ATHLETE_A,
-		{ training: 7, team: -1, reason: "Synthetic", date: "2026-04-15" },
+		{ training: 7, team: -1, reason: "Synthetic", date: "2026-09-15" },
 		ATHLETE_B,
 		NOW,
 	).run();
 	await insertCorrectionStatement(
 		env.DB,
 		ATHLETE_A,
-		{ training: 2, team: 0, reason: "Synthetic", date: "2026-04-03" },
+		{ training: 2, team: 0, reason: "Synthetic", date: "2026-09-03" },
 		ATHLETE_B,
 		NOW,
 	).run();
@@ -274,7 +274,7 @@ describe("team badges from summaries (US2, research R10)", () => {
 describe("edge cases (US2)", () => {
 	it("counts a deleted event named in a row for nothing", async () => {
 		const { results } = await env.DB.prepare(
-			"SELECT event_id FROM team_events WHERE event_date = '2026-04-20'",
+			"SELECT event_id FROM team_events WHERE event_date = '2026-09-20'",
 		).all<{ event_id: number }>();
 		const eventId = results[0]?.event_id as number;
 		// Removed by hand, so the row still names it.
@@ -299,24 +299,24 @@ describe("edge cases (US2)", () => {
 
 	it("uses a moved event's current date and kind", async () => {
 		await env.DB.prepare(
-			"UPDATE team_events SET event_date = '2026-05-30', kind = 'tour_de_paris' WHERE event_date = '2026-04-20'",
+			"UPDATE team_events SET event_date = '2026-09-30', kind = 'tour_de_paris' WHERE event_date = '2026-09-20'",
 		).run();
 		const team = await readTeam(env.DB);
 		const cora = team.find((r) => r.athleteId === ATHLETE_A);
 		expect(cora?.attendance.at(-1)).toMatchObject({
 			kind: "tour_de_paris",
-			date: "2026-05-30",
+			date: "2026-09-30",
 		});
 		const { events } = await readTeamBadgeSums(env.DB);
 		expect(events.at(-2)).toMatchObject({
 			kind: "tour_de_paris",
-			date: "2026-05-30",
+			date: "2026-09-30",
 			attendees: 1,
 		});
 	});
 
 	it("orders attendance by date then event, whatever the IDs' order", async () => {
-		const early = await insertEvent("team_training", "2026-04-01");
+		const early = await insertEvent("team_training", "2026-09-01");
 		await attendRaw(early, [ATHLETE_A]);
 		await evaluateChange(ctx, ATHLETE_A, { kind: "none" });
 		const fromRows = await readTeamBadgeSums(env.DB);
@@ -395,21 +395,21 @@ describe("the rider's own Badges figures from their row (organiser graphs)", () 
 		});
 	};
 
-	it("equal the statements on decimal distances, without rides after the deadline", async () => {
+	it("equal the statements on decimal distances, without rides after the season", async () => {
 		await evaluateChange(ctx, ATHLETE_A, {
 			kind: "upsert",
 			records: [
 				// Virtual only, in January: a virtual day, no outdoor day.
-				ride("2026-01-10", 25000.7, { sport_type: "VirtualRide" }),
+				ride("2027-01-10", 25000.7, { sport_type: "VirtualRide" }),
 				// Virtual and outdoor on one day: one outdoor day, in February.
-				ride("2026-02-14", 31000.3, { sport_type: "VirtualRide" }),
-				ride("2026-02-14", 12000.9, {
-					start_date: "2026-02-14T13:00:00Z",
-					start_date_local: "2026-02-14T15:15:00Z",
+				ride("2027-02-14", 31000.3, { sport_type: "VirtualRide" }),
+				ride("2027-02-14", 12000.9, {
+					start_date: "2027-02-14T13:00:00Z",
+					start_date_local: "2027-02-14T15:15:00Z",
 				}),
-				ride("2026-02-15", 80000.1),
-				// After the deadline, the longest of all: the figures leave it out.
-				ride("2027-07-02", 200000.5),
+				ride("2027-02-15", 80000.1),
+				// After the season end, the longest of all: the figures leave it out.
+				ride("2027-09-02", 200000.5),
 			],
 		});
 		const fromRow = await figures();

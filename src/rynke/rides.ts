@@ -6,12 +6,18 @@ import { compareIds } from "../strava/id";
 // by cross-multiplication, shares as fractions (research R3).
 
 import type { ActivityRow } from "../strava/activity";
-import { type CountingWindow, maxSpeedKmhFor, type RynkeRules } from "./rules";
+import {
+	type CountingWindow,
+	maxSpeedKmhFor,
+	type RynkeRules,
+	seasonEnd,
+} from "./rules";
 
 /** Why a ride doesn't count, in the order a result lists them (FR-016). */
 export const REASON_CODES = [
 	"outside_window",
 	"before_window",
+	"after_deadline",
 	"excluded_sport_type",
 	"flagged",
 	"manual",
@@ -26,12 +32,16 @@ export const REASON_CODES = [
 export type ReasonCode = (typeof REASON_CODES)[number];
 
 /**
- * A pre-window ride (feature 040 research R3): in the season, before the
- * qualification window opens, and meeting every other rule. It earns no Rynke
- * but counts for the badges, and takes part in overlap resolution.
+ * A season-only ride: in the season and meeting every other rule, but before
+ * the qualification window opens (feature 040 research R3) or after its
+ * deadline (feature 051 research R1). It earns no Rynke but counts for the
+ * badges and every ride figure, and takes part in overlap resolution.
  */
-export function isPreWindow(reasons: readonly string[]): boolean {
-	return reasons.length === 1 && reasons[0] === "before_window";
+export function isSeasonOnly(reasons: readonly string[]): boolean {
+	return (
+		reasons.length === 1 &&
+		(reasons[0] === "before_window" || reasons[0] === "after_deadline")
+	);
 }
 
 /**
@@ -130,12 +140,15 @@ export function evaluateRides(
 	});
 
 	// FR-005d: among rides passing every other rule, the largest of overlapping
-	// recordings counts (research R5); pre-window rides too, so two recordings
-	// of one don't both reach the badges (feature 040 research R3).
+	// recordings counts (research R5); season-only rides too, so two recordings
+	// of one don't both reach the badges (feature 040 research R3). A recording
+	// that can earn Rynke wins over a season-only one whatever their size, so a
+	// ride across midnight at the window's edge keeps its Rynke.
 	const candidates = checked
-		.filter((c) => c.reasons.length === 0 || isPreWindow(c.reasons))
+		.filter((c) => c.reasons.length === 0 || isSeasonOnly(c.reasons))
 		.sort(
 			(a, b) =>
+				Number(a.reasons.length > 0) - Number(b.reasons.length > 0) ||
 				b.ride.distanceM - a.ride.distanceM ||
 				b.elevationDm - a.elevationDm ||
 				compareIds(a.ride.activityId, b.ride.activityId),
@@ -163,9 +176,9 @@ export function evaluateRides(
 				reasons: allReasons,
 				overlapsActivityId,
 				distanceRynke: counts ? distanceRynke(ride, rules) : 0,
-				// A pre-window ride keeps its elevation for the badges; every
+				// A season-only ride keeps its elevation for the badges; every
 				// Rynke sum reads counting results only.
-				elevationDm: counts || isPreWindow(allReasons) ? elevationDm : 0,
+				elevationDm: counts || isSeasonOnly(allReasons) ? elevationDm : 0,
 				isVirtual: isVirtual(ride),
 				unknownFigures: unknownFigures(ride),
 				activityRefreshedAt: ride.refreshedAt,
@@ -195,10 +208,12 @@ function reasonsFor(
 ): ReasonCode[] {
 	const reasons: ReasonCode[] = [];
 	const date = ride.startLocal.slice(0, 10);
-	if (date < window.seasonStart || date > window.deadline) {
+	if (date < window.seasonStart || date > seasonEnd(window)) {
 		reasons.push("outside_window");
 	} else if (date < window.windowStart) {
 		reasons.push("before_window");
+	} else if (date > window.deadline) {
+		reasons.push("after_deadline");
 	}
 	if (rules.excludedSportTypes.includes(ride.sportType)) {
 		reasons.push("excluded_sport_type");

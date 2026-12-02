@@ -82,9 +82,9 @@ const personalGroup = (badges: string | null) =>
 	)?.[0] ?? "";
 
 const EARNED: [string, string][] = [
-	["distance-100", "2026-03-08"],
-	["distance-500", "2026-05-01"],
-	["elevation-1000", "2026-04-12"],
+	["distance-100", "2026-09-08"],
+	["distance-500", "2026-09-15"],
+	["elevation-1000", "2026-09-12"],
 ];
 
 beforeEach(async () => {
@@ -97,7 +97,7 @@ describe("the Abzeichen section", () => {
 	beforeEach(async () => {
 		await seedBalance(ATHLETE_A);
 		// 13 counting rides of 40 km and 300 m: 520 km, 3,900 m.
-		await seedRides(ATHLETE_A, 13, "2026-05-10");
+		await seedRides(ATHLETE_A, 13, "2026-09-20");
 		await earn(ATHLETE_A, EARNED);
 	});
 
@@ -206,7 +206,7 @@ describe("the Abzeichen section", () => {
 		const missing = BADGES.find(
 			(b) => b.group === "personal" && !BADGE_PICTURES.has(b.id),
 		);
-		if (missing) await earn(ATHLETE_A, [[missing.id, "2026-05-02"]]);
+		if (missing) await earn(ATHLETE_A, [[missing.id, "2026-09-02"]]);
 		const { section: badges } = await section();
 		if (BADGE_PICTURES.has("distance-500")) {
 			expect(badges).toContain(`src="${artUrl("/badges/distance-500.svg")}"`);
@@ -324,7 +324,7 @@ describe("the Abzeichen section", () => {
 			escapeHtml(de["badges.for.distance"].replace("{value}", "100\u00a0km")),
 		);
 		expect(large).toContain(
-			escapeHtml(de["badges.earnedOn"].replace("{date}", "08.03.2026")),
+			escapeHtml(de["badges.earnedOn"].replace("{date}", "08.09.2026")),
 		);
 		// Opening it shines the badge and sets stars twinkling, every time,
 		// however old the badge.
@@ -391,7 +391,7 @@ describe("the team's badges (US4)", () => {
 			await seedRider(ctx, { athleteId, firstName: `Teamrider${athleteId}` });
 		}
 		// Five listed riders at one team training: the first big training.
-		await attendRaw(await insertEvent("team_training", "2026-04-11"), TEAM);
+		await attendRaw(await insertEvent("team_training", "2026-09-11"), TEAM);
 	});
 
 	const teamGroup = (badges: string | null) =>
@@ -439,8 +439,8 @@ describe("the team's badges (US4)", () => {
 			'<aside class="badges-reveal" role="status" data-scroll-to="distance">',
 		);
 		const i18n = createI18n("de", CATALOGS);
-		const team = { badgeId: "big-training-5", earnedOn: "2026-04-11" };
-		const own = { badgeId: "elevation-1000", earnedOn: "2026-04-12" };
+		const team = { badgeId: "big-training-5", earnedOn: "2026-09-11" };
+		const own = { badgeId: "elevation-1000", earnedOn: "2026-09-12" };
 		const names = badgeNames(makeCtx(), i18n);
 		expect(String(renderBadgeReveal(i18n, names, [team, own]))).toContain(
 			'data-scroll-to="elevation"',
@@ -484,8 +484,8 @@ describe("the team's badges (US4)", () => {
 
 	it("shows the Tour de Paris days among the rider's own, no bar (021 US2)", async () => {
 		await earn(ATHLETE_A, [
-			["tour-de-paris-1", "2026-07-04"],
-			["tour-de-paris-3", "2026-07-06"],
+			["tour-de-paris-1", "2026-09-24"],
+			["tour-de-paris-3", "2026-09-26"],
 		]);
 		const { section: badges } = await section();
 		expect(teamGroup(badges)).not.toContain("tour_de_paris");
@@ -525,7 +525,7 @@ describe("the team's badges (US4)", () => {
 			escapeHtml(de["badges.tourDay.for"].replace("{day}", "3")),
 		);
 		expect(large).toContain(
-			escapeHtml(de["badges.earnedOn"].replace("{date}", "06.07.2026")),
+			escapeHtml(de["badges.earnedOn"].replace("{date}", "26.09.2026")),
 		);
 	});
 
@@ -558,8 +558,8 @@ describe("the part C categories on the page", () => {
 	});
 
 	it("shows a ride's length and the days of a coming winter month", async () => {
-		// 3 counting rides of 40 km, on 8 to 10 May.
-		await seedRides(ATHLETE_A, 3, "2026-05-10");
+		// 3 counting rides of 40 km, on 18 to 20 September.
+		await seedRides(ATHLETE_A, 3, "2026-09-20");
 		const { section: badges } = await section();
 		// One ride's length: the next badge's threshold, no bar (FR-003a).
 		const ride = card(badges, "ride_length");
@@ -570,27 +570,29 @@ describe("the part C categories on the page", () => {
 	});
 
 	it("shows no bar for a winter month that is over, but keeps its card", async () => {
-		const { section: badges } = await section();
+		// 10 February 2027: January is over, February isn't.
+		const february = makeCtx({ now: Date.UTC(2027, 1, 10, 10) / 1000 });
+		const { html: badges } = await riderPage(february, ATHLETE_A, "/me/badges");
 		const january = card(badges, "winter_january");
 		expect(january).toContain('<div class="badge-slot">');
 		expect(january).not.toContain("badge-progress");
-		expect(card(badges, "winter_december")).toContain(
+		expect(card(badges, "winter_february")).toContain(
 			`<span class="badge-next">${escapeHtml(de["badges.first"])}</span>`,
 		);
-		expect(card(badges, "winter_december")).toContain("badge-progress");
+		expect(card(badges, "winter_february")).toContain("badge-progress");
 	});
 
 	it("counts outdoor winter days from the stored results, none after today", async () => {
-		// 3 outdoor counting rides on 4 to 6 February; 2 in December, after
-		// the test clock's today (6 October 2026).
-		await seedRides(ATHLETE_A, 3, "2026-02-06");
-		await seedRides(ATHLETE_A, 2, "2026-12-06", 8_300_001);
+		// 3 outdoor counting rides on 4 to 6 December; 2 in February, after
+		// the day the figures are read for (10 January 2027).
+		await seedRides(ATHLETE_A, 3, "2026-12-06");
+		await seedRides(ATHLETE_A, 2, "2027-02-06", 8_300_001);
 		const read = await readRiderBadges(
 			env.DB,
 			ATHLETE_A,
-			badgeWindow(countingWindow(env), "2026-10-06"),
+			badgeWindow(countingWindow(env), "2027-01-10"),
 		);
-		expect(read.winterDays).toEqual({ 2: 3 });
+		expect(read.winterDays).toEqual({ 12: 3 });
 		const { section: badges } = await section();
 		expect(card(badges, "winter_december")).toContain(missing("1\u00a0Tag"));
 	});
@@ -598,8 +600,8 @@ describe("the part C categories on the page", () => {
 	it("shows swims with one decimal, and decimals on the ribbon only where they are", async () => {
 		await env.DB.batch(
 			[
-				[9_100_001, "2026-05-02", 1200],
-				[9_100_002, "2026-05-05", 800],
+				[9_100_001, "2026-09-02", 1200],
+				[9_100_002, "2026-09-05", 800],
 			].map(([id, day, distance]) =>
 				env.DB.prepare(
 					`INSERT INTO swims (strava_activity_id, athlete_id, start_date,
@@ -609,8 +611,8 @@ describe("the part C categories on the page", () => {
 			),
 		);
 		await earn(ATHLETE_A, [
-			["swim-length-500", "2026-05-02"],
-			["swim-length-1000", "2026-05-02"],
+			["swim-length-500", "2026-09-02"],
+			["swim-length-1000", "2026-09-02"],
 		]);
 		const { section: badges } = await section();
 		const length = card(badges, "swim_length");
@@ -647,7 +649,7 @@ describe("the surprise badges on the page", () => {
 	});
 
 	it("shows only ? and an outline without a bar before any (US6 1)", async () => {
-		await earn(ATHLETE_A, [["distance-100", "2026-05-02"]]);
+		await earn(ATHLETE_A, [["distance-100", "2026-09-02"]]);
 		const { section: badges } = await section();
 		const card = surpriseCard(badges);
 		expect(card).toContain("badge-card-empty");
@@ -659,8 +661,8 @@ describe("the surprise badges on the page", () => {
 
 	it("names an earned one and says why, and nothing of the others (US6 8)", async () => {
 		await earn(ATHLETE_A, [
-			["surprise-night-owl", "2026-05-02"],
-			["surprise-christmas-eve", "2026-05-04"],
+			["surprise-night-owl", "2026-09-02"],
+			["surprise-christmas-eve", "2026-09-04"],
 		]);
 		const { html, section: badges } = await section();
 		const card = surpriseCard(badges);
@@ -736,17 +738,17 @@ describe("the team surprise badges on the page", () => {
 
 	it("counts a swim like a run: no day off on a swim's day (US7 8)", async () => {
 		// Rides on 3 and 5 May, a swim on 4 May.
-		await seedRides(ATHLETE_A, 1, "2026-05-03", 8_200_001);
-		await seedRides(ATHLETE_B, 1, "2026-05-05", 8_200_002);
-		await swimOn("9200001", ATHLETE_A, "2026-05-04");
+		await seedRides(ATHLETE_A, 1, "2026-09-03", 8_200_001);
+		await seedRides(ATHLETE_B, 1, "2026-09-05", 8_200_002);
+		await swimOn("9200001", ATHLETE_A, "2026-09-04");
 		const { html } = await section();
 		expect(html).not.toContain('badge-team-surprise-day-off"');
 	});
 
 	it("earns the day off between listed riders' activities (US7 2)", async () => {
 		// A ride on 3 May, nothing on 4 May, a swim on 5 May.
-		await seedRides(ATHLETE_A, 1, "2026-05-03", 8_200_001);
-		await swimOn("9200002", ATHLETE_B, "2026-05-05");
+		await seedRides(ATHLETE_A, 1, "2026-09-03", 8_200_001);
+		await swimOn("9200002", ATHLETE_B, "2026-09-05");
 		const { html, section: badges } = await section();
 		const team = card(badges);
 		expect(team).toContain('popovertarget="badge-team-surprise-day-off"');
@@ -773,7 +775,7 @@ describe("a tour badge's ribbon (feature 021)", () => {
 describe("sharing a badge (033)", () => {
 	beforeEach(async () => {
 		await seedBalance(ATHLETE_A);
-		await seedRides(ATHLETE_A, 13, "2026-05-10");
+		await seedRides(ATHLETE_A, 13, "2026-09-20");
 		await earn(ATHLETE_A, EARNED);
 	});
 
@@ -1039,10 +1041,12 @@ describe("the hints", () => {
 			'<div class="badge-hints" data-today="2026-11-20" hidden>',
 		);
 		const templates = templatesOf(slot);
+		// Training Rynke ends on the deadline, before the season end of the rest
+		// (feature 051), so it comes second.
 		expect(templates.map((t) => t[1])).toEqual([
 			"next:winter_november",
+			"next:training_rynke",
 			"next:distance",
-			"next:elevation",
 		]);
 		expect(html.indexOf("badge-hints")).toBeGreaterThan(
 			html.indexOf('<div class="badges-switch">'),
@@ -1064,9 +1068,7 @@ describe("the hints", () => {
 		);
 		expect(first).toContain('<span class="badge-hint-more">Zur Karte<svg');
 		// 1,200 km of 2,500: 1,300 km missing, in German format.
-		expect(templates[1]?.[2]).toMatch(/1\.300 km/);
-		// 1.200 m of 5.000: 3.800 missing, in German format.
-		expect(templates[2]?.[2]).toMatch(/3\.800 Höhenmeter/);
+		expect(templates[2]?.[2]).toMatch(/1\.300 km/);
 	});
 
 	it("speaks German on Hamburg whatever the rider picked (FR-014)", async () => {
@@ -1074,7 +1076,7 @@ describe("the hints", () => {
 			const templates = templatesOf(slotOf(await page(at(), language)));
 			expect(templates[0]?.[2]).toContain('lang="de"');
 			expect(templates[0]?.[2]).toContain("Tipp");
-			expect(templates[2]?.[2]).toMatch(/3\.800 Höhenmeter/);
+			expect(templates[2]?.[2]).toMatch(/1\.300 km/);
 		}
 	});
 
@@ -1094,7 +1096,7 @@ describe("the hints", () => {
 			"One more day riding outside and the next November badge is yours.",
 		);
 		expect(templates[0]?.[2]).toContain("To the card");
-		expect(templates[2]?.[2]).toMatch(/3,800 m of climbing/);
+		expect(templates[2]?.[2]).toMatch(/1,300 km/);
 	});
 
 	it("gives every personal card an id, the team's none", async () => {

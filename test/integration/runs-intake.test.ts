@@ -34,8 +34,8 @@ const run = (id: string, overrides = {}) =>
 		distance: 7800,
 		moving_time: 2400,
 		elapsed_time: 2500,
-		start_date: "2026-05-02T06:00:00Z",
-		start_date_local: "2026-05-02T08:00:00Z",
+		start_date: "2026-09-02T06:00:00Z",
+		start_date_local: "2026-09-02T08:00:00Z",
 		...overrides,
 	});
 
@@ -162,7 +162,7 @@ describe("runs from list pages and scope changes", () => {
 			kind: "import-page",
 			athleteId: ATHLETE_A,
 			page: 1,
-			after: seasonStartEpoch("2026-01-01"),
+			after: seasonStartEpoch(env.SEASON_START_DATE),
 		});
 		expect(await rideIds()).toEqual([RIDE]);
 		expect((await runs()).map((r) => r.strava_activity_id)).toEqual([RUN]);
@@ -212,8 +212,8 @@ describe("runs change nothing of the Rynke (SC-004, US3 scenario 2)", () => {
 			run(TRAIL, {
 				sport_type: "TrailRun",
 				distance: 4600,
-				start_date: "2026-05-05T06:00:00Z",
-				start_date_local: "2026-05-05T08:00:00Z",
+				start_date: "2026-09-05T06:00:00Z",
+				start_date_local: "2026-09-05T08:00:00Z",
 			}),
 		);
 		await deliver(event(RUN));
@@ -222,8 +222,8 @@ describe("runs change nothing of the Rynke (SC-004, US3 scenario 2)", () => {
 			"SELECT badge_id, earned_on FROM rider_badges ORDER BY badge_id",
 		).all();
 		expect(results).toEqual([
-			{ badge_id: "run-length-5", earned_on: "2026-05-02" },
-			{ badge_id: "running-10", earned_on: "2026-05-05" },
+			{ badge_id: "run-length-5", earned_on: "2026-09-02" },
+			{ badge_id: "running-10", earned_on: "2026-09-05" },
 		]);
 	});
 });

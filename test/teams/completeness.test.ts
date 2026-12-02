@@ -128,8 +128,11 @@ describe(`${team.id}'s data checks (US3 scenario 4)`, () => {
 		}
 
 		function eventKindLines(changed: Partial<TeamData>): string[] {
-			return teamProblems(withTeam(changed), wrangler, options).filter((line) =>
-				line.startsWith(`team ${team.id}: eventKinds: `),
+			// The tour's own check (feature 051) is `team-check-tour.test.ts`'s.
+			return teamProblems(withTeam(changed), wrangler, options).filter(
+				(line) =>
+					line.startsWith(`team ${team.id}: eventKinds: `) &&
+					!line.includes("a tour, but no Tour de Paris"),
 			);
 		}
 

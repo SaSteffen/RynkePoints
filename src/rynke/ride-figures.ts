@@ -6,7 +6,7 @@ import { compareIds } from "../strava/id";
 // and find the viewer; rows leave with nothing that names anyone (FR-019).
 
 import type { TeamTotals, TeamWeek } from "./leaderboard";
-import type { CountingWindow } from "./rules";
+import { type CountingWindow, seasonEnd } from "./rules";
 import type { RideEntry } from "./summary";
 import { addDays, weekEndOf } from "./weeks";
 
@@ -21,7 +21,7 @@ export const RIDE_FIGURES: readonly RideFigure[] = [
 ];
 export const PERIODS: readonly Period[] = ["season", "month", "week"];
 
-/** `YYYY-MM-DD` to `YYYY-MM-DD`, both included, cut to the season and deadline. */
+/** `YYYY-MM-DD` to `YYYY-MM-DD`, both included, cut to the season. */
 export interface DateRange {
 	from: string;
 	to: string;
@@ -79,18 +79,20 @@ const earlier = (a: string, b: string) => (a < b ? a : b);
 
 /**
  * The season, the calendar month or the Monday-to-Sunday week holding
- * `today`, cut to the season start and the deadline: ride figures count from
- * the season start, also before a later window opens. Outside them `from` may
- * come after `to`, and nothing falls in it.
+ * `today`, cut to the season start and the season end: ride figures count the
+ * season's rides, also before a later window opens (feature 040) and after the
+ * deadline (feature 051 FR-001). No ride is dated after today. Outside them
+ * `from` may come after `to`, and nothing falls in it.
  */
 export function periodOf(
 	period: Period,
 	today: string,
-	window: Pick<CountingWindow, "seasonStart" | "deadline">,
+	window: Pick<CountingWindow, "seasonStart">,
 ): DateRange {
+	const end = seasonEnd(window);
 	let range: DateRange;
 	if (period === "season") {
-		range = { from: window.seasonStart, to: window.deadline };
+		range = { from: window.seasonStart, to: end };
 	} else if (period === "month") {
 		const first = `${today.slice(0, 7)}-01`;
 		const next = new Date(`${first}T00:00:00Z`);
@@ -102,7 +104,7 @@ export function periodOf(
 	}
 	return {
 		from: later(range.from, window.seasonStart),
-		to: earlier(range.to, window.deadline),
+		to: earlier(range.to, end),
 	};
 }
 

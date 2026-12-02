@@ -601,6 +601,8 @@ export function exampleTeam(
 				kind: event.kind,
 				event_date: addDays(today, event.days),
 				name: event.name,
+				stage_town: null,
+				stage_km: null,
 				attendees: event.attendees,
 				changed_at: null,
 				changed_by_name: null,
