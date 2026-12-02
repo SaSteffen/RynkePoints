@@ -121,14 +121,16 @@ export const nl: Catalog = {
 	"rynke.training": "Trainings-Rynke",
 	"rynke.team": "Team-Rynke",
 	"rynke.withoutVirtual": "Trainings-Rynke buiten",
-	"waiting.heading": "Je ritten worden opgehaald",
+	"waiting.heading": "Verbonden met Strava ✅",
 	"waiting.body":
-		"We halen je ritten sinds {date} één keer op bij Strava. Dat duurt ongeveer 5 minuten; deze pagina werkt zichzelf bij.",
+		"We halen nu je ritten sinds {date} één keer op. Dat duurt ongeveer 5\u00a0minuten; deze pagina werkt zichzelf bij.",
 	"fetching.events": "{done} van {total} activiteiten opgehaald",
 	"fetching.import": {
-		one: "{n} activiteit tot nu toe opgehaald, er komen er meer",
-		other: "{n} activiteiten tot nu toe opgehaald, er komen er meer",
+		one: "Importeren uit Strava: tot nu toe {n} activiteit, er komen er meer",
+		other:
+			"Importeren uit Strava: tot nu toe {n} activiteiten, er komen er meer",
 	},
+	"fetching.done": "Al je ritten sinds {date} zijn binnen ✅",
 	"rynke.verdict.in": "Gekwalificeerd voor Parijs! 🗼",
 	"rynke.verdict.missing": "Je hebt nog nodig:",
 	"rynke.deadline.date": "Kwalificatiedeadline · {date}",

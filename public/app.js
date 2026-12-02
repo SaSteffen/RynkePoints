@@ -1104,10 +1104,12 @@ function waitForFirstData(signal) {
  * The line saying how far the rider's activities are (feature 024
  * contracts/http-routes.md): asks /me/fetching every data-poll-seconds while
  * the page is visible and puts the server's text in; once it answers null,
- * brings the page up to date so the new rides show. A 401, a network error or
- * a bad answer just waits for the next tick.
+ * brings the page up to date so the new rides show. The first import's line
+ * then says it's done (`data-done`) where it was, until the next refresh.
+ * A 401, a network error or a bad answer just waits for the next tick.
  */
 function followFetching(signal) {
+	showFetchDone();
 	const line = document.querySelector("[data-fetching]");
 	const text = line?.querySelector("p");
 	if (!line || !text) return;
@@ -1125,6 +1127,7 @@ function followFetching(signal) {
 			const answer = await res.json();
 			if (answer.text === null) {
 				clearInterval(timer);
+				rememberFetchDone(line);
 				refreshPage();
 			} else if (typeof answer.text === "string") {
 				text.textContent = answer.text;
@@ -1134,6 +1137,54 @@ function followFetching(signal) {
 		}
 	}, seconds * 1000);
 	signal.addEventListener("abort", () => clearInterval(timer));
+}
+
+/** The first import's end, carried across the refresh it causes. */
+const FETCH_DONE = "rp-fetch-done";
+
+/**
+ * Keeps the line's done text and the element after it that has an id, so the
+ * refreshed page shows the text in the same place (a reload on the ride list
+ * too, hence sessionStorage).
+ */
+function rememberFetchDone(line) {
+	const text = line.dataset.done;
+	if (!text) return;
+	let next = line.nextElementSibling;
+	while (next && !next.id) next = next.nextElementSibling;
+	if (!next) return;
+	try {
+		sessionStorage.setItem(
+			FETCH_DONE,
+			JSON.stringify({ text, before: next.id }),
+		);
+	} catch {
+		// No storage: the line just goes, as before.
+	}
+}
+
+/** Shows a done text `rememberFetchDone` kept, once, unless a line is back. */
+function showFetchDone() {
+	let saved;
+	try {
+		saved = JSON.parse(sessionStorage.getItem(FETCH_DONE) ?? "null");
+		sessionStorage.removeItem(FETCH_DONE);
+	} catch {
+		return;
+	}
+	if (typeof saved?.text !== "string" || typeof saved.before !== "string") {
+		return;
+	}
+	if (document.querySelector("[data-fetching]")) return;
+	const before = document.getElementById(saved.before);
+	if (!before) return;
+	const section = document.createElement("section");
+	section.className = "notice fetching";
+	section.setAttribute("role", "status");
+	const text = document.createElement("p");
+	text.textContent = saved.text;
+	section.append(text);
+	before.before(section);
 }
 
 /** Ends the listeners of the content shown now, when other content replaces it. */

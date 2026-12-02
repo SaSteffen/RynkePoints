@@ -4,7 +4,7 @@ import type { Ctx } from "../../ctx";
 import { hasBalance, readRideBatch, readRiderView } from "../../db/rider-view";
 import type { I18n } from "../../i18n/i18n";
 import { countingWindow, currentRules, versionsOf } from "../../rynke/rules";
-import { riderFetchingText } from "../fetching";
+import { riderFetchingLine } from "../fetching";
 import { html, htmlResponse } from "../html";
 import {
 	renderExampleNote,
@@ -55,7 +55,7 @@ export function handleRides(
 			const rulesFor = versionsOf(ctx.team.rules);
 			// On the rider tour's steps, the example rider's rides instead
 			// (feature 020 FR-005); none of them links to Strava (FR-007).
-			const [read, fetchingText] = example
+			const [read, fetchingLine] = example
 				? [exampleRiderView(window, berlinDate(ctx.now()), inEffect), null]
 				: own;
 			const view = buildRiderView(
@@ -84,7 +84,12 @@ export function handleRides(
 				)}`;
 			}
 			// How far the rider's activities are (feature 024 US4).
-			const fetching = renderFetching(fetchingText, readyPollSeconds(ctx.env));
+			const fetching = renderFetching(
+				i18n,
+				fetchingLine,
+				readyPollSeconds(ctx.env),
+				ctx.env.SEASON_START_DATE,
+			);
 			return html`${renderNotice(i18n, view)}${fetching}
 ${renderRides(i18n, view.rides, ctx.team.art.coin)}`;
 		},
@@ -92,7 +97,7 @@ ${renderRides(i18n, view.rides, ctx.team.art.coin)}`;
 		(athleteId: string) =>
 			Promise.all([
 				readRiderView(ctx.env.DB, athleteId, page),
-				riderFetchingText(ctx, i18n, athleteId),
+				riderFetchingLine(ctx, i18n, athleteId),
 			]),
 	);
 }

@@ -125,15 +125,16 @@ export const de = {
 	"rynke.training": "Trainingsrynke",
 	"rynke.team": "Teamrynke",
 	"rynke.withoutVirtual": "Trainingsrynke draußen",
-	"waiting.heading": "Deine Fahrten werden geholt",
+	"waiting.heading": "Mit Strava verbunden ✅",
 	"waiting.body":
-		"Wir holen einmalig deine Fahrten seit dem {date} von Strava. Das dauert etwa 5\u00a0Minuten; die Seite aktualisiert sich von selbst.",
+		"Jetzt holen wir einmalig deine Fahrten seit dem {date}. Das dauert etwa 5\u00a0Minuten; die Seite aktualisiert sich von selbst.",
 	// Feature 024: how far the rider's activities are (FR-018, FR-019).
 	"fetching.events": "{done} von {total} Aktivitäten geholt",
 	"fetching.import": {
-		one: "Bisher {n} Aktivität geholt, weitere folgen",
-		other: "Bisher {n} Aktivitäten geholt, weitere folgen",
+		one: "Import von Strava läuft: bisher {n} Aktivität, weitere folgen",
+		other: "Import von Strava läuft: bisher {n} Aktivitäten, weitere folgen",
 	},
+	"fetching.done": "Alle deine Fahrten seit dem {date} sind da ✅",
 	"rynke.verdict.in": "Qualifiziert für Paris! 🗼",
 	"rynke.verdict.missing": "Dir fehlen noch:",
 	"rynke.deadline.date": "Stichtag · {date}",

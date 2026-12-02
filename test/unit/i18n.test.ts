@@ -57,13 +57,13 @@ describe("tHtml", () => {
 describe("plural messages (feature 026 research R3)", () => {
 	it("picks the form for n and formats n", () => {
 		expect(de.t("fetching.import", { n: 1 })).toBe(
-			"Bisher 1 Aktivität geholt, weitere folgen",
+			"Import von Strava läuft: bisher 1 Aktivität, weitere folgen",
 		);
 		expect(de.t("fetching.import", { n: 1234 })).toBe(
-			"Bisher 1.234 Aktivitäten geholt, weitere folgen",
+			"Import von Strava läuft: bisher 1.234 Aktivitäten, weitere folgen",
 		);
 		expect(en.t("fetching.import", { n: 2 })).toBe(
-			"2 activities fetched so far, more to come",
+			"Importing from Strava: 2 activities so far, more to come",
 		);
 	});
 

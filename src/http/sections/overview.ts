@@ -8,7 +8,7 @@ import { riderStatus } from "../../rynke/pace";
 import { countingWindow, currentRules, versionsOf } from "../../rynke/rules";
 import { hasEvents, hasTeamRynke } from "../../teams";
 import { amount, heroCoin, miniCoin } from "../coin";
-import { riderFetchingText } from "../fetching";
+import { riderFetchingLine } from "../fetching";
 import { FUN_SPARKLES } from "../fun";
 import { html, type SafeHtml } from "../html";
 import { CHART_SCRIPTS, renderProgress } from "../progress-section";
@@ -109,7 +109,7 @@ export function handleOverview(
 			// On the rider tour's steps, the example rider instead (feature 020
 			// FR-005); it is never marked as seen and never celebrated (FR-007).
 			const today = berlinDate(ctx.now());
-			const [read, fetchingText, kept] = example
+			const [read, fetchingLine, kept] = example
 				? [exampleRiderView(window, today, inEffect), null, null]
 				: own;
 			// After the deadline the box says how qualifying ended (feature 051).
@@ -177,7 +177,12 @@ export function handleOverview(
 			);
 			// How far the rider's activities are (feature 024 US4).
 			const fetching = ready
-				? renderFetching(fetchingText, readyPollSeconds(ctx.env))
+				? renderFetching(
+						i18n,
+						fetchingLine,
+						readyPollSeconds(ctx.env),
+						ctx.env.SEASON_START_DATE,
+					)
 				: null;
 			// One grid holds it all: two columns on wider screens (contracts/pages.md).
 			const roleCard = example
@@ -208,7 +213,7 @@ ${ready ? progress : null}</div>`;
 		(athleteId: string) =>
 			Promise.all([
 				readRiderView(ctx.env.DB, athleteId, 1, { progress: true, seen: true }),
-				riderFetchingText(ctx, i18n, athleteId),
+				riderFetchingLine(ctx, i18n, athleteId),
 				keptResult(ctx, athleteId),
 			]),
 	);

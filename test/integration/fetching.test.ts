@@ -147,10 +147,10 @@ describe("GET /me/fetching", () => {
 			.bind(ATHLETE_A)
 			.run();
 		expect(await fetching()).toBe(
-			"Bisher 200 Aktivitäten geholt, weitere folgen",
+			"Import von Strava läuft: bisher 200 Aktivitäten, weitere folgen",
 		);
 		expect(await fetching({ acceptLanguage: "en" })).toBe(
-			"200 activities fetched so far, more to come",
+			"Importing from Strava: 200 activities so far, more to come",
 		);
 		await setImportStatus(env.DB, ATHLETE_A, "done");
 		expect(await fetching()).toBeNull();
@@ -224,6 +224,24 @@ describe("the line on the pages", () => {
 				'<section class="notice fetching" role="status" data-fetching data-poll-seconds="10">',
 			);
 			expect(html).toContain("<p>2 von 12 Aktivitäten geholt</p>");
+		}
+	});
+
+	it("carries the import's done text, for the page script to show at its end", async () => {
+		await setImportStatus(env.DB, ATHLETE_A, "running");
+		await env.DB.prepare(
+			"UPDATE riders SET import_fetched = 200 WHERE athlete_id = ?",
+		)
+			.bind(ATHLETE_A)
+			.run();
+		for (const path of ["/me", "/me/rides"]) {
+			const { html } = await riderPage(ctx, ATHLETE_A, path);
+			expect(html).toContain(
+				'data-poll-seconds="10" data-done="Alle deine Fahrten seit dem 01.09.2026 sind da ✅">',
+			);
+			expect(html).toContain(
+				"<p>Import von Strava läuft: bisher 200 Aktivitäten, weitere folgen</p>",
+			);
 		}
 	});
 

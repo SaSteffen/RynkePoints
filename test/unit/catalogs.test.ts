@@ -49,6 +49,7 @@ const CONTRACT_IDS = [
 	"meta.languageName",
 	"fetching.events",
 	"fetching.import",
+	"fetching.done",
 	"rynke.rides.total",
 	"rynke.rides.newest",
 	"rynke.rides.loading",
