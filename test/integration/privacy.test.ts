@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { escapeHtml } from "../../src/http/html";
+import { CONSENT_STEP } from "../../src/http/landing";
 import { CATALOGS } from "../../src/i18n/catalogs";
 import { handleFetch } from "../../src/index";
 import { makeCtx, request } from "../support/ctx";
@@ -168,11 +169,15 @@ describe("the English reference note (feature 026 contracts/locales.md)", () => 
 	it.each(Object.keys(CATALOGS).filter((locale) => locale !== "en"))(
 		"shows on the privacy and start pages in %s",
 		async (locale) => {
-			for (const path of ["/privacy", "/"]) {
+			// The start page's link opens its dialog on the consent step.
+			for (const [path, fragment] of [
+				["/privacy", ""],
+				["/", CONSENT_STEP],
+			] as const) {
 				const { page } = await get(path, locale);
 				expect(page, path).toContain(NOTE);
 				expect(page, path).toContain(
-					`<a href="${path}?lang=en" hreflang="en">`,
+					`<a href="${path}?lang=en${fragment}" hreflang="en">`,
 				);
 			}
 		},
