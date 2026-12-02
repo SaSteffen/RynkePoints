@@ -10,6 +10,7 @@ import { STRAVA_ORIGIN } from "../strava/result";
 import type { CoinArt, RulesHandout } from "../teams/types";
 import { artUrl } from "./art";
 import { coinArt, flippingCoin, miniCoin } from "./coin";
+import type { FetchingLine } from "./fetching";
 import { html, type SafeHtml } from "./html";
 import {
 	type Breakdown,
@@ -116,15 +117,22 @@ export function renderReconnect(i18n: I18n, rider: Rider): SafeHtml | null {
 /**
  * How far the rider's activities are, or nothing (feature 024 FR-018 to
  * FR-021); the page script asks `/me/fetching` every `pollSeconds` and updates
- * the text (contracts/http-routes.md).
+ * the text (contracts/http-routes.md). While the first import runs, the line
+ * carries what to say once it ends (`data-done`), so the script can confirm
+ * that every ride since the season start is in rather than just drop the line.
  */
 export function renderFetching(
-	text: string | null,
+	i18n: I18n,
+	line: FetchingLine | null,
 	pollSeconds: number,
+	seasonStart: string,
 ): SafeHtml | null {
-	if (text === null) return null;
-	return html`<section class="notice fetching" role="status" data-fetching data-poll-seconds="${pollSeconds}">
-<p>${text}</p>
+	if (line === null) return null;
+	const done = line.importing
+		? html` data-done="${i18n.t("fetching.done", { date: day(i18n, seasonStart) })}"`
+		: null;
+	return html`<section class="notice fetching" role="status" data-fetching data-poll-seconds="${pollSeconds}"${done}>
+<p>${line.text}</p>
 </section>
 `;
 }

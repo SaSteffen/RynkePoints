@@ -69,7 +69,8 @@ describe("GET /me for a connected rider", () => {
 		await seedRider(ctx);
 		const { page } = await getMe();
 		for (const hidden of [
-			de["me.status.connected"],
+			// Settings' chip; the waiting state's heading says it too, on its own.
+			`<span class="settings-chip">${de["me.status.connected"]}</span>`,
 			escapeHtml(de["me.scope.readAll"]),
 			escapeHtml(de["me.changePermissions"]),
 			escapeHtml(de["me.consent.heading"]),

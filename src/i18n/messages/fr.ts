@@ -123,15 +123,17 @@ export const fr: Catalog = {
 	"rynke.training": "Rynke d'entraînement",
 	"rynke.team": "Rynke d'équipe",
 	"rynke.withoutVirtual": "Rynke d'entraînement en extérieur",
-	"waiting.heading": "Récupération de tes sorties",
+	"waiting.heading": "Connexion à Strava réussie ✅",
 	"waiting.body":
-		"Nous récupérons une fois tes sorties depuis le {date} sur Strava. Cela prend environ 5 minutes\u00a0; cette page se met à jour toute seule.",
+		"Nous importons maintenant une fois tes sorties depuis le {date}. Cela prend environ 5\u00a0minutes\u00a0; cette page se met à jour toute seule.",
 	"fetching.events": "{done} activités récupérées sur {total}",
 	"fetching.import": {
-		one: "{n} activité récupérée pour l'instant, d'autres suivent",
-		many: "{n} activités récupérées pour l'instant, d'autres suivent",
-		other: "{n} activités récupérées pour l'instant, d'autres suivent",
+		one: "Import depuis Strava\u00a0: {n} activité pour l'instant, d'autres suivent",
+		many: "Import depuis Strava\u00a0: {n} activités pour l'instant, d'autres suivent",
+		other:
+			"Import depuis Strava\u00a0: {n} activités pour l'instant, d'autres suivent",
 	},
+	"fetching.done": "Toutes tes sorties depuis le {date} sont là ✅",
 	"rynke.verdict.in": "Qualifié·e pour Paris\u00a0! 🗼",
 	"rynke.verdict.missing": "Il te manque encore\u00a0:",
 	"rynke.deadline.date": "Date limite de qualification · {date}",
