@@ -3394,7 +3394,7 @@ Beide Schwellen und der Anteil draußen erreicht.
 Clara
 [img /strava/en/powered-by-strava.svg] [img /strava/en/powered-by-strava-white.svg] Datenschutz und Kontakt
 3 von 8
-Der Strich auf jedem Balken ist das gleichmäßige Tempo bis zum Stichtag. Wer links davon liegt, braucht Schwung. Ein Tipp auf einen Namen öffnet die Korrekturen: Rynke dazu oder weg, mit Grund.
+Der Strich auf jedem Balken ist das gleichmäßige Tempo bis zum Stichtag. Wer links davon liegt, braucht Schwung. Ein Tipp auf einen Namen zeigt das Profil auf Strava. Der Stift oder „Rynke korrigieren“ öffnet die Korrekturen: Rynke dazu oder weg, mit Grund.
 Weiter
 Überspringen
 Hol dir RynkePoints als App auf deinen Startbildschirm.
@@ -3665,7 +3665,7 @@ Both thresholds and the outdoor share met.
 Clara
 [img /strava/en/powered-by-strava.svg] [img /strava/en/powered-by-strava-white.svg] Privacy and contact
 3 of 8
-The mark on each bar is the even pace to the deadline. Riders left of it need a push. Tap a name to open their corrections: Rynke added or taken off, with a reason.
+The mark on each bar is the even pace to the deadline. Riders left of it need a push. Tap a name to see their profile on Strava. The pencil or “Correct Rynke” opens their corrections: Rynke added or taken off, with a reason.
 Next
 Skip
 Get RynkePoints as an app on your home screen.
@@ -8673,6 +8673,7 @@ Virtuelle Fahrten 0 % vom Training
 Rynke korrigieren
 Ida Importing , Braucht Schwung Training 0 Team 0
 Ida Importing (auf Strava, öffnet in neuem Fenster)
+Import läuft noch
 [img /illustrations/status_push_fun.svg?v=ea2e9324b9] Braucht Schwung
 Training 0 von 250
 Team 0 von 25
@@ -9430,6 +9431,7 @@ Ablehnen
 Eintragen
 Ablehnen
 Ida Importing (auf Strava, öffnet in neuem Fenster)
+Import läuft noch
 [img /illustrations/status_push_fun.svg?v=ea2e9324b9] Braucht Schwung
 Training 0 noch 250 · hinter dem Tempo
 Team 0 noch 25 · hinter dem Tempo
@@ -9929,6 +9931,7 @@ Virtual rides 0 % of Training
 Correct Rynke
 Ida Importing , Need a push Training 0 Team 0
 Ida Importing (on Strava, opens in a new window)
+Import still running
 [img /illustrations/status_push_fun.svg?v=ea2e9324b9] Need a push
 Training 0 of 250
 Team 0 of 25
@@ -10686,6 +10689,7 @@ Decline
 Add
 Decline
 Ida Importing (on Strava, opens in a new window)
+Import still running
 [img /illustrations/status_push_fun.svg?v=ea2e9324b9] Need a push
 Training 0 250 to go · behind pace
 Team 0 25 to go · behind pace
@@ -11277,6 +11281,7 @@ Virtuelle Fahrten 0 % vom Training
 Rynke korrigieren
 Ida Importing , Braucht Schwung Training 0 Team 0
 Ida Importing (auf Strava, öffnet in neuem Fenster)
+Import läuft noch
 [img /illustrations/status_push_fun.svg?v=ea2e9324b9] Braucht Schwung
 Training 0 von 250
 Team 0 von 25
@@ -12034,6 +12039,7 @@ Ablehnen
 Eintragen
 Ablehnen
 Ida Importing (auf Strava, öffnet in neuem Fenster)
+Import läuft noch
 [img /illustrations/status_push_fun.svg?v=ea2e9324b9] Braucht Schwung
 Training 0 noch 250 · hinter dem Tempo
 Team 0 noch 25 · hinter dem Tempo
@@ -12533,6 +12539,7 @@ Virtual rides 0 % of Training
 Correct Rynke
 Ida Importing , Need a push Training 0 Team 0
 Ida Importing (on Strava, opens in a new window)
+Import still running
 [img /illustrations/status_push_fun.svg?v=ea2e9324b9] Need a push
 Training 0 of 250
 Team 0 of 25
@@ -13290,6 +13297,7 @@ Decline
 Add
 Decline
 Ida Importing (on Strava, opens in a new window)
+Import still running
 [img /illustrations/status_push_fun.svg?v=ea2e9324b9] Need a push
 Training 0 250 to go · behind pace
 Team 0 25 to go · behind pace
@@ -15596,6 +15604,7 @@ Wir setzen nur notwendige Cookies: für die Anmeldung und deine Sprachwahl.
 Benachrichtigungen sind freiwillig, gelten pro Gerät und zeigen nur dir, wie viele Rynke neu sind und was dir noch fehlt. Sie laufen über den Dienst des Geräte- oder Browserherstellers (z. B. Google, Apple, Mozilla, Microsoft). Wir speichern dafür nur die Adresse, die er deinem Gerät gibt, und löschen sie, wenn du sie ausschaltest, dich abmeldest oder gehst.
 Damit erlaubst du RynkePoints, deine Aktivitäten auf Strava zu lesen und deine Rynke und Tagessummen wie oben beschrieben zu teilen. Ohne geht Mitmachen nicht.
 Einverstanden: RynkePoints liest deine Fahrten und teilt deine Rynke und Tagessummen wie beschrieben.
+Setz erst das Häkchen, dann geht es weiter.
 Zurück
 Weiter
 Schritt 3 von 3
@@ -15654,6 +15663,7 @@ We only set necessary cookies: for signing in and your language choice.
 Notifications are optional, per device, and show only you how many Rynke are new and what you still need. They pass through the push service of your device&#39;s or browser&#39;s maker (e.g. Google, Apple, Mozilla, Microsoft). For this we store only the address it gives your device, and delete it when you turn them off, sign out or leave.
 This allows RynkePoints to read your activities on Strava and to share your Rynke and daily totals as described above. You can&#39;t take part without it.
 Agreed: RynkePoints reads your rides and shares your Rynke and daily totals as described.
+Tick the box to go on.
 Back
 Next
 Step 3 of 3

@@ -673,12 +673,12 @@ dl.ride-figures dd .coin-mini{width:18px;height:18px;vertical-align:-3px}
 .strava-notice li+li{margin-top:var(--rp-space-2)}
 .strava-notice [data-wizard-ok][hidden]{display:none}
 .strava-notice [data-wizard-ok]{display:flex;width:100%;margin-top:var(--rp-space-4);background:var(--rp-coin-ink);color:var(--rp-coin-yellow)}
-button:disabled:has(>img.cws){opacity:.38;filter:grayscale(1);cursor:default}
 .club-link{display:flex;align-items:center;justify-content:center;gap:var(--rp-space-2);box-sizing:border-box;width:100%;min-height:var(--rp-tap);padding:0 20px;border:2px solid var(--rp-coin-ink);border-radius:var(--md-shape-full);background:var(--rp-coin-yellow);color:var(--rp-coin-ink);font:700 15px/1.2 var(--md-ref-typeface);text-align:center;text-decoration:none}
 .club-link svg{flex:none}
 .reference-note{margin:var(--rp-space-2) 0;color:var(--md-sys-color-on-surface-variant);font-size:13px;line-height:18px}
 .consent-tick{display:flex;gap:var(--rp-space-3);align-items:flex-start;padding:var(--rp-space-3);border:2px solid var(--md-sys-color-outline-variant);border-radius:12px;background:var(--md-sys-color-surface);cursor:pointer}
 .consent-tick:has(input:checked){border-color:var(--md-sys-color-primary);background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container)}
+.wizard-hint{margin:var(--rp-space-2) 0 0;color:var(--md-sys-color-on-surface-variant);font:var(--md-type-caption)}
 .consent-tick input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--rp-coin-ink)}
 .rides-total,.rides-newest{margin:0 0 var(--rp-space-2)}
 .rides-more{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--rp-space-2);min-height:var(--rp-tap);margin-top:var(--rp-space-3)}
@@ -844,6 +844,7 @@ button.org-legend-entry[aria-pressed=true]{background:var(--md-sys-color-surface
 .rider-profile{display:inline-flex;align-items:center;min-height:var(--rp-tap);font:700 13px/18px var(--md-ref-typeface)}
 .strava-name{display:inline-flex;align-items:center;gap:4px}
 .strava-name>svg{flex:none;width:14px;height:14px;opacity:.7}
+.import-note{display:inline-block;padding:1px var(--rp-space-2);border-radius:var(--md-shape-full);background:var(--md-sys-color-surface-container-high);color:var(--md-sys-color-on-surface-variant);font:var(--md-type-label-small);white-space:nowrap;vertical-align:middle}
 .correction-cell{display:inline-flex;align-items:center;justify-content:flex-end;gap:8px;vertical-align:middle}
 .correction-cell .coin-pair{width:auto;height:auto}
 .correction-cell .icon-button{margin:-10px -6px -10px 0}

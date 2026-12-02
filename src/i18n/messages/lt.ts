@@ -31,6 +31,7 @@ export const lt: Catalog = {
 	"landing.wizard.progress": "{step} žingsnis iš {total}",
 	"landing.wizard.next": "Toliau",
 	"landing.wizard.back": "Atgal",
+	"landing.wizard.tickFirst": "Pažymėk langelį, kad galėtum tęsti.",
 	"landing.strava.heading": "Strava puslapyje",
 	"landing.strava.signIn": "*Prisijunk* su savo Strava paskyra.",
 	"landing.strava.noApp": "*Programėlės siųstis nereikia.*",
@@ -352,7 +353,7 @@ export const lt: Catalog = {
 	"tour.organiser.groups.noEvents":
 		"Grupės: „Reikia paspirties“ atsilieka nuo tempo, „Pagal planą“ laikosi plano, „Treniruočių tikslas pasiektas“ turi viską. Bakstelėk plytelę, kad matytum tik jos dviratininkus.",
 	"tour.organiser.pace":
-		"Žymė ant kiekvienos juostos – tolygus tempas iki termino. Kairėje nuo jos esantiems reikia paspirties. Bakstelėk vardą, kad atvertum pataisymus: pridėti ar atimti Rynke su priežastimi.",
+		"Žymė ant kiekvienos juostos – tolygus tempas iki termino. Kairėje nuo jos esantiems reikia paspirties. Bakstelėk vardą, kad pamatytum profilį Stravoje. Pieštukas arba „Taisyti Rynke“ atveria pataisymus: pridėti ar atimti Rynke su priežastimi.",
 	"tour.organiser.graphs":
 		"Pažanga: kilometrai ir aukščio prieaugis per sezoną, atskiriems dviratininkams ir visai komandai. Liniją turi tik tie, kurie sutiko rodyti dienos skaičius. Telefone viršuje perjungi tarp dviratininkų ir grafikų.",
 	"tour.organiser.requests":
@@ -727,6 +728,7 @@ export const lt: Catalog = {
 	"organiser.overview.correct": "Taisyti Rynke",
 	"organiser.overview.correct.label": "Taisyti Rynke: {name}",
 	"organiser.overview.profile.opens": "(Stravoje, atsidaro naujame lange)",
+	"organiser.overview.importing": "Importas dar vyksta",
 	"organiser.overview.distance": "Atstumas {n}",
 	"organiser.overview.elevation": "Aukščio prieaugis {n}",
 	"organiser.overview.event":

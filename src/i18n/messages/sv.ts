@@ -31,6 +31,7 @@ export const sv: Catalog = {
 	"landing.wizard.progress": "Steg {step} av {total}",
 	"landing.wizard.next": "Nästa",
 	"landing.wizard.back": "Tillbaka",
+	"landing.wizard.tickFirst": "Kryssa i rutan för att gå vidare.",
 	"landing.strava.heading": "På Stravas sida",
 	"landing.strava.signIn": "*Logga in* med ditt Strava-konto.",
 	"landing.strava.noApp": "*Du behöver inte ladda ner appen.*",
@@ -347,7 +348,7 @@ export const sv: Catalog = {
 	"tour.organiser.groups.noEvents":
 		"Grupperna: ”Behöver en knuff” ligger efter takten, ”På spåret” följer planen, ”Träningsmål nått” har allt. Tryck på en ruta för att bara se dess cyklister.",
 	"tour.organiser.pace":
-		"Markeringen på varje stapel är jämn takt fram till sista dagen. Cyklister till vänster om den behöver en knuff. Tryck på ett namn för att öppna deras korrigeringar: Rynke tillagda eller avdragna, med en motivering.",
+		"Markeringen på varje stapel är jämn takt fram till sista dagen. Cyklister till vänster om den behöver en knuff. Tryck på ett namn för att se profilen på Strava. Pennan eller ”Korrigera Rynke” öppnar korrigeringarna: Rynke tillagda eller avdragna, med en motivering.",
 	"tour.organiser.graphs":
 		"Framsteg: kilometer och höjdmeter över säsongen, för enskilda cyklister och hela laget. Bara cyklister som har godkänt dagssiffrorna har en linje. På mobilen växlar du högst upp mellan cyklister och diagram.",
 	"tour.organiser.requests":
@@ -705,6 +706,7 @@ export const sv: Catalog = {
 	"organiser.overview.correct": "Korrigera Rynke",
 	"organiser.overview.correct.label": "Korrigera Rynke för {name}",
 	"organiser.overview.profile.opens": "(på Strava, öppnas i ett nytt fönster)",
+	"organiser.overview.importing": "Import pågår fortfarande",
 	"organiser.overview.distance": "Distans {n}",
 	"organiser.overview.elevation": "Höjdmeter {n}",
 	"organiser.overview.event":

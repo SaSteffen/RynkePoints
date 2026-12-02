@@ -35,6 +35,7 @@ export const de = {
 	"landing.wizard.progress": "Schritt {step} von {total}",
 	"landing.wizard.next": "Weiter",
 	"landing.wizard.back": "Zurück",
+	"landing.wizard.tickFirst": "Setz erst das Häkchen, dann geht es weiter.",
 	"landing.strava.heading": "Auf der Seite von Strava",
 	"landing.strava.signIn": "Mit deinem Strava-Konto *anmelden*.",
 	"landing.strava.noApp": "*Kein App-Download nötig.*",
@@ -371,7 +372,7 @@ export const de = {
 	"tour.organiser.groups.noEvents":
 		"Die Gruppen: „Braucht Schwung“ liegt hinter dem Tempo, „Gut unterwegs“ im Plan, „Trainingsziel erreicht“ hat alles zusammen. Tippst du auf eine Kachel, siehst du nur ihre Rider.",
 	"tour.organiser.pace":
-		"Der Strich auf jedem Balken ist das gleichmäßige Tempo bis zum Stichtag. Wer links davon liegt, braucht Schwung. Ein Tipp auf einen Namen öffnet die Korrekturen: Rynke dazu oder weg, mit Grund.",
+		"Der Strich auf jedem Balken ist das gleichmäßige Tempo bis zum Stichtag. Wer links davon liegt, braucht Schwung. Ein Tipp auf einen Namen zeigt das Profil auf Strava. Der Stift oder „Rynke korrigieren“ öffnet die Korrekturen: Rynke dazu oder weg, mit Grund.",
 	"tour.organiser.graphs":
 		"Fortschritt: Kilometer und Höhenmeter über die Saison, für einzelne Rider und fürs ganze Team. Eine Linie hat nur, wer den Tageswerten zugestimmt hat. Auf dem Handy schaltest du oben zwischen Ridern und Diagrammen um.",
 	"tour.organiser.requests":
@@ -739,6 +740,7 @@ export const de = {
 	"organiser.overview.correct": "Rynke korrigieren",
 	"organiser.overview.correct.label": "Rynke korrigieren für {name}",
 	"organiser.overview.profile.opens": "(auf Strava, öffnet in neuem Fenster)",
+	"organiser.overview.importing": "Import läuft noch",
 	"organiser.overview.distance": "Distanz {n}",
 	"organiser.overview.elevation": "Höhenmeter {n}",
 	"organiser.overview.event":

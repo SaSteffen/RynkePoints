@@ -31,6 +31,7 @@ export const nb: Catalog = {
 	"landing.wizard.progress": "Steg {step} av {total}",
 	"landing.wizard.next": "Neste",
 	"landing.wizard.back": "Tilbake",
+	"landing.wizard.tickFirst": "Kryss av i boksen for å gå videre.",
 	"landing.strava.heading": "På Stravas side",
 	"landing.strava.signIn": "*Logg inn* med Strava-kontoen din.",
 	"landing.strava.noApp": "*Du trenger ikke laste ned appen.*",
@@ -349,7 +350,7 @@ export const nb: Catalog = {
 	"tour.organiser.groups.noEvents":
 		"Gruppene: «Trenger en dytt» ligger bak tempoet, «På sporet» følger planen, «Treningsmål nådd» har alt. Trykk på en flis for å se bare rytterne der.",
 	"tour.organiser.pace":
-		"Merket på hver linje er jevnt tempo fram til fristen. Ryttere til venstre for det trenger en dytt. Trykk på et navn for å åpne korrigeringene deres: Rynke lagt til eller trukket fra, med en begrunnelse.",
+		"Merket på hver linje er jevnt tempo fram til fristen. Ryttere til venstre for det trenger en dytt. Trykk på et navn for å se profilen på Strava. Blyanten eller «Korriger Rynke» åpner korrigeringene: Rynke lagt til eller trukket fra, med en begrunnelse.",
 	"tour.organiser.graphs":
 		"Fremgang: kilometer og høydemeter gjennom sesongen, for enkeltryttere og hele laget. Bare ryttere som har sagt ja til dagstallene, har en linje. På mobilen bytter du øverst mellom ryttere og grafer.",
 	"tour.organiser.requests":
@@ -708,6 +709,7 @@ export const nb: Catalog = {
 	"organiser.overview.correct": "Korriger Rynke",
 	"organiser.overview.correct.label": "Korriger Rynke for {name}",
 	"organiser.overview.profile.opens": "(på Strava, åpnes i et nytt vindu)",
+	"organiser.overview.importing": "Import pågår fortsatt",
 	"organiser.overview.distance": "Distanse {n}",
 	"organiser.overview.elevation": "Høydemeter {n}",
 	"organiser.overview.event":

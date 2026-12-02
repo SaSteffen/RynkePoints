@@ -16,7 +16,12 @@ import { readSessionCookie } from "./session";
 // there one screen at a time: join the team club, agree, then what happens on
 // Strava's page right above the button, for riders who have never connected an
 // app to Strava. The page script turns the screens; every screen is in the
-// form, so ticking the box on the second one sends it with the button.
+// form, so ticking the box on the second one sends it with the button. Links
+// back here from a notice or the English text open on the consent step
+// (`CONSENT_STEP`), since the club is done by then.
+
+/** The fragment that opens the dialog on its consent step. */
+export const CONSENT_STEP = "#agree";
 
 /** The screens of the dialog. */
 const SCREENS = 3;
@@ -57,7 +62,7 @@ function emphasis(text: string): SafeHtml {
 }
 
 /**
- * What happens on Strava's page. The button stays greyed out until the rider
+ * What happens on Strava's page. The button stays out of sight until the rider
  * taps OK here: a stop before Strava, for those who skipped the rest.
  */
 function stravaNotice(i18n: I18n): SafeHtml {
@@ -112,8 +117,9 @@ ${screen(
 	i18n,
 	2,
 	i18n.t("consent.heading"),
-	html`${consentSummary(i18n, "/", ctx.team)}<p>${i18n.t("landing.step.agree.text")}</p>
-${agreeBox(i18n, currentVersion(ctx.consentVersions).version, "consent-tick")}`,
+	html`${consentSummary(i18n, "/", ctx.team, CONSENT_STEP)}<p>${i18n.t("landing.step.agree.text")}</p>
+${agreeBox(i18n, currentVersion(ctx.consentVersions).version, "consent-tick")}
+<p class="wizard-hint" data-wizard-hint>${i18n.t("landing.wizard.tickFirst")}</p>`,
 )}
 ${screen(
 	i18n,

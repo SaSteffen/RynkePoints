@@ -4,6 +4,7 @@ import type { MessageId } from "../i18n/catalogs";
 import type { I18n } from "../i18n/i18n";
 import { notFound } from "./errors";
 import { html, htmlResponse, layout, pageLook } from "./html";
+import { CONSENT_STEP } from "./landing";
 
 // Public outcome pages with stable GET URLs (contracts/http-routes.md,
 // research R18). They show no rider data and need no session. Retry links go to
@@ -28,6 +29,7 @@ export type NoticeId = (typeof NOTICE_IDS)[number];
 interface Notice {
 	title: MessageId;
 	body: MessageId[];
+	/** A Try again button: back to the start page's consent step. */
 	retry?: boolean;
 }
 
@@ -106,7 +108,7 @@ export function handleNotice(id: string, ctx: Ctx, i18n: I18n): Response {
 			path,
 			body: html`<h1>${title}</h1>
 ${paragraphs}
-${notice.retry ? html`<p><a class="button" href="/">${i18n.t("notice.retry")}</a></p>` : ""}
+${notice.retry ? html`<p><a class="button" href="/${CONSENT_STEP}">${i18n.t("notice.retry")}</a></p>` : ""}
 <p><a class="button-outlined" href="/">${i18n.t("notice.backToStart")}</a></p>`,
 		}),
 	);

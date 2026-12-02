@@ -30,6 +30,7 @@ export const en: Catalog = {
 	"landing.wizard.progress": "Step {step} of {total}",
 	"landing.wizard.next": "Next",
 	"landing.wizard.back": "Back",
+	"landing.wizard.tickFirst": "Tick the box to go on.",
 	"landing.strava.heading": "On Strava's page",
 	"landing.strava.signIn": "*Sign in* with your Strava account.",
 	"landing.strava.noApp": "*No need to download the app.*",
@@ -350,7 +351,7 @@ export const en: Catalog = {
 	"tour.organiser.groups.noEvents":
 		"The groups: “Need a push” is behind the pace, “On track” is on plan, “Training goal reached” has it all. Tap a tile to see only its riders.",
 	"tour.organiser.pace":
-		"The mark on each bar is the even pace to the deadline. Riders left of it need a push. Tap a name to open their corrections: Rynke added or taken off, with a reason.",
+		"The mark on each bar is the even pace to the deadline. Riders left of it need a push. Tap a name to see their profile on Strava. The pencil or “Correct Rynke” opens their corrections: Rynke added or taken off, with a reason.",
 	"tour.organiser.graphs":
 		"Progress: kilometres and elevation over the season, for single riders and the whole team. Only riders who agreed to showing daily figures have a line. On a phone, switch between riders and graphs at the top.",
 	"tour.organiser.requests":
@@ -711,6 +712,7 @@ export const en: Catalog = {
 	"organiser.overview.correct": "Correct Rynke",
 	"organiser.overview.correct.label": "Correct Rynke for {name}",
 	"organiser.overview.profile.opens": "(on Strava, opens in a new window)",
+	"organiser.overview.importing": "Import still running",
 	"organiser.overview.distance": "Distance {n}",
 	"organiser.overview.elevation": "Elevation {n}",
 	"organiser.overview.event":

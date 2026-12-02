@@ -31,6 +31,7 @@ export const fr: Catalog = {
 	"landing.wizard.progress": "Étape {step} sur {total}",
 	"landing.wizard.next": "Suivant",
 	"landing.wizard.back": "Retour",
+	"landing.wizard.tickFirst": "Coche la case pour continuer.",
 	"landing.strava.heading": "Sur la page de Strava",
 	"landing.strava.signIn": "*Connecte-toi* avec ton compte Strava.",
 	"landing.strava.noApp": "*Pas besoin de télécharger l'appli.*",
@@ -367,7 +368,7 @@ export const fr: Catalog = {
 	"tour.organiser.groups.noEvents":
 		"Les groupes\u00a0: «\u00a0Besoin d'un coup de pouce\u00a0» est en retard sur le rythme, «\u00a0Dans le rythme\u00a0» suit le plan, «\u00a0Objectif atteint\u00a0» a tout. Touche une tuile pour ne voir que ses cyclistes.",
 	"tour.organiser.pace":
-		"La marque sur chaque barre est le rythme régulier jusqu'à la date limite. Les cyclistes à sa gauche ont besoin d'un coup de pouce. Touche un nom pour ouvrir ses corrections\u00a0: Rynke ajoutés ou retirés, avec une raison.",
+		"La marque sur chaque barre est le rythme régulier jusqu'à la date limite. Les cyclistes à sa gauche ont besoin d'un coup de pouce. Touche un nom pour voir son profil sur Strava. Le crayon ou «\u00a0Corriger les Rynke\u00a0» ouvre ses corrections\u00a0: Rynke ajoutés ou retirés, avec une raison.",
 	"tour.organiser.graphs":
 		"Progression\u00a0: kilomètres et dénivelé sur la saison, par cycliste et pour toute l'équipe. Seuls les cyclistes qui ont accepté les chiffres journaliers ont une ligne. Sur un téléphone, passe des cyclistes aux graphiques en haut.",
 	"tour.organiser.requests":
@@ -747,6 +748,7 @@ export const fr: Catalog = {
 	"organiser.overview.correct.label": "Corriger les Rynke de {name}",
 	"organiser.overview.profile.opens":
 		"(sur Strava, s'ouvre dans une nouvelle fenêtre)",
+	"organiser.overview.importing": "Import encore en cours",
 	"organiser.overview.distance": "Distance {n}",
 	"organiser.overview.elevation": "Dénivelé {n}",
 	"organiser.overview.event":
