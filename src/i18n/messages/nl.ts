@@ -22,14 +22,21 @@ export const nl: Catalog = {
 		"Verbind je Strava-account en elke fietsrit levert je Rynke op, de punten van ons team. Je verzamelt ook badges en ziet hoe ver je bent en hoe het team ervoor staat.",
 	"landing.club.heading": "Word lid van onze teamclub op Strava",
 	"landing.club.text":
-		"RynkePoints is alleen voor leden van onze teamclub. Nog geen lid? Vraag op Strava om lid te worden en verbind hier zodra het team je heeft toegelaten.",
+		"RynkePoints is *alleen voor leden* van onze teamclub. Nog geen lid? *Vraag op Strava om lid te worden*. Een clubbeheerder moet je eerst toelaten. *Kom hier terug zodra je lid bent.*",
 	"landing.club.button": "Open de club op Strava",
-	"landing.step.agree.heading": "Vink het vakje aan",
+	"landing.club.next": "Ik ben lid van de club",
 	"landing.step.agree.text":
 		"Daarmee sta je RynkePoints toe je activiteiten op Strava te lezen en je Rynke en dagtotalen te delen zoals hierboven beschreven. Zonder dat kun je niet meedoen.",
 	"landing.step.connect.heading": "Tik op ‘Connect with Strava’",
-	"landing.step.connect.text":
-		"Strava gaat open. Log daar in en geef toegang. Daarna stuurt Strava je hierheen terug en laadt RynkePoints je ritten.",
+	"landing.wizard.progress": "Stap {step} van {total}",
+	"landing.wizard.next": "Volgende",
+	"landing.wizard.back": "Terug",
+	"landing.strava.heading": "Op de pagina van Strava",
+	"landing.strava.signIn": "*Log in* met je Strava-account.",
+	"landing.strava.noApp": "*Je hoeft de app niet te downloaden.*",
+	"landing.strava.authorize": "*Geef RynkePoints toegang* tot je activiteiten.",
+	"landing.strava.back": "Strava *stuurt je vanzelf hierheen terug*.",
+	"landing.strava.ok": "OK",
 	"club.linkText": "onze teamclub op Strava",
 	"landing.dataRead":
 		"Van elke rit lezen we alleen de naam, het sporttype, de starttijd, de afstand, de bewegingstijd, de totale tijd inclusief pauzes, de hoogtemeters, of hij handmatig is ingevoerd of op een fietstrainer is gereden, en of Strava hem heeft gemarkeerd.",
@@ -52,7 +59,7 @@ export const nl: Catalog = {
 	"consent.short.notRead":
 		"We lezen geen GPS-tracks, kaarten, foto's of gezondheidsgegevens.",
 	"consent.short.read":
-		"We lezen alleen de kerncijfers van je ritten, hardlooprondes en zwemsessies, zoals afstand, tijd en hoogtemeters, en maken er Rynke en badges van.",
+		"We lezen alleen de kerncijfers van je ritten, hardlooprondes en zwemsessies, zoals afstand, tijd en hoogtemeters. Alleen fietsritten leveren Rynke op; hardlooprondes en zwemsessies tellen alleen voor badges.",
 	"consent.short.shown":
 		"Het team ziet je Rynke en, in het klassement, je sessies, kilometers en hoogtemeters, zonder je naam. De organisatoren zien ze met je voornaam, plus je kilometers en hoogtemeters per dag. Beheerders zien je voornaam en verbindingsstatus.",
 	"consent.details": "Alle details",

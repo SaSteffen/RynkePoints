@@ -22,14 +22,21 @@ export const sv: Catalog = {
 		"Anslut ditt Strava-konto, så ger varje cykeltur dig Rynke, lagets poäng. Du samlar också märken och ser hur långt du har kommit och hur det går för laget.",
 	"landing.club.heading": "Gå med i vår lagklubb på Strava",
 	"landing.club.text":
-		"RynkePoints är bara för medlemmar i vår lagklubb. Inte med än? Ansök om att gå med på Strava och anslut här när laget har godkänt dig.",
+		"RynkePoints är *bara för medlemmar* i vår lagklubb. Inte med än? *Ansök om att gå med* på Strava. En klubbadministratör måste först godkänna dig. *Kom tillbaka hit när du är med.*",
 	"landing.club.button": "Öppna klubben på Strava",
-	"landing.step.agree.heading": "Kryssa i rutan",
+	"landing.club.next": "Jag är med i klubben",
 	"landing.step.agree.text":
 		"Då tillåter du RynkePoints att läsa dina aktiviteter på Strava och dela dina Rynke och dagssummor enligt beskrivningen ovan. Utan det kan du inte vara med.",
 	"landing.step.connect.heading": "Tryck på ”Connect with Strava”",
-	"landing.step.connect.text":
-		"Strava öppnas. Logga in där och ge åtkomst. Sedan skickar Strava dig tillbaka hit och RynkePoints hämtar dina turer.",
+	"landing.wizard.progress": "Steg {step} av {total}",
+	"landing.wizard.next": "Nästa",
+	"landing.wizard.back": "Tillbaka",
+	"landing.strava.heading": "På Stravas sida",
+	"landing.strava.signIn": "*Logga in* med ditt Strava-konto.",
+	"landing.strava.noApp": "*Du behöver inte ladda ner appen.*",
+	"landing.strava.authorize": "*Ge RynkePoints åtkomst* till dina aktiviteter.",
+	"landing.strava.back": "Strava *skickar dig tillbaka hit* av sig själv.",
+	"landing.strava.ok": "OK",
 	"club.linkText": "vår lagklubb på Strava",
 	"landing.dataRead":
 		"Från varje tur läser vi bara namn, sporttyp, starttid, distans, rörelsetid, total tid inklusive pauser, höjdmeter, om den har lagts in manuellt eller cyklats på trainer, och om Strava har flaggat den.",
@@ -52,7 +59,7 @@ export const sv: Catalog = {
 	"consent.short.notRead":
 		"Vi läser inte GPS-spår, kartor, foton eller hälsodata.",
 	"consent.short.read":
-		"Vi läser bara nyckeltalen för dina cykelturer, löpturer och simpass, som distans, tid och höjdmeter, och gör dem till Rynke och märken.",
+		"Vi läser bara nyckeltalen för dina cykelturer, löpturer och simpass, som distans, tid och höjdmeter. Bara cykelturer ger Rynke; löpturer och simpass räknas bara till märken.",
 	"consent.short.shown":
 		"Laget ser dina Rynke och, i rankingen, dina pass, kilometer och höjdmeter, utan ditt namn. Arrangörerna ser dem med ditt förnamn, plus dina kilometer och höjdmeter per dag. Administratörer ser ditt förnamn och din anslutningsstatus.",
 	"consent.details": "Alla detaljer",

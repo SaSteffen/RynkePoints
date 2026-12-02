@@ -24,9 +24,16 @@ const escapeRegExp = (text: string) =>
 const ctx = makeCtx();
 const { de, en } = CATALOGS;
 
-/** Strava's button in both variants; the scheme CSS shows one (011 R13). */
-const connectButton = (c: Catalog) =>
-	`<button><img class="cws cws-light" src="${c["brand.connectWithStrava.src"]}" alt="${escapeHtml(c["brand.connectWithStrava.alt"])}"><img class="cws cws-dark" src="${c["brand.connectWithStrava.srcDark"]}" alt="${escapeHtml(c["brand.connectWithStrava.alt"])}"></button>`;
+/**
+ * Strava's button in both variants; the scheme CSS shows one (011 R13). On the
+ * start page it starts greyed out, until the rider taps OK in the Strava notice.
+ */
+const connectButton = (c: Catalog, disabled = false) =>
+	`<button${disabled ? " disabled" : ""}><img class="cws cws-light" src="${c["brand.connectWithStrava.src"]}" alt="${escapeHtml(c["brand.connectWithStrava.alt"])}"><img class="cws cws-dark" src="${c["brand.connectWithStrava.srcDark"]}" alt="${escapeHtml(c["brand.connectWithStrava.alt"])}"></button>`;
+
+/** A catalog text as the page shows it: the words between two `*` in bold. */
+const bold = (text: string) =>
+	escapeHtml(text).replace(/\*([^*]*)\*/g, "<strong>$1</strong>");
 
 async function get(options: Parameters<typeof request>[1] = {}) {
 	const res = await handleFetch(request("/", options), ctx);
@@ -58,13 +65,25 @@ describe("GET / (signed out)", () => {
 			"consent.team",
 			"consent.agree",
 			"landing.club.heading",
-			"landing.club.text",
-			"landing.step.agree.heading",
+			"landing.club.next",
 			"landing.step.agree.text",
 			"landing.step.connect.heading",
-			"landing.step.connect.text",
+			"landing.wizard.next",
+			"landing.wizard.back",
+			"landing.strava.heading",
+			"landing.strava.ok",
 		] as const) {
 			expect(page).toContain(escapeHtml(de[id]));
+		}
+		for (const id of [
+			"landing.club.text",
+			"landing.strava.signIn",
+			"landing.strava.noApp",
+			"landing.strava.authorize",
+			"landing.strava.back",
+		] as const) {
+			expect(de[id]).toContain("*");
+			expect(page).toContain(bold(de[id]));
 		}
 		expect(page).toContain(
 			"Gelöschte Daten bleiben noch bis zu 7\u00a0Tage in den Sicherungen unseres Hosting-Anbieters",
@@ -90,11 +109,35 @@ describe("GET / (signed out)", () => {
 		const box = page.indexOf(
 			'<label class="consent-tick"><input type="checkbox" name="consent"',
 		);
-		const button = page.indexOf(connectButton(de));
+		const ok = page.indexOf(
+			`<button type="button" class="button" data-wizard-ok>${escapeHtml(de["landing.strava.ok"])}</button>`,
+		);
+		const button = page.indexOf(connectButton(de, true));
 		expect(club).toBeGreaterThan(0);
 		expect(box).toBeGreaterThan(club);
-		expect(button).toBeGreaterThan(box);
+		expect(ok).toBeGreaterThan(box);
+		expect(button).toBeGreaterThan(ok);
 		expect(page).not.toContain(escapeHtml(de["consent.required"]));
+	});
+
+	it("shows one screen of the dialog at a time, the first one first", async () => {
+		const { page } = await get();
+		const screens = [
+			...page.matchAll(
+				/<section class="wizard-step" data-wizard-step( hidden)?>/g,
+			),
+		];
+		expect(screens.map((s) => s[1] === undefined)).toEqual([
+			true,
+			false,
+			false,
+		]);
+		expect(page).toContain(
+			`<p class="wizard-progress">${escapeHtml(de["landing.wizard.progress"].replace("{step}", "1").replace("{total}", "3"))}</p>`,
+		);
+		expect(page).toContain(
+			`<button type="button" class="button" data-wizard-next>${escapeHtml(de["landing.club.next"])}</button>`,
+		);
 	});
 
 	it("names every activity figure that is read (FR-002)", async () => {
@@ -164,7 +207,9 @@ describe("GET / (signed out)", () => {
 
 	it("names who sees what and asks for no write access", async () => {
 		const { page } = await get();
-		expect(page).toContain("<h2>Teile deine Strava-Daten mit RynkePoints</h2>");
+		expect(page).toContain(
+			'<h2 tabindex="-1">Teile deine Strava-Daten mit RynkePoints</h2>',
+		);
 		expect(page).toContain(
 			"Deine einzelnen Fahrten und ihre Namen siehst nur du.",
 		);
@@ -175,12 +220,12 @@ describe("GET / (signed out)", () => {
 	it("shows the consent form with the Connect with Strava button", async () => {
 		const { page } = await get();
 		expect(page).toContain(
-			'<form class="consent-steps" method="post" action="/connect">',
+			'<form class="wizard card" method="post" action="/connect">',
 		);
 		expect(page).toContain(
 			`<input type="checkbox" name="consent" value="${CONSENT_VERSION}" required>`,
 		);
-		expect(page).toContain(connectButton(de));
+		expect(page).toContain(connectButton(de, true));
 		expect(page).toContain('alt="Mit Strava verbinden"');
 		expect(page).not.toContain('<a href="/connect">');
 	});
@@ -220,7 +265,7 @@ describe("GET / (signed out)", () => {
 		expect(page).toContain('<html lang="en">');
 		expect(page).toContain(escapeHtml(en["landing.backups"]));
 		expect(page).toContain(escapeHtml(en["consent.agree"]));
-		expect(page).toContain(connectButton(en));
+		expect(page).toContain(connectButton(en, true));
 		expect(page).toContain('alt="Connect with Strava"');
 	});
 

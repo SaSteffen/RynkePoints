@@ -24,14 +24,21 @@ export const is: Catalog = {
 		"Tengdu Strava-aðganginn þinn og hver hjólaferð gefur þér Rynke, stig liðsins. Þú safnar líka merkjum og sérð hvar þú stendur og hvernig liðinu gengur.",
 	"landing.club.heading": "Gakktu í liðsklúbbinn okkar á Strava",
 	"landing.club.text":
-		"RynkePoints er aðeins fyrir meðlimi liðsklúbbsins okkar. Ekki í klúbbnum enn? Sæktu um aðild á Strava og tengstu hér þegar liðið hefur samþykkt þig.",
+		"RynkePoints er *aðeins fyrir meðlimi* liðsklúbbsins okkar. Ekki í klúbbnum enn? *Sæktu um aðild* á Strava. Stjórnandi klúbbsins þarf fyrst að samþykkja umsóknina. *Komdu aftur hingað þegar hún hefur verið samþykkt.*",
 	"landing.club.button": "Opna klúbbinn á Strava",
-	"landing.step.agree.heading": "Hakaðu í reitinn",
+	"landing.club.next": "Ég er í klúbbnum",
 	"landing.step.agree.text":
 		"Þannig leyfir þú RynkePoints að lesa æfingarnar þínar á Strava og deila Rynke-stigunum og dagssamtölunum eins og lýst er hér að ofan. Án þess getur þú ekki verið með.",
 	"landing.step.connect.heading": "Ýttu á „Connect with Strava“",
-	"landing.step.connect.text":
-		"Strava opnast. Skráðu þig inn þar og veittu aðgang. Síðan sendir Strava þig hingað aftur og RynkePoints sækir ferðirnar þínar.",
+	"landing.wizard.progress": "Skref {step} af {total}",
+	"landing.wizard.next": "Áfram",
+	"landing.wizard.back": "Til baka",
+	"landing.strava.heading": "Á síðu Strava",
+	"landing.strava.signIn": "*Skráðu þig inn* með Strava-aðganginum þínum.",
+	"landing.strava.noApp": "*Óþarfi að sækja appið.*",
+	"landing.strava.authorize": "*Leyfðu* RynkePoints að lesa æfingarnar þínar.",
+	"landing.strava.back": "Strava *sendir þig sjálfkrafa hingað aftur*.",
+	"landing.strava.ok": "OK",
 	"club.linkText": "liðsklúbbnum okkar á Strava",
 	"landing.dataRead":
 		"Úr hverri ferð lesum við aðeins heiti, íþróttagrein, upphafstíma, vegalengd, hreyfitíma, heildartíma með hléum, hækkun, hvort hún var skráð handvirkt eða hjóluð á þjálfara og hvort Strava hafi merkt hana.",
@@ -54,7 +61,7 @@ export const is: Catalog = {
 	"consent.short.notRead":
 		"Við lesum ekki GPS-ferla, kort, myndir eða heilsufarsgögn.",
 	"consent.short.read":
-		"Við lesum aðeins lykiltölur hjólaferða, hlaupa og sundæfinga, svo sem vegalengd, tíma og hækkun, og breytum þeim í Rynke og merki.",
+		"Við lesum aðeins lykiltölur hjólaferða, hlaupa og sundæfinga, svo sem vegalengd, tíma og hækkun. Aðeins hjólaferðir gefa Rynke; hlaup og sund telja aðeins til merkja.",
 	"consent.short.shown":
 		"Liðið sér Rynke-stigin þín og, í röðuninni, æfingarnar, kílómetrana og hækkunina, án nafns. Skipuleggjendur sjá þau með fornafni þínu, auk kílómetra og hækkunar á dag. Stjórnendur sjá fornafn þitt og tengistöðu.",
 	"consent.details": "Öll smáatriðin",

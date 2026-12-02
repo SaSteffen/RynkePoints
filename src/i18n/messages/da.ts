@@ -22,14 +22,21 @@ export const da: Catalog = {
 		"Forbind din Strava-konto, og hver cykeltur giver dig Rynke, holdets point. Du samler også badges og ser, hvor langt du er nået, og hvordan det går for holdet.",
 	"landing.club.heading": "Bliv medlem af vores holdklub på Strava",
 	"landing.club.text":
-		"RynkePoints er kun for medlemmer af vores holdklub. Ikke med endnu? Anmod om at blive medlem på Strava, og forbind dig her, når holdet har optaget dig.",
+		"RynkePoints er *kun for medlemmer* af vores holdklub. Ikke med endnu? *Anmod om at blive medlem* på Strava. En klubadministrator skal først godkende dig. *Kom tilbage hertil, når du er med.*",
 	"landing.club.button": "Åbn klubben på Strava",
-	"landing.step.agree.heading": "Sæt flueben",
+	"landing.club.next": "Jeg er med i klubben",
 	"landing.step.agree.text":
 		"Dermed tillader du RynkePoints at læse dine aktiviteter på Strava og dele dine Rynke og daglige summer som beskrevet ovenfor. Uden det kan du ikke være med.",
 	"landing.step.connect.heading": "Tryk på „Connect with Strava“",
-	"landing.step.connect.text":
-		"Strava åbner. Log ind der, og giv adgang. Derefter sender Strava dig tilbage hertil, og RynkePoints henter dine ture.",
+	"landing.wizard.progress": "Trin {step} af {total}",
+	"landing.wizard.next": "Næste",
+	"landing.wizard.back": "Tilbage",
+	"landing.strava.heading": "På Stravas side",
+	"landing.strava.signIn": "*Log ind* med din Strava-konto.",
+	"landing.strava.noApp": "*Du behøver ikke downloade appen.*",
+	"landing.strava.authorize": "*Giv RynkePoints adgang* til dine aktiviteter.",
+	"landing.strava.back": "Strava *sender dig tilbage hertil* af sig selv.",
+	"landing.strava.ok": "OK",
 	"club.linkText": "vores holdklub på Strava",
 	"landing.dataRead":
 		"Fra hver tur læser vi kun navn, sportstype, starttidspunkt, distance, bevægelsestid, samlet tid inklusive pauser, højdemeter, om den er indtastet manuelt eller kørt på hometrainer, og om Strava har markeret den.",
@@ -52,7 +59,7 @@ export const da: Catalog = {
 	"consent.short.notRead":
 		"Vi læser ikke GPS-spor, kort, fotos eller helbredsdata.",
 	"consent.short.read":
-		"Vi læser kun nøgletallene for dine ture, løb og svømmeture, som distance, tid og højdemeter, og gør dem til Rynke og badges.",
+		"Vi læser kun nøgletallene for dine ture, løb og svømmeture, som distance, tid og højdemeter. Kun cykelture giver Rynke; løb og svømmeture tæller kun til badges.",
 	"consent.short.shown":
 		"Holdet ser dine Rynke og, i ranglisten, dine ture, kilometer og højdemeter, uden dit navn. Arrangørerne ser dem med dit fornavn, plus dine kilometer og højdemeter pr. dag. Administratorer ser dit fornavn og din forbindelsesstatus.",
 	"consent.details": "Alle detaljer",

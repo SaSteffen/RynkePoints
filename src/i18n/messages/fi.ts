@@ -22,14 +22,21 @@ export const fi: Catalog = {
 		"Yhdistä Strava-tilisi, niin jokainen pyöräily tuo sinulle Rynkeä, tiimimme pisteitä. Keräät myös merkkejä ja näet, kuinka pitkällä olet ja miten tiimillä menee.",
 	"landing.club.heading": "Liity Stravan tiimiklubiimme",
 	"landing.club.text":
-		"RynkePoints on vain tiimiklubimme jäsenille. Etkö ole vielä mukana? Pyydä liittymistä Stravassa ja yhdistä täällä, kun tiimi on hyväksynyt sinut.",
+		"RynkePoints on *vain tiimiklubimme jäsenille*. Etkö ole vielä mukana? *Pyydä liittymistä* Stravassa. Klubin ylläpitäjän täytyy ensin hyväksyä sinut. *Palaa tänne, kun olet mukana.*",
 	"landing.club.button": "Avaa klubi Stravassa",
-	"landing.step.agree.heading": "Rastita ruutu",
+	"landing.club.next": "Olen klubissa",
 	"landing.step.agree.text":
 		"Näin annat RynkePointsille luvan lukea Strava-aktiviteettisi ja jakaa Rynkesi ja päiväsummasi yllä kuvatulla tavalla. Ilman sitä et voi osallistua.",
 	"landing.step.connect.heading": "Napauta ”Connect with Strava”",
-	"landing.step.connect.text":
-		"Strava avautuu. Kirjaudu sisään ja salli pääsy. Sen jälkeen Strava palauttaa sinut tänne, ja RynkePoints hakee ajosi.",
+	"landing.wizard.progress": "Vaihe {step}/{total}",
+	"landing.wizard.next": "Seuraava",
+	"landing.wizard.back": "Takaisin",
+	"landing.strava.heading": "Stravan sivulla",
+	"landing.strava.signIn": "*Kirjaudu* Strava-tililläsi.",
+	"landing.strava.noApp": "*Sovellusta ei tarvitse ladata.*",
+	"landing.strava.authorize": "*Salli* RynkePointsin lukea aktiviteettisi.",
+	"landing.strava.back": "Strava *palauttaa sinut tänne* itsestään.",
+	"landing.strava.ok": "OK",
 	"club.linkText": "Stravan tiimiklubimme",
 	"landing.dataRead":
 		"Jokaisesta ajosta luemme vain nimen, lajin, aloitusajan, matkan, liikkumisajan, kokonaisajan taukoineen, nousumetrit, onko se syötetty käsin tai ajettu trainerilla, ja onko Strava merkinnyt sen.",
@@ -52,7 +59,7 @@ export const fi: Catalog = {
 	"consent.short.notRead":
 		"Emme lue GPS-jälkiä, karttoja, kuvia emmekä terveystietoja.",
 	"consent.short.read":
-		"Luemme vain ajojesi, juoksujesi ja uintiesi tunnusluvut, kuten matkan, ajan ja nousun, ja muutamme ne Rynkeiksi ja merkeiksi.",
+		"Luemme vain ajojesi, juoksujesi ja uintiesi tunnusluvut, kuten matkan, ajan ja nousun. Rynkejä saa vain pyöräilystä; juoksut ja uinnit lasketaan vain merkkeihin.",
 	"consent.short.shown":
 		"Tiimi näkee Rynkesi ja rankingissa harjoituksesi, kilometrisi ja nousumetrisi ilman nimeäsi. Järjestäjät näkevät ne etunimelläsi sekä kilometrisi ja nousumetrisi päivittäin. Ylläpitäjät näkevät etunimesi ja yhteytesi tilan.",
 	"consent.details": "Kaikki tiedot",
