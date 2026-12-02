@@ -257,9 +257,7 @@ describe("GET /organiser/events/{id} of a tour day", () => {
 					.replace("{n}", "1"),
 			),
 		);
-		const preview = html.match(
-			/<div class="stage-preview">[\s\S]*?<\/div>/,
-		)?.[0];
+		const preview = html.match(/<div class="leg-preview">[\s\S]*?<\/div>/)?.[0];
 		expect(plain(preview ?? "")).toContain("Bremen – Osnabrück · 180 km");
 		expect(html).not.toContain('name="kind"');
 		expect(html).not.toContain('name="date"');
@@ -292,9 +290,7 @@ describe("GET /organiser/events/{id} of a tour day", () => {
 		const last = (await tourDays())[7]?.event_id as number;
 		const { html } = await page(`/organiser/events/${last}`);
 		expect(html).toContain(escapeHtml(de["organiser.stage.finish"]));
-		const preview = html.match(
-			/<div class="stage-preview">[\s\S]*?<\/div>/,
-		)?.[0];
+		const preview = html.match(/<div class="leg-preview">[\s\S]*?<\/div>/)?.[0];
 		expect(plain(preview ?? "")).toContain("Paris · 40 km");
 		expect(plain(preview ?? "")).toContain(
 			de["organiser.stage.previewCity"].replace("{town}", "Paris"),

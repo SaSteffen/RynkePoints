@@ -29,8 +29,8 @@ the quote, the team total and the Training/Team switch, in both views.
     <svg class="peloton-road rtp-road" role="img" aria-label="…">…</svg>  <!-- start town → Velodrom, a stop per stage end but the last, the team coin after the last done stage, label km done or "Start 03.07." -->
     <div class="rtp-figures">…three .rtp-figure…</div>
   </div>
-  <ol class="rtp-stages">
-    <li class="rtp-stage done|today"><span class="rtp-day">Tag 3<span>heute</span></span><span class="rtp-name">Osnabrück – Arnheim<small>05.07.</small></span><span class="rtp-km">131 km</span><span class="rtp-check">…</span></li>
+  <ol class="rtp-legs">
+    <li class="rtp-leg done|now"><span class="rtp-day">Tag 3<span>heute</span></span><span class="rtp-name">Osnabrück – Arnheim<small>05.07.</small></span><span class="rtp-km">131 km</span><span class="rtp-check">…</span></li>
   </ol>
   <p class="rtp-you">Du warst an 2 Tagen dabei: 300 km. <a href="/me/badges#badge-card-tour_de_paris">…</a></p>
 </section>

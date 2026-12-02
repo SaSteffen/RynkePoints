@@ -109,6 +109,9 @@ const COLUMNS: Record<string, string[]> = {
 		"name",
 		"changed_by",
 		"changed_at",
+		// Feature 051: a tour day's stage, team data set by an administrator.
+		"stage_town",
+		"stage_km",
 	],
 	attendances: ["event_id", "athlete_id", "changed_by", "changed_at"],
 	// Feature 019: who reported which event, and when (data-model.md).

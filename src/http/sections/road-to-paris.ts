@@ -107,10 +107,10 @@ function figures(i18n: I18n, view: TourView, today: string): SafeHtml {
 }
 
 function stageRow(i18n: I18n, stage: Stage): SafeHtml {
-	const cls = stage.done ? " done" : stage.today ? " today" : "";
+	const cls = stage.done ? " done" : stage.today ? " now" : "";
 	const name = stage.name ?? i18n.t("stage.unnamed", { n: stage.day });
 	const today = stage.today
-		? html`<span class="rtp-today">${i18n.t("rtp.today")}</span>`
+		? html`<span class="rtp-now-tag">${i18n.t("rtp.today")}</span>`
 		: null;
 	const distance =
 		stage.km === null
@@ -119,7 +119,7 @@ function stageRow(i18n: I18n, stage: Stage): SafeHtml {
 	const check = stage.done
 		? html`<span class="rtp-check" role="img" aria-label="${i18n.t("rtp.check.done")}">✓</span>`
 		: html`<span class="rtp-check empty" aria-hidden="true"></span>`;
-	return html`<li class="rtp-stage${cls}"><span class="rtp-day">${i18n.t("rtp.day", { n: stage.day })}${today}</span><span class="rtp-name">${name}<small>${i18n.formatDay(stage.date)}</small></span>${distance}${check}</li>`;
+	return html`<li class="rtp-leg${cls}"><span class="rtp-day">${i18n.t("rtp.day", { n: stage.day })}${today}</span><span class="rtp-name">${name}<small>${i18n.formatDay(stage.date)}</small></span>${distance}${check}</li>`;
 }
 
 /**
@@ -168,7 +168,7 @@ ${ownLine(i18n, view)}
 </div>
 <div class="rtp-side">
 <h3 class="rtp-list-title">${i18n.t("rtp.list.title")}</h3>
-<ol class="rtp-stages">${view.stages.map((stage) => stageRow(i18n, stage))}</ol>
+<ol class="rtp-legs">${view.stages.map((stage) => stageRow(i18n, stage))}</ol>
 </div>
 </section>`;
 }

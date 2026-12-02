@@ -725,7 +725,12 @@ describe("the release is invisible (US5)", () => {
 				.bind(ATHLETE_A)
 				.first(),
 		).toEqual(balance);
-		expect(await tableCounts()).toEqual({ ...before, rider_summaries: 2 });
+		// The tour's eight days are the daily job's too (feature 051).
+		expect(await tableCounts()).toEqual({
+			...before,
+			rider_summaries: 2,
+			team_events: (before.team_events ?? 0) + 8,
+		});
 		expect(await rises()).toBe(risesBefore);
 		// A second run lists nobody.
 		ctx.queue.sent.length = 0;

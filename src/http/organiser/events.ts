@@ -369,7 +369,7 @@ function stageForm(
 	return html`<form method="post" action="${path}/stage" class="organiser-form">
 <label>${i18n.t("organiser.stage.town")}<input type="text" name="town" value="${stage.town ?? ""}" maxlength="60"><span class="field-hint">${hint}</span></label>
 <label>${i18n.t("organiser.stage.km")}<input type="number" name="km" value="${stage.km ?? ""}" min="1" step="1" inputmode="numeric"><span class="field-hint">${i18n.t("organiser.stage.kmHint")}</span></label>
-<div class="stage-preview"><span>${i18n.t("organiser.stage.preview")}</span><strong>${name} · ${km}</strong><span>${note}</span></div>
+<div class="leg-preview"><span>${i18n.t("organiser.stage.preview")}</span><strong>${name} · ${km}</strong><span>${note}</span></div>
 <button class="button">${i18n.t("organiser.save")}</button>
 </form>`;
 }

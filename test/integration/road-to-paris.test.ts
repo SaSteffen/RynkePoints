@@ -99,7 +99,7 @@ describe("the Road to Paris card (051 US4)", () => {
 			expect(text, path).toContain("8 Etappen 03.–10.07.");
 			expect(text, path).toContain("in 2 Tagen geht's los");
 			expect(card.match(/rtp-check empty/g), path).toHaveLength(8);
-			expect(card).not.toContain("rtp-stage done");
+			expect(card).not.toContain("rtp-leg done");
 		}
 	});
 
@@ -112,11 +112,11 @@ describe("the Road to Paris card (051 US4)", () => {
 		expect(text).toContain("300 km gefahren");
 		expect(text).toContain("944 km noch bis zum Velodrom");
 		expect(text).toContain("Tag 3 von 8 heute 131 km");
-		expect(card.match(/<li class="rtp-stage done">/g)).toHaveLength(2);
-		expect(card.match(/<li class="rtp-stage today">/g)).toHaveLength(1);
+		expect(card.match(/<li class="rtp-leg done">/g)).toHaveLength(2);
+		expect(card.match(/<li class="rtp-leg now">/g)).toHaveLength(1);
 		// The coin's label on the road.
 		expect(card).toMatch(/<g class="peloton-you">.*?300.km<\/text>/s);
-		const today = card.slice(card.indexOf('<li class="rtp-stage today">'));
+		const today = card.slice(card.indexOf('<li class="rtp-leg now">'));
 		expect(plain(today.slice(0, today.indexOf("</li>")))).toContain(
 			"Tag 3 heute Osnabrück – Arnheim 05.07. 131 km",
 		);
@@ -148,7 +148,7 @@ describe("the Road to Paris card (051 US4)", () => {
 		expect(text).toContain("Angekommen in Paris");
 		expect(text).toContain("1.244 km bis zum Velodrom");
 		expect(text).toContain("10.07. angekommen");
-		expect(cardOf(html).match(/rtp-stage done/g)).toHaveLength(8);
+		expect(cardOf(html).match(/rtp-leg done/g)).toHaveLength(8);
 	});
 
 	it("stays to the season end and is gone the day after", async () => {

@@ -14,7 +14,7 @@ Same page, same attendance section. The edit form is replaced (German shown):
 <form method="post" action="/organiser/events/{id}/stage" class="organiser-form">
   <label>Etappe endet in<input type="text" name="town" maxlength="60" value="Osnabrück"><span class="field-hint">Start: Bremen, wo Etappe 1 endet</span></label>
   <label>Kilometer<input type="number" name="km" min="1" step="1" inputmode="numeric" value="131"><span class="field-hint">…</span></label>
-  <div class="stage-preview"><span>So steht die Etappe auf der Team-Seite</span><strong>Bremen – Osnabrück · 131 km</strong><span>…</span></div>
+  <div class="leg-preview"><span>So steht die Etappe auf der Team-Seite</span><strong>Bremen – Osnabrück · 131 km</strong><span>…</span></div>
   <button class="button">Speichern</button>
 </form>
 <!-- organiser who isn't an admin: the same <dl> with Etappe and Kilometer, and a note that admins set them -->
