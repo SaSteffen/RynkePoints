@@ -29,7 +29,7 @@ const { de, en } = CATALOGS;
  * start page it starts greyed out, until the rider taps OK in the Strava notice.
  */
 const connectButton = (c: Catalog, untilOk = false) =>
-	`<button${untilOk ? " data-wizard-connect disabled hidden" : ""}><img class="cws cws-light" src="${c["brand.connectWithStrava.src"]}" alt="${escapeHtml(c["brand.connectWithStrava.alt"])}"><img class="cws cws-dark" src="${c["brand.connectWithStrava.srcDark"]}" alt="${escapeHtml(c["brand.connectWithStrava.alt"])}"></button>`;
+	`<button${untilOk ? " data-wizard-connect disabled" : ""}><img class="cws cws-light" src="${c["brand.connectWithStrava.src"]}" alt="${escapeHtml(c["brand.connectWithStrava.alt"])}"><img class="cws cws-dark" src="${c["brand.connectWithStrava.srcDark"]}" alt="${escapeHtml(c["brand.connectWithStrava.alt"])}"></button>`;
 
 /** A catalog text as the page shows it: the words between two `*` in bold. */
 const bold = (text: string) =>

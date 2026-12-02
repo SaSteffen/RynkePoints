@@ -672,6 +672,7 @@ dl.ride-figures dd .coin-mini{width:18px;height:18px;vertical-align:-3px}
 .strava-notice ol{margin:0;padding-left:20px}
 .strava-notice li+li{margin-top:var(--rp-space-2)}
 .strava-notice [data-wizard-ok][hidden]{display:none}
+button:disabled:has(>img.cws){opacity:.38;filter:grayscale(1);cursor:default}
 .strava-notice [data-wizard-ok]{display:flex;width:100%;margin-top:var(--rp-space-4);background:var(--rp-coin-ink);color:var(--rp-coin-yellow)}
 .club-link{display:flex;align-items:center;justify-content:center;gap:var(--rp-space-2);box-sizing:border-box;width:100%;min-height:var(--rp-tap);padding:0 20px;border:2px solid var(--rp-coin-ink);border-radius:var(--md-shape-full);background:var(--rp-coin-yellow);color:var(--rp-coin-ink);font:700 15px/1.2 var(--md-ref-typeface);text-align:center;text-decoration:none}
 .club-link svg{flex:none}

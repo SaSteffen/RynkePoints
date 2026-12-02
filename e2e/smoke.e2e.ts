@@ -94,7 +94,7 @@ test("the start page's dialog leads to the Connect button", {
 	await expect(page.locator("[data-wizard-hint]")).toBeHidden();
 	await next.click();
 	await expect(screens.nth(2)).toBeVisible();
-	await expect(connect).toBeHidden();
+	await expect(connect).toBeDisabled();
 	await ok.click();
 	await expect(ok).toBeHidden();
 	await expect(connect).toBeEnabled();

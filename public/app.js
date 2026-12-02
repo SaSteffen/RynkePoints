@@ -5786,10 +5786,7 @@ function landingWizard() {
 		if (ok) {
 			// Strava's button only once the notice above it is confirmed.
 			const connect = form.querySelector("[data-wizard-connect]");
-			if (connect) {
-				connect.hidden = false;
-				connect.disabled = false;
-			}
+			if (connect) connect.disabled = false;
 			ok.hidden = true;
 			connect?.focus();
 			return;

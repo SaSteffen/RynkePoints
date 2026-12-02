@@ -75,13 +75,9 @@ export function agreeBox(
 	return html`<label${className === undefined ? "" : html` class="${className}"`}><input type="checkbox" name="consent" value="${version}" required> ${i18n.t("consent.agree")}</label>`;
 }
 
-/**
- * Strava's button; `untilOk` keeps it out of sight until the page script shows
- * it, so Strava's image is never shown altered (constitution, Strava's brand
- * guidelines).
- */
+/** Strava's button; `untilOk` greys it out until the page script allows it. */
 export function connectButton(i18n: I18n, untilOk = false): SafeHtml {
-	return html`<button${untilOk ? html` data-wizard-connect disabled hidden` : null}><img class="cws cws-light" src="${i18n.t("brand.connectWithStrava.src")}" alt="${i18n.t("brand.connectWithStrava.alt")}"><img class="cws cws-dark" src="${i18n.t("brand.connectWithStrava.srcDark")}" alt="${i18n.t("brand.connectWithStrava.alt")}"></button>`;
+	return html`<button${untilOk ? html` data-wizard-connect disabled` : null}><img class="cws cws-light" src="${i18n.t("brand.connectWithStrava.src")}" alt="${i18n.t("brand.connectWithStrava.alt")}"><img class="cws cws-dark" src="${i18n.t("brand.connectWithStrava.srcDark")}" alt="${i18n.t("brand.connectWithStrava.alt")}"></button>`;
 }
 
 export function consentForm(

@@ -62,7 +62,7 @@ function emphasis(text: string): SafeHtml {
 }
 
 /**
- * What happens on Strava's page. The button stays out of sight until the rider
+ * What happens on Strava's page. The button stays greyed out until the rider
  * taps OK here: a stop before Strava, for those who skipped the rest.
  */
 function stravaNotice(i18n: I18n): SafeHtml {
