@@ -426,7 +426,7 @@ function amounts(
  * rider (feature 052 research R2); corrections have their own control.
  */
 function stravaName(i18n: I18n, rider: OverviewRider): SafeHtml {
-	return html`<a class="strava-name" href="${stravaProfileUrl(rider.athleteId)}" target="_blank" rel="noopener" title="${i18n.t("organiser.attendance.profile")}"><span class="rider-name">${rider.firstName}</span>${OPENS_ELSEWHERE}<span class="visually-hidden"> (${i18n.t("organiser.overview.profile.opens")})</span></a>`;
+	return html`<a class="strava-name" href="${stravaProfileUrl(rider.athleteId)}" target="_blank" rel="noopener" title="${i18n.t("organiser.attendance.profile")}"><span class="rider-name">${rider.firstName}</span>${OPENS_ELSEWHERE}<span class="visually-hidden"> ${i18n.t("organiser.overview.profile.opens")}</span></a>`;
 }
 
 function statusChip(

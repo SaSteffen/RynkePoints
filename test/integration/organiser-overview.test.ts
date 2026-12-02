@@ -89,7 +89,7 @@ const everyRowOf = (page: string) =>
 
 /** The rider's name as the link to their Strava profile (feature 052). */
 const stravaName = (id: string, name: string) =>
-	`<a class="strava-name" href="https://www.strava.com/athletes/${id}" target="_blank" rel="noopener" title="${escapeHtml(de["organiser.attendance.profile"])}"><span class="rider-name">${name}</span>${OPENS_ELSEWHERE}<span class="visually-hidden"> (${escapeHtml(de["organiser.overview.profile.opens"])})</span></a>`;
+	`<a class="strava-name" href="https://www.strava.com/athletes/${id}" target="_blank" rel="noopener" title="${escapeHtml(de["organiser.attendance.profile"])}"><span class="rider-name">${name}</span>${OPENS_ELSEWHERE}<span class="visually-hidden"> ${escapeHtml(de["organiser.overview.profile.opens"])}</span></a>`;
 
 /** The pencil beside the correction coins, in a table row (feature 052). */
 const pencil = (id: string, name: string) =>

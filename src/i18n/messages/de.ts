@@ -730,7 +730,7 @@ export const de = {
 	"organiser.overview.breakdown": "Woher die Rynke kommen",
 	"organiser.overview.correct": "Rynke korrigieren",
 	"organiser.overview.correct.label": "Rynke korrigieren für {name}",
-	"organiser.overview.profile.opens": "auf Strava, öffnet in neuem Fenster",
+	"organiser.overview.profile.opens": "(auf Strava, öffnet in neuem Fenster)",
 	"organiser.overview.distance": "Distanz {n}",
 	"organiser.overview.elevation": "Höhenmeter {n}",
 	"organiser.overview.event":

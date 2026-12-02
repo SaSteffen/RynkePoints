@@ -696,7 +696,7 @@ export const sv: Catalog = {
 	"organiser.overview.breakdown": "Var Rynke kommer ifrån",
 	"organiser.overview.correct": "Korrigera Rynke",
 	"organiser.overview.correct.label": "Korrigera Rynke för {name}",
-	"organiser.overview.profile.opens": "på Strava, öppnas i ett nytt fönster",
+	"organiser.overview.profile.opens": "(på Strava, öppnas i ett nytt fönster)",
 	"organiser.overview.distance": "Distans {n}",
 	"organiser.overview.elevation": "Höjdmeter {n}",
 	"organiser.overview.event":

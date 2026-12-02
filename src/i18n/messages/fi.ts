@@ -701,7 +701,7 @@ export const fi: Catalog = {
 	"organiser.overview.breakdown": "Mistä Rynket tulevat",
 	"organiser.overview.correct": "Korjaa Rynket",
 	"organiser.overview.correct.label": "Korjaa Rynket: {name}",
-	"organiser.overview.profile.opens": "Stravassa, avautuu uuteen ikkunaan",
+	"organiser.overview.profile.opens": "(Stravassa, avautuu uuteen ikkunaan)",
 	"organiser.overview.distance": "Matka {n}",
 	"organiser.overview.elevation": "Nousumetrit {n}",
 	"organiser.overview.event":

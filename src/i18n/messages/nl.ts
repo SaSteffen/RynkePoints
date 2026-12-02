@@ -709,7 +709,7 @@ export const nl: Catalog = {
 	"organiser.overview.breakdown": "Waar de Rynke vandaan komen",
 	"organiser.overview.correct": "Rynke corrigeren",
 	"organiser.overview.correct.label": "Rynke corrigeren voor {name}",
-	"organiser.overview.profile.opens": "op Strava, opent in een nieuw venster",
+	"organiser.overview.profile.opens": "(op Strava, opent in een nieuw venster)",
 	"organiser.overview.distance": "Afstand {n}",
 	"organiser.overview.elevation": "Hoogtemeters {n}",
 	"organiser.overview.event":
