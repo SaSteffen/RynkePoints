@@ -67,6 +67,8 @@ const AUTHORIZE_URL = `${STRAVA_ORIGIN}/oauth/authorize`;
 const STAND_IN_PATH = "/_dev/strava/oauth/authorize";
 const ACTIVITY_URL = `${STRAVA_ORIGIN}/activities/`;
 const ACTIVITY_STAND_IN = "/_dev/strava/activities/";
+const ATHLETE_URL = `${STRAVA_ORIGIN}/athletes/`;
+const ATHLETE_STAND_IN = "/_dev/riders/";
 /** The daily cron's expression in `wrangler.jsonc`, not the hourly usage one. */
 const DAILY_CRON = "17 3 * * *";
 
@@ -188,8 +190,9 @@ function rewriteAuthorize(response: Response): Response {
 }
 
 /**
- * Points the rider page's links to Strava at the stand-in activity page: the
- * fake's IDs exist on the real Strava too (008 research R9).
+ * Points the rider page's links to Strava at the stand-in activity page, and
+ * the organisers' links to a rider's Strava profile at the sample rider's page:
+ * the fake's IDs exist on the real Strava too (008 research R9), as strangers.
  */
 function rewriteActivityLinks(response: Response): Response {
 	if (!response.headers.get("Content-Type")?.startsWith("text/html")) {
@@ -205,6 +208,15 @@ function rewriteActivityLinks(response: Response): Response {
 						ACTIVITY_STAND_IN + href.slice(ACTIVITY_URL.length),
 					);
 				}
+			},
+		})
+		.on(`a[href^="${ATHLETE_URL}"]`, {
+			element(link) {
+				const href = link.getAttribute("href") ?? "";
+				link.setAttribute(
+					"href",
+					ATHLETE_STAND_IN + href.slice(ATHLETE_URL.length),
+				);
 			},
 		})
 		.transform(response);

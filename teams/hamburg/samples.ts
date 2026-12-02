@@ -434,7 +434,7 @@ export const SAMPLE_TEAM_EVENTS: readonly TeamEventRecipe[] = [
 			["Antwerpen", 190],
 			["Lille", 140],
 			["Compiègne", 160],
-			["Paris", 283],
+			["Paris", 80],
 			["Paris", 40],
 		] as const
 	).map(
