@@ -34,6 +34,20 @@ describe("tourDayPlan", () => {
 		]);
 	});
 
+	it("creates nothing for tour dates outside the season", () => {
+		const past: Tour = { ...tour, first: "2026-07-03", last: "2026-07-05" };
+		expect(tourDayPlan(past, [], window).create).toEqual([]);
+		const straddling: Tour = {
+			...tour,
+			first: "2027-08-30",
+			last: "2027-09-02",
+		};
+		expect(tourDayPlan(straddling, [], window).create).toEqual([
+			"2027-08-30",
+			"2027-08-31",
+		]);
+	});
+
 	it("changes nothing when every date has its day", () => {
 		const events = [
 			event(1, "2027-07-03"),

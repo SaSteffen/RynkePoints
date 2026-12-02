@@ -138,7 +138,8 @@ export const nl: Catalog = {
 	"rynke.deadline.daysLeft": "Nog {n} dagen ⏳",
 	"rynke.deadline.ended": "De kwalificatie eindigde op {date}.",
 	"rynke.deadline.reached": "Toen had je je voor Parijs gekwalificeerd. 🗼",
-	"rynke.deadline.notReached": "Voor Parijs was het deze keer niet genoeg.",
+	"rynke.deadline.notReached":
+		"Toen was nog niet aan de voorwaarden voor Parijs voldaan.",
 	"rynke.deadline.badgesUntil":
 		"Je ritten leveren tot {date} nog badges op. 🏅",
 	"rynke.deadline.notStarted":

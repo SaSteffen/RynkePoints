@@ -175,16 +175,19 @@ export function tourDayPlan(
 	events: readonly PlanEvent[],
 	window: CountingWindow,
 ): { create: string[]; delete: number[] } {
-	const season = events.filter(
-		(e) =>
-			e.event_date >= window.seasonStart && e.event_date <= seasonEnd(window),
-	);
+	const inSeason = (date: string) =>
+		date >= window.seasonStart && date <= seasonEnd(window);
+	const season = events.filter((e) => inSeason(e.event_date));
 	const days = tour
 		? tourDaysByDate(tour, season)
 		: new Map<string, PlanEvent>();
 	const dayIds = new Set([...days.values()].map((e) => e.event_id));
 	return {
-		create: tour ? tourDates(tour).filter((date) => !days.has(date)) : [],
+		// Only dates of this season: one left in a past season would otherwise
+		// be created again on every run, as the season's days never hold it.
+		create: tour
+			? tourDates(tour).filter((date) => inSeason(date) && !days.has(date))
+			: [],
 		delete: season
 			.filter((e) => !dayIds.has(e.event_id) && !e.recorded)
 			.map((e) => e.event_id),

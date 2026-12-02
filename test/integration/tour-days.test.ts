@@ -2,6 +2,7 @@ import { env } from "cloudflare:test";
 import { beforeEach, describe, expect, it } from "vitest";
 import { escapeHtml } from "../../src/http/html";
 import { CATALOGS } from "../../src/i18n/catalogs";
+import { createI18n } from "../../src/i18n/i18n";
 import { handleFetch } from "../../src/index";
 import { syncTourDays } from "../../src/work/scheduled";
 import { europe } from "../../teams/europe/team";
@@ -160,6 +161,19 @@ describe("the daily step", () => {
 			),
 		)?.[0];
 		expect(other).toContain("Etappe 2");
+	});
+
+	it("runs the heading's date to the season end once the deadline has passed", async () => {
+		await syncTourDays(ctx);
+		const i18n = createI18n("de", CATALOGS);
+		const before = (await page("/events", RIDER)).html;
+		expect(before).toContain(
+			i18n.t("events.until", { date: i18n.formatDate("2027-06-30T00:00:00Z") }),
+		);
+		const after = (await page("/events", RIDER, later)).html;
+		expect(after).toContain(
+			i18n.t("events.until", { date: i18n.formatDate("2027-08-31T00:00:00Z") }),
+		);
 	});
 });
 

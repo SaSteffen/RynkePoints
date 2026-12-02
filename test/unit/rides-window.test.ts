@@ -113,6 +113,36 @@ describe("evaluateRides before the window opens (040 US3)", () => {
 		});
 	});
 
+	it("keeps the recording that earns Rynke over a larger season-only one across midnight", () => {
+		// Watch from 23:58 on the deadline, longer phone recording from 00:01
+		// on 1 July (Berlin, summer time).
+		const { results, riding } = evaluate([
+			makeRide({
+				id: "1",
+				km: 40,
+				movingH: 2,
+				start: "2027-06-30T21:58:00Z",
+				startLocal: "2027-06-30T23:58:00Z",
+			}),
+			makeRide({
+				id: "2",
+				km: 42,
+				movingH: 2,
+				start: "2027-06-30T22:01:00Z",
+				startLocal: "2027-07-01T00:01:00Z",
+			}),
+		]);
+		expect(resultFor(results, "1")).toMatchObject({
+			counts: true,
+			reasons: [],
+		});
+		expect(resultFor(results, "2")).toMatchObject({
+			reasons: ["overlap"],
+			overlapsActivityId: "1",
+		});
+		expect(riding.distanceRynke).toBeGreaterThan(0);
+	});
+
 	it("adds nothing to the riding sums", () => {
 		const { riding } = evaluate([
 			makeRide({

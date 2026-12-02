@@ -47,12 +47,7 @@ import {
 	teamRideTotals,
 	teamWeeksKm,
 } from "../../rynke/ride-figures";
-import {
-	type CountingWindow,
-	countingWindow,
-	currentRules,
-	seasonEnd,
-} from "../../rynke/rules";
+import { countingWindow, currentRules, seasonEnd } from "../../rynke/rules";
 import { stagesOf, type TourDayRow, tourOf } from "../../rynke/tour";
 import { dayNumber, lastDay, riderWeeks, weekEnds } from "../../rynke/weeks";
 import { hasTeamRynke } from "../../teams";
@@ -63,6 +58,7 @@ import { amount, coinPair, miniCoin } from "../coin";
 import { FUN_SPARKLES } from "../fun";
 import { type Holiday, holidaysOn } from "../holidays";
 import { html, type SafeHtml } from "../html";
+import { type Quiet, quietOf, renderQuiet } from "../quiet";
 import { QUOTE_MONKEYS, SEASONAL_MONKEYS } from "../quote-monkeys";
 import { renderReconnect } from "../rider-sections";
 import { shellPage } from "../shell";
@@ -332,8 +328,8 @@ export type QuotePhase = "usual" | "after" | "tour";
  * A random quote from the list for `status`, together with that list's quotes
  * for the season of `date` (FR-021, FR-022, FR-025), among those not in `seen`
  * while there are any (issue #96). In tour week, a team with tour quotes says
- * only those; after the deadline no one is told they are behind, so the
- * on-track list serves every rider.
+ * only those; on the other days after the deadline every rider hears only the
+ * season's quotes, none about Rynke, being on track or behind.
  */
 export function pickQuote(
 	phrases: Phrases,
@@ -353,9 +349,13 @@ export function pickQuote(
 	const quotes =
 		list === "tour"
 			? set.tour
-			: list === "push"
-				? [...set.push, ...set.seasonPush[season]]
-				: [...set.onTrack, ...set.seasonOnTrack[season]];
+			: phase !== "usual"
+				? // After the deadline only the season's quotes, which speak of
+					// neither Rynke nor a plan (weather, holidays, evening rides).
+					[...set.seasonPush[season], ...set.seasonOnTrack[season]]
+				: list === "push"
+					? [...set.push, ...set.seasonPush[season]]
+					: [...set.onTrack, ...set.seasonOnTrack[season]];
 	const ids = quotes.map(quoteId);
 	const unseen = quotes.filter((_, i) => !seen.has(ids[i] ?? ""));
 	const from = unseen.length > 0 ? unseen : quotes;
@@ -1010,35 +1010,6 @@ function rankingGroup(
 	list: SafeHtml,
 ): SafeHtml {
 	return html`<div class="team-ranking">${rankBy}${place}${list}</div>`;
-}
-
-/**
- * When the Team page's Rynke parts are quiet (feature 051 research R5): before
- * the qualification window opens, with its first day, and after the deadline,
- * with the deadline; null in between, the deadline day included.
- */
-interface Quiet {
-	kind: "before" | "after";
-	date: string;
-}
-
-function quietOf(window: CountingWindow, today: string): Quiet | null {
-	if (today < window.windowStart) {
-		return { kind: "before", date: window.windowStart };
-	}
-	if (today > window.deadline) return { kind: "after", date: window.deadline };
-	return null;
-}
-
-/**
- * A quiet Rynke part: it stays in place, faded and out of reach, under a note
- * saying when it fills, or that it stopped on the deadline.
- */
-function renderQuiet(i18n: I18n, quiet: Quiet, part: SafeHtml): SafeHtml {
-	const note =
-		quiet.kind === "before" ? "team.beforeWindow" : "team.afterDeadline";
-	return html`<div class="before-window"><div class="before-window-card" inert aria-hidden="true">${part}</div><p class="before-window-note">${i18n.t(note, { date: i18n.formatDate(quiet.date) })}</p></div>
-`;
 }
 
 /** The team card without Rynke: season km, sessions, elevation, this week. */

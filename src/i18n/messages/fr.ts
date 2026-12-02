@@ -141,7 +141,8 @@ export const fr: Catalog = {
 	"rynke.deadline.daysLeft": "Jours restants\u00a0: {n} ⏳",
 	"rynke.deadline.ended": "La qualification s'est terminée le {date}.",
 	"rynke.deadline.reached": "À cette date, tu étais qualifié·e pour Paris. 🗼",
-	"rynke.deadline.notReached": "Cette fois, ça n'a pas suffi pour Paris.",
+	"rynke.deadline.notReached":
+		"Les conditions pour Paris n'étaient pas remplies à cette date.",
 	"rynke.deadline.badgesUntil":
 		"Tes sorties rapportent encore des badges jusqu'au {date}. 🏅",
 	"rynke.deadline.notStarted":

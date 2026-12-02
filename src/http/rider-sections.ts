@@ -12,6 +12,7 @@ import { artUrl } from "./art";
 import { coinArt, flippingCoin, miniCoin } from "./coin";
 import type { FetchingLine } from "./fetching";
 import { html, type SafeHtml } from "./html";
+import { renderQuiet } from "./quiet";
 import {
 	type Breakdown,
 	type EventLine,
@@ -26,7 +27,7 @@ import {
 	type RulesInfo,
 	type Summary,
 } from "./rider-view";
-import { statusArt } from "./status-art";
+import { calmArt, statusArt } from "./status-art";
 import type { TourTarget } from "./tour-targets";
 
 // The Rynke sections of the Overview and Rides (feature 005
@@ -225,7 +226,7 @@ function renderEnded(
 	reached: boolean | null,
 ): SafeHtml {
 	return html`<section id="rynke" class="rynke-summary verdict card">
-${statusArt(reached ? "in" : "on_track", "banner")}<div>
+${reached ? statusArt("in", "banner") : calmArt("banner")}<div>
 <p class="rynke-deadline-date">${i18n.t("rynke.deadline.ended", { date: i18n.formatDate(window.deadline) })}</p>
 ${
 	reached === null
@@ -241,9 +242,14 @@ ${
 export function renderGauges(
 	i18n: I18n,
 	gauges: Gauges,
-	/** After the deadline: the Rynke it kept (FR-009). */
-	atDeadline = false,
+	/**
+	 * After the deadline, the deadline: the gauges show the Rynke it kept
+	 * (FR-009), the elevation step faded under a note, as no Rynke is left to
+	 * climb for; null before.
+	 */
+	deadline: string | null = null,
 ): SafeHtml {
+	const atDeadline = deadline !== null;
 	const conditions = [
 		{
 			label: i18n.t("rynke.training"),
@@ -288,19 +294,22 @@ export function renderGauges(
 	const metres = (m: number) => i18n.t("units.m", { value: whole(i18n, m) });
 	// One inline run, so the sentence wraps as text; the step and its coin stay
 	// together on a narrow screen (issue #92).
+	const elevationFigure = figure(
+		i18n,
+		elevation,
+		html`<span class="gauge-caption">${i18n.tHtml("rynke.gauge.elevation", {
+			value: metres(Math.floor(elevation.value / 10)),
+			target: metres(elevation.target / 10),
+			missing: metres(Math.ceil((elevation.target - elevation.value) / 10)),
+			step: html`<span class="gauge-step">${i18n.t("rynke.gauge.step", { n: whole(i18n, elevation.stepRynke) })}${coinLabel(i18n, "training")}</span>`,
+		})}</span>`,
+		null,
+		"tour-elevation",
+	);
 	figures.push(
-		figure(
-			i18n,
-			elevation,
-			html`<span class="gauge-caption">${i18n.tHtml("rynke.gauge.elevation", {
-				value: metres(Math.floor(elevation.value / 10)),
-				target: metres(elevation.target / 10),
-				missing: metres(Math.ceil((elevation.target - elevation.value) / 10)),
-				step: html`<span class="gauge-step">${i18n.t("rynke.gauge.step", { n: whole(i18n, elevation.stepRynke) })}${coinLabel(i18n, "training")}</span>`,
-			})}</span>`,
-			null,
-			"tour-elevation",
-		),
+		deadline === null
+			? elevationFigure
+			: renderQuiet(i18n, { kind: "after", date: deadline }, elevationFigure),
 	);
 	return html`<section class="rynke-gauges">
 <h2>${i18n.t(atDeadline ? "rynke.gauges.atDeadline" : "rynke.gauges.heading")}</h2>

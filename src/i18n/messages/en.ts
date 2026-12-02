@@ -136,7 +136,8 @@ export const en: Catalog = {
 	"rynke.deadline.daysLeft": "{n} days to go ⏳",
 	"rynke.deadline.ended": "Qualifying ended on {date}.",
 	"rynke.deadline.reached": "By then you had qualified for Paris. 🗼",
-	"rynke.deadline.notReached": "It wasn't enough for Paris this time.",
+	"rynke.deadline.notReached":
+		"The requirements for Paris weren't met by then.",
 	"rynke.deadline.badgesUntil":
 		"Your rides keep earning badges until {date}. 🏅",
 	"rynke.deadline.notStarted":

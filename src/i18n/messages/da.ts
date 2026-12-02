@@ -137,7 +137,8 @@ export const da: Catalog = {
 	"rynke.deadline.daysLeft": "Dage tilbage: {n} ⏳",
 	"rynke.deadline.ended": "Kvalifikationen sluttede den {date}.",
 	"rynke.deadline.reached": "Da havde du kvalificeret dig til Paris. 🗼",
-	"rynke.deadline.notReached": "Det rakte ikke til Paris denne gang.",
+	"rynke.deadline.notReached":
+		"Kravene til Paris var ikke opfyldt på det tidspunkt.",
 	"rynke.deadline.badgesUntil":
 		"Dine ture giver stadig badges indtil den {date}. 🏅",
 	"rynke.deadline.notStarted":

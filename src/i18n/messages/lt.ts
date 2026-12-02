@@ -139,7 +139,7 @@ export const lt: Catalog = {
 	"rynke.deadline.daysLeft": "Liko dienų: {n} ⏳",
 	"rynke.deadline.ended": "Kvalifikacija baigėsi {date}.",
 	"rynke.deadline.reached": "Iki tada buvai kvalifikavęsis į Paryžių. 🗼",
-	"rynke.deadline.notReached": "Šį kartą į Paryžių nepakako.",
+	"rynke.deadline.notReached": "Iki tada sąlygos Paryžiui nebuvo įvykdytos.",
 	"rynke.deadline.badgesUntil":
 		"Tavo važiavimai renka ženklelius iki {date}. 🏅",
 	"rynke.deadline.notStarted":
