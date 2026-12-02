@@ -13,6 +13,13 @@ English sentences for the administrators, without formatting or links, and
 name no team, place or rider: every team shows the same list.
 -->
 
+## 1.6.0
+
+- Rides after the qualification deadline keep earning badges but no more Rynke, and show why. The You page says qualifying is over and whether the goal was reached; the Team page fades its Rynke parts and keeps the total as it stood at the deadline.
+- From a week before the tour until the end of August, the Team page opens with the road to Paris: the stages, the coin, the team's figures and the rider's own days.
+- On the organisers' rider list, a rider's name opens their Strava profile; corrections are now behind a pencil, or a button in an opened row on phones.
+- The start page leads new riders through one screen at a time: join the team club, agree, then what happens on Strava's page. Connect with Strava works once they tap OK. The consent text now says only bike rides earn Rynke; runs and swims only count towards badges.
+
 ## 1.5.3
 
 - A season import that never started or got stuck now starts again when the rider signs in again, and the admin list shows each import as waiting to start, running, stuck or done.
