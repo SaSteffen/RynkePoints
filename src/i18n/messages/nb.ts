@@ -22,14 +22,21 @@ export const nb: Catalog = {
 		"Koble til Strava-kontoen din, så gir hver sykkeltur deg Rynke, lagets poeng. Du samler også merker og ser hvor langt du har kommet og hvordan det går med laget.",
 	"landing.club.heading": "Bli med i lagklubben vår på Strava",
 	"landing.club.text":
-		"RynkePoints er bare for medlemmer av lagklubben vår. Ikke med ennå? Be om å bli med på Strava, og koble til her når laget har tatt deg opp.",
+		"RynkePoints er *bare for medlemmer* av lagklubben vår. Ikke med ennå? *Be om å bli med* på Strava. En klubbadministrator må først godkjenne deg. *Kom tilbake hit når du er med.*",
 	"landing.club.button": "Åpne klubben på Strava",
-	"landing.step.agree.heading": "Kryss av i boksen",
+	"landing.club.next": "Jeg er med i klubben",
 	"landing.step.agree.text":
 		"Da tillater du RynkePoints å lese aktivitetene dine på Strava og dele Rynke-ene og dagssummene dine som beskrevet over. Uten dette kan du ikke være med.",
 	"landing.step.connect.heading": "Trykk på «Connect with Strava»",
-	"landing.step.connect.text":
-		"Strava åpnes. Logg inn der og gi tilgang. Så sender Strava deg tilbake hit, og RynkePoints henter turene dine.",
+	"landing.wizard.progress": "Steg {step} av {total}",
+	"landing.wizard.next": "Neste",
+	"landing.wizard.back": "Tilbake",
+	"landing.strava.heading": "På Stravas side",
+	"landing.strava.signIn": "*Logg inn* med Strava-kontoen din.",
+	"landing.strava.noApp": "*Du trenger ikke laste ned appen.*",
+	"landing.strava.authorize": "*Gi RynkePoints tilgang* til aktivitetene dine.",
+	"landing.strava.back": "Strava *sender deg tilbake hit* av seg selv.",
+	"landing.strava.ok": "OK",
 	"club.linkText": "lagklubben vår på Strava",
 	"landing.dataRead":
 		"Fra hver tur leser vi bare navn, sportstype, starttid, distanse, bevegelsestid, total tid med pauser, høydemeter, om den er lagt inn manuelt eller syklet på rulle, og om Strava har flagget den.",

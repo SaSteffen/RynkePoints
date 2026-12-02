@@ -22,14 +22,21 @@ export const fr: Catalog = {
 		"Connecte ton compte Strava : chaque sortie à vélo te rapporte des Rynke, les points de l'équipe. Tu collectionnes aussi des badges et tu vois où tu en es et comment avance l'équipe.",
 	"landing.club.heading": "Rejoins notre club d'équipe sur Strava",
 	"landing.club.text":
-		"RynkePoints est réservé aux membres de notre club d'équipe. Pas encore membre ? Demande à rejoindre le club sur Strava, puis connecte-toi ici une fois ta demande acceptée par l'équipe.",
+		"RynkePoints est *réservé aux membres* de notre club d'équipe. Pas encore membre ? *Demande à rejoindre* le club sur Strava. Un admin du club doit d'abord accepter ta demande. *Reviens ici une fois ta demande acceptée.*",
 	"landing.club.button": "Ouvrir le club sur Strava",
-	"landing.step.agree.heading": "Coche la case",
+	"landing.club.next": "Je suis dans le club",
 	"landing.step.agree.text":
 		"Tu autorises ainsi RynkePoints à lire tes activités sur Strava et à partager tes Rynke et totaux journaliers comme décrit ci-dessus. Sans cela, tu ne peux pas participer.",
 	"landing.step.connect.heading": "Appuie sur « Connect with Strava »",
-	"landing.step.connect.text":
-		"Strava s'ouvre. Connecte-toi et autorise l'accès. Strava te renvoie ensuite ici et RynkePoints charge tes sorties.",
+	"landing.wizard.progress": "Étape {step} sur {total}",
+	"landing.wizard.next": "Suivant",
+	"landing.wizard.back": "Retour",
+	"landing.strava.heading": "Sur la page de Strava",
+	"landing.strava.signIn": "*Connecte-toi* avec ton compte Strava.",
+	"landing.strava.noApp": "*Pas besoin de télécharger l'appli.*",
+	"landing.strava.authorize": "*Autorise* RynkePoints à lire tes activités.",
+	"landing.strava.back": "Strava *te ramène ici* tout seul.",
+	"landing.strava.ok": "OK",
 	"club.linkText": "notre club d'équipe sur Strava",
 	"landing.dataRead":
 		"De chaque sortie, nous ne lisons que le nom, le type de sport, l'heure de départ, la distance, le temps en mouvement, le temps total pauses comprises, le dénivelé, si elle a été saisie à la main ou faite sur home trainer, et si Strava l'a signalée.",

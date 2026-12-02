@@ -135,13 +135,33 @@ for (const lang of LANGS) {
 		});
 
 		test("public pages", async ({ page }) => {
+			// The start page is a dialog of three screens: one shot each.
 			await visit(page, "/");
+			const next = page.locator(
+				"[data-wizard-step]:visible [data-wizard-next]",
+			);
+			await shoot(
+				page,
+				lang,
+				"01-landing-1-club",
+				"Landing page, step 1: the app is only for members of the team's Strava club",
+			);
+			await next.click();
+			await page.locator("label.consent-tick").click();
+			await shoot(
+				page,
+				lang,
+				"01-landing-2-consent",
+				"Landing page, step 2: what we read and who sees it, and the rider's consent",
+			);
+			await next.click();
+			await page.locator("[data-wizard-ok]").click();
 			await expect(page.locator("img.cws-light")).toBeVisible();
 			await shoot(
 				page,
 				lang,
-				"01-landing",
-				"Landing page: what we read and who sees it, the rider's consent, and the official Connect with Strava button",
+				"01-landing-3-connect",
+				"Landing page, step 3: what happens on Strava's page, and the official Connect with Strava button",
 			);
 			await visit(page, "/privacy");
 			await shoot(

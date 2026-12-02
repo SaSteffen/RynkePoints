@@ -26,14 +26,21 @@ export const de = {
 		"Verbinde dein Strava-Konto, und jede Radfahrt bringt dir Rynke, die Punkte unseres Teams. Dazu sammelst du Abzeichen und siehst, wie weit du bist und wie es im Team läuft.",
 	"landing.club.heading": "Tritt unserem Team-Club auf Strava bei",
 	"landing.club.text":
-		"RynkePoints ist nur für Mitglieder unseres Team-Clubs. Noch nicht drin? Stell auf Strava deine Beitrittsanfrage und verbinde dich hier, sobald das Team dich aufgenommen hat.",
+		"RynkePoints ist *nur für Mitglieder* unseres Team-Clubs. Noch nicht drin? Stell auf Strava deine *Beitrittsanfrage*. Ein Club-Admin muss dich erst aufnehmen. *Komm wieder hierher, sobald du drin bist.*",
 	"landing.club.button": "Club auf Strava öffnen",
-	"landing.step.agree.heading": "Setz den Haken",
+	"landing.club.next": "Ich bin im Club",
 	"landing.step.agree.text":
 		"Damit erlaubst du RynkePoints, deine Aktivitäten auf Strava zu lesen und deine Rynke und Tagessummen wie oben beschrieben zu teilen. Ohne geht Mitmachen nicht.",
 	"landing.step.connect.heading": "Tipp auf „Connect with Strava“",
-	"landing.step.connect.text":
-		"Strava öffnet sich. Melde dich dort an und erlaube den Zugriff. Danach schickt Strava dich hierher zurück, und RynkePoints lädt deine Fahrten.",
+	"landing.wizard.progress": "Schritt {step} von {total}",
+	"landing.wizard.next": "Weiter",
+	"landing.wizard.back": "Zurück",
+	"landing.strava.heading": "Auf der Seite von Strava",
+	"landing.strava.signIn": "Mit deinem Strava-Konto *anmelden*.",
+	"landing.strava.noApp": "*Kein App-Download nötig.*",
+	"landing.strava.authorize": "RynkePoints den Zugriff *erlauben*.",
+	"landing.strava.back": "Strava *schickt dich von selbst zurück*.",
+	"landing.strava.ok": "OK",
 	"club.linkText": "unseres Team-Clubs auf Strava",
 	"landing.dataRead":
 		"Von jeder Radfahrt lesen wir nur Namen, Sportart, Startzeit, Distanz, Bewegungszeit, Gesamtzeit mit Pausen, Höhenmeter, ob sie manuell eingetragen oder auf dem Rollentrainer gefahren wurde und ob Strava sie markiert hat.",

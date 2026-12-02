@@ -22,14 +22,21 @@ export const lt: Catalog = {
 		"Prijunk savo Strava paskyrą, ir kiekvienas važiavimas dviračiu tau atneš Rynke – mūsų komandos taškų. Taip pat rinksi ženklelius ir matysi, kiek nuveikei ir kaip sekasi komandai.",
 	"landing.club.heading": "Prisijunk prie mūsų komandos Strava klubo",
 	"landing.club.text":
-		"RynkePoints skirtas tik mūsų komandos klubo nariams. Dar nesi klube? Pateik prašymą prisijungti Strava ir prisijunk čia, kai komanda tave priims.",
+		"RynkePoints skirtas *tik mūsų komandos klubo nariams*. Dar nesi klube? *Pateik prašymą prisijungti* Strava. Pirmiausia klubo administratorius turi tave priimti. *Grįžk čia, kai tave priims.*",
 	"landing.club.button": "Atidaryti klubą Strava",
-	"landing.step.agree.heading": "Pažymėk langelį",
+	"landing.club.next": "Aš esu klube",
 	"landing.step.agree.text":
 		"Taip leidi RynkePoints skaityti tavo Strava veiklas ir dalytis tavo Rynke bei dienos sumomis, kaip aprašyta aukščiau. Be to dalyvauti negalima.",
 	"landing.step.connect.heading": "Paliesk „Connect with Strava“",
-	"landing.step.connect.text":
-		"Atsidarys Strava. Prisijunk ir leisk prieigą. Tada Strava grąžins tave čia, o RynkePoints įkels tavo važiavimus.",
+	"landing.wizard.progress": "{step} žingsnis iš {total}",
+	"landing.wizard.next": "Toliau",
+	"landing.wizard.back": "Atgal",
+	"landing.strava.heading": "Strava puslapyje",
+	"landing.strava.signIn": "*Prisijunk* su savo Strava paskyra.",
+	"landing.strava.noApp": "*Programėlės siųstis nereikia.*",
+	"landing.strava.authorize": "*Leisk* RynkePoints skaityti tavo veiklas.",
+	"landing.strava.back": "Strava *automatiškai grąžins tave čia*.",
+	"landing.strava.ok": "OK",
 	"club.linkText": "mūsų komandos Strava klubo",
 	"landing.dataRead":
 		"Iš kiekvieno važiavimo skaitome tik pavadinimą, sporto rūšį, pradžios laiką, atstumą, judėjimo laiką, bendrą laiką su pertraukomis, aukščio prieaugį, ar jis įvestas ranka ar nuvažiuotas ant treniruoklio, ir ar Strava jį pažymėjo.",

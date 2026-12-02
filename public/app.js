@@ -5692,6 +5692,53 @@ function usageRows(signal) {
 	addEventListener("hashchange", () => open(location.hash), { signal });
 }
 
+/**
+ * The start page's dialog: one screen at a time, Next and Back turn them, and
+ * Next waits for a required box on its screen. Every screen stays in the
+ * form, so the box ticked on one is sent with the button on the last.
+ */
+function landingWizard() {
+	const form = document.querySelector("form.wizard");
+	if (!form) return;
+	const screens = [...form.querySelectorAll("[data-wizard-step]")];
+	const sync = () => {
+		for (const screen of screens) {
+			const next = screen.querySelector("[data-wizard-next]");
+			const box = screen.querySelector("input[required]");
+			if (next && box) next.disabled = !box.checked;
+		}
+	};
+	const show = (index) => {
+		const screen = screens[index];
+		if (!screen) return;
+		for (const other of screens) other.hidden = other !== screen;
+		// Back to the dialog's top when it is under the top bar or above it.
+		const bar =
+			document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
+		if (form.getBoundingClientRect().top < bar) form.scrollIntoView();
+		screen.querySelector("h2")?.focus({ preventScroll: true });
+	};
+	form.addEventListener("click", (event) => {
+		const ok = event.target.closest?.("[data-wizard-ok]");
+		if (ok) {
+			// Strava's button only once the notice above it is confirmed.
+			const connect = form.querySelector("button:has(>img.cws)");
+			if (connect) connect.disabled = false;
+			ok.hidden = true;
+			connect?.focus();
+			return;
+		}
+		const button = event.target.closest?.(
+			"[data-wizard-next],[data-wizard-back]",
+		);
+		if (!button) return;
+		const index = screens.indexOf(button.closest("[data-wizard-step]"));
+		show(button.hasAttribute("data-wizard-next") ? index + 1 : index - 1);
+	});
+	form.addEventListener("change", sync);
+	sync();
+}
+
 function enhance(signal) {
 	lazyRides(signal);
 	installSettings(signal);
@@ -5711,6 +5758,7 @@ function enhance(signal) {
 	usageGraphs(signal);
 	usageRows(signal);
 	adminRoles(signal);
+	landingWizard();
 }
 
 const registered = registerWorker();

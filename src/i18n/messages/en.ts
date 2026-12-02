@@ -21,14 +21,21 @@ export const en: Catalog = {
 		"Connect your Strava account and every bike ride earns you Rynke, our team's points. You also collect badges and see how far you've come and how the team is doing.",
 	"landing.club.heading": "Join our team club on Strava",
 	"landing.club.text":
-		"RynkePoints is only for members of our team club. Not in it yet? Ask to join on Strava and connect here once the team has accepted you.",
+		"RynkePoints is *only for members* of our team club. Not in it yet? *Ask to join* on Strava. A club admin needs to accept you first. *Come back here once you're in.*",
 	"landing.club.button": "Open the club on Strava",
-	"landing.step.agree.heading": "Tick the box",
+	"landing.club.next": "I'm in the club",
 	"landing.step.agree.text":
 		"This allows RynkePoints to read your activities on Strava and to share your Rynke and daily totals as described above. You can't take part without it.",
 	"landing.step.connect.heading": "Tap “Connect with Strava”",
-	"landing.step.connect.text":
-		"Strava opens. Sign in there and allow access. Strava then sends you back here and RynkePoints loads your rides.",
+	"landing.wizard.progress": "Step {step} of {total}",
+	"landing.wizard.next": "Next",
+	"landing.wizard.back": "Back",
+	"landing.strava.heading": "On Strava's page",
+	"landing.strava.signIn": "*Sign in* with your Strava account.",
+	"landing.strava.noApp": "*No need to download the app.*",
+	"landing.strava.authorize": "*Allow* RynkePoints to read your activities.",
+	"landing.strava.back": "Strava *brings you back here* by itself.",
+	"landing.strava.ok": "OK",
 	"club.linkText": "our team club on Strava",
 	"landing.dataRead":
 		"From each ride we only read its name, sport type, start time, distance, moving time, elapsed time including pauses, elevation gain, whether it was entered manually or ridden on an indoor trainer, and whether Strava has flagged it.",
