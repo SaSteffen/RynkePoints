@@ -299,7 +299,7 @@ export function quoteId(text: string): string {
 }
 
 export interface QuotePick {
-	list: "push" | "onTrack";
+	list: "push" | "onTrack" | "tour";
 	text: string;
 	/** The quote's `quoteId`, to mark it as seen. */
 	id: string;
@@ -323,23 +323,39 @@ function randomIndex(length: number): number {
 }
 
 /**
+ * Which quotes the monkey may say (feature 051 research R13): `tour` during
+ * tour week, `after` on the other days after the deadline, `usual` before it.
+ */
+export type QuotePhase = "usual" | "after" | "tour";
+
+/**
  * A random quote from the list for `status`, together with that list's quotes
  * for the season of `date` (FR-021, FR-022, FR-025), among those not in `seen`
- * while there are any (issue #96).
+ * while there are any (issue #96). In tour week, a team with tour quotes says
+ * only those; after the deadline no one is told they are behind, so the
+ * on-track list serves every rider.
  */
 export function pickQuote(
 	phrases: Phrases,
 	status: RiderStatus,
 	date: string,
 	seen: ReadonlySet<string> = new Set(),
+	phase: QuotePhase = "usual",
 ): QuotePick {
-	const list = status === "push" ? "push" : "onTrack";
-	const season = seasonOf(date);
 	const { set } = phrases;
+	const list =
+		phase === "tour" && set.tour.length > 0
+			? "tour"
+			: phase !== "usual" || status !== "push"
+				? "onTrack"
+				: "push";
+	const season = seasonOf(date);
 	const quotes =
-		list === "push"
-			? [...set.push, ...set.seasonPush[season]]
-			: [...set.onTrack, ...set.seasonOnTrack[season]];
+		list === "tour"
+			? set.tour
+			: list === "push"
+				? [...set.push, ...set.seasonPush[season]]
+				: [...set.onTrack, ...set.seasonOnTrack[season]];
 	const ids = quotes.map(quoteId);
 	const unseen = quotes.filter((_, i) => !seen.has(ids[i] ?? ""));
 	const from = unseen.length > 0 ? unseen : quotes;
@@ -391,7 +407,7 @@ function renderQuote(quote: QuotePick, holidays: readonly Holiday[]): SafeHtml {
 	const { list, text, locale } = quote;
 	return html`<div class="quote-monkey">
 <img class="quote-monkey-art" src="${artUrl(quoteArt(quote, QUOTE_MONKEYS, holidays))}" alt="" width="120" height="120">
-<blockquote class="quote ${list === "push" ? "quote-push" : "quote-on-track"}" lang="${locale}">
+<blockquote class="quote ${list === "push" ? "quote-push" : "quote-on-track"}${list === "tour" ? " quote-tour" : ""}" lang="${locale}">
 <p>${text}</p>
 </blockquote>
 </div>
@@ -761,6 +777,14 @@ export function handleTeam(
 		const tourView = tour && stagesOf(tour, tourDays, today, window);
 		return tourView?.shows ? renderRoadToParis(i18n, tourView, today) : null;
 	};
+	// Tour quotes in tour week, no "behind" quote after the deadline (feature
+	// 051 FR-026, research R13).
+	const quotePhase: QuotePhase =
+		tour && today >= tour.first && today <= tour.last
+			? "tour"
+			: today > window.deadline
+				? "after"
+				: "usual";
 	// No quote at all while the team has switched phrases off (feature
 	// 026 FR-018).
 	const quoting = phrasesOn(ctx.env);
@@ -813,7 +837,7 @@ export function handleTeam(
 			const phrases = quoting ? phraseSet(ctx.team) : null;
 			const quote =
 				viewer && phrases
-					? pickQuote(phrases, status, today, seenQuotes)
+					? pickQuote(phrases, status, today, seenQuotes, quotePhase)
 					: null;
 			// Only a GET marks the quote as seen, as with `rynke_seen`; after the
 			// answer, so the page doesn't wait for the write.

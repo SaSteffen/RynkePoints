@@ -146,9 +146,9 @@ examples, the tour is 3–10 July 2027).
 
 **Independent test**: 5 July 2027 → a Hamburg tour quote; 2 and 11 July → the usual set (on-track only); Europe never a tour quote.
 
-- [ ] T050 [P] [US6] Extend `test/unit/quotes.test.ts` (failing): `pickQuote` during tour week with a non-empty `tour` list picks only from it; after the deadline outside tour week only from the on-track lists; before the deadline as today; a team with a tour but `tour: []` keeps its usual quotes; the common set has `tour: []`; Hamburg has at least four
-- [ ] T051 [US6] Add `tour: readonly string[]` to `PhraseSet` in `src/content/types.ts`, `tour: []` to `src/content/phrases/common.en.ts`, and at least four German tour quotes to `teams/hamburg/phrases.de.ts` (team content; dry and specific, no punchlines, no charity angle, no Hamburg place names), e.g. "Morgens Startaufstellung, abends Nudeln. Dazwischen Kilometer."
-- [ ] T052 [US6] Pass the tour phase and the after-deadline state to `pickQuote` in `src/http/sections/team.ts` and implement the rule of research R13 until T050 passes; `quote_seen` works on the tour list as on any other
+- [X] T050 [P] [US6] Extend `test/unit/quotes.test.ts` (failing): `pickQuote` during tour week with a non-empty `tour` list picks only from it; after the deadline outside tour week only from the on-track lists; before the deadline as today; a team with a tour but `tour: []` keeps its usual quotes; the common set has `tour: []`; Hamburg has at least four
+- [X] T051 [US6] Add `tour: readonly string[]` to `PhraseSet` in `src/content/types.ts`, `tour: []` to `src/content/phrases/common.en.ts`, and at least four German tour quotes to `teams/hamburg/phrases.de.ts` (team content; dry and specific, no punchlines, no charity angle, no Hamburg place names), e.g. "Morgens Startaufstellung, abends Nudeln. Dazwischen Kilometer."
+- [X] T052 [US6] Pass the tour phase and the after-deadline state to `pickQuote` in `src/http/sections/team.ts` and implement the rule of research R13 until T050 passes; `quote_seen` works on the tour list as on any other
 
 ---
 

@@ -1,7 +1,9 @@
 import { env } from "cloudflare:test";
 import { beforeEach, describe, expect, it } from "vitest";
+import { escapeHtml } from "../../src/http/html";
+import { QUOTES_TOUR } from "../../teams/hamburg/phrases.de";
 import { makeCtx, resetDb, seedRider } from "../support/ctx";
-import { riderPage } from "../support/rider-view";
+import { riderPage, seedBalance } from "../support/rider-view";
 import { attendRaw } from "../support/rynke";
 
 // The Road to Paris card on the Team page (feature 051 US4, FR-015–FR-022):
@@ -232,5 +234,58 @@ describe("the Road to Paris card (051 US4)", () => {
 		};
 		const { html } = await riderPage(noTour, RIDER, "/team");
 		expect(cardOf(html)).toBe("");
+	});
+});
+
+describe("the quote monkey around the tour (051 US6)", () => {
+	const quoteOf = (html: string) =>
+		html.match(
+			/<blockquote class="quote[^"]*"[^>]*>\s*<p>([\s\S]*?)<\/p>/,
+		)?.[1] ?? null;
+	const tourQuotes = QUOTES_TOUR.map(escapeHtml);
+
+	beforeEach(async () => {
+		await seedTourDays();
+		await seedBalance(RIDER, { trainingRynke: 20, teamRynke: 0 });
+	});
+
+	it("says a tour quote on a tour day", async () => {
+		const { html } = await riderPage(at("2027-07-05"), RIDER, "/team");
+		expect(tourQuotes).toContain(quoteOf(html));
+	});
+
+	it("says a tour quote on the first and the last day", async () => {
+		for (const day of ["2027-07-03", "2027-07-10"]) {
+			const { html } = await riderPage(at(day), RIDER, "/team");
+			expect(tourQuotes, day).toContain(quoteOf(html));
+		}
+	});
+
+	it("says the usual quotes the day before and after the tour, an on-track one then", async () => {
+		for (const day of ["2027-07-02", "2027-07-11"]) {
+			const { html } = await riderPage(at(day), RIDER, "/team");
+			const quote = quoteOf(html);
+			expect(quote, day).not.toBeNull();
+			expect(tourQuotes, day).not.toContain(quote);
+			expect(html, day).not.toContain("quote-tour");
+		}
+		const after = await riderPage(at("2027-07-11"), RIDER, "/team");
+		expect(after.html).toContain("quote-on-track");
+		expect(after.html).not.toContain("quote-push");
+	});
+
+	it("says no tour quote to a team without a tour", async () => {
+		const ctx = at("2027-07-05");
+		const noTour = {
+			...ctx,
+			env: {
+				...ctx.env,
+				TOUR_START_DATE: "",
+				TOUR_END_DATE: "",
+				TOUR_START_TOWN: "",
+			},
+		};
+		const { html } = await riderPage(noTour, RIDER, "/team");
+		expect(tourQuotes).not.toContain(quoteOf(html));
 	});
 });

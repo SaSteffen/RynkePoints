@@ -16,6 +16,12 @@ export interface PhraseSet {
 	seasonPush: Readonly<Record<Season, readonly string[]>>;
 	/** On-track phrases that only fit their season. */
 	seasonOnTrack: Readonly<Record<Season, readonly string[]>>;
+	/**
+	 * Quotes for the days of the team's tour, the only ones the monkey says
+	 * then and never on another day (feature 051 FR-025, FR-026); none for a
+	 * team without a tour.
+	 */
+	tour: readonly string[];
 }
 
 /** A team's own phrases, in one language, or the common English ones. */

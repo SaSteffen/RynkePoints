@@ -184,4 +184,5 @@ export const COMMON_EN: PhraseSet = {
 	onTrack: QUOTES_ON_TRACK,
 	seasonPush: SEASON_QUOTES_PUSH,
 	seasonOnTrack: SEASON_QUOTES_ON_TRACK,
+	tour: [],
 };
