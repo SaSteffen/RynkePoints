@@ -22,6 +22,10 @@ export interface I18n {
 	formatNumber(value: number, options: { fractionDigits: number }): string;
 	/** The UTC wall-clock date of an ISO-8601 timestamp, e.g. `06.10.2026`. */
 	formatDate(iso: string): string;
+	/** The day and month of a `YYYY-MM-DD` date, e.g. `03.07.`. */
+	formatDay(day: string): string;
+	/** The days `from`–`to` (`YYYY-MM-DD`), e.g. `03.–10.07.`; one day alone when equal. */
+	formatDays(from: string, to: string): string;
 	/** The UTC wall-clock time of an ISO-8601 timestamp, e.g. `08:00`. */
 	formatTime(iso: string): string;
 	locales: { locale: string; languageName: string }[];
@@ -82,6 +86,11 @@ export function createI18n(locale: string, catalogs: Catalogs): I18n {
 		month: "2-digit",
 		year: "numeric",
 	});
+	const dayFormat = new Intl.DateTimeFormat(intlLocale, {
+		timeZone: "UTC",
+		day: "2-digit",
+		month: "2-digit",
+	});
 	const timeFormat = new Intl.DateTimeFormat(intlLocale, {
 		timeZone: "UTC",
 		hour: "2-digit",
@@ -128,6 +137,17 @@ export function createI18n(locale: string, catalogs: Catalogs): I18n {
 		formatNumber,
 		formatDate(iso) {
 			return dateFormat.format(new Date(iso));
+		},
+		formatDay(day) {
+			return dayFormat.format(new Date(day));
+		},
+		formatDays(from, to) {
+			return from === to
+				? dayFormat.format(new Date(from))
+				: // The runtimes disagree on the spaces around the dash.
+					dayFormat
+						.formatRange(new Date(from), new Date(to))
+						.replace(/\s/g, "\u00a0");
 		},
 		formatTime(iso) {
 			return timeFormat.format(new Date(iso));

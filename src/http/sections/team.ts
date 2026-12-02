@@ -15,6 +15,7 @@ import {
 	readTeamRides,
 	type TeamRider,
 } from "../../db/team";
+import { tourDaysStatement } from "../../db/team-events";
 import type { I18n } from "../../i18n/i18n";
 import { breakaway } from "../../rynke/breakaway";
 import {
@@ -52,6 +53,7 @@ import {
 	currentRules,
 	seasonEnd,
 } from "../../rynke/rules";
+import { stagesOf, type TourDayRow, tourOf } from "../../rynke/tour";
 import { dayNumber, lastDay, riderWeeks, weekEnds } from "../../rynke/weeks";
 import { hasTeamRynke } from "../../teams";
 import type { TeamData } from "../../teams/types";
@@ -64,6 +66,7 @@ import { html, type SafeHtml } from "../html";
 import { QUOTE_MONKEYS, SEASONAL_MONKEYS } from "../quote-monkeys";
 import { renderReconnect } from "../rider-sections";
 import { shellPage } from "../shell";
+import { renderRoadToParis } from "./road-to-paris";
 
 // Team at `/team` (feature 011 FR-013, feature 016 US1–US3): how the team is
 // doing and where the viewer stands among 014's listed riders, in Training or
@@ -750,7 +753,14 @@ export function handleTeam(
 		quiet !== null,
 	);
 	const rides = rideFigures(ctx.env);
+	const tour = tourOf(ctx.env);
 	const figure = view.by === "rynke" ? null : view.by;
+	// The Road to Paris card, first in the page body, while it shows (feature
+	// 051 FR-015).
+	const roadCard = (tourDays: readonly TourDayRow[]) => {
+		const tourView = tour && stagesOf(tour, tourDays, today, window);
+		return tourView?.shows ? renderRoadToParis(i18n, tourView, today) : null;
+	};
 	// No quote at all while the team has switched phrases off (feature
 	// 026 FR-018).
 	const quoting = phrasesOn(ctx.env);
@@ -762,14 +772,21 @@ export function handleTeam(
 		teamHref(view),
 		async ({ rider }, read) => {
 			if (read.kind === "single") {
-				return singleView(ctx, i18n, view, rider, read.rides);
+				return singleView(
+					ctx,
+					i18n,
+					view,
+					rider,
+					read.rides,
+					roadCard(read.tourDays),
+				);
 			}
 			const { kind, all } = view;
 			// Without Team Rynke: no kind switch, no Team figure in the rows
 			// (feature 039).
 			const teamRynke = hasTeamRynke(ctx.team);
 			const ranksTraining = trainingLeaderboard(ctx.env);
-			const { team, rides: rideRiders, seenQuotes } = read;
+			const { team, rides: rideRiders, seenQuotes, tourDays } = read;
 			const ends = weekEnds(
 				window.windowStart,
 				lastDay(today, window.deadline),
@@ -806,7 +823,7 @@ export function handleTeam(
 				);
 			}
 			// The quote's monkey stands on the team total, above everything else.
-			const head = html`${renderReconnect(i18n, rider)}${quote ? renderQuote(quote, holidaysOn(today, ctx.team.holidays)) : null}${renderTeamTotal(i18n, kind, totals, ctx.team, quiet)}${teamRynke ? renderKindSwitch(i18n, view) : null}`;
+			const head = html`${renderReconnect(i18n, rider)}${roadCard(tourDays)}${quote ? renderQuote(quote, holidaysOn(today, ctx.team.holidays)) : null}${renderTeamTotal(i18n, kind, totals, ctx.team, quiet)}${teamRynke ? renderKindSwitch(i18n, view) : null}`;
 			// Team Rynke have no place card and no peloton and put the
 			// leaderboard first (feature 019 FR-045, FR-046); Training keeps
 			// feature 016's page.
@@ -887,37 +904,46 @@ export function handleTeam(
 		},
 		async (athleteId: string): Promise<TeamRead> => {
 			const db = ctx.env.DB;
+			const tourDaysRead = tour
+				? tourDaysStatement(db, tour, athleteId)
+						.all<TourDayRow>()
+						.then((found) => found.results)
+				: Promise.resolve<TourDayRow[]>([]);
 			if (!rynkeViews(ctx.env)) {
-				return {
-					kind: "single",
-					rides: rides ? await readTeamRides(db) : [],
-				};
+				const [riders, tourDays] = await Promise.all([
+					rides ? readTeamRides(db) : [],
+					tourDaysRead,
+				]);
+				return { kind: "single", rides: riders, tourDays };
 			}
 			// The seen quotes alongside the team (issue #184); they only matter
 			// when the rider is on the leaderboard. The ride figures are read
 			// only when one is picked (032 research R2).
-			const [{ team, rides: rideRiders }, seenQuotes] = await Promise.all([
-				figure || (quiet && rides)
-					? readTeamAndRides(db)
-					: readTeam(db).then((listed) => ({
-							team: listed,
-							rides: [] as RideRider[],
-						})),
-				quoting ? readSeenQuotes(db, athleteId) : new Set<string>(),
-			]);
-			return { kind: "rynke", team, rides: rideRiders, seenQuotes };
+			const [{ team, rides: rideRiders }, seenQuotes, tourDays] =
+				await Promise.all([
+					figure || (quiet && rides)
+						? readTeamAndRides(db)
+						: readTeam(db).then((listed) => ({
+								team: listed,
+								rides: [] as RideRider[],
+							})),
+					quoting ? readSeenQuotes(db, athleteId) : new Set<string>(),
+					tourDaysRead,
+				]);
+			return { kind: "rynke", team, rides: rideRiders, seenQuotes, tourDays };
 		},
 	);
 }
 
 /** What the Team page reads: for its Rynke views, or for its single view. */
 type TeamRead =
-	| { kind: "single"; rides: RideRider[] }
+	| { kind: "single"; rides: RideRider[]; tourDays: TourDayRow[] }
 	| {
 			kind: "rynke";
 			team: TeamRider[];
 			rides: RideRider[];
 			seenQuotes: Set<string>;
+			tourDays: TourDayRow[];
 	  };
 
 /**
@@ -932,6 +958,7 @@ function singleView(
 	view: TeamView,
 	rider: Parameters<typeof renderReconnect>[1],
 	riders: RideRider[],
+	roadCard: SafeHtml | null,
 ): SafeHtml {
 	const figure = view.by === "rynke" ? "km" : view.by;
 	const window = countingWindow(ctx.env);
@@ -946,7 +973,7 @@ function singleView(
 		riders.find((r) => r.athleteId === rider.athleteId),
 	);
 	const weeks = teamWeeksKm(riders, ends);
-	return html`${renderReconnect(i18n, rider)}${renderRideTeamTotal(i18n, teamRideTotals(riders, season), weeks, ctx.team.name)}<div class="team-grid">${renderKmChart(i18n, weeks)}${rankingGroup(renderRankBy(i18n, view), renderRidePlaceCard(i18n, view, ranking), renderRideLeaderboard(i18n, view, figure, ranking.rows, ranking.team))}</div>`;
+	return html`${renderReconnect(i18n, rider)}${roadCard}${renderRideTeamTotal(i18n, teamRideTotals(riders, season), weeks, ctx.team.name)}<div class="team-grid">${renderKmChart(i18n, weeks)}${rankingGroup(renderRankBy(i18n, view), renderRidePlaceCard(i18n, view, ranking), renderRideLeaderboard(i18n, view, figure, ranking.rows, ranking.team))}</div>`;
 }
 
 /**
