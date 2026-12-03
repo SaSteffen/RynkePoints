@@ -13,6 +13,10 @@ English sentences for the administrators, without formatting or links, and
 name no team, place or rider: every team shows the same list.
 -->
 
+## 1.6.2
+
+- Strava's notices about a rider's rides now go only to the rider's own team instead of to every team.
+
 ## 1.6.1
 
 - Right after connecting, the app says the Strava connection worked and that the rider's rides are being imported. The line counting the import says it comes from Strava, and when the first import ends it says all rides since the season start are in.
