@@ -167,8 +167,8 @@ maintainers with access to the Cloudflare account can reach it.
 | Value | What the gateway does |
 |---|---|
 | `off` | Sends every event to every team, as before. Keeps no copy: reports are answered `404`, and the first full list empties the copy. |
-| `trial` (shipped) | Chooses the teams for each event, but still sends it to every team, marked chosen or not. Teams count would-be misses. |
-| `on` | Sends each event only to the chosen teams. |
+| `trial` | Chooses the teams for each event, but still sends it to every team, marked chosen or not. Teams count would-be misses. |
+| `on` (live since 1.6.2) | Sends each event only to the chosen teams. |
 
 Going live:
 

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { parseJsonc } from "../../scripts/team-check.mjs";
 
-// Feature 046 FR-017, FR-018, research R1, R2: routing ships as the trial,
-// which still sends every event to every team, and in the EU; local development runs the local gateway with routing and its
+// Feature 046 FR-017, FR-018, research R1, R2: routing is on since 1.6.2,
+// after the trial (issue #400), and in the EU; local development runs the local gateway with routing and its
 // own copy.
 
 // `import.meta.glob` is declared in test/unit/dev-guard.test.ts.
@@ -29,8 +29,8 @@ const config = parseJsonc(GATEWAY) as {
 };
 
 describe("the gateway's routing settings", () => {
-	it("ship the trial, never routing itself", () => {
-		expect(config.vars.ROUTING).toBe("trial");
+	it("route, after the trial", () => {
+		expect(config.vars.ROUTING).toBe("on");
 	});
 
 	it("never let production skip the EU jurisdiction", () => {
