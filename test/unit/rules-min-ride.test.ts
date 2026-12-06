@@ -101,6 +101,33 @@ describe("virtualMaxSpeedKmh", () => {
 	});
 });
 
+// The lowest speed of virtual rides: absent on Hamburg's rules, a whole number
+// from 0 (none) to below the virtual maximum when set.
+describe("virtualMinSpeedKmh", () => {
+	const withLowest = (virtualMinSpeedKmh: number): RynkeRules => ({
+		...CURRENT_RULES,
+		version: 99,
+		virtualMaxSpeedKmh: 50,
+		virtualMinSpeedKmh,
+	});
+
+	it("is on none of Hamburg's rule objects", () => {
+		for (const rules of hamburg.rules) {
+			expect("virtualMinSpeedKmh" in rules).toBe(false);
+		}
+	});
+
+	it.each([0, 10, 49])("accepts %s", (lowest) => {
+		expect(() => assertValidRules(withLowest(lowest))).not.toThrow();
+	});
+
+	it.each([-1, 50, 2.5])("refuses %s", (lowest) => {
+		expect(() => assertValidRules(withLowest(lowest))).toThrow(
+			/virtualMinSpeedKmh/,
+		);
+	});
+});
+
 // No Team Rynke is a rule value too (feature 039 research R2).
 describe("teamThreshold: null", () => {
 	const ZERO_TEAM = Object.fromEntries(

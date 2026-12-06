@@ -58,6 +58,18 @@ const EUROPE_RULES_V6: RynkeRules = {
 	virtualMaxSpeedKmh: 50,
 };
 
+// Version 7 (proposed by Team Europe on 2026-12-06): a virtual ride needs no
+// lowest average speed. A session on Rouvy or Zwift may end on the summit, so
+// three honest hours of climbing can average under 10 km/h; outdoors, the
+// descent lifts the average. Rides outdoors keep 10 km/h, which catches walks
+// and hikes; every other rule stays, the climbing rate among them.
+const EUROPE_RULES_V7: RynkeRules = {
+	...EUROPE_RULES_V6,
+	version: 7,
+	effectiveDate: "2026-12-06",
+	virtualMinSpeedKmh: 0,
+};
+
 // Team Rynkeby Europe (feature 026). English by default, the common phrases and
 // badge names, its own coin. Everything it hasn't supplied yet is copied from
 // the founding team and named in `placeholders` (FR-053), so `team-check
@@ -77,6 +89,7 @@ export const europe: TeamData = {
 		EUROPE_RULES_V4,
 		EUROPE_RULES_V5,
 		EUROPE_RULES_V6,
+		EUROPE_RULES_V7,
 	],
 	// No team events and no Tour de Paris days (feature 039 research R3).
 	eventKinds: [],

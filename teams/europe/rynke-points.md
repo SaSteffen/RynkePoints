@@ -2,7 +2,7 @@
 title: "Rynke Points"
 subtitle: "How to collect your Rynke for the Tour de Paris"
 author: "Team Rynkeby Europe"
-date: "Rules version 6, as of 20 November 2026"
+date: "Rules version 7, as of 6 December 2026"
 lang: en
 ---
 
@@ -14,7 +14,8 @@ teams/hamburg/rynke-punkte.md with this team's name (spec 026 task T082), and th
 own rules since feature 039: no Team Rynke, team events or Tour de Paris days,
 and since rules version 5 (2026-11-19) the minimum for kilometre Rynke, 25 km
 outdoors and 1 km on virtual rides, and since rules version 6 (2026-11-20) an
-average of up to 50 km/h on virtual rides. It names the training season (1
+average of up to 50 km/h on virtual rides, and since rules version 7
+(2026-12-06) no lowest average speed on virtual rides. It names the training season (1
 September to 31 August) and the qualification period (1 January to 30 June)
 apart. The front matter names the rules version in effect: raise it with every new
 version in teams/europe/team.ts. Keep the rest in step with Hamburg's. Render
@@ -181,7 +182,9 @@ These recordings bring no Rynke, neither for kilometres nor for elevation:
   time) is **below 10 km/h** or **above 45 km/h**, that wasn't a bike ride but
   more likely a walk or a trip by car or train. On **virtual rides** the
   average may go up to **50 km/h**: on routes with long descents, an honest
-  virtual ride can be that fast.
+  virtual ride can be that fast. And a virtual ride has **no lowest average**:
+  a session on Rouvy or Zwift may end on the summit, without the descent that
+  lifts the average outdoors.
 - **Climbing too fast.** Nobody manages more than **1500 m of elevation per hour
   of moving time** over a whole ride under their own power. That was a cable
   car or a lift.
@@ -196,6 +199,7 @@ These recordings bring no Rynke, neither for kilometres nor for elevation:
 | 25 km in 3 h moving time (walk)                       |              0 | average 8.3 km/h              |
 | 30 km in 3 h moving time                              |              3 | average of exactly 10 km/h counts |
 | 50 km virtual in 1 h moving time, mostly downhill     |              5 | virtual: up to 50 km/h        |
+| 28 km virtual in 3 h moving time, a climb to the top  |              2 | virtual: no lowest average    |
 | 50 km outdoors in 1 h moving time                     |              0 | average 50 km/h               |
 | 30 km and 2000 m elevation in 1 h moving time (cable car) |          0 | 2000 m of elevation per hour  |
 | 200 km entered by hand                                |              0 | entered manually              |

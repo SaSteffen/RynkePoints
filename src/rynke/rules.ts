@@ -40,6 +40,15 @@ export interface RynkeRules {
 	 * a team without one keeps its rule objects and fingerprints.
 	 */
 	virtualMaxSpeedKmh?: number;
+	/**
+	 * The lowest average speed of a virtual ride, in whole km/h (proposed by
+	 * Team Europe on 2026-12-06): a session on Rouvy or Zwift may end on the
+	 * summit, with no descent to lift its average, and no walk can be recorded
+	 * as a virtual ride. 0 means no lowest speed at all. Absent means
+	 * `minSpeedKmh` for every ride, so a team without one keeps its rule
+	 * objects and fingerprints.
+	 */
+	virtualMinSpeedKmh?: number;
 	maxClimbMPerH: number;
 	/**
 	 * The shortest ride that counts, in whole kilometres (feature 039 research
@@ -68,6 +77,13 @@ export interface RynkeRules {
 	 */
 	minOutsideTraining: number;
 	teamEvents: Readonly<Record<TeamEventKind, TeamEventAmounts>>;
+}
+
+/** The lowest average speed a ride of this kind needs under `rules`; 0: none. */
+export function minSpeedKmhFor(rules: RynkeRules, virtual: boolean): number {
+	return virtual
+		? (rules.virtualMinSpeedKmh ?? rules.minSpeedKmh)
+		: rules.minSpeedKmh;
 }
 
 /** The highest average speed a ride of this kind may have under `rules`. */
@@ -286,6 +302,16 @@ export function assertValidRules(rules: RynkeRules): void {
 	) {
 		throw new Error(
 			"rules.virtualMaxSpeedKmh must be a whole number above rules.minSpeedKmh when set",
+		);
+	}
+	if (
+		rules.virtualMinSpeedKmh !== undefined &&
+		(!Number.isInteger(rules.virtualMinSpeedKmh) ||
+			rules.virtualMinSpeedKmh < 0 ||
+			rules.virtualMinSpeedKmh >= maxSpeedKmhFor(rules, true))
+	) {
+		throw new Error(
+			"rules.virtualMinSpeedKmh must be a whole number from 0 to below the virtual maximum when set",
 		);
 	}
 	const { num, den } = rules.maxPausedShare;

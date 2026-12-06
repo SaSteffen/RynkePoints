@@ -506,6 +506,79 @@ describe("minimum ride length (feature 039 research R5)", () => {
 	});
 });
 
+// Europe's version 7: a virtual ride needs no lowest average speed, since a
+// session on Rouvy or Zwift may end on the summit; rides outdoors keep 10 km/h.
+describe("no lowest speed for virtual rides", () => {
+	const SLOW_VIRTUAL: RynkeRules = {
+		...CURRENT_RULES,
+		version: 99,
+		virtualMaxSpeedKmh: 50,
+		virtualMinSpeedKmh: 0,
+	};
+
+	it("three hours of climbing at 9.5 km/h count on a virtual or trainer ride", () => {
+		const { results, riding } = evaluate(
+			[
+				makeRide({
+					id: "1",
+					km: 28.5,
+					movingH: 3,
+					elevationM: 2000,
+					sportType: "VirtualRide",
+					start: day(1),
+				}),
+				makeRide({
+					id: "2",
+					km: 28.5,
+					movingH: 3,
+					elevationM: 2000,
+					trainer: true,
+					start: day(2),
+				}),
+			],
+			SLOW_VIRTUAL,
+		);
+		expect(resultFor(results, "1")).toMatchObject({
+			counts: true,
+			distanceRynke: 2,
+			elevationDm: 20000,
+		});
+		expect(resultFor(results, "2").counts).toBe(true);
+		expect(riding.elevationRynke).toBe(20);
+	});
+
+	it("keeps 10 km/h for rides outdoors", () => {
+		const { results } = evaluate(
+			[makeRide({ id: "1", km: 28.5, movingH: 3 })],
+			SLOW_VIRTUAL,
+		);
+		expect(resultFor(results, "1").reasons).toEqual(["too_slow"]);
+	});
+
+	it("keeps every other rule on a slow virtual ride", () => {
+		const { results } = evaluate(
+			[
+				makeRide({
+					id: "1",
+					km: 5,
+					movingH: 1,
+					elevationM: 1600,
+					sportType: "VirtualRide",
+				}),
+			],
+			SLOW_VIRTUAL,
+		);
+		expect(resultFor(results, "1").reasons).toEqual(["climbing_rate"]);
+	});
+
+	it("without it, a virtual ride keeps 10 km/h", () => {
+		const { results } = evaluate([
+			makeRide({ id: "1", km: 28.5, movingH: 3, sportType: "VirtualRide" }),
+		]);
+		expect(resultFor(results, "1").reasons).toEqual(["too_slow"]);
+	});
+});
+
 // Europe's version 6: a virtual ride may average up to 50 km/h; rides outdoors
 // keep 45 km/h.
 describe("a higher speed limit for virtual rides", () => {

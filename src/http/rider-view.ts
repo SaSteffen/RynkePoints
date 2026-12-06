@@ -12,6 +12,7 @@ import {
 	type CountingWindow,
 	eventInWindow,
 	maxSpeedKmhFor,
+	minSpeedKmhFor,
 	type RynkeRules,
 	type Share,
 } from "../rynke/rules";
@@ -620,7 +621,9 @@ function reasonLines(
 				return {
 					code,
 					kmhTenths: Math.floor(tenths),
-					limitKmh: rules?.minSpeedKmh ?? null,
+					limitKmh: rules
+						? minSpeedKmhFor(rules, ride.result?.isVirtual ?? false)
+						: null,
 				};
 			case "too_fast":
 				return {
