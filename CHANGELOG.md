@@ -13,6 +13,10 @@ English sentences for the administrators, without formatting or links, and
 name no team, place or rider: every team shows the same list.
 -->
 
+## 1.7.0
+
+- Virtual rides no longer need a lowest average speed where a team's rules say so, so an indoor climb that ends on the summit counts. Rides outdoors keep their lowest speed, and the rules handout names the change.
+
 ## 1.6.2
 
 - Strava's notices about a rider's rides now go only to the rider's own team instead of to every team.

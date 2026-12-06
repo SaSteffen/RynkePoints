@@ -119,9 +119,9 @@ describe("Hamburg's and Europe's rule histories side by side", () => {
 		}
 	});
 
-	it("gives Europe Hamburg's three versions, then its own versions 4 to 6", () => {
+	it("gives Europe Hamburg's three versions, then its own versions 4 to 7", () => {
 		expect(europe.rules.map((rules) => rules.version)).toEqual([
-			1, 2, 3, 4, 5, 6,
+			1, 2, 3, 4, 5, 6, 7,
 		]);
 		for (const [i, rules] of hamburg.rules.entries()) {
 			expect(europe.rules[i]).toBe(rules);
@@ -131,8 +131,11 @@ describe("Hamburg's and Europe's rule histories side by side", () => {
 		expect("minRideKm" in inEffect).toBe(false);
 		expect(inEffect.distanceMinKm).toEqual({ outdoor: 25, virtual: 1 });
 		expect(inEffect.virtualMaxSpeedKmh).toBe(50);
+		expect(inEffect.virtualMinSpeedKmh).toBe(0);
+		expect(inEffect.minSpeedKmh).toBe(10);
 		for (const rules of hamburg.rules) {
 			expect("virtualMaxSpeedKmh" in rules).toBe(false);
+			expect("virtualMinSpeedKmh" in rules).toBe(false);
 		}
 	});
 
@@ -152,7 +155,7 @@ describe("Hamburg's and Europe's rule histories side by side", () => {
 		expect(inEffect.minOutsideTraining).toBe(84);
 	});
 
-	it("pins Europe's version 6 values to its version", () => {
+	it("pins Europe's version 7 values to its version", () => {
 		const inEffect = currentRules(europe.rules);
 		const fingerprint =
 			'{"distanceMinKm":{"outdoor":25,"virtual":1},"distanceStepKm":10,' +
@@ -164,8 +167,9 @@ describe("Hamburg's and Europe's rule histories side by side", () => {
 			'"team_training":{"team":0,"training":0},' +
 			'"technique_training":{"team":0,"training":0},' +
 			'"training_weekend_day":{"team":0,"training":0}},' +
-			'"teamThreshold":null,"trainingThreshold":250,"virtualMaxSpeedKmh":50}';
-		expect(inEffect.version).toBe(6);
+			'"teamThreshold":null,"trainingThreshold":250,"virtualMaxSpeedKmh":50,' +
+			'"virtualMinSpeedKmh":0}';
+		expect(inEffect.version).toBe(7);
 		expect(
 			rulesFingerprint(inEffect),
 			"a rule value changed: raise Europe's version and effectiveDate, then update this fingerprint",
@@ -192,7 +196,7 @@ const DATES_OF_VERSION: Record<
 		},
 	},
 	europe: {
-		version: 6,
+		version: 7,
 		dates: {
 			SEASON_START_DATE: "2026-09-01",
 			QUALIFICATION_START_DATE: "2027-01-01",

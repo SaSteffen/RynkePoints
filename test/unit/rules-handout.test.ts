@@ -68,6 +68,16 @@ describe("minimum ride length in the handouts (feature 039)", () => {
 		expect(text).toContain("up to **50 km/h**");
 	});
 
+	it("Europe's names no lowest speed for virtual rides", () => {
+		const text = HANDOUTS["../../teams/europe/rynke-points.md"];
+		expect(currentRules(europe.rules).virtualMinSpeedKmh).toBe(0);
+		expect(text).toContain("**below 10 km/h**");
+		expect(text).toContain("**no lowest average**");
+		expect(text).toMatch(
+			/\| 28 km virtual in 3 h moving time, a climb to the top +\| +2 \|/,
+		);
+	});
+
 	it("Europe's names the rules version in effect", () => {
 		const text = HANDOUTS["../../teams/europe/rynke-points.md"];
 		const { version } = currentRules(europe.rules);
