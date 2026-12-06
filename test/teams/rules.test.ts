@@ -196,7 +196,7 @@ const DATES_OF_VERSION: Record<
 		},
 	},
 	europe: {
-		version: 6,
+		version: 7,
 		dates: {
 			SEASON_START_DATE: "2026-09-01",
 			QUALIFICATION_START_DATE: "2027-01-01",
