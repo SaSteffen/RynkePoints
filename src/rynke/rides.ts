@@ -9,6 +9,7 @@ import type { ActivityRow } from "../strava/activity";
 import {
 	type CountingWindow,
 	maxSpeedKmhFor,
+	minSpeedKmhFor,
 	type RynkeRules,
 	seasonEnd,
 } from "./rules";
@@ -242,7 +243,10 @@ function reasonsFor(
 		reasons.push("pause");
 	}
 	const speed = ride.distanceM * 3600;
-	if (speed < rules.minSpeedKmh * 1000 * moving) reasons.push("too_slow");
+	// A lowest speed of 0 (virtual rides, Europe's version 7) never fires.
+	if (speed < minSpeedKmhFor(rules, isVirtual(ride)) * 1000 * moving) {
+		reasons.push("too_slow");
+	}
 	if (speed > maxSpeedKmhFor(rules, isVirtual(ride)) * 1000 * moving) {
 		reasons.push("too_fast");
 	}
