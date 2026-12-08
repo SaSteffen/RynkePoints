@@ -195,10 +195,11 @@ no request is made. Lower it: the next run checks the riders who waited longest.
   the newest 50 are compared. An edit of an older ride is not picked up; renaming still works for
   that one.
 - An activity among the 50 from before the season start: ignored, as everywhere.
-- A stored ride that is missing from the list but started after the list's oldest entry: gone from
-  Strava without an event reaching the app (deleted, made private without the grant, changed to a
-  sport type the app doesn't keep), so it is removed as a reported deletion would be (FR-006a). One
-  that started at or before the oldest entry is left alone: the list stops at 50. A list of fewer
+- A stored ride that is missing from the list but started more than four days after the list's
+  earliest start: gone from Strava without an event reaching the app (deleted, made private
+  without the grant, changed to a sport type the app doesn't keep), so it is removed as a reported
+  deletion would be (FR-006a). One that started earlier is left alone: the list stops at 50, and
+  its order may stray by up to four days (FR-026). A list of fewer
   than 50 holds every activity, so then an older one missing from it is removed too. An empty list
   removes nothing.
 - A private ride of a rider who didn't grant access to private rides: ignored, as in the import.
@@ -237,9 +238,10 @@ no request is made. Lower it: the next run checks the riders who waited longest.
 - **FR-005**: The same rules as in the import decide what may be stored: only this season, only the
   sport types the app keeps, private activities only with the rider's grant for them.
 - **FR-006**: A check MUST NOT blank a stored figure because the list lacks it.
-- **FR-006a**: A stored activity that started after the list's oldest entry and that the list
-  doesn't hold, after the rules of FR-005, MUST be removed and the rider evaluated again, as for a
-  deletion Strava reports. A stored activity that started at or before that entry MUST stay,
+- **FR-006a**: A stored activity that started more than four days after the list's earliest start
+  and that the list doesn't hold, after the rules of FR-005, MUST be removed and the rider
+  evaluated again, as for a deletion Strava reports (revised 2026-12-08, see FR-026). A stored
+  activity that started earlier MUST stay,
   unless the list holds fewer than 50 entries: then it holds every activity, and any stored one
   it doesn't hold MUST be removed. An empty list removes nothing.
 - **FR-007**: A check that finds no difference MUST NOT write any ride, verdict, Rynke or badge
@@ -308,9 +310,15 @@ no request is made. Lower it: the next run checks the riders who waited longest.
   (2026-11-13): one list request per rider per check, within a fixed allowance, standing back when
   the budget is short. The check MUST stay within what the principle says.
 - **FR-026**: A check MUST only trust a list that is in the expected order, newest first (see
-  Assumptions). A list in another order MUST be treated as a failed check (FR-017) and MUST show
+  Assumptions), within four days: no entry may start more than four days later than any entry
+  before it. A list in another order MUST be treated as a failed check (FR-017) and MUST show
   in the usage view, so that a change on Strava's side is noticed and no ride is wrongly taken as
-  unchanged.
+  unchanged. (Revised 2026-12-08: a list strictly newest first by `start_date` was required
+  before, and some riders' checks failed every hour, so they waited over 24 hours. Strava sorts by
+  the real start, but lists an activity whose start time is hidden at midnight + 1 s of its day,
+  so an evening ride can come before that morning's ride with the earlier `start_date`. A list
+  sorted by local time would stray by the time zone the same way. Each moves a start by at most
+  about a day and a half; four days is twice that with room.)
 - **FR-024**: The check MUST work the same for every team, from team data only, and MUST NOT run in
   the sandboxes on a schedule (they have none); there it can be triggered by hand like the other
   scheduled work.
@@ -355,6 +363,9 @@ no request is made. Lower it: the next run checks the riders who waited longest.
   took most of the 10 ms of CPU a Worker run may use, and 50 still reach about seven weeks back for
   a rider with one activity a day, where nearly every edit happens. Because it is not documented, planning confirms it with one real
   request made by the maintainer, and the check verifies the order of every list (FR-026).
+  "Newest first" is by the real start, not by the `start_date` the list shows: a hidden start
+  time shows midnight + 1 s (Strava's API changelog), so the check allows four days of slack
+  (FR-026, revised 2026-12-08).
 - The activity list carries every figure the verdict needs (distance, moving and elapsed time,
   elevation, manual, indoor, flagged, private, type, start). Where it lacks one, the stored value
   stays (FR-006).

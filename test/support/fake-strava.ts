@@ -105,6 +105,12 @@ export interface FakeStrava {
 	 * false lists it oldest first, a change on Strava's side (feature 036 FR-026).
 	 */
 	newestFirst: boolean;
+	/**
+	 * Where the list sorts an activity by something other than its
+	 * `start_date`, by activity id: its real start when the rider hides the
+	 * start time and Strava shows midnight + 1 s (feature 036 FR-026).
+	 */
+	sortedAt: Map<string, string>;
 	addAthlete(athlete: Partial<FakeAthlete> & { id: string }): FakeAthlete;
 	addActivity(ownerId: string, activity: StravaActivityFixture): void;
 	/** The athlete revokes access on Strava: none of their tokens work. */
@@ -165,6 +171,7 @@ export function installFakeStrava(): FakeStrava {
 			readLimit: "100,1000",
 		},
 		newestFirst: true,
+		sortedAt: new Map(),
 		addAthlete(athlete) {
 			const full: FakeAthlete = {
 				firstname: firstNameFor(athlete.id),
@@ -346,6 +353,8 @@ export function installFakeStrava(): FakeStrava {
 		// With `after` Strava lists oldest first, without it newest first
 		// (feature 036 research R3).
 		const newestFirst = after === null && fake.newestFirst;
+		const sortedAt = (a: { id: string; start_date: string }) =>
+			Date.parse(fake.sortedAt.get(a.id) ?? a.start_date);
 		const list = [...fake.activities.values()]
 			.filter(
 				(a) =>
@@ -353,11 +362,7 @@ export function installFakeStrava(): FakeStrava {
 					visible(a, athlete) &&
 					Date.parse(a.start_date) / 1000 > Number(after ?? "0"),
 			)
-			.sort(
-				(a, b) =>
-					(Date.parse(a.start_date) - Date.parse(b.start_date)) *
-					(newestFirst ? -1 : 1),
-			)
+			.sort((a, b) => (sortedAt(a) - sortedAt(b)) * (newestFirst ? -1 : 1))
 			.map(strip);
 		return json(paginate(list, url), 200, apiHeaders());
 	}

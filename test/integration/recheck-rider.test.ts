@@ -346,11 +346,37 @@ describe("a check that is made", () => {
 	});
 });
 
-describe("a check that fails", () => {
-	it("trusts no list that isn't newest first (FR-026)", async () => {
+describe("a list whose order strays", () => {
+	// Strava sorts by the real start, but lists a hidden start time as
+	// midnight + 1 s: the evening ride comes first with the earlier start.
+	it("takes a hidden start time listed before that morning's ride", async () => {
 		fake.addActivity(
 			ATHLETE_A,
-			makeStravaActivity({ id: "9", start_date: "2026-10-01T07:00:00Z" }),
+			makeStravaActivity({
+				id: "11",
+				start_date: "2026-10-03T00:00:01Z",
+				start_date_local: "2026-10-03T00:00:01Z",
+			}),
+		);
+		fake.sortedAt.set("11", "2026-10-03T16:00:00Z");
+		fake.addActivity(
+			ATHLETE_A,
+			makeStravaActivity({ id: "12", start_date: "2026-10-03T06:00:00Z" }),
+		);
+		const queue = await process();
+		expect(fake.callsTo("activities")).toHaveLength(1);
+		expect(queue.explicitAcks).toEqual(["m1"]);
+		expect(await count("SELECT COUNT(*) AS n FROM activities")).toBe(2);
+		expect(await day()).toBeNull();
+		expect(await stamp()).toBe(STAMP);
+	});
+});
+
+describe("a check that fails", () => {
+	it("trusts no list that isn't newest first, by more than four days (FR-026)", async () => {
+		fake.addActivity(
+			ATHLETE_A,
+			makeStravaActivity({ id: "9", start_date: "2026-09-20T07:00:00Z" }),
 		);
 		fake.addActivity(
 			ATHLETE_A,
@@ -368,7 +394,7 @@ describe("a check that fails", () => {
 		fake.newestFirst = false;
 		fake.addActivity(
 			ATHLETE_A,
-			makeStravaActivity({ id: "9", start_date: "2026-10-01T07:00:00Z" }),
+			makeStravaActivity({ id: "9", start_date: "2026-09-20T07:00:00Z" }),
 		);
 		fake.addActivity(
 			ATHLETE_A,

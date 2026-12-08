@@ -13,6 +13,10 @@ English sentences for the administrators, without formatting or links, and
 name no team, place or rider: every team shows the same list.
 -->
 
+## 1.7.1
+
+- Riders who hide a ride's start time and ride more than once a day are checked for edited rides again. Their check used to fail every hour, so the usage view warned daily that riders waited over 24 hours and that a list was in the wrong order.
+
 ## 1.7.0
 
 - Virtual rides no longer need a lowest average speed where a team's rules say so, so an indoor climb that ends on the summit counts. Rides outdoors keep their lowest speed, and the rules handout names the change.
