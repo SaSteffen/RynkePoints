@@ -40,8 +40,11 @@ invocation would exceed the subrequest limit.
 ## R3. Reading the list
 
 **Decision**: A new client call `listNewestActivities`: `GET /athlete/activities?page=1&per_page=200`,
-without `after`, priority `background`. The handler checks that `start_date` never increases from
-one entry to the next; otherwise the check fails as `unordered` (FR-026).
+without `after`, priority `background`. The handler checks that no entry's `start_date` is more
+than four days later than any entry's before it; otherwise the check fails as `unordered`
+(FR-026). Strictly newest first was required until 2026-12-08, and failed every hour for riders
+with a hidden start time (shown as midnight + 1 s while Strava sorts by the real start) on a day
+with another ride.
 
 **Rationale**: With `after`, as the import asks, Strava returns the oldest first, which for a rider
 with more than 200 activities would be the wrong 200. Without it the list is newest first according
@@ -117,10 +120,10 @@ go through the same evaluate-and-notify path as a reported activity.
 
 **Rationale**: `applyAndEvaluate` writes every record it is given, so the comparison must happen
 before it (FR-007). After it, only changed verdicts, balances and badges are written, as today.
-Stored activities missing from the list that started after its oldest entry are gone from Strava
-and go through the same deletion as a reported one (FR-006a); older ones are left alone, since
-the list stops at 200. A list of fewer than 200 is the rider's whole history, so then older ones
-missing from it are gone as well. An activity arriving by event and by
+Stored activities missing from the list that started more than four days after its earliest start
+are gone from Strava and go through the same deletion as a reported one (FR-006a); older ones are
+left alone, since the list stops at 50 and its order may stray by four days (FR-026). A list of
+fewer than 50 is the rider's whole history, so then older ones missing from it are gone as well. An activity arriving by event and by
 check converges, because both are upserts by activity ID followed by a full evaluation.
 
 **Rows read**: about 200 per check: 60,000 a day at the allowance, 200,000 at 999 riders, of

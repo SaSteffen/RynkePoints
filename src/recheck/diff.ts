@@ -98,12 +98,53 @@ export function differences(
 }
 
 /**
- * The stored activities that are gone from Strava: those that start after
- * `oldestListed`, the start of the list's last (oldest) entry before the scope
- * rule, and aren't kept from the list as any kind. Only after it, since a full
- * list holds the newest 200 and stops there; a shorter one (`whole`) holds the
- * rider's every activity, so then every stored one is judged. An empty list
- * (`undefined`) judges nothing.
+ * How far the list's `start_date`s may stray from newest first (FR-026,
+ * revised 2026-12-08). Strava sorts by an activity's real start, but an
+ * activity whose start time the rider hides lists midnight + 1 s of its day,
+ * up to a day and a half off, and a list sorted by local time strays by the
+ * time zone, up to 14 hours. Two entries can stray in opposite directions, so
+ * twice that, with room: four days. A list really in another order, such as
+ * oldest first, still strays by far more over a full list of weeks.
+ */
+export const ORDER_SLACK_MS = 4 * 24 * 3600 * 1000;
+
+/**
+ * Whether the list's starts are newest first within `ORDER_SLACK_MS`: no
+ * entry starts later than the slack after any entry before it. An entry
+ * without a readable start fails the list.
+ */
+export function newestFirst(starts: readonly string[]): boolean {
+	let earliest = Number.POSITIVE_INFINITY;
+	for (const start of starts) {
+		const here = Date.parse(start);
+		if (!Number.isFinite(here) || here > earliest + ORDER_SLACK_MS) {
+			return false;
+		}
+		earliest = Math.min(earliest, here);
+	}
+	return true;
+}
+
+/** The earliest of the list's starts, whatever their order; none if empty. */
+export function earliestStart(starts: readonly string[]): string | undefined {
+	let earliest: string | undefined;
+	for (const start of starts) {
+		if (earliest === undefined || Date.parse(start) < Date.parse(earliest)) {
+			earliest = start;
+		}
+	}
+	return earliest;
+}
+
+/**
+ * The stored activities that are gone from Strava: those that start more than
+ * `ORDER_SLACK_MS` after `oldestListed`, the earliest start in the list before
+ * the scope rule, and aren't kept from the list as any kind. Only those, since
+ * a full list holds the newest 50 and stops there, and an activity just past
+ * its end may start a little later than its earliest entry when the order
+ * strays (`newestFirst`); a shorter list (`whole`) holds the rider's every
+ * activity, so then every stored one is judged. An empty list (`undefined`)
+ * judges nothing.
  */
 export function gone(
 	listed: KeptActivities,
@@ -112,7 +153,9 @@ export function gone(
 	whole: boolean,
 ): string[] {
 	if (oldestListed === undefined) return [];
-	const since = whole ? Number.NEGATIVE_INFINITY : Date.parse(oldestListed);
+	const since = whole
+		? Number.NEGATIVE_INFINITY
+		: Date.parse(oldestListed) + ORDER_SLACK_MS;
 	const kept = new Set(
 		[...listed.records, ...listed.runs, ...listed.swims].map(
 			(a) => a.strava_activity_id,

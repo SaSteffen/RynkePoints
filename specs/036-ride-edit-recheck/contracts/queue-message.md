@@ -29,8 +29,9 @@ Identifiers and times only, like every message. Sent with `delaySeconds` (resear
    - budget (`429`), transient, forbidden, not found → outcome `failed`.
    - token refused → result `refresh-refused`; the consumer marks the rider (FR-018). The stamp is
      left: the rider is out of the order anyway.
-4. **Order**: an entry whose `start_date` is later than the one before it → outcome `failed`,
-   counted as `unordered` too (FR-026). Nothing of the list is used.
+4. **Order**: an entry whose `start_date` is more than four days later than any entry before it →
+   outcome `failed`, counted as `unordered` too (FR-026). Nothing of the list is used. Less is
+   allowed: a hidden start time shows midnight + 1 s, sorted by the real start.
 5. **Compare** (research R7) with the stored rides, runs and swims. Scope as in the import: this
    season, kept sport types, private only with the rider's grant.
 6. Differences → the same evaluate-and-notify call as a reported activity. None → no write.
@@ -56,9 +57,9 @@ check if the gates allow; it is one request and converges.
 - A changed figure, a new activity, an activity that moved between ride, run and swim: stored, and
   verdict, Rynke, badges and notification as for a reported change.
 - A listed activity lacking a figure the stored one has: stored value kept, no write.
-- A stored activity missing from the list that started after its oldest entry: removed, with the
-  rider evaluated again (FR-006a). One that started at or before it: still stored, unless the list
-  holds fewer than 200 entries, all there are, when it is removed too. Any with an empty list:
+- A stored activity missing from the list that started more than four days after its earliest
+  start: removed, with the rider evaluated again (FR-006a). One that started earlier: still
+  stored, unless the list holds fewer than 50 entries, all there are, when it is removed too. Any with an empty list:
   still stored.
 - A list in the wrong order: nothing stored, `failed` and `unordered` counted, stamp put back.
 - Each gate: no request, `skipped` counted, stamp put back.
