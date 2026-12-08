@@ -7,9 +7,8 @@ import {
 } from "../db/recheck";
 import type { Rider } from "../db/riders";
 import { anyWorkReady } from "../db/strava-work";
-import { differences, gone } from "../recheck/diff";
+import { differences, earliestStart, gone, newestFirst } from "../recheck/diff";
 import { countFound } from "../routing/counts";
-import type { StravaActivity } from "../strava/activity";
 import { listNewestActivities, NEWEST_COUNT } from "../strava/client";
 import { budgetDecision, halfDayUsed } from "../strava/rate-limit";
 import { countRefused } from "../strava/result";
@@ -27,16 +26,6 @@ import type { RecheckRiderMessage } from "./messages";
 // is never retried: the handler never returns `budget` or `transient` (FR-017).
 
 const OK = { kind: "ok" } as const;
-
-/** Whether `start_date` never increases from one entry to the next (FR-026). */
-function newestFirst(list: readonly StravaActivity[]): boolean {
-	for (let i = 1; i < list.length; i++) {
-		const before = Date.parse(list[i - 1]?.start_date ?? "");
-		const here = Date.parse(list[i]?.start_date ?? "");
-		if (!(here <= before)) return false;
-	}
-	return true;
-}
 
 /**
  * Why the check stands back (research R8), null if it doesn't: the budget, or
@@ -83,7 +72,8 @@ export const recheckRider: Handler<RecheckRiderMessage> = async (
 		);
 		return notMade({ failed: 1 });
 	}
-	if (!newestFirst(result.value)) {
+	const listedStarts = result.value.map((activity) => activity.start_date);
+	if (!newestFirst(listedStarts)) {
 		console.error(
 			`recheck-rider for athlete ${rider.athleteId}: list not newest first`,
 		);
@@ -95,7 +85,7 @@ export const recheckRider: Handler<RecheckRiderMessage> = async (
 	const removed = gone(
 		kept,
 		stored,
-		result.value.at(-1)?.start_date,
+		earliestStart(listedStarts),
 		result.value.length < NEWEST_COUNT,
 	);
 	if (changed.records.length + changed.runs.length + changed.swims.length > 0) {

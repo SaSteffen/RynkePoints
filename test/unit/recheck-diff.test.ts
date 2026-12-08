@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
 	differences,
+	earliestStart,
 	gone,
 	type KeptActivities,
+	newestFirst,
 	type StoredActivities,
 } from "../../src/recheck/diff";
 import type {
@@ -15,8 +17,10 @@ import type {
 // FR-003 to FR-007): new ones and those that differ in a kept figure; the
 // refresh time alone is no difference, and a missing figure keeps the stored
 // one. Which stored activities are gone from Strava (FR-006a): those missing
-// from the list that start after its oldest entry, or any when the list is
-// shorter than a page and so holds every activity.
+// from the list that start more than four days after its earliest entry, or
+// any when the list is shorter than a page and so holds every activity. Which
+// lists are newest first (FR-026): within four days, for hidden start times
+// and lists sorted by local time.
 
 const ATHLETE = "900001";
 const LISTED_AT = 2_000_000_000;
@@ -171,7 +175,9 @@ describe("differences", () => {
 });
 
 describe("gone", () => {
-	const OLDEST = "2026-10-01T07:30:00Z";
+	// Four days before the fixtures' runs and swims (4 October) and more before
+	// their rides (5 October).
+	const OLDEST = "2026-09-29T07:30:00Z";
 	const on = (day: string) => ({
 		start_date: `2026-10-${day}T07:30:00Z`,
 		start_date_local: `2026-10-${day}T09:30:00Z`,
@@ -188,18 +194,30 @@ describe("gone", () => {
 		).toEqual(["4", "2", "3"]);
 	});
 
-	it("leaves what starts at or before the oldest entry of a full list", () => {
+	it("leaves what starts up to four days after the earliest entry of a full list", () => {
 		expect(
 			gone(
 				listed(),
 				stored([
-					ride("1", on("01")),
-					ride("2", { start_date: "2026-09-30T07:30:00Z" }),
+					ride("1", { start_date: "2026-10-03T07:30:00Z" }),
+					ride("2", on("01")),
+					ride("3", { start_date: "2026-09-28T07:30:00Z" }),
 				]),
 				OLDEST,
 				false,
 			),
 		).toEqual([]);
+	});
+
+	it("judges what starts just over four days after it", () => {
+		expect(
+			gone(
+				listed(),
+				stored([ride("1", { start_date: "2026-10-03T07:30:01Z" })]),
+				OLDEST,
+				false,
+			),
+		).toEqual(["1"]);
 	});
 
 	it("judges every stored activity when the list is shorter than a page", () => {
@@ -230,5 +248,73 @@ describe("gone", () => {
 
 	it("judges nothing for an empty list", () => {
 		expect(gone(listed(), stored([ride("1")]), undefined, true)).toEqual([]);
+	});
+});
+
+describe("newestFirst", () => {
+	it("trusts a list newest first, equal starts included", () => {
+		expect(
+			newestFirst([
+				"2026-10-05T07:30:00Z",
+				"2026-10-05T07:30:00Z",
+				"2026-10-01T07:30:00Z",
+			]),
+		).toBe(true);
+		expect(newestFirst([])).toBe(true);
+	});
+
+	// Strava lists a ride with a hidden start time at midnight + 1 s, sorted by
+	// its real start: an evening ride before that morning's ride.
+	it("trusts a hidden start time listed before an earlier ride that day", () => {
+		expect(
+			newestFirst([
+				"2026-10-03T00:00:01Z",
+				"2026-10-03T06:00:00Z",
+				"2026-10-02T16:00:00Z",
+			]),
+		).toBe(true);
+	});
+
+	// A list sorted by local time: 10:30 on Helsinki time (UTC+3) listed before
+	// 09:00 on Lisbon time (UTC+1), which started later in UTC.
+	it("trusts a list sorted by local time across time zones", () => {
+		expect(
+			newestFirst(["2026-10-03T07:30:00Z", "2026-10-03T08:00:00Z"]),
+		).toBe(true);
+	});
+
+	it("refuses a list that strays by more than four days", () => {
+		expect(
+			newestFirst(["2026-09-20T07:30:00Z", "2026-10-03T07:30:00Z"]),
+		).toBe(false);
+		// Against any earlier entry, not only the one before.
+		expect(
+			newestFirst([
+				"2026-09-28T07:30:00Z",
+				"2026-10-01T07:30:00Z",
+				"2026-10-03T07:30:00Z",
+			]),
+		).toBe(false);
+	});
+
+	it("refuses a list with a start it can't read", () => {
+		expect(newestFirst(["2026-10-05T07:30:00Z", ""])).toBe(false);
+	});
+});
+
+describe("earliestStart", () => {
+	it("finds the earliest start in any order", () => {
+		expect(
+			earliestStart([
+				"2026-10-03T00:00:01Z",
+				"2026-10-03T06:00:00Z",
+				"2026-10-02T16:00:00Z",
+				"2026-10-02T18:00:00Z",
+			]),
+		).toBe("2026-10-02T16:00:00Z");
+	});
+
+	it("finds none in an empty list", () => {
+		expect(earliestStart([])).toBeUndefined();
 	});
 });
