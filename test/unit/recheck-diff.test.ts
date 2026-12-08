@@ -278,15 +278,15 @@ describe("newestFirst", () => {
 	// A list sorted by local time: 10:30 on Helsinki time (UTC+3) listed before
 	// 09:00 on Lisbon time (UTC+1), which started later in UTC.
 	it("trusts a list sorted by local time across time zones", () => {
-		expect(
-			newestFirst(["2026-10-03T07:30:00Z", "2026-10-03T08:00:00Z"]),
-		).toBe(true);
+		expect(newestFirst(["2026-10-03T07:30:00Z", "2026-10-03T08:00:00Z"])).toBe(
+			true,
+		);
 	});
 
 	it("refuses a list that strays by more than four days", () => {
-		expect(
-			newestFirst(["2026-09-20T07:30:00Z", "2026-10-03T07:30:00Z"]),
-		).toBe(false);
+		expect(newestFirst(["2026-09-20T07:30:00Z", "2026-10-03T07:30:00Z"])).toBe(
+			false,
+		);
 		// Against any earlier entry, not only the one before.
 		expect(
 			newestFirst([
