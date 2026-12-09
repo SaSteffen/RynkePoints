@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rejected rides</title>
+<meta name="claude:search" content="A report on why cycling rides don't count for Rynke points, team by team. Bar charts of rejection reasons, a monthly rejection rate, histograms of how far past each limit rides are, and a verdict per reason with recommendations. Similar to an audit report or a rules review.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Public+Sans:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column; summary first, then figures, then one section per team. */
+:root {
+	color-scheme: light;
+	--page: #f6f7f9;
+	--surface: #ffffff;
+	--ink: #191919;
+	--ink-2: #5f6368;
+	--line: #e3e5e8;
+	--axis: #c2c2c2;
+	--accent: #1b64be;
+	--team-1: #257de0;
+	--team-1-soft: #9dc8f7;
+	--team-2: #f47230;
+	--team-2-soft: #f9b896;
+	--good: #0aac23;
+	--warning: #fbb315;
+	--critical: #dc3c3d;
+	--display: "Fraunces", Georgia, serif;
+	--body: "Public Sans", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		color-scheme: dark;
+		--page: #0f1012;
+		--surface: #191a1c;
+		--ink: #efefef;
+		--ink-2: #a0a3a8;
+		--line: #2e3033;
+		--axis: #474747;
+		--accent: #6aabf1;
+		--team-1: #338ced;
+		--team-1-soft: #1757ac;
+		--team-2: #e76624;
+		--team-2-soft: #8a3a12;
+	}
+}
+:root[data-theme="dark"] {
+	color-scheme: dark;
+	--page: #0f1012;
+	--surface: #191a1c;
+	--ink: #efefef;
+	--ink-2: #a0a3a8;
+	--line: #2e3033;
+	--axis: #474747;
+	--accent: #6aabf1;
+	--team-1: #338ced;
+	--team-1-soft: #1757ac;
+	--team-2: #e76624;
+	--team-2-soft: #8a3a12;
+}
+* { box-sizing: border-box; }
+body {
+	margin: 0;
+	background: var(--page);
+	color: var(--ink);
+	font: 16px/1.55 var(--body);
+}
+main { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; display: grid; gap: 40px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; text-wrap: balance; margin: 0; }
+h1 { font-size: 2.1rem; line-height: 1.15; }
+h2 { font-size: 1.45rem; }
+h3 { font-size: 1.05rem; font-family: var(--body); }
+p { margin: 0; max-width: 68ch; }
+.muted { color: var(--ink-2); }
+section { display: grid; gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: grid; gap: 14px; min-width: 0; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(88px, 1fr)); gap: 12px; }
+.tile { display: grid; gap: 2px; }
+.tile b { font-size: 1.6rem; font-variant-numeric: tabular-nums; font-weight: 600; }
+.tile span { color: var(--ink-2); font-size: 0.85rem; }
+.team-name { display: flex; align-items: center; gap: 8px; }
+.swatch { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+ul.recs { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; max-width: 72ch; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px 2px 8px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; white-space: nowrap; border: 1px solid var(--line); background: var(--surface); }
+.chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--dot); }
+.chip[data-v="legitimate"] { --dot: var(--good); }
+.chip[data-v="watch"] { --dot: var(--warning); }
+.chip[data-v="review"] { --dot: var(--critical); }
+.chip[data-v="few"] { --dot: var(--axis); }
+.summary-row { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; align-items: baseline; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 0.92rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--ink-2); font-weight: 600; font-size: 0.8rem; }
+td.n, th.n { text-align: right; }
+.why { display: grid; gap: 10px; }
+.why div { display: grid; gap: 2px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.85rem; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { fill: var(--ink-2); font: 12px var(--body); }
+svg .value { fill: var(--ink); font-variant-numeric: tabular-nums; }
+svg .grid { stroke: var(--line); }
+svg .axis { stroke: var(--axis); }
+.hit { fill: transparent; cursor: default; }
+.hit:focus { outline: none; stroke: var(--accent); stroke-width: 2; }
+#tip { position: fixed; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 0.82rem; box-shadow: 0 4px 14px rgb(0 0 0 / 0.12); display: none; max-width: 260px; z-index: 10; }
+.multiples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+@media (prefers-reduced-motion: no-preference) { .hit { transition: stroke 0.1s; } }
+</style>
+</head>
+<body>
+<main id="report">
+	<header id="top" style="display:grid;gap:8px">
+		<h1>Rejected rides</h1>
+		<p class="muted" id="meta"></p>
+	</header>
+
+	<section id="summary">
+		<h2>Summary</h2>
+		<div class="card" id="summary-teams"></div>
+		<div class="card">
+			<h3>Recommendations</h3>
+			<ul class="recs" id="recs"></ul>
+		</div>
+	</section>
+
+	<section id="figures">
+		<h2>The figures</h2>
+		<div class="grid-2" id="kpis"></div>
+		<div class="card" id="reasons-chart">
+			<div style="display:grid;gap:4px">
+				<h3>Why rides don't count</h3>
+				<p class="muted">Rejected rides per reason. The dark part is the one rider with the most rides for that reason: a long dark part means one person, not a rule.</p>
+			</div>
+			<div class="grid-2" id="reason-bars"></div>
+		</div>
+		<div class="card" id="trend-chart">
+			<div style="display:grid;gap:4px">
+				<h3>Rejection rate by month</h3>
+				<p class="muted">Share of each month's rides that break at least one rule.</p>
+			</div>
+			<div id="trend"></div>
+		</div>
+		<div class="card" id="margin-chart">
+			<div style="display:grid;gap:4px">
+				<h3>How far past the limit</h3>
+				<p class="muted">Rides rejected by a number (speed, pause, climbing, length), by how far they miss the limit. Bars on the left are near misses; bars on the right are rides the rule is made for.</p>
+			</div>
+			<div class="multiples" id="margins"></div>
+		</div>
+	</section>
+
+	<div id="teams" style="display:grid;gap:40px"></div>
+
+	<section id="comparison">
+		<h2>Teams compared</h2>
+		<p id="comparison-text"></p>
+		<h3>What the numbers can't tell</h3>
+		<p id="limits-text" class="muted"></p>
+	</section>
+</main>
+<div id="tip" role="status"></div>
+
+<script>
+const DATA = "__DATA__";
+const FINDINGS = "__FINDINGS__";
+
+const REASONS = {
+	pause: "Paused too long",
+	too_slow: "Too slow",
+	too_fast: "Too fast",
+	climbing_rate: "Climbing too fast",
+	too_short: "Too short",
+	manual: "Entered by hand",
+	flagged: "Flagged on Strava",
+	excluded_sport_type: "Excluded sport type",
+	overlap: "Overlaps a longer ride",
+};
+const VERDICTS = { legitimate: "Legitimate", watch: "Watch", review: "Review the rule", few: "Too few to tell" };
+const SVGNS = "http://www.w3.org/2000/svg";
+const teamIds = Object.keys(DATA.teams);
+const teamName = (id) => id.charAt(0).toUpperCase() + id.slice(1);
+const teamColor = (id, soft) => `var(--team-${teamIds.indexOf(id) + 1}${soft ? "-soft" : ""})`;
+const fmt = (n) => n.toLocaleString("en-GB");
+const monthName = (m) => new Date(`${m}-01T00:00:00Z`).toLocaleString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
+
+function el(tag, attrs = {}, ...children) {
+	const node = tag.startsWith("svg:") ? document.createElementNS(SVGNS, tag.slice(4)) : document.createElement(tag);
+	for (const [k, v] of Object.entries(attrs)) {
+		if (k === "text") node.textContent = v;
+		else if (k === "style" && typeof v === "object") Object.assign(node.style, v);
+		else node.setAttribute(k, v);
+	}
+	for (const c of children) if (c != null) node.append(c);
+	return node;
+}
+const chip = (v) => el("span", { class: "chip", "data-v": v, text: VERDICTS[v] ?? v });
+const swatch = (id) => el("span", { class: "swatch", style: { background: teamColor(id) } });
+
+// Tooltip: one for the page, on hover and keyboard focus.
+const tip = document.getElementById("tip");
+function hover(node, lines) {
+	node.setAttribute("tabindex", "0");
+	node.setAttribute("aria-label", lines.join(", "));
+	const show = (x, y) => {
+		tip.replaceChildren(...lines.map((l, i) => el("div", { text: l, style: i === 0 ? { fontWeight: 600 } : {} })));
+		tip.style.display = "block";
+		const w = tip.offsetWidth, h = tip.offsetHeight;
+		tip.style.left = `${Math.min(x + 14, innerWidth - w - 8)}px`;
+		tip.style.top = `${Math.max(8, y - h - 10)}px`;
+	};
+	node.addEventListener("pointermove", (e) => show(e.clientX, e.clientY));
+	node.addEventListener("pointerleave", () => (tip.style.display = "none"));
+	node.addEventListener("focus", () => { const r = node.getBoundingClientRect(); show(r.right, r.top); });
+	node.addEventListener("blur", () => (tip.style.display = "none"));
+}
+
+// Header and summary.
+const first = teamIds.map((t) => DATA.teams[t].firstRide).filter(Boolean).sort()[0];
+const last = teamIds.map((t) => DATA.teams[t].lastRide).filter(Boolean).sort().at(-1);
+document.getElementById("meta").textContent =
+	`${DATA.source === "remote" ? "Production" : "Local test data"}, rides from ${first} to ${last}, made on ${DATA.generated}. Counts only: no rider is named.`;
+
+const summary = document.getElementById("summary-teams");
+for (const id of teamIds) {
+	const s = FINDINGS.summary?.[id];
+	if (!s) continue;
+	summary.append(el("div", { class: "summary-row" },
+		el("span", { class: "team-name" }, swatch(id), el("b", { text: teamName(id) })),
+		el("span", {}, chip(s.status), " ", el("span", { text: s.text }))));
+}
+document.getElementById("recs").append(...(FINDINGS.recommendations ?? []).map((r) => el("li", { text: r })));
+
+// Key figures per team.
+for (const id of teamIds) {
+	const t = DATA.teams[id];
+	const tile = (n, label) => el("div", { class: "tile" }, el("b", { text: n }), el("span", { text: label }));
+	document.getElementById("kpis").append(el("div", { class: "card" },
+		el("h3", { class: "team-name" }, swatch(id), teamName(id)),
+		el("div", { class: "tiles" },
+			tile(fmt(t.judgedRides), "rides judged"),
+			tile(fmt(t.rejectedRides), "break a rule"),
+			tile(`${t.rejectionPercent ?? 0}%`, "rejection rate"),
+			tile(`${t.ridersWithARejection} of ${t.riders}`, "riders affected")),
+		el("p", { class: "muted", style: { fontSize: "0.85rem" }, text:
+			`Rules version ${t.rulesVersion}.` + (t.seasonOnlyRides ? ` ${fmt(t.seasonOnlyRides)} rides are before the window opens or after the deadline: they earn no Rynke, but the rules still decide whether they count for badges and ride figures.` : "") })));
+}
+
+// Reasons: one bar chart per team, a shared scale, top rider in the dark part.
+const reasonMax = Math.max(1, ...teamIds.flatMap((id) => Object.values(DATA.teams[id].byReason).map((r) => r.rides)));
+function reasonBars(id) {
+	const reasons = Object.entries(DATA.teams[id].byReason).sort((a, b) => b[1].rides - a[1].rides);
+	const W = 440, labelW = 150, row = 30, H = Math.max(1, reasons.length) * row + 8;
+	const x = (n) => ((W - labelW - 40) * n) / reasonMax;
+	const svg = el("svg:svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${teamName(id)}: rejected rides per reason` });
+	reasons.forEach(([code, r], i) => {
+		const y = i * row + 4;
+		const top = r.ridesPerRider?.[0] ?? 0;
+		svg.append(el("svg:text", { x: 0, y: y + 15, text: REASONS[code] ?? code }));
+		svg.append(el("svg:rect", { x: labelW, y: y + 3, width: Math.max(2, x(top)), height: 16, rx: 3, fill: teamColor(id) }));
+		if (r.rides > top) svg.append(el("svg:rect", { x: labelW + x(top) + 2, y: y + 3, width: Math.max(2, x(r.rides - top) - 2), height: 16, rx: 3, fill: teamColor(id, true) }));
+		svg.append(el("svg:text", { class: "value", x: labelW + x(r.rides) + 6, y: y + 15, text: r.rides }));
+		const hit = el("svg:rect", { class: "hit", x: 0, y, width: W, height: row - 2 });
+		hover(hit, [`${teamName(id)}: ${REASONS[code] ?? code}`, `${r.rides} rides from ${r.riders} riders`, `One rider: ${top} rides (${r.topRiderPercent}%)`, `${r.onlyThisReason} rejected for this reason only`, `${fmt(r.km)} km`]);
+		svg.append(hit);
+	});
+	if (!reasons.length) svg.append(el("svg:text", { x: 0, y: 18, text: "No rejected rides." }));
+	return el("div", { style: { display: "grid", gap: "8px" } },
+		el("div", { class: "team-name" }, swatch(id), el("b", { text: teamName(id) })),
+		svg,
+		el("div", { class: "legend" },
+			el("span", {}, el("span", { class: "swatch", style: { background: teamColor(id) } }), "the one rider with the most"),
+			el("span", {}, el("span", { class: "swatch", style: { background: teamColor(id, true) } }), "every other rider")));
+}
+document.getElementById("reason-bars").append(...teamIds.map(reasonBars));
+
+// Monthly rejection rate: one line per team, labelled at its end.
+(function trend() {
+	const months = [...new Set(teamIds.flatMap((id) => Object.keys(DATA.teams[id].byMonth)))].sort();
+	const W = 900, H = 260, L = 44, R = 90, T = 12, B = 28;
+	const rate = (m) => (m && m.judged ? (100 * m.rejected) / m.judged : null);
+	const max = Math.max(5, ...teamIds.flatMap((id) => months.map((m) => rate(DATA.teams[id].byMonth[m]) ?? 0)));
+	const top = Math.ceil(max / 5) * 5;
+	const x = (i) => L + (months.length < 2 ? (W - L - R) / 2 : ((W - L - R) * i) / (months.length - 1));
+	const y = (v) => T + (H - T - B) * (1 - v / top);
+	const svg = el("svg:svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Rejection rate by month, per team" });
+	for (let v = 0; v <= top; v += top / 5) {
+		svg.append(el("svg:line", { class: v ? "grid" : "axis", x1: L, x2: W - R, y1: y(v), y2: y(v) }));
+		svg.append(el("svg:text", { x: L - 8, y: y(v) + 4, "text-anchor": "end", text: `${Math.round(v)}%` }));
+	}
+	months.forEach((m, i) => svg.append(el("svg:text", { x: x(i), y: H - 8, "text-anchor": "middle", text: monthName(m) })));
+	for (const id of teamIds) {
+		const pts = months.map((m, i) => [i, rate(DATA.teams[id].byMonth[m]), DATA.teams[id].byMonth[m]]).filter((p) => p[1] !== null);
+		if (!pts.length) continue;
+		svg.append(el("svg:polyline", { points: pts.map(([i, v]) => `${x(i)},${y(v)}`).join(" "), fill: "none", stroke: teamColor(id), "stroke-width": 2, "stroke-linejoin": "round" }));
+		for (const [i, v, m] of pts) {
+			svg.append(el("svg:circle", { cx: x(i), cy: y(v), r: 4, fill: teamColor(id), stroke: "var(--surface)", "stroke-width": 2 }));
+			const hit = el("svg:circle", { class: "hit", cx: x(i), cy: y(v), r: 12 });
+			hover(hit, [`${teamName(id)}, ${monthName(months[i])}`, `${v.toFixed(1)}% rejected`, `${m.rejected} of ${m.judged} rides`]);
+			svg.append(hit);
+		}
+		const [li, lv] = pts.at(-1);
+		svg.append(el("svg:text", { x: x(li) + 10, y: y(lv) + 4, style: "fill:var(--ink);font-weight:600", text: teamName(id) }));
+	}
+	document.getElementById("trend").append(svg);
+	const note = months.at(-1) === DATA.generated.slice(0, 7) ? el("p", { class: "muted", style: { fontSize: "0.85rem" }, text: `${monthName(months.at(-1))} is still running.` }) : null;
+	if (note) document.getElementById("trend").append(note);
+})();
+
+// Margins: small multiples, one per team and reason a number decides.
+(function margins() {
+	const host = document.getElementById("margins");
+	for (const id of teamIds) {
+		for (const [code, r] of Object.entries(DATA.teams[id].byReason)) {
+			const b = r.margin?.buckets;
+			if (!b || !r.margin.measured) continue;
+			const labels = Object.keys(b), values = Object.values(b);
+			const W = 300, H = 150, T = 14, B = 34, L = 6;
+			const top = Math.max(1, ...values);
+			const bw = (W - L) / labels.length;
+			const svg = el("svg:svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${teamName(id)}, ${REASONS[code] ?? code}: rides by how far past the limit` });
+			svg.append(el("svg:line", { class: "axis", x1: L, x2: W, y1: H - B, y2: H - B }));
+			labels.forEach((label, i) => {
+				const h = ((H - T - B) * values[i]) / top;
+				const x0 = L + i * bw;
+				if (values[i]) {
+					svg.append(el("svg:rect", { x: x0 + 2, y: H - B - h, width: bw - 4, height: h, rx: 3, fill: i < 2 ? teamColor(id) : teamColor(id, true) }));
+					svg.append(el("svg:text", { class: "value", x: x0 + bw / 2, y: H - B - h - 4, "text-anchor": "middle", text: values[i] }));
+				}
+				svg.append(el("svg:text", { x: x0 + bw / 2, y: H - B + 14, "text-anchor": "middle", style: "font-size:10px", text: label.replace("over ", ">").replace("0–5%", "≤5").replaceAll("%", "") }));
+				const hit = el("svg:rect", { class: "hit", x: x0, y: T, width: bw, height: H - T - B });
+				hover(hit, [`${teamName(id)}: ${REASONS[code] ?? code}`, `${values[i]} rides ${label} past the limit`]);
+				svg.append(hit);
+			});
+			svg.append(el("svg:text", { x: W / 2, y: H - 4, "text-anchor": "middle", text: "% over the limit" }));
+			const unmeasured = r.rides - r.margin.measured;
+			host.append(el("div", { style: { display: "grid", gap: "6px" } },
+				el("div", { class: "team-name" }, swatch(id), el("b", { text: `${teamName(id)}: ${REASONS[code] ?? code}` })),
+				el("span", { class: "muted", style: { fontSize: "0.85rem" }, text: `${r.margin.measured} rides; ${r.margin.within10Percent} within 10% of the limit` + (unmeasured ? `; ${unmeasured} without a figure to measure (no distance)` : "") }),
+				svg));
+		}
+	}
+	if (!host.children.length) host.append(el("p", { class: "muted", text: "No ride was rejected by a number." }));
+})();
+
+// One section per team: reasons table with verdicts, why, trend, recommendation.
+for (const id of teamIds) {
+	const t = DATA.teams[id];
+	const f = FINDINGS.teams?.[id] ?? {};
+	const reasons = Object.entries(t.byReason).sort((a, b) => b[1].rides - a[1].rides);
+	const rows = reasons.map(([code, r]) => el("tr", {},
+		el("td", { text: REASONS[code] ?? code }),
+		el("td", { class: "n", text: r.rides }),
+		el("td", { class: "n", text: r.riders }),
+		el("td", { class: "n", text: `${r.topRiderPercent}%` }),
+		el("td", { class: "n", text: `${r.percentOfJudgedRides}%` }),
+		el("td", { class: "n", text: r.onlyThisReason }),
+		el("td", {}, f.reasons?.[code] ? chip(f.reasons[code].verdict) : "")));
+	const whys = reasons.filter(([code]) => f.reasons?.[code]?.why).map(([code]) =>
+		el("div", {}, el("b", { text: REASONS[code] ?? code }), el("p", { text: f.reasons[code].why })));
+	document.getElementById("teams").append(el("section", { id: `team-${id}` },
+		el("h2", { class: "team-name" }, swatch(id), teamName(id)),
+		el("div", { class: "card" },
+			el("h3", { text: "Reasons" }),
+			el("div", { class: "table-wrap" }, el("table", {},
+				el("thead", {}, el("tr", {}, ...["Reason", "Rides", "Riders", "One rider", "Of all rides", "Only reason", "Verdict"].map((h, i) => el("th", { class: i && i < 6 ? "n" : "", text: h })))),
+				el("tbody", {}, ...rows)))),
+		whys.length ? el("div", { class: "card why" }, el("h3", { text: "Why" }), ...whys) : null,
+		f.trend ? el("div", { class: "card" }, el("h3", { text: "Trend" }), el("p", { text: f.trend })) : null,
+		f.recommendation ? el("div", { class: "card" }, el("h3", { text: "Recommendation" }), el("p", { text: f.recommendation })) : null));
+}
+
+document.getElementById("comparison-text").textContent = FINDINGS.comparison ?? "";
+document.getElementById("limits-text").textContent = FINDINGS.limits ?? "";
+</script>
+</body>
+</html>

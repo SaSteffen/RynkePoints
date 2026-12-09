@@ -19,6 +19,9 @@ strava-review/
 # delete the folder by hand once every rider has their album.
 season-albums/
 
+# Rejection reports (the rejection-report skill): counts only, still local.
+rejection-reports/
+
 # Local secrets — Strava client secret, token encryption key, etc. Production
 # secrets live in Cloudflare (`wrangler secret put`), never in git
 # (constitution Principle I). .dev.vars.example IS committed.
