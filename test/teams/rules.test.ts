@@ -111,19 +111,19 @@ describe(`${team.id}'s own rules (US3)`, () => {
 // Hamburg's history stays versions 1–3 without a minimum; Europe's shares
 // those three objects and adds its own version 4.
 describe("Hamburg's and Europe's rule histories side by side", () => {
-	it("keeps Hamburg on version 3 without a minimum ride length", () => {
+	it("keeps Hamburg on version 4 without a minimum ride length", () => {
 		const inEffect = currentRules(hamburg.rules);
-		expect(inEffect.version).toBe(3);
+		expect(inEffect.version).toBe(4);
 		for (const rules of hamburg.rules) {
 			expect("minRideKm" in rules).toBe(false);
 		}
 	});
 
-	it("gives Europe Hamburg's three versions, then its own versions 4 to 7", () => {
+	it("gives Europe Hamburg's three versions, then its own versions 4 to 8", () => {
 		expect(europe.rules.map((rules) => rules.version)).toEqual([
-			1, 2, 3, 4, 5, 6, 7,
+			1, 2, 3, 4, 5, 6, 7, 8,
 		]);
-		for (const [i, rules] of hamburg.rules.entries()) {
+		for (const [i, rules] of hamburg.rules.slice(0, 3).entries()) {
 			expect(europe.rules[i]).toBe(rules);
 		}
 		expect(rulesForVersion(europe.rules, 4)?.minRideKm).toBe(25);
@@ -132,7 +132,10 @@ describe("Hamburg's and Europe's rule histories side by side", () => {
 		expect(inEffect.distanceMinKm).toEqual({ outdoor: 25, virtual: 1 });
 		expect(inEffect.virtualMaxSpeedKmh).toBe(50);
 		expect(inEffect.virtualMinSpeedKmh).toBe(0);
+		expect(inEffect.excludedOutdoorsOnly).toBe(true);
 		expect(inEffect.minSpeedKmh).toBe(10);
+		// Hamburg's version 4 is its own: Europe shares only versions 1 to 3.
+		expect(europe.rules[3]).not.toBe(hamburg.rules[3]);
 		for (const rules of hamburg.rules) {
 			expect("virtualMaxSpeedKmh" in rules).toBe(false);
 			expect("virtualMinSpeedKmh" in rules).toBe(false);
@@ -155,12 +158,13 @@ describe("Hamburg's and Europe's rule histories side by side", () => {
 		expect(inEffect.minOutsideTraining).toBe(84);
 	});
 
-	it("pins Europe's version 7 values to its version", () => {
+	it("pins Europe's version 8 values to its version", () => {
 		const inEffect = currentRules(europe.rules);
 		const fingerprint =
 			'{"distanceMinKm":{"outdoor":25,"virtual":1},"distanceStepKm":10,' +
 			'"distanceStepRynke":1,"elevationStepM":1000,' +
-			'"elevationStepRynke":5,"excludedSportTypes":["EBikeRide","EMountainBikeRide"],' +
+			'"elevationStepRynke":5,"excludedOutdoorsOnly":true,' +
+			'"excludedSportTypes":["EBikeRide","EMountainBikeRide"],' +
 			'"maxClimbMPerH":1500,"maxPausedShare":{"den":1,"num":1},"maxSpeedKmh":45,' +
 			'"minOutsideTraining":84,"minSpeedKmh":10,' +
 			'"teamEvents":{' +
@@ -169,7 +173,7 @@ describe("Hamburg's and Europe's rule histories side by side", () => {
 			'"training_weekend_day":{"team":0,"training":0}},' +
 			'"teamThreshold":null,"trainingThreshold":250,"virtualMaxSpeedKmh":50,' +
 			'"virtualMinSpeedKmh":0}';
-		expect(inEffect.version).toBe(7);
+		expect(inEffect.version).toBe(8);
 		expect(
 			rulesFingerprint(inEffect),
 			"a rule value changed: raise Europe's version and effectiveDate, then update this fingerprint",
@@ -188,7 +192,7 @@ const DATES_OF_VERSION: Record<
 	{ version: number; dates: Record<string, string> }
 > = {
 	hamburg: {
-		version: 3,
+		version: 4,
 		dates: {
 			SEASON_START_DATE: "2026-09-01",
 			QUALIFICATION_START_DATE: "2026-09-01",
@@ -196,7 +200,7 @@ const DATES_OF_VERSION: Record<
 		},
 	},
 	europe: {
-		version: 7,
+		version: 8,
 		dates: {
 			SEASON_START_DATE: "2026-09-01",
 			QUALIFICATION_START_DATE: "2027-01-01",

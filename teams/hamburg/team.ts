@@ -61,6 +61,16 @@ const RULES_V3: RynkeRules = {
 	maxPausedShare: { num: 1, den: 1 },
 };
 
+// Version 4 (2026-12-09): e-bike rides stay left out outdoors only. Nobody
+// rides an e-bike on an indoor trainer; a trainer app that names its sessions
+// E-Bike Ride records a virtual ride, and the virtual ride's limits judge it.
+const RULES_V4: RynkeRules = {
+	...RULES_V3,
+	version: 4,
+	effectiveDate: "2026-12-09",
+	excludedOutdoorsOnly: true,
+};
+
 /** The founding team: German by default, its own German phrases and badge names. */
 export const hamburg: TeamData = {
 	id: "hamburg",
@@ -68,7 +78,7 @@ export const hamburg: TeamData = {
 	shortName: "RynkePoints",
 	defaultLocale: "de",
 	foreignLocale: "en",
-	rules: [RULES_V1, RULES_V2, RULES_V3],
+	rules: [RULES_V1, RULES_V2, RULES_V3, RULES_V4],
 	// Every kind of src/rynke/team-events.ts, the Tour de Paris among them.
 	eventKinds: [
 		"team_training",

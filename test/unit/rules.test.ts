@@ -22,7 +22,7 @@ describe("CURRENT_RULES", () => {
 	it("has the values of data-model.md", () => {
 		const { effectiveDate, ...values } = CURRENT_RULES;
 		expect(values).toEqual({
-			version: 3,
+			version: 4,
 			distanceStepKm: 10,
 			distanceStepRynke: 1,
 			elevationStepM: 1000,
@@ -32,6 +32,7 @@ describe("CURRENT_RULES", () => {
 			maxSpeedKmh: 45,
 			maxClimbMPerH: 1500,
 			excludedSportTypes: ["EBikeRide", "EMountainBikeRide"],
+			excludedOutdoorsOnly: true,
 			trainingThreshold: 250,
 			teamThreshold: 25,
 			minOutsideTraining: 167,
@@ -45,10 +46,11 @@ describe("CURRENT_RULES", () => {
 	});
 
 	it("pins its values to its version", () => {
-		// version: 3
+		// version: 4
 		const fingerprint =
 			'{"distanceStepKm":10,"distanceStepRynke":1,"elevationStepM":1000,' +
-			'"elevationStepRynke":5,"excludedSportTypes":["EBikeRide","EMountainBikeRide"],' +
+			'"elevationStepRynke":5,"excludedOutdoorsOnly":true,' +
+			'"excludedSportTypes":["EBikeRide","EMountainBikeRide"],' +
 			'"maxClimbMPerH":1500,"maxPausedShare":{"den":1,"num":1},"maxSpeedKmh":45,' +
 			'"minOutsideTraining":167,"minSpeedKmh":10,' +
 			'"teamEvents":{' +
@@ -56,7 +58,7 @@ describe("CURRENT_RULES", () => {
 			'"technique_training":{"team":5,"training":5},' +
 			'"training_weekend_day":{"team":5,"training":10}},' +
 			'"teamThreshold":25,"trainingThreshold":250}';
-		expect(CURRENT_RULES.version).toBe(3);
+		expect(CURRENT_RULES.version).toBe(4);
 		expect(
 			rulesFingerprint(CURRENT_RULES),
 			"a rule value changed: raise CURRENT_RULES.version and effectiveDate, then update this fingerprint",
@@ -246,8 +248,8 @@ describe("RULES_HISTORY", () => {
 		expect(Math.max(...versions)).toBe(CURRENT_RULES.version);
 	});
 
-	it("holds versions 1 to 3, in this order", () => {
-		expect(RULES_HISTORY.map((rules) => rules.version)).toEqual([1, 2, 3]);
+	it("holds versions 1 to 4, in this order", () => {
+		expect(RULES_HISTORY.map((rules) => rules.version)).toEqual([1, 2, 3, 4]);
 	});
 
 	it("keeps the event amounts in version 1: version 2 changes logic, not values", () => {

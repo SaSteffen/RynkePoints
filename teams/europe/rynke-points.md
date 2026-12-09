@@ -2,7 +2,7 @@
 title: "Rynke Points"
 subtitle: "How to collect your Rynke for the Tour de Paris"
 author: "Team Rynkeby Europe"
-date: "Rules version 7, as of 6 December 2026"
+date: "Rules version 8, as of 9 December 2026"
 lang: en
 ---
 
@@ -15,7 +15,8 @@ own rules since feature 039: no Team Rynke, team events or Tour de Paris days,
 and since rules version 5 (2026-11-19) the minimum for kilometre Rynke, 25 km
 outdoors and 1 km on virtual rides, and since rules version 6 (2026-11-20) an
 average of up to 50 km/h on virtual rides, and since rules version 7
-(2026-12-06) no lowest average speed on virtual rides. It names the training season (1
+(2026-12-06) no lowest average speed on virtual rides, and since rules version 8
+(2026-12-09) e-bike rides left out outdoors only. It names the training season (1
 September to 31 August) and the qualification period (1 January to 30 June)
 apart. The front matter names the rules version in effect: raise it with every new
 version in teams/europe/team.ts. Keep the rest in step with Hamburg's. Render
