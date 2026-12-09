@@ -13,6 +13,10 @@ English sentences for the administrators, without formatting or links, and
 name no team, place or rider: every team shows the same list.
 -->
 
+## 1.8.0
+
+- A ride on an indoor trainer counts as a virtual ride even when the trainer app names it an e-bike ride. E-bike rides outdoors still don't count. This is a new rules version.
+
 ## 1.7.1
 
 - Riders who hide a ride's start time and ride more than once a day are checked for edited rides again. Their check used to fail every hour, so the usage view warned daily that riders waited over 24 hours and that a list was in the wrong order.
