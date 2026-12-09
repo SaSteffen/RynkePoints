@@ -10,7 +10,7 @@ import type { CountingWindow, RynkeRules } from "../../src/rynke/rules";
 import { toActivityRecord } from "../../src/strava/activity";
 import { ATHLETE_A, makeStravaActivity, NOW } from "../support/fixtures";
 import { makeRide, WINDOW } from "../support/rides";
-import { CURRENT_RULES } from "../support/team-rules";
+import { CURRENT_RULES, rulesForVersion } from "../support/team-rules";
 
 function evaluate(
 	rides: Ride[],
@@ -508,6 +508,84 @@ describe("minimum ride length (feature 039 research R5)", () => {
 
 // Europe's version 7: a virtual ride needs no lowest average speed, since a
 // session on Rouvy or Zwift may end on the summit; rides outdoors keep 10 km/h.
+describe("e-bike rides left out outdoors only", () => {
+	const OUTDOORS_ONLY: RynkeRules = {
+		...CURRENT_RULES,
+		version: 99,
+		excludedOutdoorsOnly: true,
+	};
+	const ebike = { km: 30, movingH: 1.2 } as const;
+
+	it("still leaves out an e-bike ride outdoors", () => {
+		const { results } = evaluate(
+			[
+				makeRide({ id: "1", sportType: "EBikeRide", start: day(1), ...ebike }),
+				makeRide({
+					id: "2",
+					sportType: "EMountainBikeRide",
+					trainer: null,
+					start: day(2),
+					...ebike,
+				}),
+			],
+			OUTDOORS_ONLY,
+		);
+		expect(resultFor(results, "1").reasons).toEqual(["excluded_sport_type"]);
+		expect(resultFor(results, "2").reasons).toEqual(["excluded_sport_type"]);
+	});
+
+	it("counts a trainer ride that an app named E-Bike Ride, as a virtual ride", () => {
+		const { results } = evaluate(
+			[
+				makeRide({
+					id: "1",
+					sportType: "EBikeRide",
+					trainer: true,
+					start: day(1),
+					...ebike,
+				}),
+			],
+			OUTDOORS_ONLY,
+		);
+		expect(resultFor(results, "1")).toMatchObject({
+			counts: true,
+			isVirtual: true,
+		});
+	});
+
+	it("judges it by the virtual limits: other rules still apply", () => {
+		const { results } = evaluate(
+			[
+				makeRide({
+					id: "1",
+					sportType: "EBikeRide",
+					trainer: true,
+					km: 300,
+					movingH: 4,
+					manual: true,
+				}),
+			],
+			OUTDOORS_ONLY,
+		);
+		expect(resultFor(results, "1").reasons).toEqual(["manual", "too_fast"]);
+	});
+
+	it("leaves the same ride out without the rule value", () => {
+		const { results } = evaluate(
+			[
+				makeRide({
+					id: "1",
+					sportType: "EBikeRide",
+					trainer: true,
+					...ebike,
+				}),
+			],
+			rulesForVersion(3) as RynkeRules,
+		);
+		expect(resultFor(results, "1").reasons).toEqual(["excluded_sport_type"]);
+	});
+});
+
 describe("no lowest speed for virtual rides", () => {
 	const SLOW_VIRTUAL: RynkeRules = {
 		...CURRENT_RULES,

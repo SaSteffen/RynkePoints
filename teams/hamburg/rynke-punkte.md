@@ -2,7 +2,7 @@
 title: "Rynke-Punkte"
 subtitle: "So sammelst du deine Rynke für die Tour de Paris"
 author: "Team Rynkeby Hamburg"
-date: "Regelversion 3, Stand: 9. Oktober 2026"
+date: "Regelversion 4, Stand: 9. Dezember 2026"
 lang: de
 ---
 

@@ -64,6 +64,14 @@ export interface RynkeRules {
 	 */
 	distanceMinKm?: { outdoor: number; virtual: number };
 	excludedSportTypes: readonly string[];
+	/**
+	 * `excludedSportTypes` leaves out rides outdoors only (decided on
+	 * 2026-12-09): nobody rides an e-bike on an indoor trainer, so a trainer
+	 * ride is a virtual ride whatever sport type its app gave it, and the
+	 * virtual ride's limits judge it. Absent means every ride, so a team
+	 * without it keeps its rule objects and fingerprints.
+	 */
+	excludedOutdoorsOnly?: true;
 	trainingThreshold: number;
 	/**
 	 * `null`: the team has no Team Rynke (feature 039 research R2). Nobody
