@@ -70,6 +70,17 @@ const EUROPE_RULES_V7: RynkeRules = {
 	virtualMinSpeedKmh: 0,
 };
 
+// Version 8 (2026-12-09, as Hamburg's version 4): e-bike rides stay left out
+// outdoors only. Nobody rides an e-bike on an indoor trainer; a trainer app
+// that names its sessions E-Bike Ride records a virtual ride, and the virtual
+// ride's limits judge it.
+const EUROPE_RULES_V8: RynkeRules = {
+	...EUROPE_RULES_V7,
+	version: 8,
+	effectiveDate: "2026-12-09",
+	excludedOutdoorsOnly: true,
+};
+
 // Team Rynkeby Europe (feature 026). English by default, the common phrases and
 // badge names, its own coin. Everything it hasn't supplied yet is copied from
 // the founding team and named in `placeholders` (FR-053), so `team-check
@@ -90,6 +101,7 @@ export const europe: TeamData = {
 		EUROPE_RULES_V5,
 		EUROPE_RULES_V6,
 		EUROPE_RULES_V7,
+		EUROPE_RULES_V8,
 	],
 	// No team events and no Tour de Paris days (feature 039 research R3).
 	eventKinds: [],

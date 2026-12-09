@@ -1277,14 +1277,14 @@ async function rulesAndNotice(athleteId = ATHLETE_A, acceptLanguage?: string) {
 const VERSION = CURRENT_RULES.version;
 const NEXT = VERSION + 1;
 
-const UPDATING = "Seit dem 09.10.2026 gelten neue Regeln.";
+const UPDATING = "Seit dem 09.12.2026 gelten neue Regeln.";
 
 describe("GET /me rules and notices (US6)", () => {
 	it("S6-1: names the rules version, the window and the handout", async () => {
 		await seedBalance(ATHLETE_A);
 		const { html, rulesRow, notice, rules } = await rulesAndNotice();
 		expect(rules).toContain(
-			`Regel-Version ${VERSION}, gültig seit dem 09.10.2026.`,
+			`Regel-Version ${VERSION}, gültig seit dem 09.12.2026.`,
 		);
 		expect(rules).toContain(
 			"Es zählt alles vom 01.09.2026 bis zum 30.06.2027.",

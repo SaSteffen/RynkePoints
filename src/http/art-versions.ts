@@ -189,6 +189,6 @@ export const ART_VERSIONS: Readonly<Record<string, string>> = {
 	"/teams/europe/badges/team-running-1000.svg": "7f80c49bb9",
 	"/teams/europe/coin/rynke-coin-back.svg": "5b335b3435",
 	"/teams/europe/coin/rynke-coin-front.svg": "cc6012632c",
-	"/rynke-punkte.pdf": "adde9d3138",
-	"/teams/europe/rynke-points.pdf": "49347aa104",
+	"/rynke-punkte.pdf": "a9db7d7ffa",
+	"/teams/europe/rynke-points.pdf": "abe24c352d",
 };

@@ -216,7 +216,10 @@ function reasonsFor(
 	} else if (date > window.deadline) {
 		reasons.push("after_deadline");
 	}
-	if (rules.excludedSportTypes.includes(ride.sportType)) {
+	if (
+		rules.excludedSportTypes.includes(ride.sportType) &&
+		!(rules.excludedOutdoorsOnly && isVirtual(ride))
+	) {
 		reasons.push("excluded_sport_type");
 	}
 	// FR-005g: under every rule version, so not a rule value.

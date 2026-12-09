@@ -96,7 +96,9 @@ describe("renderProgress (feature 009)", () => {
 		expect(page).toContain(
 			`<h2 id="progress-heading">${c["progress.heading"]}</h2>`,
 		);
-		expect(page).toContain(c["progress.rules"].replace("{version}", "3"));
+		expect(page).toContain(
+			c["progress.rules"].replace("{version}", String(CURRENT_RULES.version)),
+		);
 		expect(String(renderProgress(en, exampleView))).toContain(
 			'data-locale="en-GB"',
 		);
