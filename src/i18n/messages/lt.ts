@@ -859,10 +859,14 @@ export const lt: Catalog = {
 	"badges.about.virtual_rides": "Treniruoklio ir virtualūs kilometrai.",
 	"badges.about.swim_length": "Tavo ilgiausias vienas plaukimas, bet kur.",
 	"badges.about.swimming": "Visi kilometrai, kuriuos nuplaukei.",
-	"badges.about.winter_november": "Lapkričio dienos su važiavimu lauke.",
-	"badges.about.winter_december": "Gruodžio dienos su važiavimu lauke.",
-	"badges.about.winter_january": "Sausio dienos su važiavimu lauke.",
-	"badges.about.winter_february": "Vasario dienos su važiavimu lauke.",
+	"badges.about.winter_november":
+		"Lapkričio dienos su važiavimu lauke, ne mažiau kaip 2 km.",
+	"badges.about.winter_december":
+		"Gruodžio dienos su važiavimu lauke, ne mažiau kaip 2 km.",
+	"badges.about.winter_january":
+		"Sausio dienos su važiavimu lauke, ne mažiau kaip 2 km.",
+	"badges.about.winter_february":
+		"Vasario dienos su važiavimu lauke, ne mažiau kaip 2 km.",
 	"badges.about.surprise": "?",
 	"badges.about.team_training_rynke":
 		"Visų dviratininkų Treniruočių Rynke kartu.",

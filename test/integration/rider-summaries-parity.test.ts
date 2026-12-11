@@ -399,7 +399,7 @@ describe("the rider's own Badges figures from their row (organiser graphs)", () 
 		await evaluateChange(ctx, ATHLETE_A, {
 			kind: "upsert",
 			records: [
-				// Virtual only, in January: a virtual day, no outdoor day.
+				// Virtual only, in January: a virtual day, no winter day.
 				ride("2027-01-10", 25000.7, { sport_type: "VirtualRide" }),
 				// Virtual and outdoor on one day: one outdoor day, in February.
 				ride("2027-02-14", 31000.3, { sport_type: "VirtualRide" }),
@@ -408,13 +408,18 @@ describe("the rider's own Badges figures from their row (organiser graphs)", () 
 					start_date_local: "2027-02-14T15:15:00Z",
 				}),
 				ride("2027-02-15", 80000.1),
+				// Kept out by its pause alone: a winter day, nothing else (013
+				// Clarifications 2026-12-11).
+				ride("2027-01-20", 30000.2, { elapsed_time_s: 20000 }),
+				// Outdoor but under 2 km: no winter day.
+				ride("2027-01-21", 1999.5),
 				// After the season end, the longest of all: the figures leave it out.
 				ride("2027-09-02", 200000.5),
 			],
 		});
 		const fromRow = await figures();
 		expect(fromRow.distances[2]).toBeGreaterThan(0);
-		expect(fromRow.exact.winterDays[1]).toBeUndefined();
+		expect(fromRow.exact.winterDays[1]).toBe(1);
 		expect(fromRow.exact.winterDays[2]).toBe(2);
 		await deleteRows();
 		const fromStatements = await figures();

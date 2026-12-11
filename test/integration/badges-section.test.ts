@@ -1002,6 +1002,7 @@ describe("the hints", () => {
 			virtualDays: "[]",
 			ownDays: JSON.stringify(dates.map((d) => [d, 300_000, 1])),
 			rides: "[]",
+			winterDays: JSON.stringify(dates),
 		}).run();
 	}
 

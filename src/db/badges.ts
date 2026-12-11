@@ -4,6 +4,7 @@
 
 import type { EarnedBadge } from "../badges/evaluate";
 import type { DailyFigures } from "../badges/hints";
+import { WINTER_RIDE_SQL } from "../badges/winter";
 import { type CountingWindow, lastBadgeDay } from "../rynke/rules";
 import {
 	OWN_SUMMARY_SINCE,
@@ -14,6 +15,8 @@ import {
 	parseOwnDays,
 	parseRunDays,
 	parseVirtualDays,
+	parseWinterDays,
+	WINTER_SUMMARY_SINCE,
 } from "../rynke/summary";
 import { idsJson } from "../strava/id";
 import { LISTED_RIDER_IDS } from "./organiser";
@@ -184,7 +187,7 @@ export interface RiderBadgesRead {
 	/** Over the rider's counting rides (part C, research R29). */
 	longestRideM: number;
 	virtualDistanceM: number;
-	/** Calendar month → days with a counting ride that isn't virtual. */
+	/** Calendar month → winter days (src/badges/winter.ts). */
 	winterDays: Partial<Record<number, number>>;
 	/** Over the rider's swims, for the swim progress bars. */
 	longestSwimM: number;
@@ -225,7 +228,8 @@ export function riderBadgesStatements(
 		// research R15). Without it, `ownFiguresFromRides` follows.
 		db
 			.prepare(
-				`SELECT days, run_days, active, virtual_days, own_days FROM rider_summaries
+				`SELECT version, days, run_days, active, virtual_days, own_days, winter_days
+				FROM rider_summaries
 				WHERE athlete_id = ? AND version >= ${OWN_SUMMARY_SINCE}`,
 			)
 			.bind(athleteId),
@@ -269,19 +273,20 @@ async function ownFiguresFromRides(
 					AND substr(a.start_date_local, 1, 10) <= ?2`,
 			)
 			.bind(athleteId, lastBadgeDay(window)),
-		// Days with an outdoor counting ride, per calendar month, by the local
-		// start date as the evaluation counts them (research R24).
+		// Winter days (src/badges/winter.ts), per calendar month, by the local
+		// start date as the evaluation counts them (research R24). Not
+		// `SEASON_RIDE`: a ride kept out only by the pause rule counts here.
 		db
 			.prepare(
 				`SELECT CAST(substr(a.start_date_local, 6, 2) AS INTEGER) AS month,
 					count(DISTINCT substr(a.start_date_local, 1, 10)) AS days
 				FROM ride_results r JOIN activities a
 					ON a.strava_activity_id = r.strava_activity_id
-				WHERE r.athlete_id = ?1 AND ${SEASON_RIDE} AND r.is_virtual = 0
-					AND substr(a.start_date_local, 1, 10) <= ?2
+				WHERE r.athlete_id = ?1 AND ${WINTER_RIDE_SQL}
+					AND substr(a.start_date_local, 1, 10) BETWEEN ?2 AND ?3
 				GROUP BY month`,
 			)
-			.bind(athleteId, lastBadgeDay(window)),
+			.bind(athleteId, window.seasonStart, lastBadgeDay(window)),
 	]);
 	if (!sums || !days) throw new Error("D1 batch returned too few results");
 	const sum = (
@@ -321,11 +326,13 @@ export async function toRiderBadges(
 	}
 	const row = (
 		summary.results as {
+			version: number;
 			days: string;
 			run_days: string;
 			active: string;
 			virtual_days: string;
 			own_days: string;
+			winter_days: string;
 		}[]
 	)[0];
 	const daily: DailyFigures | null = row
@@ -335,6 +342,9 @@ export async function toRiderBadges(
 				virtualDays: parseVirtualDays(row.virtual_days),
 				ownDays: parseOwnDays(row.own_days),
 				active: parseActive(row.active),
+				...(row.version >= WINTER_SUMMARY_SINCE
+					? { winterDays: parseWinterDays(row.winter_days) }
+					: {}),
 			}
 		: null;
 	const own = daily
@@ -343,6 +353,7 @@ export async function toRiderBadges(
 				daily.virtualDays,
 				daily.ownDays,
 				lastBadgeDay(window),
+				daily.winterDays ?? null,
 			)
 		: await ownFiguresFromRides(db, athleteId, window);
 	const run = (runs.results as { longest_m: number; distance_m: number }[])[0];

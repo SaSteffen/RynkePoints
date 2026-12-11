@@ -170,6 +170,8 @@ const COLUMNS: Record<string, string[]> = {
 		"own_days",
 		// Feature 032.
 		"rides",
+		// Feature 013 part L: the winter days' own rule.
+		"winter_days",
 	],
 	badge_reveals: ["athlete_id", "badge_id", "earned_on"],
 	badge_rises: ["athlete_id", "badge_ids", "risen_at"],

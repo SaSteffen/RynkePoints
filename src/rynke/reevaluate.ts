@@ -37,6 +37,7 @@ import {
 	evaluateBadges,
 	type TourEvent,
 } from "../badges/evaluate";
+import { countsForWinter } from "../badges/winter";
 import { berlinDate } from "../config";
 import { listActivitiesOfRidersStatement } from "../db/activities";
 import {
@@ -386,6 +387,11 @@ interface Figures {
 	rides: (CountingRide & { startTime: string; seasonOnly?: true })[];
 	runs: (DatedRun & { startTime: string })[];
 	swims: (DatedSwim & { startTime: string })[];
+	/**
+	 * The local start dates of the rides that make a winter day
+	 * (`countsForWinter`), a pause-only ride's among them.
+	 */
+	winterDates: string[];
 }
 
 /**
@@ -393,7 +399,9 @@ interface Figures {
  * dates and hours count for the team surprises (FR-016, research R39).
  */
 function teamFiguresChanged(before: Figures, after: Figures): boolean {
-	return JSON.stringify(before) !== JSON.stringify(after);
+	// The winter days are personal badges only.
+	const team = ({ winterDates: _winterDates, ...rest }: Figures) => rest;
+	return JSON.stringify(team(before)) !== JSON.stringify(team(after));
 }
 
 /**
@@ -450,8 +458,20 @@ function evaluateState(
  */
 function figuresOf(state: RiderState, evaluation: Evaluation): Figures {
 	const rides: Figures["rides"] = [];
+	const winterDates: string[] = [];
 	for (const result of evaluation.results) {
 		const activity = state.activities.get(result.activityId);
+		if (
+			activity &&
+			countsForWinter({
+				reasons: result.reasons,
+				isVirtual: result.isVirtual,
+				distanceM: activity.distance_m,
+				movingS: activity.moving_time_s,
+			})
+		) {
+			winterDates.push(activity.start_date_local.slice(0, 10));
+		}
 		const seasonOnly = isSeasonOnly(result.reasons);
 		if ((!result.counts && !seasonOnly) || !activity) continue;
 		rides.push({
@@ -473,6 +493,7 @@ function figuresOf(state: RiderState, evaluation: Evaluation): Figures {
 		rides,
 		runs: [...state.runs.values()].map(dated),
 		swims: [...state.swims.values()].map(dated),
+		winterDates: [...new Set(winterDates)].sort(),
 	};
 }
 
@@ -613,7 +634,8 @@ function riderWrites(
 		stored.attended !== summary.attended ||
 		stored.virtual_days !== summary.virtualDays ||
 		stored.own_days !== summary.ownDays ||
-		stored.rides !== summary.rides
+		stored.rides !== summary.rides ||
+		stored.winter_days !== summary.winterDays
 	) {
 		writes.push(upsertSummaryStatement(db, athleteId, summary));
 	}

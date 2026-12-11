@@ -95,8 +95,10 @@ export interface Badge {
  * 10: rides before the qualification window count; the night owl's night
  * runs to 3:00, the early bird's morning from 3:00 to 6:00; the solstice badge
  * follows the real solstice days.
+ * 11: a winter day needs an outdoor ride of at least 2 km, and the pause rule
+ * no longer keeps one out (src/badges/winter.ts).
  */
-export const BADGE_CATALOG_VERSION = 10;
+export const BADGE_CATALOG_VERSION = 11;
 
 /** In the spec's order: personal first, then team. */
 export const BADGE_CATEGORIES: readonly BadgeCategory[] = [
