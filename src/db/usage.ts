@@ -212,6 +212,40 @@ export function teamCountsStatement(
 		.bind(since);
 }
 
+/**
+ * The other teams' Strava call totals from `since` on, as `teamCountsStatement`
+ * reads them (feature 047).
+ */
+export function teamCallCountsStatement(
+	db: D1Database,
+	since: string,
+): D1PreparedStatement {
+	return db
+		.prepare(
+			`SELECT * FROM usage_team_daily
+			WHERE day >= ? AND allowance IN ('strava_calls', 'strava_seen')
+			ORDER BY day`,
+		)
+		.bind(since);
+}
+
+/**
+ * A team's first day with a Strava call total from `since` on; null for none.
+ * One team at a time, so SQLite stops at the first row it finds.
+ */
+export function teamFirstCallDayStatement(
+	db: D1Database,
+	team: string,
+	since: string,
+): D1PreparedStatement {
+	return db
+		.prepare(
+			`SELECT MIN(day) AS day FROM usage_team_daily
+			WHERE day >= ? AND allowance = 'strava_calls' AND team = ?`,
+		)
+		.bind(since, team);
+}
+
 /** The rows of `teamCountsStatement`. */
 export function teamCountRecords(rows: readonly unknown[]): TeamCountRecord[] {
 	return (

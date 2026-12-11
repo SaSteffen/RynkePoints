@@ -109,6 +109,41 @@ export async function readCalls(
 }
 
 /**
+ * The counts and Strava's count from `since` on, as `readCalls` gives them,
+ * and the first day with a count from `firstFrom` on: what the usage marks
+ * need of the calls table's days (feature 048), without its history. Unknown
+ * actions and endpoints are left out of the first day too, as `readCalls`
+ * leaves them out.
+ */
+export async function readRecentCalls(
+	db: D1Database,
+	since: string,
+	firstFrom: string,
+): Promise<{
+	counts: CallCount[];
+	seen: Map<string, number>;
+	first: string | null;
+}> {
+	const [calls, first] = await Promise.all([
+		readCalls(db, since),
+		db
+			.prepare(
+				`SELECT MIN(day) AS day FROM strava_calls_daily
+				WHERE day >= ?1
+					AND action IN (SELECT value FROM json_each(?2))
+					AND endpoint IN (SELECT value FROM json_each(?3))`,
+			)
+			.bind(
+				firstFrom,
+				JSON.stringify(STRAVA_ACTIONS),
+				JSON.stringify(STRAVA_ENDPOINTS),
+			)
+			.first<{ day: string | null }>(),
+	]);
+	return { ...calls, first: first?.day ?? null };
+}
+
+/**
  * Deletes the days before `firstKept`, the other teams' call totals with them;
  * their other counts keep 13 months (FR-017).
  */
