@@ -140,13 +140,20 @@ export interface RecheckDay {
 	runsHeld: number;
 }
 
-/** The 14 latest days that have a row, newest first. */
-export async function readRecheckDays(db: D1Database): Promise<RecheckDay[]> {
+/**
+ * The 14 latest days that have a row, newest first; only those from `since`
+ * on when given, as the usage marks need (feature 048).
+ */
+export async function readRecheckDays(
+	db: D1Database,
+	since = "",
+): Promise<RecheckDay[]> {
 	const { results } = await db
 		.prepare(
 			`SELECT day, sent, skipped, failed, unordered, over_24h, runs_held
-			FROM recheck_daily ORDER BY day DESC LIMIT 14`,
+			FROM recheck_daily WHERE day >= ? ORDER BY day DESC LIMIT 14`,
 		)
+		.bind(since)
 		.all<{
 			day: string;
 			sent: number;

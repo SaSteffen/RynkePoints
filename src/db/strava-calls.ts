@@ -13,16 +13,16 @@ import { isOneOf } from "../work/messages";
 // daily total Strava reported in `strava_seen_daily`. Counts only, kept 30 days.
 
 /**
- * Counts one answered call, and raises the day's Strava count to `seen` if
- * that is higher. One batch.
+ * The statements that count one answered call, and raise the day's Strava
+ * count to `seen` if that is higher, for a batch.
  */
-export async function countCall(
+export function countCallStatements(
 	db: D1Database,
 	day: string,
 	action: StravaAction,
 	endpoint: StravaEndpoint,
 	seen: number | null,
-): Promise<void> {
+): D1PreparedStatement[] {
 	const call = db
 		.prepare(
 			`INSERT INTO strava_calls_daily (day, action, endpoint, calls)
@@ -30,11 +30,8 @@ export async function countCall(
 			ON CONFLICT (day, action, endpoint) DO UPDATE SET calls = calls + 1`,
 		)
 		.bind(day, action, endpoint);
-	if (seen === null) {
-		await call.run();
-		return;
-	}
-	await db.batch([
+	if (seen === null) return [call];
+	return [
 		call,
 		db
 			.prepare(
@@ -42,7 +39,7 @@ export async function countCall(
 				ON CONFLICT (day) DO UPDATE SET seen = MAX(seen, excluded.seen)`,
 			)
 			.bind(day, seen),
-	]);
+	];
 }
 
 /** Counts one call the budget refused before it was made. */
@@ -109,6 +106,41 @@ export async function readCalls(
 			]),
 		),
 	};
+}
+
+/**
+ * The counts and Strava's count from `since` on, as `readCalls` gives them,
+ * and the first day with a count from `firstFrom` on: what the usage marks
+ * need of the calls table's days (feature 048), without its history. Unknown
+ * actions and endpoints are left out of the first day too, as `readCalls`
+ * leaves them out.
+ */
+export async function readRecentCalls(
+	db: D1Database,
+	since: string,
+	firstFrom: string,
+): Promise<{
+	counts: CallCount[];
+	seen: Map<string, number>;
+	first: string | null;
+}> {
+	const [calls, first] = await Promise.all([
+		readCalls(db, since),
+		db
+			.prepare(
+				`SELECT MIN(day) AS day FROM strava_calls_daily
+				WHERE day >= ?1
+					AND action IN (SELECT value FROM json_each(?2))
+					AND endpoint IN (SELECT value FROM json_each(?3))`,
+			)
+			.bind(
+				firstFrom,
+				JSON.stringify(STRAVA_ACTIONS),
+				JSON.stringify(STRAVA_ENDPOINTS),
+			)
+			.first<{ day: string | null }>(),
+	]);
+	return { ...calls, first: first?.day ?? null };
 }
 
 /**
