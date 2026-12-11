@@ -1,7 +1,12 @@
 import type { Ctx } from "../../ctx";
-import { countActiveRiders, type RecheckDay } from "../../db/recheck";
+import {
+	countActiveRiders,
+	type RecheckDay,
+	readRecheckDays,
+} from "../../db/recheck";
 import { type Rider, setAdminAlerts } from "../../db/riders";
 import { readRoutingCounts } from "../../db/routing";
+import { readCalls } from "../../db/strava-calls";
 import { totalWaitingStatement } from "../../db/strava-work";
 import {
 	addDismissals,
@@ -23,8 +28,12 @@ import {
 } from "../../routing/warning";
 import {
 	type CallBreakdown,
+	type CallCount,
 	type CallDayRow,
 	callBreakdown,
+	callDayRows,
+	firstCallDay,
+	ownCallDays,
 	type StravaEndpoint,
 } from "../../strava/calls";
 import {
@@ -67,7 +76,11 @@ import {
 import { type Peer, usagePeers } from "../../usage/peers";
 import { recordUsage } from "../../usage/record";
 import { SHARED } from "../../usage/split";
-import { readUsageState, type UsageState } from "../../usage/state";
+import {
+	peerCallDays,
+	readUsageState,
+	type UsageState,
+} from "../../usage/state";
 import { seasonLines, seasonTop, thresholdBars } from "../charts";
 import { html, type SafeHtml } from "../html";
 import {
@@ -965,6 +978,11 @@ interface Operations {
 	cpuWeeks: readonly WeekSlot[];
 	cpuAvailable: boolean;
 	routing: readonly RoutingDay[];
+	/** The Strava calls' table: its 30 days, and their counts. */
+	callDays: readonly CallDayRow[];
+	callCounts: readonly CallCount[];
+	/** The re-check's 14 latest days. */
+	recheckDays: readonly RecheckDay[];
 	/** The day the Strava calls' breakdown shows. */
 	picked: string;
 	/** `?calls=` asked for a day: its row opens. */
@@ -987,9 +1005,9 @@ function betriebGroup(
 	const level = (id: string) =>
 		state.items.find((item) => item.target === `#${id}`)?.level;
 	const estimate = drainEstimateSeconds(ops.waiting, state.usage, ctx.now());
-	const callsToday = state.callDays.find((d) => d.day === today);
+	const callsToday = ops.callDays.find((d) => d.day === today);
 	const held = callsToday?.heldBack ?? 0;
-	const lastRecheck = state.recheckDays[0]?.day;
+	const lastRecheck = ops.recheckDays[0]?.day;
 	const routingToday = ops.routing.find((d) => d.day === today);
 	const cpuToday = ops.cpuDays.filter((d) => d.day === today);
 	const cpuSum = (pick: (d: CpuDay) => number) =>
@@ -1027,10 +1045,10 @@ function betriebGroup(
 			null,
 			callsBody(
 				i18n,
-				state.callDays,
+				ops.callDays,
 				teams.peers.length,
 				ops.picked,
-				callBreakdown(state.calls.counts, ops.picked),
+				callBreakdown(ops.callCounts, ops.picked),
 			),
 			ops.callsOpen,
 		),
@@ -1055,7 +1073,7 @@ function betriebGroup(
 				i18n,
 				ctx.team.recheckAllowance,
 				ops.activeRiders,
-				state.recheckDays,
+				ops.recheckDays,
 			),
 		),
 		betriebRow(
@@ -1120,32 +1138,50 @@ export function handleAdminUsage(
 		const today = utcDay(now);
 		// The list and its count are the state the shell read for the Admin
 		// tab's number (feature 048 research R5), so all show the same; the
-		// longer tables are read beside.
+		// longer tables are read beside: the state holds only today's and
+		// yesterday's rows.
 		// One read for the CPU table's days and the season graph's (feature 049
 		// research R4).
 		const cpuFrom = daysBefore(today, CPU_DAYS - 1);
 		const seasonFrom = seasonOf(today).from;
-		const [state, counts, activeRiders, cpuSeasonDays, routingCounts] =
-			await Promise.all([
-				viewer.usage ?? readUsageState(ctx, rider.athleteId),
-				db.batch([
-					totalWaitingStatement(db),
-					usageHistoryStatement(db, historyStart(today)),
-					teamCountsStatement(db, historyStart(today)),
-				]),
-				countActiveRiders(db, now),
-				// Days as text: the earlier one sorts first.
-				readCpuDays(db, [seasonFrom, cpuFrom].sort()[0] ?? cpuFrom),
-				readRoutingCounts(db, firstRoutingDay(today)),
-			]);
+		const callsFrom = firstCallDay(today);
+		const [
+			state,
+			counts,
+			activeRiders,
+			cpuSeasonDays,
+			routingCounts,
+			calls,
+			recheckDays,
+		] = await Promise.all([
+			viewer.usage ?? readUsageState(ctx, rider.athleteId),
+			db.batch([
+				totalWaitingStatement(db),
+				usageHistoryStatement(db, historyStart(today)),
+				teamCountsStatement(db, historyStart(today)),
+			]),
+			countActiveRiders(db, now),
+			// Days as text: the earlier one sorts first.
+			readCpuDays(db, [seasonFrom, cpuFrom].sort()[0] ?? cpuFrom),
+			readRoutingCounts(db, firstRoutingDay(today)),
+			readCalls(db, callsFrom),
+			readRecheckDays(db),
+		]);
 		const cpuState = state.states.get("cloudflare-cpu");
 		const waiting =
 			(counts[0]?.results[0] as { n: number } | undefined)?.n ?? 0;
 		const records = usageRecords(counts[1]?.results ?? []);
+		const peers = usagePeers(ctx.env);
+		const teamRecords = teamCountRecords(counts[2]?.results ?? []);
+		const callDays = callDayRows(
+			today,
+			ownCallDays(calls.counts, calls.seen),
+			peerCallDays(peers, teamRecords, callsFrom),
+		);
 		const teams = teamsOf(
 			i18n,
-			usagePeers(ctx.env),
-			teamCountRecords(counts[2]?.results ?? []),
+			peers,
+			teamRecords,
 			today,
 			new Map(
 				[...state.cloudflare.latest].map(([id, record]) => [id, record.day]),
@@ -1154,7 +1190,7 @@ export function handleAdminUsage(
 		const url = new URL(request.url);
 		// The day `?calls=` picks if it is one shown, else today.
 		const askedDay = url.searchParams.get("calls");
-		const picked = state.callDays.find((d) => d.day === askedDay)?.day ?? today;
+		const picked = callDays.find((d) => d.day === askedDay)?.day ?? today;
 		// The figure `?days=` names opens with its table of days.
 		const asked = url.searchParams.get("days") ?? "";
 		const openDays = isRecordedAllowance(asked) ? asked : null;
@@ -1179,6 +1215,9 @@ export function handleAdminUsage(
 				cpuState?.lastFailureAt == null ||
 				(cpuState.lastSuccessAt ?? 0) > cpuState.lastFailureAt,
 			routing: routingDays(routingCounts, ctx.team.id),
+			callDays,
+			callCounts: calls.counts,
+			recheckDays,
 			picked,
 			callsOpen: askedDay !== null,
 		};

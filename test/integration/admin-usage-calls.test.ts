@@ -9,6 +9,7 @@ import {
 	sessionCookie,
 	type TestCtx,
 } from "../support/ctx";
+import { countRows } from "../support/d1-rows";
 import { ATHLETE_A, ATHLETE_B } from "../support/fixtures";
 import { seedCalls, seedSeen } from "../support/usage";
 
@@ -300,7 +301,8 @@ describe("the Strava calls section with another team", () => {
 		await seedCalls(YESTERDAY, "ride-event", "GET /activities/{id}", 300);
 		await seedSeen(YESTERDAY, 600);
 		await seedPeer(TODAY, 0);
-		expect(body(await page(), 0)[1]).toEqual([
+		const text = await page();
+		expect(body(text, 0)[1]).toEqual([
 			"03.11.2026",
 			"300",
 			"fehlt",
@@ -308,6 +310,57 @@ describe("the Strava calls section with another team", () => {
 			"600",
 			"0",
 		]);
+		// Nor does the list, which reads the other team's first day on its own.
+		expect(text).not.toContain('href="#strava-calls"');
+	});
+
+	it("marks a day without a call here after this team's first day, in the table and the list", async () => {
+		await seedCalls("2026-11-01", "import", "GET /athlete/activities", 5);
+		await seedPeer("2026-11-01", 0);
+		await seedPeer(YESTERDAY, 100, 500);
+		await seedPeer(TODAY, 0);
+		const text = await page();
+		const row = body(text, 0)[1];
+		expect(row?.slice(1, 5)).toEqual(["0", "100", "100", "500"]);
+		expect(marked(row)).toBe(true);
+		expect(text).toContain('href="#strava-calls"');
+		expect(text).toContain(">1 Warnung<");
+	});
+
+	it("reads only today's and yesterday's calls for the Admin tab's number", async () => {
+		for (let i = 0; i < 30; i++) {
+			const day = new Date(Date.UTC(2026, 10, 4 - i))
+				.toISOString()
+				.slice(0, 10);
+			await seedCalls(day, "ride-event", "GET /activities/{id}", 10);
+			await seedCalls(day, "import", "GET /athlete/activities", 2);
+			await seedCalls(day, "club-check", "GET /athlete/clubs", 1);
+			await seedSeen(day, 20);
+			await seedPeer(day, 5, 20);
+		}
+		// The other team's riders, as each exchange brings them.
+		await env.DB.prepare(
+			`INSERT INTO usage_team_daily (day, allowance, team, used, recorded_at)
+			VALUES (?, 'riders_connected', 'europe', 12, 0)`,
+		)
+			.bind(TODAY)
+			.run();
+		const rowsOf = async (athleteId: string) => {
+			const counted = countRows(ctx);
+			const res = await handleFetch(
+				request("/me", { cookies: await sessionCookie(ctx, athleteId) }),
+				counted.ctx,
+			);
+			expect(res.status).toBe(200);
+			await res.text();
+			return counted.counter;
+		};
+		await seedRider(ctx, { athleteId: ATHLETE_B });
+		const admin = await rowsOf(ADMIN);
+		const rider = await rowsOf(ATHLETE_B);
+		// Some 180 call rows and 90 of the other team's are kept; the number
+		// reads two days of each and the first days.
+		expect(admin.read() - rider.read()).toBeLessThan(60);
 	});
 
 	it("shows nothing for the other team before its first day", async () => {

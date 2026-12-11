@@ -1,6 +1,6 @@
 import type { Ctx } from "../ctx";
-import { recordRateLimitHeaders } from "../db/rate-limit";
-import { countCall, countHeldBack } from "../db/strava-calls";
+import { rateLimitStatement } from "../db/rate-limit";
+import { countCallStatements, countHeldBack } from "../db/strava-calls";
 import { utcDay } from "../usage/allowances";
 import type { StravaEndpoint } from "./calls";
 import { parseUsageHeader } from "./rate-limit";
@@ -47,32 +47,64 @@ export async function stravaFetch(
 		console.warn(`Strava ${endpoint}: network error`);
 		return transient(endpoint, "network error");
 	}
-	const now = ctx.now();
-	// Best-effort, both: losing one usage sample or one count must not lose
-	// the response, e.g. a rotated refresh token that still has to be saved.
-	const [recorded, counted] = await Promise.allSettled([
-		recordRateLimitHeaders(
-			ctx.env.DB,
-			res.headers,
-			now,
-			(init.method ?? "GET").toUpperCase() === "GET" ? "read" : "write",
-		),
-		countCall(
-			ctx.env.DB,
-			utcDay(now),
-			ctx.stravaAction ?? "unassigned",
-			endpoint,
-			parseUsageHeader(res.headers.get("X-RateLimit-Usage"))?.daily ?? null,
-		),
-	]);
-	if (recorded.status === "rejected") {
-		console.warn(`Strava ${endpoint}: could not record rate-limit headers`);
-	}
-	if (counted.status === "rejected") {
-		console.warn(`Strava ${endpoint}: could not count the call`);
-	}
+	await recordAnswer(ctx, endpoint, res.headers, init.method);
 	if (!res.ok) console.warn(`Strava ${endpoint}: HTTP ${res.status}`);
 	return res;
+}
+
+/**
+ * Records an answer's rate-limit headers and counts the call, both in one
+ * batch, so the caller waits for one round trip. Best-effort, both: losing one
+ * usage sample or one count must not lose the response, e.g. a rotated refresh
+ * token that still has to be saved. Should the batch fail, each is tried
+ * alone, so one failing doesn't lose the other.
+ */
+async function recordAnswer(
+	ctx: StravaCtx,
+	endpoint: StravaEndpoint,
+	headers: Headers,
+	method: string | undefined,
+): Promise<void> {
+	const db = ctx.env.DB;
+	const now = ctx.now();
+	const parts = [
+		{
+			failure: "could not record rate-limit headers",
+			statements: () => {
+				const kind =
+					(method ?? "GET").toUpperCase() === "GET" ? "read" : "write";
+				const update = rateLimitStatement(db, headers, now, kind);
+				return update ? [update] : [];
+			},
+		},
+		{
+			failure: "could not count the call",
+			statements: () =>
+				countCallStatements(
+					db,
+					utcDay(now),
+					ctx.stravaAction ?? "unassigned",
+					endpoint,
+					parseUsageHeader(headers.get("X-RateLimit-Usage"))?.daily ?? null,
+				),
+		},
+	];
+	try {
+		await db.batch(parts.flatMap((part) => part.statements()));
+		return;
+	} catch {
+		// Each alone below.
+	}
+	await Promise.all(
+		parts.map(async ({ failure, statements }) => {
+			try {
+				const batch = statements();
+				if (batch.length > 0) await db.batch(batch);
+			} catch {
+				console.warn(`Strava ${endpoint}: ${failure}`);
+			}
+		}),
+	);
 }
 
 /**

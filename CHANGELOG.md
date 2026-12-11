@@ -13,6 +13,11 @@ English sentences for the administrators, without formatting or links, and
 name no team, place or rider: every team shows the same list.
 -->
 
+## 1.9.1
+
+- Each call to Strava now waits for one database step afterwards instead of three, so imports, new rides and the checks for edited rides get through their work sooner.
+- The number on the Admin tab reads only today's and yesterday's usage figures, so every page an administrator opens loads with less work. The usage view itself still shows all its days.
+
 ## 1.9.0
 
 - The winter badges from November to February now count a day with an outdoor ride of at least 2 km, even when the ride itself doesn't count because of its pauses. A shorter ride no longer makes a winter day, and a ride kept out by its pauses still earns no Rynke.
