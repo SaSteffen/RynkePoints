@@ -293,9 +293,7 @@ describe("ride length, virtual rides and winter in applyAndEvaluate", () => {
 			},
 			WINTER,
 		);
-		const winter = (await badges()).filter(([id]) =>
-			id?.startsWith("winter-"),
-		);
+		const winter = (await badges()).filter(([id]) => id?.startsWith("winter-"));
 		expect(winter).toEqual([["winter-february-1", "2027-02-04"]]);
 	});
 
