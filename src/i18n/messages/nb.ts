@@ -835,10 +835,13 @@ export const nb: Catalog = {
 	"badges.about.swim_length":
 		"Den lengste enkeltsvømmeøkten din, hvor som helst.",
 	"badges.about.swimming": "Alle kilometerne du har svømt.",
-	"badges.about.winter_november": "Dager i november med en tur ute.",
-	"badges.about.winter_december": "Dager i desember med en tur ute.",
-	"badges.about.winter_january": "Dager i januar med en tur ute.",
-	"badges.about.winter_february": "Dager i februar med en tur ute.",
+	"badges.about.winter_november":
+		"Dager i november med en tur ute på minst 2 km.",
+	"badges.about.winter_december":
+		"Dager i desember med en tur ute på minst 2 km.",
+	"badges.about.winter_january": "Dager i januar med en tur ute på minst 2 km.",
+	"badges.about.winter_february":
+		"Dager i februar med en tur ute på minst 2 km.",
 	"badges.about.surprise": "?",
 	"badges.about.team_training_rynke":
 		"Alle rytternes Trenings-Rynke til sammen.",
