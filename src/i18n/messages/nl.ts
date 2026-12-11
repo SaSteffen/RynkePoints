@@ -852,10 +852,14 @@ export const nl: Catalog = {
 	"badges.about.swim_length":
 		"Je langste zwemsessie in één keer, waar dan ook.",
 	"badges.about.swimming": "Alle kilometers die je hebt gezwommen.",
-	"badges.about.winter_november": "Dagen in november met een rit buiten.",
-	"badges.about.winter_december": "Dagen in december met een rit buiten.",
-	"badges.about.winter_january": "Dagen in januari met een rit buiten.",
-	"badges.about.winter_february": "Dagen in februari met een rit buiten.",
+	"badges.about.winter_november":
+		"Dagen in november met een rit buiten van minstens 2 km.",
+	"badges.about.winter_december":
+		"Dagen in december met een rit buiten van minstens 2 km.",
+	"badges.about.winter_january":
+		"Dagen in januari met een rit buiten van minstens 2 km.",
+	"badges.about.winter_february":
+		"Dagen in februari met een rit buiten van minstens 2 km.",
 	"badges.about.surprise": "?",
 	"badges.about.team_training_rynke":
 		"De Trainings-Rynke van alle renners samen.",

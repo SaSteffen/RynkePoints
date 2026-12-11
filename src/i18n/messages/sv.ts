@@ -833,10 +833,14 @@ export const sv: Catalog = {
 	"badges.about.virtual_rides": "Trainer- och virtuella kilometer.",
 	"badges.about.swim_length": "Ditt längsta enskilda simpass, var som helst.",
 	"badges.about.swimming": "Alla kilometer du har simmat.",
-	"badges.about.winter_november": "Dagar i november med en tur utomhus.",
-	"badges.about.winter_december": "Dagar i december med en tur utomhus.",
-	"badges.about.winter_january": "Dagar i januari med en tur utomhus.",
-	"badges.about.winter_february": "Dagar i februari med en tur utomhus.",
+	"badges.about.winter_november":
+		"Dagar i november med en tur utomhus på minst 2 km.",
+	"badges.about.winter_december":
+		"Dagar i december med en tur utomhus på minst 2 km.",
+	"badges.about.winter_january":
+		"Dagar i januari med en tur utomhus på minst 2 km.",
+	"badges.about.winter_february":
+		"Dagar i februari med en tur utomhus på minst 2 km.",
 	"badges.about.surprise": "?",
 	"badges.about.team_training_rynke":
 		"Alla cyklisters Tränings-Rynke tillsammans.",

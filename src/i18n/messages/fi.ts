@@ -842,10 +842,14 @@ export const fi: Catalog = {
 	"badges.about.virtual_rides": "Trainer- ja virtuaalikilometrit.",
 	"badges.about.swim_length": "Pisin yksittäinen uintisi, missä tahansa.",
 	"badges.about.swimming": "Kaikki uimasi kilometrit.",
-	"badges.about.winter_november": "Marraskuun päivät, joina ajoit ulkona.",
-	"badges.about.winter_december": "Joulukuun päivät, joina ajoit ulkona.",
-	"badges.about.winter_january": "Tammikuun päivät, joina ajoit ulkona.",
-	"badges.about.winter_february": "Helmikuun päivät, joina ajoit ulkona.",
+	"badges.about.winter_november":
+		"Marraskuun päivät, joina ajoit ulkona vähintään 2 km.",
+	"badges.about.winter_december":
+		"Joulukuun päivät, joina ajoit ulkona vähintään 2 km.",
+	"badges.about.winter_january":
+		"Tammikuun päivät, joina ajoit ulkona vähintään 2 km.",
+	"badges.about.winter_february":
+		"Helmikuun päivät, joina ajoit ulkona vähintään 2 km.",
 	"badges.about.surprise": "?",
 	"badges.about.team_training_rynke":
 		"Kaikkien ajajien Harjoitus-Rynket yhteensä.",

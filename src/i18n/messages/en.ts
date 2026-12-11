@@ -843,10 +843,14 @@ export const en: Catalog = {
 	"badges.about.virtual_rides": "Trainer and virtual kilometres.",
 	"badges.about.swim_length": "Your longest single swim, anywhere.",
 	"badges.about.swimming": "All the kilometres you swam.",
-	"badges.about.winter_november": "Days in November with an outdoor ride.",
-	"badges.about.winter_december": "Days in December with an outdoor ride.",
-	"badges.about.winter_january": "Days in January with an outdoor ride.",
-	"badges.about.winter_february": "Days in February with an outdoor ride.",
+	"badges.about.winter_november":
+		"Days in November with an outdoor ride of 2 km or more.",
+	"badges.about.winter_december":
+		"Days in December with an outdoor ride of 2 km or more.",
+	"badges.about.winter_january":
+		"Days in January with an outdoor ride of 2 km or more.",
+	"badges.about.winter_february":
+		"Days in February with an outdoor ride of 2 km or more.",
 	"badges.about.surprise": "?",
 	"badges.about.team_training_rynke": "All riders' Training Rynke together.",
 	"badges.about.team_distance": "The whole team's ride kilometres.",

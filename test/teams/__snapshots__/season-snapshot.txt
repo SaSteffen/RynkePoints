@@ -364,19 +364,19 @@ Alle Schwimm-Kilometer.
 Erstes Abzeichen
 Noch 5,0 km
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Tour de Paris
@@ -406,13 +406,13 @@ Längstes Schwimmen am Stück.
 Schwimmen gesamt
 Alle Schwimm-Kilometer.
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Tour de Paris
 Jeder Tag der Tour mit dir.
 Überraschungen
@@ -885,19 +885,19 @@ Alle Schwimm-Kilometer.
 Erstes Abzeichen
 Noch 5,0 km
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Tour de Paris
@@ -931,13 +931,13 @@ Längstes Schwimmen am Stück.
 Schwimmen gesamt
 Alle Schwimm-Kilometer.
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Tour de Paris
 Jeder Tag der Tour mit dir.
 Überraschungen
@@ -1570,19 +1570,19 @@ Alle Schwimm-Kilometer.
 Erstes Abzeichen
 Noch 5,0 km
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Tour de Paris
@@ -1644,13 +1644,13 @@ Längstes Schwimmen am Stück.
 Schwimmen gesamt
 Alle Schwimm-Kilometer.
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Tour de Paris
 Jeder Tag der Tour mit dir.
 Überraschungen
@@ -2382,19 +2382,19 @@ Alle Schwimm-Kilometer.
 Erstes Abzeichen
 Noch 5,0 km
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Tour de Paris
@@ -2464,13 +2464,13 @@ Längstes Schwimmen am Stück.
 Schwimmen gesamt
 Alle Schwimm-Kilometer.
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Tour de Paris
 Jeder Tag der Tour mit dir.
 Überraschungen
@@ -3123,19 +3123,19 @@ Alle Schwimm-Kilometer.
 Erstes Abzeichen
 Noch 5,0 km
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Tour de Paris
@@ -3175,13 +3175,13 @@ Längstes Schwimmen am Stück.
 Schwimmen gesamt
 Alle Schwimm-Kilometer.
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Tour de Paris
 Jeder Tag der Tour mit dir.
 Überraschungen
@@ -3835,19 +3835,19 @@ Alle Schwimm-Kilometer.
 Erstes Abzeichen
 Noch 5,0 km
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Tour de Paris
@@ -3895,13 +3895,13 @@ Längstes Schwimmen am Stück.
 Schwimmen gesamt
 Alle Schwimm-Kilometer.
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Tour de Paris
 Jeder Tag der Tour mit dir.
 Überraschungen
@@ -4434,19 +4434,19 @@ Alle Schwimm-Kilometer.
 Erstes Abzeichen
 Noch 5,0 km
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Tour de Paris
@@ -4486,13 +4486,13 @@ Längstes Schwimmen am Stück.
 Schwimmen gesamt
 Alle Schwimm-Kilometer.
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Tour de Paris
 Jeder Tag der Tour mit dir.
 Überraschungen
@@ -5223,19 +5223,19 @@ Alle Schwimm-Kilometer.
 Erstes Abzeichen
 Noch 5,0 km
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Tour de Paris
@@ -5279,13 +5279,13 @@ Längstes Schwimmen am Stück.
 Schwimmen gesamt
 Alle Schwimm-Kilometer.
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Tour de Paris
 Jeder Tag der Tour mit dir.
 Überraschungen
@@ -5873,19 +5873,19 @@ Alle Schwimm-Kilometer.
 Erstes Abzeichen
 Noch 5,0 km
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Tour de Paris
@@ -5939,13 +5939,13 @@ Längstes Schwimmen am Stück.
 Schwimmen gesamt
 Alle Schwimm-Kilometer.
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Tour de Paris
 Jeder Tag der Tour mit dir.
 Überraschungen
@@ -6462,19 +6462,19 @@ Alle Schwimm-Kilometer.
 Erstes Abzeichen
 Noch 5,0 km
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Tour de Paris
@@ -6506,13 +6506,13 @@ Längstes Schwimmen am Stück.
 Schwimmen gesamt
 Alle Schwimm-Kilometer.
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Tour de Paris
 Jeder Tag der Tour mit dir.
 Überraschungen
@@ -7151,19 +7151,19 @@ Alle Schwimm-Kilometer.
 Erstes Abzeichen
 Noch 5,0 km
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Tour de Paris
@@ -7249,13 +7249,13 @@ Längstes Schwimmen am Stück.
 Schwimmen gesamt
 Alle Schwimm-Kilometer.
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Tour de Paris
 Jeder Tag der Tour mit dir.
 Überraschungen
@@ -7878,19 +7878,19 @@ Alle Schwimm-Kilometer.
 Erstes Abzeichen
 Noch 5,0 km
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Tour de Paris
@@ -7930,13 +7930,13 @@ Längstes Schwimmen am Stück.
 Schwimmen gesamt
 Alle Schwimm-Kilometer.
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Tour de Paris
 Jeder Tag der Tour mit dir.
 Überraschungen
@@ -8587,19 +8587,19 @@ Alle Schwimm-Kilometer.
 Erstes Abzeichen
 Noch 3,0 km
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Tour de Paris
@@ -8645,13 +8645,13 @@ Längstes Schwimmen am Stück.
 Schwimmen gesamt
 Alle Schwimm-Kilometer.
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Tour de Paris
 Jeder Tag der Tour mit dir.
 Überraschungen
@@ -9337,19 +9337,19 @@ Alle Schwimm-Kilometer.
 Erstes Abzeichen
 Noch 3,5 km
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Tour de Paris
@@ -9395,13 +9395,13 @@ Längstes Schwimmen am Stück.
 Schwimmen gesamt
 Alle Schwimm-Kilometer.
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Tour de Paris
 Jeder Tag der Tour mit dir.
 Überraschungen
@@ -9936,19 +9936,19 @@ Alle Schwimm-Kilometer.
 Erstes Abzeichen
 Noch 5,0 km
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Tour de Paris
@@ -9982,13 +9982,13 @@ Längstes Schwimmen am Stück.
 Schwimmen gesamt
 Alle Schwimm-Kilometer.
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Tour de Paris
 Jeder Tag der Tour mit dir.
 Überraschungen
@@ -10478,19 +10478,19 @@ Alle Schwimm-Kilometer.
 Erstes Abzeichen
 Noch 5,0 km
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Tour de Paris
@@ -10530,13 +10530,13 @@ Längstes Schwimmen am Stück.
 Schwimmen gesamt
 Alle Schwimm-Kilometer.
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Tour de Paris
 Jeder Tag der Tour mit dir.
 Überraschungen
@@ -11216,19 +11216,19 @@ Alle Schwimm-Kilometer.
 Erstes Abzeichen
 Noch 5,0 km
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Tour de Paris
@@ -11278,13 +11278,13 @@ Längstes Schwimmen am Stück.
 Schwimmen gesamt
 Alle Schwimm-Kilometer.
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Tour de Paris
 Jeder Tag der Tour mit dir.
 Überraschungen
@@ -11965,19 +11965,19 @@ Alle Schwimm-Kilometer.
 Erstes Abzeichen
 Noch 5,0 km
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Tour de Paris
@@ -12027,13 +12027,13 @@ Längstes Schwimmen am Stück.
 Schwimmen gesamt
 Alle Schwimm-Kilometer.
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Tour de Paris
 Jeder Tag der Tour mit dir.
 Überraschungen
@@ -12899,19 +12899,19 @@ Alle Schwimm-Kilometer.
 Erstes Abzeichen
 Noch 5,0 km
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Tour de Paris
@@ -12951,13 +12951,13 @@ Längstes Schwimmen am Stück.
 Schwimmen gesamt
 Alle Schwimm-Kilometer.
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Tour de Paris
 Jeder Tag der Tour mit dir.
 Überraschungen
@@ -13621,19 +13621,19 @@ Alle Schwimm-Kilometer.
 Erstes Abzeichen
 Noch 5,0 km
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Tour de Paris
@@ -13679,13 +13679,13 @@ Längstes Schwimmen am Stück.
 Schwimmen gesamt
 Alle Schwimm-Kilometer.
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Tour de Paris
 Jeder Tag der Tour mit dir.
 Überraschungen
@@ -14362,19 +14362,19 @@ Alle Schwimm-Kilometer.
 Erstes Abzeichen
 Noch 5,0 km
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Tour de Paris
@@ -14418,13 +14418,13 @@ Längstes Schwimmen am Stück.
 Schwimmen gesamt
 Alle Schwimm-Kilometer.
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Tour de Paris
 Jeder Tag der Tour mit dir.
 Überraschungen
@@ -15087,19 +15087,19 @@ Alle Schwimm-Kilometer.
 Erstes Abzeichen
 Noch 5,0 km
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Tour de Paris
@@ -15153,13 +15153,13 @@ Längstes Schwimmen am Stück.
 Schwimmen gesamt
 Alle Schwimm-Kilometer.
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Tour de Paris
 Jeder Tag der Tour mit dir.
 Überraschungen
@@ -16028,19 +16028,19 @@ Alle Schwimm-Kilometer.
 Erstes Abzeichen
 Noch 5,0 km
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Tour de Paris
@@ -16088,13 +16088,13 @@ Längstes Schwimmen am Stück.
 Schwimmen gesamt
 Alle Schwimm-Kilometer.
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Tour de Paris
 Jeder Tag der Tour mit dir.
 Überraschungen
@@ -16774,19 +16774,19 @@ Alle Schwimm-Kilometer.
 Erstes Abzeichen
 Noch 5,0 km
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Tour de Paris
@@ -16826,13 +16826,13 @@ Längstes Schwimmen am Stück.
 Schwimmen gesamt
 Alle Schwimm-Kilometer.
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Tour de Paris
 Jeder Tag der Tour mit dir.
 Überraschungen
@@ -17501,19 +17501,19 @@ Alle Schwimm-Kilometer.
 Erstes Abzeichen
 Noch 5,0 km
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Tour de Paris
@@ -17551,13 +17551,13 @@ Längstes Schwimmen am Stück.
 Schwimmen gesamt
 Alle Schwimm-Kilometer.
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Tour de Paris
 Jeder Tag der Tour mit dir.
 Überraschungen
@@ -18217,19 +18217,19 @@ Alle Schwimm-Kilometer.
 Erstes Abzeichen
 Noch 5,0 km
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Tour de Paris
@@ -18271,13 +18271,13 @@ Längstes Schwimmen am Stück.
 Schwimmen gesamt
 Alle Schwimm-Kilometer.
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Tour de Paris
 Jeder Tag der Tour mit dir.
 Überraschungen
@@ -19110,19 +19110,19 @@ Alle Schwimm-Kilometer.
 Erstes Abzeichen
 Noch 5,0 km
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Tour de Paris
@@ -19172,13 +19172,13 @@ Längstes Schwimmen am Stück.
 Schwimmen gesamt
 Alle Schwimm-Kilometer.
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Tour de Paris
 Jeder Tag der Tour mit dir.
 Überraschungen
@@ -19864,19 +19864,19 @@ Alle Schwimm-Kilometer.
 Erstes Abzeichen
 Noch 5,0 km
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Tour de Paris
@@ -19922,13 +19922,13 @@ Längstes Schwimmen am Stück.
 Schwimmen gesamt
 Alle Schwimm-Kilometer.
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Tour de Paris
 Jeder Tag der Tour mit dir.
 Überraschungen
@@ -20605,19 +20605,19 @@ Alle Schwimm-Kilometer.
 Erstes Abzeichen
 Noch 5,0 km
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Tour de Paris
@@ -20665,13 +20665,13 @@ Längstes Schwimmen am Stück.
 Schwimmen gesamt
 Alle Schwimm-Kilometer.
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Tour de Paris
 Jeder Tag der Tour mit dir.
 Überraschungen
@@ -21355,19 +21355,19 @@ Alle Schwimm-Kilometer.
 Erstes Abzeichen
 Noch 5,0 km
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Tour de Paris
@@ -21413,13 +21413,13 @@ Längstes Schwimmen am Stück.
 Schwimmen gesamt
 Alle Schwimm-Kilometer.
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Tour de Paris
 Jeder Tag der Tour mit dir.
 Überraschungen
@@ -22260,19 +22260,19 @@ Alle Schwimm-Kilometer.
 Erstes Abzeichen
 Noch 5,0 km
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Tour de Paris
@@ -22322,13 +22322,13 @@ Längstes Schwimmen am Stück.
 Schwimmen gesamt
 Alle Schwimm-Kilometer.
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Tour de Paris
 Jeder Tag der Tour mit dir.
 Überraschungen
@@ -23011,19 +23011,19 @@ Alle Schwimm-Kilometer.
 Erstes Abzeichen
 Noch 5,0 km
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Tour de Paris
@@ -23071,13 +23071,13 @@ Längstes Schwimmen am Stück.
 Schwimmen gesamt
 Alle Schwimm-Kilometer.
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Tour de Paris
 Jeder Tag der Tour mit dir.
 Überraschungen
@@ -23758,19 +23758,19 @@ Alle Schwimm-Kilometer.
 Erstes Abzeichen
 Noch 5,0 km
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Tour de Paris
@@ -23820,13 +23820,13 @@ Längstes Schwimmen am Stück.
 Schwimmen gesamt
 Alle Schwimm-Kilometer.
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Tour de Paris
 Jeder Tag der Tour mit dir.
 Überraschungen
@@ -24512,19 +24512,19 @@ Alle Schwimm-Kilometer.
 Erstes Abzeichen
 Noch 5,0 km
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Tour de Paris
@@ -24572,13 +24572,13 @@ Längstes Schwimmen am Stück.
 Schwimmen gesamt
 Alle Schwimm-Kilometer.
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Tour de Paris
 Jeder Tag der Tour mit dir.
 Überraschungen
@@ -25436,19 +25436,19 @@ Alle Schwimm-Kilometer.
 Erstes Abzeichen
 Noch 5,0 km
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Tour de Paris
@@ -25492,13 +25492,13 @@ Längstes Schwimmen am Stück.
 Schwimmen gesamt
 Alle Schwimm-Kilometer.
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Tour de Paris
 Jeder Tag der Tour mit dir.
 Überraschungen
@@ -26177,19 +26177,19 @@ Alle Schwimm-Kilometer.
 Erstes Abzeichen
 Noch 5,0 km
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Erstes Abzeichen
 Noch 1 Tag
 Tour de Paris
@@ -26229,13 +26229,13 @@ Längstes Schwimmen am Stück.
 Schwimmen gesamt
 Alle Schwimm-Kilometer.
 Winter: November
-November-Tage mit Fahrt draußen.
+November-Tage mit Fahrt draußen, ab 2 km.
 Winter: Dezember
-Dezember-Tage mit Fahrt draußen.
+Dezember-Tage mit Fahrt draußen, ab 2 km.
 Winter: Januar
-Januar-Tage mit Fahrt draußen.
+Januar-Tage mit Fahrt draußen, ab 2 km.
 Winter: Februar
-Februar-Tage mit Fahrt draußen.
+Februar-Tage mit Fahrt draußen, ab 2 km.
 Tour de Paris
 Jeder Tag der Tour mit dir.
 Überraschungen

@@ -15,6 +15,7 @@ import type {
 	OwnDayEntry,
 	RunDayEntry,
 	VirtualDayEntry,
+	WinterDayEntry,
 } from "../rynke/summary";
 import { addDays } from "../rynke/weeks";
 import { type BadgeCategoryId, categoryById, ONE_DECIMAL } from "./catalog";
@@ -30,6 +31,11 @@ export interface DailyFigures {
 	virtualDays: readonly VirtualDayEntry[];
 	ownDays: readonly OwnDayEntry[];
 	active: readonly ActiveEntry[];
+	/**
+	 * The winter days (src/badges/winter.ts); absent for a row before
+	 * `WINTER_SUMMARY_SINCE`, whose outdoor days stand in.
+	 */
+	winterDays?: readonly WinterDayEntry[];
 }
 
 export interface HintInput {
@@ -231,9 +237,12 @@ function nextStep(
 	const window = monthOfSeason(month, input.seasonStart);
 	if (input.today < window.first || input.today > window.last) return [];
 	const missing = next - value;
-	const countedToday = (input.daily?.ownDays ?? []).some(
-		([date, , outdoor]) => date === input.today && outdoor === 1,
-	);
+	const daily = input.daily;
+	const countedToday = daily?.winterDays
+		? daily.winterDays.includes(input.today)
+		: (daily?.ownDays ?? []).some(
+				([date, , outdoor]) => date === input.today && outdoor === 1,
+			);
 	const left = daysFrom(input.today, window.last) - (countedToday ? 1 : 0);
 	if (missing <= 0 || missing > left) return [];
 	const line: NextLineId =
