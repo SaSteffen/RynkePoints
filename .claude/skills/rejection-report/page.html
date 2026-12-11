@@ -245,7 +245,7 @@ for (const id of teamIds) {
 			tile(`${t.rejectionPercent ?? 0}%`, "rejection rate"),
 			tile(`${t.ridersWithARejection} of ${t.riders}`, "riders affected")),
 		el("p", { class: "muted", style: { fontSize: "0.85rem" }, text:
-			`Rules version ${t.rulesVersion}.` + (t.seasonOnlyRides ? ` ${fmt(t.seasonOnlyRides)} rides are before the window opens or after the deadline: they earn no Rynke, but the rules still decide whether they count for badges and ride figures.` : "") })));
+			`Rules version ${t.rulesVersion}.` + (t.passingKmMedian != null ? ` A ride that breaks no rule is ${t.passingKmMedian.toFixed(1)} km long (median); ${t.longRejectedRides === 1 ? "1 rejected ride is" : `${fmt(t.longRejectedRides ?? 0)} rejected rides are`} 50 km or more.` : "") + (t.seasonOnlyRides ? ` ${fmt(t.seasonOnlyRides)} rides are before the window opens or after the deadline: they earn no Rynke, but the rules still decide whether they count for badges and ride figures.` : "") })));
 }
 
 // Reasons: one bar chart per team, a shared scale, top rider in the dark part.
@@ -357,6 +357,8 @@ for (const id of teamIds) {
 		el("td", { class: "n", text: `${r.topRiderPercent}%` }),
 		el("td", { class: "n", text: `${r.percentOfJudgedRides}%` }),
 		el("td", { class: "n", text: r.onlyThisReason }),
+		el("td", { class: "n", text: r.kmMedian == null ? "" : `${r.kmMedian.toFixed(1)} km` }),
+		el("td", { class: "n", text: r.longRides ?? "" }),
 		el("td", {}, f.reasons?.[code] ? chip(f.reasons[code].verdict) : "")));
 	const whys = reasons.filter(([code]) => f.reasons?.[code]?.why).map(([code]) =>
 		el("div", {}, el("b", { text: REASONS[code] ?? code }), el("p", { text: f.reasons[code].why })));
@@ -365,7 +367,7 @@ for (const id of teamIds) {
 		el("div", { class: "card" },
 			el("h3", { text: "Reasons" }),
 			el("div", { class: "table-wrap" }, el("table", {},
-				el("thead", {}, el("tr", {}, ...["Reason", "Rides", "Riders", "One rider", "Of all rides", "Only reason", "Verdict"].map((h, i) => el("th", { class: i && i < 6 ? "n" : "", text: h })))),
+				el("thead", {}, el("tr", {}, ...["Reason", "Rides", "Riders", "One rider", "Of all rides", "Only reason", "Median length", "50 km or more", "Verdict"].map((h, i) => el("th", { class: i && i < 8 ? "n" : "", text: h })))),
 				el("tbody", {}, ...rows)))),
 		whys.length ? el("div", { class: "card why" }, el("h3", { text: "Why" }), ...whys) : null,
 		f.trend ? el("div", { class: "card" }, el("h3", { text: "Trend" }), el("p", { text: f.trend })) : null,

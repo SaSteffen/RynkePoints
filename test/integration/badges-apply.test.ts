@@ -221,6 +221,82 @@ describe("ride length, virtual rides and winter in applyAndEvaluate", () => {
 		).toEqual([]);
 	});
 
+	// The winter days' own rule (013 Clarifications 2026-12-11): every rule
+	// but the pause rule, and at least 2 km.
+	it("counts a winter day for a ride kept out only by its pause, and nothing else", async () => {
+		await apply(
+			{
+				kind: "upsert",
+				records: [
+					winterRide("1", "2027-01-05", {
+						moving_time_s: 7200,
+						elapsed_time_s: 30000,
+					}),
+				],
+			},
+			WINTER,
+		);
+		const results = await db
+			.prepare("SELECT counts, reasons FROM ride_results WHERE athlete_id = ?")
+			.bind(ATHLETE_A)
+			.all<{ counts: number; reasons: string }>();
+		expect(results.results).toEqual([{ counts: 0, reasons: '["pause"]' }]);
+		const ids = (await badges()).map(([id]) => id);
+		expect(ids).toEqual(["winter-january-1"]);
+		const summary = await db
+			.prepare(
+				"SELECT own_days, rides, winter_days FROM rider_summaries WHERE athlete_id = ?",
+			)
+			.bind(ATHLETE_A)
+			.first<{ own_days: string; rides: string; winter_days: string }>();
+		expect(summary).toEqual({
+			own_days: "[]",
+			rides: "[]",
+			winter_days: '["2027-01-05"]',
+		});
+	});
+
+	it("counts no winter day for a pause ride that breaks another rule too", async () => {
+		await apply(
+			{
+				kind: "upsert",
+				records: [
+					// 60 km in 1 hour moving: too fast, and a long pause.
+					winterRide("1", "2027-01-05", {
+						moving_time_s: 3600,
+						elapsed_time_s: 30000,
+					}),
+				],
+			},
+			WINTER,
+		);
+		expect(await badges()).toEqual([]);
+	});
+
+	it("needs a ride of at least 2 km for a winter day", async () => {
+		await apply(
+			{
+				kind: "upsert",
+				records: [
+					// 12 km/h: only the length decides.
+					winterRide("1", "2027-02-03", {
+						distance_m: 1999,
+						moving_time_s: 599,
+						elapsed_time_s: 599,
+					}),
+					winterRide("2", "2027-02-04", {
+						distance_m: 2000,
+						moving_time_s: 600,
+						elapsed_time_s: 600,
+					}),
+				],
+			},
+			WINTER,
+		);
+		const winter = (await badges()).filter(([id]) => id?.startsWith("winter-"));
+		expect(winter).toEqual([["winter-february-1", "2027-02-04"]]);
+	});
+
 	it("takes the winter badge back when the day's ride is deleted", async () => {
 		await apply(
 			{

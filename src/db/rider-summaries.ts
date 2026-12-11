@@ -30,6 +30,7 @@ export interface RiderSummaryRow {
 	virtual_days: string;
 	own_days: string;
 	rides: string;
+	winter_days: string;
 }
 
 /**
@@ -77,7 +78,7 @@ export function readSummariesOfRidersStatement(
 	return db
 		.prepare(
 			`SELECT CAST(athlete_id AS TEXT) AS athlete_id, version, days, weeks, run_days, active, attended,
-				virtual_days, own_days, rides
+				virtual_days, own_days, rides, winter_days
 			FROM rider_summaries
 			WHERE athlete_id IN (SELECT value FROM json_each(?1))`,
 		)
@@ -92,11 +93,12 @@ export function upsertSummaryStatement(
 	return db
 		.prepare(
 			`INSERT INTO rider_summaries (athlete_id, version, days, weeks, run_days,
-				active, attended, virtual_days, own_days, rides)
-			VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)
+				active, attended, virtual_days, own_days, rides, winter_days)
+			VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11)
 			ON CONFLICT (athlete_id) DO UPDATE SET
 				version = ?2, days = ?3, weeks = ?4, run_days = ?5, active = ?6,
-				attended = ?7, virtual_days = ?8, own_days = ?9, rides = ?10`,
+				attended = ?7, virtual_days = ?8, own_days = ?9, rides = ?10,
+				winter_days = ?11`,
 		)
 		.bind(
 			athleteId,
@@ -109,6 +111,7 @@ export function upsertSummaryStatement(
 			summary.virtualDays,
 			summary.ownDays,
 			summary.rides,
+			summary.winterDays,
 		);
 }
 

@@ -879,10 +879,14 @@ export const fr: Catalog = {
 	"badges.about.virtual_rides": "Kilomètres sur home trainer et en virtuel.",
 	"badges.about.swim_length": "Ta plus longue nage d'une traite, n'importe où.",
 	"badges.about.swimming": "Tous les kilomètres que tu as nagés.",
-	"badges.about.winter_november": "Jours de novembre avec une sortie dehors.",
-	"badges.about.winter_december": "Jours de décembre avec une sortie dehors.",
-	"badges.about.winter_january": "Jours de janvier avec une sortie dehors.",
-	"badges.about.winter_february": "Jours de février avec une sortie dehors.",
+	"badges.about.winter_november":
+		"Jours de novembre avec une sortie dehors d’au moins 2 km.",
+	"badges.about.winter_december":
+		"Jours de décembre avec une sortie dehors d’au moins 2 km.",
+	"badges.about.winter_january":
+		"Jours de janvier avec une sortie dehors d’au moins 2 km.",
+	"badges.about.winter_february":
+		"Jours de février avec une sortie dehors d’au moins 2 km.",
 	"badges.about.surprise": "?",
 	"badges.about.team_training_rynke":
 		"Les Rynke d'entraînement de tout le monde réunis.",

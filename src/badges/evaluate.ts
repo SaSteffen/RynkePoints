@@ -23,6 +23,7 @@ import {
 } from "./catalog";
 import { easterSunday } from "./easter";
 import { isSolstice } from "./solstice";
+import { WINTER_MIN_RIDE_M } from "./winter";
 
 /**
  * A ride the badges count, by the ride's local start date: its result counts,
@@ -70,6 +71,12 @@ export interface PersonalInputs {
 	 * (feature 021 FR-011). Absent: none.
 	 */
 	tourEvents?: readonly TourEvent[];
+	/**
+	 * The local start dates of the rides that make a winter day
+	 * (`countsForWinter`): outdoor, at least 2 km, every rule met but the pause
+	 * rule. Absent: the outdoor rides of `rides` of at least 2 km.
+	 */
+	winterDates?: readonly string[];
 }
 
 export interface EarnedBadge {
@@ -144,6 +151,12 @@ export function evaluateBadges(
 			eventInWindow(a.kind, a.date, window),
 		),
 		corrections: notAfterDeadline(all.corrections, window),
+		winterDates: (
+			all.winterDates ??
+			all.rides
+				.filter((r) => !r.virtual && r.distanceM >= WINTER_MIN_RIDE_M)
+				.map((r) => r.date)
+		).filter((date) => inBadgeSeason(date, window)),
 	};
 	const series = personalSeries(inputs, rules, window);
 	const { earned, progress } = fromSeries(series, "personal");
@@ -287,12 +300,11 @@ function personalSeries(
 	const winter: Partial<Record<BadgeCategoryId, Series>> = {};
 	for (const category of BADGE_CATEGORIES) {
 		if (category.month === undefined) continue;
+		// Days, not rides: several rides on one day make one day.
 		const days = new Set(
-			inputs.rides
-				.filter(
-					(r) => !r.virtual && Number(r.date.slice(5, 7)) === category.month,
-				)
-				.map((r) => r.date),
+			(inputs.winterDates ?? []).filter(
+				(date) => Number(date.slice(5, 7)) === category.month,
+			),
 		);
 		winter[category.id] = cumulative(
 			[...days].map((date) => ({ date, amount: 1 })),

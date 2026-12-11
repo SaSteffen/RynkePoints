@@ -13,6 +13,10 @@ English sentences for the administrators, without formatting or links, and
 name no team, place or rider: every team shows the same list.
 -->
 
+## 1.9.0
+
+- The winter badges from November to February now count a day with an outdoor ride of at least 2 km, even when the ride itself doesn't count because of its pauses. A shorter ride no longer makes a winter day, and a ride kept out by its pauses still earns no Rynke.
+
 ## 1.8.0
 
 - A ride on an indoor trainer counts as a virtual ride even when the trainer app names it an e-bike ride. E-bike rides outdoors still don't count. This is a new rules version.

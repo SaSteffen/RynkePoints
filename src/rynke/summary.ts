@@ -15,8 +15,9 @@ import { type DatedCorrection, weekEndOf } from "./weeks";
  *
  * 5: a correction counts only inside the qualification window, so every
  * balance stored before that is worked out again.
+ * 6: `winter_days`, the winter categories' own days (src/badges/winter.ts).
  */
-export const RIDER_SUMMARY_VERSION = 5;
+export const RIDER_SUMMARY_VERSION = 6;
 /** The lowest version whose `days`, `weeks`, `run_days`, `active`, `attended` hold. */
 export const TEAM_SUMMARY_SINCE = 1;
 /** The lowest version with `virtual_days` and `own_days`. */
@@ -28,6 +29,11 @@ export const OWN_SUMMARY_SINCE = 2;
  * up from their rides until the daily job rewrites it.
  */
 export const RIDE_SUMMARY_SINCE = 4;
+/**
+ * The lowest version whose `winter_days` hold. An older row's winter bars
+ * read its outdoor days until the daily job rewrites it.
+ */
+export const WINTER_SUMMARY_SINCE = 6;
 
 /** `[date, distanceM, distanceRynke, elevationDm]`, one per day of rides. */
 export type DayEntry = [string, number, number, number];
@@ -47,6 +53,11 @@ export type OwnDayEntry = [string, number, 0 | 1];
  * figures count from the season start; Rynke-based sums cut at the window.
  */
 export type RideEntry = [date: string, distanceM: number, elevationDm: number];
+/**
+ * `date`, one per day with a ride that makes a winter day (`countsForWinter`),
+ * in date order. A pause-only ride is in no other list.
+ */
+export type WinterDayEntry = string;
 
 /** The columns of a rider's stored row, as JSON text. */
 export interface RiderSummary {
@@ -58,6 +69,7 @@ export interface RiderSummary {
 	virtualDays: string;
 	ownDays: string;
 	rides: string;
+	winterDays: string;
 }
 
 interface StartedFigure {
@@ -86,6 +98,11 @@ export interface SummaryFigures {
 	})[];
 	runs: readonly StartedFigure[];
 	swims: readonly StartedFigure[];
+	/**
+	 * The local start dates of the rides that make a winter day
+	 * (`countsForWinter`). Absent: none.
+	 */
+	winterDates?: readonly string[];
 }
 
 const byDateThenValue = (
@@ -177,6 +194,9 @@ export function summaryOf(
 				.map((r): RideEntry => [r.date, r.distanceM, r.elevationDm])
 				.sort((a, b) => compareText(a[0], b[0]) || a[1] - b[1] || a[2] - b[2]),
 		),
+		winterDays: JSON.stringify(
+			[...new Set(figures.winterDates ?? [])].sort(compareText),
+		),
 	};
 }
 
@@ -229,13 +249,17 @@ export function parseRides(text: string): RideEntry[] {
 	return JSON.parse(text) as RideEntry[];
 }
 
+export function parseWinterDays(text: string): WinterDayEntry[] {
+	return JSON.parse(text) as WinterDayEntry[];
+}
+
 /** The rider's ride figures on the Badges page, from their row. */
 export interface OwnFigures {
 	distanceM: number;
 	elevationDm: number;
 	longestRideM: number;
 	virtualDistanceM: number;
-	/** Calendar month → days with a counting ride that isn't virtual. */
+	/** Calendar month → winter days (src/badges/winter.ts). */
 	winterDays: Partial<Record<number, number>>;
 }
 
@@ -249,6 +273,8 @@ export function ownFiguresOf(
 	virtualDays: readonly VirtualDayEntry[],
 	ownDays: readonly OwnDayEntry[],
 	last: string,
+	/** Null for a row before `WINTER_SUMMARY_SINCE`: its outdoor days. */
+	winterDays: readonly WinterDayEntry[] | null = null,
 ): OwnFigures {
 	const figures: OwnFigures = {
 		distanceM: 0,
@@ -265,13 +291,18 @@ export function ownFiguresOf(
 	for (const [date, virtualM] of virtualDays) {
 		if (date <= last) figures.virtualDistanceM += virtualM;
 	}
-	for (const [date, longestM, outdoor] of ownDays) {
-		if (date > last) continue;
-		figures.longestRideM = Math.max(figures.longestRideM, longestM);
-		if (outdoor === 1) {
-			const month = Number(date.slice(5, 7));
-			figures.winterDays[month] = (figures.winterDays[month] ?? 0) + 1;
+	for (const [date, longestM] of ownDays) {
+		if (date <= last) {
+			figures.longestRideM = Math.max(figures.longestRideM, longestM);
 		}
+	}
+	const winter =
+		winterDays ??
+		ownDays.filter(([, , outdoor]) => outdoor === 1).map(([date]) => date);
+	for (const date of winter) {
+		if (date > last) continue;
+		const month = Number(date.slice(5, 7));
+		figures.winterDays[month] = (figures.winterDays[month] ?? 0) + 1;
 	}
 	return figures;
 }

@@ -838,10 +838,14 @@ export const da: Catalog = {
 	"badges.about.virtual_rides": "Hometrainer- og virtuelle kilometer.",
 	"badges.about.swim_length": "Din længste enkelte svømmetur, hvor som helst.",
 	"badges.about.swimming": "Alle de kilometer, du har svømmet.",
-	"badges.about.winter_november": "Dage i november med en udendørs tur.",
-	"badges.about.winter_december": "Dage i december med en udendørs tur.",
-	"badges.about.winter_january": "Dage i januar med en udendørs tur.",
-	"badges.about.winter_february": "Dage i februar med en udendørs tur.",
+	"badges.about.winter_november":
+		"Dage i november med en udendørs tur på mindst 2 km.",
+	"badges.about.winter_december":
+		"Dage i december med en udendørs tur på mindst 2 km.",
+	"badges.about.winter_january":
+		"Dage i januar med en udendørs tur på mindst 2 km.",
+	"badges.about.winter_february":
+		"Dage i februar med en udendørs tur på mindst 2 km.",
 	"badges.about.surprise": "?",
 	"badges.about.team_training_rynke": "Alle rytteres Trænings-Rynke tilsammen.",
 	"badges.about.team_distance": "Hele holdets cykelkilometer.",

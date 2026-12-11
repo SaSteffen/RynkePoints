@@ -38,15 +38,27 @@ node scripts/rejection-stats.mjs --team hamburg --local --persist-to .wrangler/f
 - Redirect the JSON into the scratchpad and read it from there.
 - A failure that says `no such table` means that database lacks the migration: report
   it, don't work around it.
+- **Stale results.** `rejectedByRulesVersion` should only hold the current
+  `rulesVersion`. Rides still judged under an older version mean the rules changed
+  and the app hasn't re-checked them yet: that happens in the team's daily run (03:17
+  UTC). Don't publish a page on stale results. Tell the user, who can start the daily
+  run (`ADMIN_TOKEN=<team's token> RYNKE_URL=<team's address> pnpm daily:run`; each
+  team has its own token, and a wrong one answers 404), or offer to wait for the
+  nightly run. Once started, re-run the stats every half minute until only the
+  current version is left; that usually takes a few minutes.
 
 What the JSON holds per team: the rules in effect, rides stored and judged (rides
 the season and window already place out are not judged), the rejection rate, and per
 reason: rides, rides with only that reason, riders, the share one single rider
-accounts for (`topRiderPercent`), kilometres, virtual rides, sport types, and for the
+accounts for (`topRiderPercent`), kilometres, the median ride length (`kmMedian`),
+rides of 50 km or more (`longRides`), rides with no distance at all (`noDistance`,
+e.g. an indoor session without a sensor), virtual rides, sport types, and for the
 reasons a number decides (`too_fast`, `too_slow`, `climbing_rate`, `pause`,
 `too_short`) how far past the limit the rides are (`within5/10/25Percent`, p10 /
 median / p90 over the limit). It also holds the monthly trend, rejections by rules
-version, and rides with unknown elapsed time (those pass the pause rule unchecked).
+version, rides with unknown elapsed time (those pass the pause rule unchecked), the
+median length of a ride that breaks no rule (`passingKmMedian`) and how many rejected
+rides are 50 km or more (`longRejectedRides`).
 
 ## 2. Read it against the rules
 
@@ -72,6 +84,9 @@ Judge each reason on these signals, per team and then Hamburg against Europe:
 | `flagged`, `manual`, `excluded_sport_type` | Legitimate by design (not rule values under any version); only a sudden jump is worth a line. |
 | `overlap` | Usually two recordings of one ride (watch and bike computer), so legitimate; high with many riders may be an app syncing twice. |
 | Many rides with only one reason | Changing that one rule would flip those rides; with several reasons it would not. |
+| A reason's median length far below `passingKmMedian` | Short trips (to the shop, to work, recording left running): little lost even if honest. |
+| Rejected rides of 50 km or more | Real rides that don't count: name each one in the chat (step 5), they matter most to riders. |
+| `too_slow` that is mostly `noDistance` | Indoor sessions recorded without distance: a setup question, and they would earn nothing anyway. |
 | Rejections under an older rules version | Results not yet re-evaluated, or old-version behaviour: say which. |
 
 Small numbers prove nothing: under about 20 rides in a reason, say it is too few to
@@ -125,6 +140,24 @@ with `list_artifacts` (query `Rejected rides`) and republish it with its slug an
 version, so the link the organisers have stays the same; create it (title
 `Rejected rides`, icon `chart`) only if there is none. Never change who can see it.
 
+## 5. Examples in the chat
+
+The page names no one; the user, a maintainer, usually wants to see the rides behind
+it. Print the examples and give them in the reply only, as tables with the Strava
+links:
+
+```bash
+node .claude/skills/rejection-report/examples.mjs --remote            # every reason, 5 longest each
+node .claude/skills/rejection-report/examples.mjs --remote --team hamburg --reason pause --limit 50
+```
+
+Per reason, the longest rides with rider first name, title, distance, moving and
+elapsed time, average speed, climbing and type; then every rejected ride of 50 km or
+more and every one with no distance. The app stores nothing else about a ride (no
+heart rate, power or cadence). Show the long rides, the too-fast ones and a few of
+each other reason; mark private rides (their link opens only for the rider). Never
+put this output on the page, in the artifact or in a file in the repo.
+
 Rules are the team's to decide: a changed value is a new rules version in
 `teams/<id>/team.ts`, decided with the team. This skill recommends and never edits
-rules, code or the database. Give the user the link and the summary, and stop.
+rules, code or the database. Give the user the link, the summary and the examples, and stop.

@@ -1,5 +1,6 @@
 import { createScheduledController, env } from "cloudflare:test";
 import { beforeEach, describe, expect, it } from "vitest";
+import { WINTER_RIDE_SQL } from "../../src/badges/winter";
 import {
 	type RiderSummaryRow,
 	readRidesAddedUp,
@@ -90,6 +91,13 @@ async function fromScratch(athleteId = ATHLETE_A) {
 			distanceM: row.distance_m,
 			startTime: row.start_date_local.slice(11, 16),
 		}));
+	const winter = await env.DB.prepare(
+		`SELECT a.start_date_local FROM ride_results r JOIN activities a
+			ON a.strava_activity_id = r.strava_activity_id
+		WHERE r.athlete_id = ? AND ${WINTER_RIDE_SQL}`,
+	)
+		.bind(athleteId)
+		.all<{ start_date_local: string }>();
 	const attendance = await env.DB.prepare(
 		"SELECT event_id FROM attendances WHERE athlete_id = ?",
 	)
@@ -107,6 +115,9 @@ async function fromScratch(athleteId = ATHLETE_A) {
 			})),
 			runs: await dated("runs"),
 			swims: await dated("swims"),
+			winterDates: winter.results.map((row) =>
+				row.start_date_local.slice(0, 10),
+			),
 		},
 		attendance.results.map((row) => ({ eventId: row.event_id })),
 	);
@@ -121,6 +132,7 @@ async function fromScratch(athleteId = ATHLETE_A) {
 		virtual_days: summary.virtualDays,
 		own_days: summary.ownDays,
 		rides: summary.rides,
+		winter_days: summary.winterDays,
 	};
 }
 
@@ -156,6 +168,7 @@ describe("a rider's summary follows every change (US3)", () => {
 			virtual_days: "[]",
 			own_days: "[]",
 			rides: "[]",
+			winter_days: "[]",
 		});
 	});
 
@@ -672,6 +685,7 @@ describe("the release is invisible (US5)", () => {
 			virtual_days: "[]",
 			own_days: "[]",
 			rides: "[]",
+			winter_days: "[]",
 		});
 		await seedEmptySummary(ATHLETE_A);
 		await seedEmptySummary(ATHLETE_B);

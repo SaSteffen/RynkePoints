@@ -248,6 +248,17 @@ next one."
 - Q: Does the Pi-Run clash with Kreiszahl (Pi Day)? → A: No. Kreiszahl stays
   a surprise badge for a ride on 14 March; the Pi-Run is a run on any date.
 
+### Session 2026-12-11 (part L: the winter days' own rule)
+
+- Q (raised by the project owner): Should the pause rule keep a ride out of the
+  winter months? → A: No. For Winter November to Winter February only, a ride
+  kept out by the pause rule (feature 003 FR-005a) alone makes a winter day.
+  Every other rule still applies, and the ride still earns no Rynke and counts
+  for no other badge, Winterschlaf beendet included.
+- Q: Does a winter day need a minimum length? → A: Yes, an outdoor ride of at
+  least 2 km, for the winter months only. Every team, Hamburg and Europe alike;
+  it is not a rule value of a team's Rynke rules. The cards' short line says so.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - See my badges on my page (Priority: P1)
@@ -620,6 +631,9 @@ on 17 January, and that a rider with only Zwift rides in January sees "?".
 - A ride that stops counting can lower the longest ride, take back a winter day
   or lower the virtual kilometres, and its badges are taken back like any other
   (US2).
+- A ride kept out by its pause alone makes a winter day and nothing else: no
+  Rynke, no kilometres, no other badge. A ride of 1.9 km makes no winter day,
+  even when it counts (Clarifications 2026-12-11).
 - A winter month whose days are corrected after the month is over (a ride deleted
   in March) still changes that month's category; the card shows no progress bar
   either way (FR-004a).
@@ -738,8 +752,10 @@ their badge names examples.
   - Swimming: the season total of kilometres of swims (FR-024).
   - Winter November, Winter December, Winter January, Winter February: four
     categories, one per month, each counting the days of that month with at
-    least one outdoor counting ride. An outdoor ride is a counting ride that is
-    not a virtual ride (FR-013a). A ride belongs to the day and month of its
+    least one winter ride. A winter ride is an outdoor ride, not a virtual one
+    (FR-013a), of at least 2 km, that counts, is a season-only ride, or is kept
+    out by the pause rule (feature 003 FR-005a) and by no other rule
+    (Clarifications 2026-12-11). A ride belongs to the day and month of its
     local start date, as every badge date (FR-013). Several rides on one day
     make one day.
 - **FR-011**: Team categories are worked on by the whole team together and MUST be:

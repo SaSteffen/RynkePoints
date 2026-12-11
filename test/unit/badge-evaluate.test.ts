@@ -4,6 +4,7 @@ import {
 	evaluateBadges,
 	type PersonalInputs,
 } from "../../src/badges/evaluate";
+import { countsForWinter } from "../../src/badges/winter";
 import { CURRENT_RULES } from "../support/team-rules";
 
 // A rider's personal badges and progress from what they have stored (feature
@@ -424,6 +425,85 @@ describe("evaluateBadges for the winter months", () => {
 		expect(
 			inWinter([]).earned.some((b) => b.badgeId.startsWith("winter-")),
 		).toBe(false);
+	});
+
+	// The winter days' own rule (Clarifications 2026-12-11).
+	it("needs a ride of at least 2 km for a winter day", () => {
+		const result = inWinter([ride("2027-01-10", 1.999), ride("2027-01-11", 2)]);
+		expect(progressOf(result, "winter_january")?.value).toBe(1);
+		expect(result.earned).toContainEqual({
+			badgeId: "winter-january-1",
+			earnedOn: "2027-01-11",
+		});
+	});
+
+	it("reads the winter dates when given, not the counting rides", () => {
+		const result = evaluateBadges(
+			{
+				...NONE,
+				// A counting ride of 20 km, and a day of a ride kept out by its
+				// pause alone.
+				rides: [ride("2026-12-05", 20)],
+				winterDates: ["2026-12-05", "2026-12-06", "2026-12-06"],
+			},
+			CURRENT_RULES,
+			WINTER,
+		);
+		expect(progressOf(result, "winter_december")?.value).toBe(2);
+		// The pause-only day counts for nothing else.
+		expect(progressOf(result, "distance")?.value).toBe(20);
+	});
+
+	it("counts no winter date after today or outside the season", () => {
+		const result = evaluateBadges(
+			{ ...NONE, winterDates: ["2026-08-20", "2026-11-03", "2026-11-20"] },
+			CURRENT_RULES,
+			badgeWindow(WINTER, "2026-11-10"),
+		);
+		expect(progressOf(result, "winter_november")?.value).toBe(1);
+	});
+});
+
+describe("countsForWinter", () => {
+	const pauseOnly = {
+		reasons: ["pause"],
+		isVirtual: false,
+		distanceM: 30000,
+		movingS: 3600,
+	};
+
+	it("takes a counting, season-only or pause-only outdoor ride", () => {
+		for (const reasons of [
+			[],
+			["pause"],
+			["before_window"],
+			["after_deadline"],
+			["before_window", "pause"],
+		]) {
+			expect(countsForWinter({ ...pauseOnly, reasons })).toBe(true);
+		}
+	});
+
+	it("keeps out every other reason, virtual rides and rides under 2 km", () => {
+		for (const reasons of [
+			["pause", "too_fast"],
+			["too_slow"],
+			["manual"],
+			["flagged"],
+			["excluded_sport_type"],
+			["climbing_rate"],
+			["overlap"],
+			["outside_window"],
+		]) {
+			expect(countsForWinter({ ...pauseOnly, reasons })).toBe(false);
+		}
+		expect(countsForWinter({ ...pauseOnly, isVirtual: true })).toBe(false);
+		expect(countsForWinter({ ...pauseOnly, distanceM: 1999 })).toBe(false);
+		expect(countsForWinter({ ...pauseOnly, distanceM: 2000 })).toBe(true);
+	});
+
+	it("keeps out a ride without moving time, whose speed was never checked", () => {
+		expect(countsForWinter({ ...pauseOnly, movingS: 0 })).toBe(false);
 	});
 });
 

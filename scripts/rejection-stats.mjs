@@ -30,6 +30,9 @@ const BUCKETS = [
 	["over 200%", 200, Number.POSITIVE_INFINITY],
 ];
 
+/** A ride this long is a real ride, not a trip to the shop (metres). */
+const LONG_RIDE_M = 50_000;
+
 /** The reasons that only place a ride in or out of the season and window. */
 const SEASON_REASONS = ["outside_window", "before_window", "after_deadline"];
 
@@ -76,6 +79,12 @@ const quantile = (sorted, q) =>
 		? null
 		: round(sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))]);
 
+const medianKm = (rides) => {
+	const km = rides.map((r) => r.ride.distanceM / 1000).sort((a, b) => a - b);
+	if (km.length === 0) return null;
+	const mid = km.length >> 1;
+	return round(km.length % 2 ? km[mid] : (km[mid - 1] + km[mid]) / 2);
+};
 const round = (n) => Math.round(n * 100) / 100;
 const percent = (part, whole) => Math.round((part / whole) * 1000) / 10;
 
@@ -154,6 +163,11 @@ async function main() {
 				// How much of this reason one single rider accounts for.
 				topRiderPercent: percent(Math.max(...perRider), hit.length),
 				km: Math.round(hit.reduce((s, r) => s + r.ride.distanceM, 0) / 1000),
+				// Ride length: are these short trips or real rides?
+				kmMedian: medianKm(hit),
+				longRides: hit.filter((r) => r.ride.distanceM >= LONG_RIDE_M).length,
+				// No distance at all, e.g. an indoor session without a sensor.
+				noDistance: hit.filter((r) => r.ride.distanceM === 0).length,
 				virtual: hit.filter((r) => r.virtual).length,
 				bySportType: count(hit, (r) => r.ride.sportType),
 				byMonth: count(hit, (r) => r.month),
@@ -207,6 +221,12 @@ async function main() {
 				? percent(rejected.length, judged.length)
 				: null,
 			ridersWithARejection: new Set(rejected.map((r) => r.rider)).size,
+			// The median length of a ride that breaks no rule, to set the
+			// rejected ones against.
+			passingKmMedian: medianKm(judged.filter((r) => r.reasons.length === 0)),
+			// Rejected rides of LONG_RIDE_M or more: real rides that don't count.
+			longRejectedRides: rejected.filter((r) => r.ride.distanceM >= LONG_RIDE_M)
+				.length,
 			rejectedByNumberOfReasons: count(rejected, (r) => r.reasons.length),
 			byReason,
 			byMonth: months,

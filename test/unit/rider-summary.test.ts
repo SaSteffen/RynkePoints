@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+	type OwnDayEntry,
+	ownFiguresOf,
 	parseActive,
 	parseAttended,
 	parseDays,
@@ -8,10 +10,12 @@ import {
 	parseRunDays,
 	parseVirtualDays,
 	parseWeeks,
+	parseWinterDays,
 	RIDE_SUMMARY_SINCE,
 	RIDER_SUMMARY_VERSION,
 	type SummaryFigures,
 	summaryOf,
+	WINTER_SUMMARY_SINCE,
 } from "../../src/rynke/summary";
 import { weekEndOf } from "../../src/rynke/weeks";
 
@@ -53,6 +57,7 @@ describe("summaryOf", () => {
 			virtualDays: "[]",
 			ownDays: "[]",
 			rides: "[]",
+			winterDays: "[]",
 		});
 	});
 
@@ -284,8 +289,39 @@ describe("summaryOf", () => {
 		expect(parseRides(text)[0]).toHaveLength(3);
 	});
 
-	it("is version 5, after corrections left the window; rides since 4", () => {
-		expect(RIDER_SUMMARY_VERSION).toBe(5);
+	it("is version 6, with the winter days; rides since 4", () => {
+		expect(RIDER_SUMMARY_VERSION).toBe(6);
 		expect(RIDE_SUMMARY_SINCE).toBe(4);
+		expect(WINTER_SUMMARY_SINCE).toBe(6);
+	});
+
+	it("keeps each winter date once, in date order, and in no other list", () => {
+		const summary = summaryOf(
+			{ ...none, winterDates: ["2026-12-03", "2026-11-20", "2026-12-03"] },
+			[],
+		);
+		expect(parseWinterDays(summary.winterDays)).toEqual([
+			"2026-11-20",
+			"2026-12-03",
+		]);
+		expect(summary.ownDays).toBe("[]");
+		expect(summary.days).toBe("[]");
+		expect(summary.rides).toBe("[]");
+	});
+
+	it("counts the winter bars from the winter days, an older row's from its outdoor days", () => {
+		const ownDays: OwnDayEntry[] = [
+			["2026-11-02", 30000, 1],
+			["2026-11-03", 20000, 0],
+		];
+		expect(
+			ownFiguresOf([], [], ownDays, "2027-08-31", ["2026-11-09"]).winterDays,
+		).toEqual({ 11: 1 });
+		expect(ownFiguresOf([], [], ownDays, "2027-08-31").winterDays).toEqual({
+			11: 1,
+		});
+		expect(
+			ownFiguresOf([], [], ownDays, "2026-11-08", ["2026-11-09"]).winterDays,
+		).toEqual({});
 	});
 });
