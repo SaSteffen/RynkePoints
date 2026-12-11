@@ -91,13 +91,68 @@ describe("recordRateLimitHeaders counting", () => {
 		});
 	});
 
-	it("causes one UPDATE per response, beside the call's count", async () => {
+	it("causes one UPDATE per response, in one batch with the call's count", async () => {
 		answer(WITH_USAGE);
 		const { ctx, counter } = countTrips(makeCtx({ now: NOW }));
 		await stravaFetch(ctx, ENDPOINT, "https://www.strava.com/api/v3/x", {});
-		// One read of the row and one UPDATE, and the call's count in one batch
-		// (feature 047).
-		expect(counter.calls()).toBe(3);
+		// No read of the row first: the UPDATE and the call's count (feature
+		// 047) go in one batch, one round trip.
+		expect(counter.calls()).toBe(1);
+		expect(counter.trips()).toBe(1);
+	});
+
+	it("keeps the current counts and the limits of a pair the answer lacks", async () => {
+		answer(WITH_USAGE);
+		await call(NOW);
+		answer({ "X-RateLimit-Usage": "16,401" });
+		await call(NOW + 60);
+		expect(await readStravaUsage(env.DB)).toMatchObject({
+			observedAt: NOW + 60,
+			read15m: 12,
+			readDaily: 300,
+			all15m: 16,
+			allDaily: 401,
+			limitRead15m: 300,
+			limitReadDaily: 3000,
+			limitAll15m: 600,
+			limitAllDaily: 6000,
+			peakRead15m: 12,
+			peakAll15m: 16,
+		});
+	});
+
+	it("records the usage when only counting the call fails", async () => {
+		answer(WITH_USAGE);
+		const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+		const ctx = makeCtx({ now: NOW });
+		const db = ctx.env.DB;
+		const broken = new Proxy(db, {
+			get(target, prop) {
+				if (prop === "prepare") {
+					return (sql: string) => {
+						if (sql.includes("strava_calls_daily")) throw new Error("D1 down");
+						return target.prepare(sql);
+					};
+				}
+				const value = Reflect.get(target, prop, target);
+				return typeof value === "function" ? value.bind(target) : value;
+			},
+		});
+		await stravaFetch(
+			{ ...ctx, env: { ...ctx.env, DB: broken } },
+			ENDPOINT,
+			"https://www.strava.com/api/v3/x",
+			{},
+		);
+		expect(await readStravaUsage(env.DB)).toMatchObject({
+			observedAt: NOW,
+			read15m: 12,
+			ownAll15m: 1,
+		});
+		expect(warn.mock.calls.map((c) => String(c[0]))).toEqual([
+			`Strava ${ENDPOINT}: could not count the call`,
+		]);
+		warn.mockRestore();
 	});
 
 	it("doesn't lose the response when the write fails", async () => {

@@ -12,6 +12,10 @@ FR-001 to FR-006, FR-020. Every team's app; the gateway makes no Strava calls.
 - Counting runs inside the existing best-effort block with the rate-limit headers:
   a failure logs `Strava <endpoint>: could not count the call` (no IDs) and the
   response is returned as before.
+- The count and the rate-limit UPDATE go in one D1 batch, one round trip after
+  the answer, with no read of the rate-limit row first (the UPDATE keeps a
+  missing header's value in SQL). Should that batch fail, each is tried alone,
+  so one failing never loses the other.
 
 ## Held back
 

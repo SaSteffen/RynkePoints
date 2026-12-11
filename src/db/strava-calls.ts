@@ -13,16 +13,16 @@ import { isOneOf } from "../work/messages";
 // daily total Strava reported in `strava_seen_daily`. Counts only, kept 30 days.
 
 /**
- * Counts one answered call, and raises the day's Strava count to `seen` if
- * that is higher. One batch.
+ * The statements that count one answered call, and raise the day's Strava
+ * count to `seen` if that is higher, for a batch.
  */
-export async function countCall(
+export function countCallStatements(
 	db: D1Database,
 	day: string,
 	action: StravaAction,
 	endpoint: StravaEndpoint,
 	seen: number | null,
-): Promise<void> {
+): D1PreparedStatement[] {
 	const call = db
 		.prepare(
 			`INSERT INTO strava_calls_daily (day, action, endpoint, calls)
@@ -30,11 +30,8 @@ export async function countCall(
 			ON CONFLICT (day, action, endpoint) DO UPDATE SET calls = calls + 1`,
 		)
 		.bind(day, action, endpoint);
-	if (seen === null) {
-		await call.run();
-		return;
-	}
-	await db.batch([
+	if (seen === null) return [call];
+	return [
 		call,
 		db
 			.prepare(
@@ -42,7 +39,7 @@ export async function countCall(
 				ON CONFLICT (day) DO UPDATE SET seen = MAX(seen, excluded.seen)`,
 			)
 			.bind(day, seen),
-	]);
+	];
 }
 
 /** Counts one call the budget refused before it was made. */
