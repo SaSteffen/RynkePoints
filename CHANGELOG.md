@@ -13,6 +13,10 @@ English sentences for the administrators, without formatting or links, and
 name no team, place or rider: every team shows the same list.
 -->
 
+## 1.9.2
+
+- On the phone, the number on the Orga and Admin tabs now sits at the corner of the tab's icon, also when another tab is selected.
+
 ## 1.9.1
 
 - Each call to Strava now waits for one database step afterwards instead of three, so imports, new rides and the checks for edited rides get through their work sooner.
