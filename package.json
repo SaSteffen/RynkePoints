@@ -40,11 +40,11 @@
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.6.10",
-		"@cloudflare/vitest-plugin": "^1.11.0",
+		"@cloudflare/vitest-plugin": "^1.11.3",
 		"@commitlint/cli": "^21.3.0",
 		"@commitlint/config-conventional": "^21.3.0",
-		"@playwright/test": "^1.65.2",
-		"@types/node": "^26.6.11",
+		"@playwright/test": "^1.66.0",
+		"@types/node": "^26.6.12",
 		"chart.js": "4.6.3",
 		"chartjs-plugin-zoom": "3.0.2",
 		"lefthook": "^2.3.2",
@@ -52,7 +52,7 @@
 		"pdf-lib": "^1.17.1",
 		"typescript": "^7.0.2",
 		"vitest": "^4.1.12",
-		"wrangler": "^4.172.0"
+		"wrangler": "^4.173.1"
 	},
 	"packageManager": "pnpm@10.34.5",
 	"pnpm": {
