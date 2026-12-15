@@ -132,6 +132,17 @@ describe("fallbacks (US2)", () => {
 		});
 	});
 
+	it("leaves a deauthorization nobody holds out of the 1% rule", async () => {
+		const sent = await send(withMode("on"), UNKNOWN, {
+			object_type: "athlete",
+			object_id: Number(UNKNOWN),
+			aspect_type: "update",
+			updates: { authorized: "false" },
+		});
+		expect(sent.map((m) => m.team)).toEqual(TEAMS);
+		expect(await counts()).toEqual({ everyone: 1 });
+	});
+
 	it("adds a team that never sent a full list", async () => {
 		await resetCopy();
 		await copyStub(gatewayEnv).replaceList("hamburg", [RIDER], now(), TEAMS);
