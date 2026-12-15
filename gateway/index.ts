@@ -181,14 +181,14 @@ async function receiveEvent(
 	ctx: WaitUntil | undefined,
 ): Promise<Response> {
 	const body = await readBodyUpTo(request, MAX_BODY_BYTES);
-	const ownerId = body === null ? null : eventOwner(body);
-	if (body === null || ownerId === null) return text("Bad Request", 400);
+	const event = body === null ? null : readEvent(body);
+	if (body === null || event === null) return text("Bad Request", 400);
 	const teams = parseTeams(env.TEAMS).map((team) => team.id);
 	const mode = routingMode(env.ROUTING);
 	let messages: ForwardMessage[] = teams.map((team) => ({ team, body }));
 	if (mode !== "off" && teams.length > 0) {
 		const now = nowSeconds();
-		const found = await lookup(env, ownerId, now);
+		const found = await lookup(env, event.ownerId, now);
 		const choice = chooseTeams(
 			teams,
 			found?.listed ?? null,
@@ -204,7 +204,11 @@ async function receiveEvent(
 					}));
 		// After the choice, never on the acknowledgement's path (research R3).
 		const figures: Partial<Record<GatewayFigure, number>> = { [choice.by]: 1 };
-		if (choice.allRouting) {
+		// A deauthorization is mostly about someone no team holds any more, or
+		// never held: a person turned away at sign-in, whose token is withdrawn,
+		// or one who left. It goes to every team by design (spec edge cases),
+		// so it isn't a gap in the copy and stays out of FR-025's 1% rule.
+		if (choice.allRouting && !event.deauthorization) {
 			figures.allRouting = 1;
 			if (choice.by === "everyone") figures.allRoutingEveryone = 1;
 		}
@@ -259,11 +263,13 @@ async function countEvent(
 }
 
 /**
- * The event's athlete when the body has the fields every Strava event
- * carries, else null. The teams check the rest (src/http/webhook.ts),
- * including the subscription ID.
+ * The event's athlete, and whether it is a deauthorization, when the body has
+ * the fields every Strava event carries, else null. The teams check the rest
+ * (src/http/webhook.ts), including the subscription ID.
  */
-function eventOwner(body: string): string | null {
+function readEvent(
+	body: string,
+): { ownerId: string; deauthorization: boolean } | null {
 	let json: unknown;
 	try {
 		// The IDs' exact digits: events have no `*_str` (feature 042).
@@ -275,14 +281,25 @@ function eventOwner(body: string): string | null {
 		return null;
 	}
 	const e = json as Record<string, unknown>;
-	return typeof e.object_type === "string" &&
-		typeof e.aspect_type === "string" &&
-		isStravaId(e.object_id) &&
-		isStravaId(e.owner_id) &&
-		Number.isSafeInteger(e.subscription_id) &&
-		typeof e.event_time === "number"
-		? e.owner_id
-		: null;
+	if (
+		typeof e.object_type !== "string" ||
+		typeof e.aspect_type !== "string" ||
+		!isStravaId(e.object_id) ||
+		!isStravaId(e.owner_id) ||
+		!Number.isSafeInteger(e.subscription_id) ||
+		typeof e.event_time !== "number"
+	) {
+		return null;
+	}
+	const updates = e.updates as Record<string, unknown> | null | undefined;
+	// As the teams read it: "false" as Strava documents it, or a boolean.
+	const authorized = updates?.authorized;
+	return {
+		ownerId: e.owner_id,
+		deauthorization:
+			e.object_type === "athlete" &&
+			(authorized === "false" || authorized === false),
+	};
 }
 
 /**

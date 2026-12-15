@@ -311,7 +311,8 @@ drop a report, and check the full list's correction and the re-check's find show
   gets other teams' figures.
 - **FR-025**: A day MUST carry the re-check table's warning mark when it has a would-be miss or a
   possible miss, or when more than 1% of that day's events went to every team while every team was
-  routing. Days with that mark MUST count in the summary at the top of the view, so nobody has to
+  routing. Deauthorizations don't count toward that share: they are mostly about someone no team
+  holds (a person turned away at sign-in, or one who left), so going to every team is expected. Days with that mark MUST count in the summary at the top of the view, so nobody has to
   read the table to notice one.
 - **FR-026**: These figures MUST be counts only: no athlete, activity, name or team-holding
   detail is stored, shown or logged with them. Counts older than 30 days MUST be deleted.
