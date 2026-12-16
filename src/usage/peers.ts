@@ -197,8 +197,7 @@ export function parseExport(body: unknown, team: string): TeamCount[] | null {
 }
 
 export type PeerResult =
-	| { kind: "ok"; days: TeamCount[] }
-	| { kind: "unavailable"; reason: string };
+	{ kind: "ok"; days: TeamCount[] } | { kind: "unavailable"; reason: string };
 
 /** The day to ask a team from: after the last one stored, within a month. */
 export function pullSince(lastStored: string | null, today: string): string {
