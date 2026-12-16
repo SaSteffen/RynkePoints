@@ -13,6 +13,11 @@ English sentences for the administrators, without formatting or links, and
 name no team, place or rider: every team shows the same list.
 -->
 
+## 1.10.0
+
+- Badge pictures now show natural colours: green meadows and trees, grey roads and rock, red Santa hats and colourful presents, where many used to be drawn in gold or cream. 25 badges have new colours; Rynke looks the same everywhere.
+- Riders disconnecting from Strava no longer count toward the warning about Strava requests on the usage page.
+
 ## 1.9.2
 
 - On the phone, the number on the Orga and Admin tabs now sits at the corner of the tab's icon, also when another tab is selected.

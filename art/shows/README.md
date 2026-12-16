@@ -20,7 +20,7 @@ Rynke looks like the badges' character.
   rainbow allowed for the unicorn's mane and tail.
 - The reference attached to every prompt is the hero coin's sheet of four
   badge pictures, `art/coin/reference/rynke-hero-reference.png`.
-- `originals/`: one original per picture, `<id>.png`, snapped to the palette
+- `originals/`: one original per picture, `<id>.png`, snapped to its colours
   by `pnpm badge-build` (a fresh download may be `.png` or `.jpg` until then).
 
 ## Making the pictures
@@ -36,7 +36,8 @@ pnpm badge-build                # trace them into public/shows/
 ```
 
 `pnpm badge-build` builds the shows after the quote monkeys: it snaps every
-original to the coin palette (and the unicorn's to the rainbow as well),
+original to its colours (the coin's plus up to five of the picture's own,
+like the badges; the unicorn's to the coin's and the rainbow),
 traces it into `public/shows/<id>.svg`, lists the finished ones in
 `src/http/show-pictures.ts` and updates `src/http/art-versions.ts`. Commit the
 originals, `public/shows/`, `src/http/show-pictures.ts` and

@@ -72,6 +72,19 @@ function readImage(file) {
 	return { w, h, rgba };
 }
 
+/** "Redmean" colour distance: cheap and closer to perception than RGB. */
+function redmean(r, g, b, [pr, pg, pb]) {
+	const mean = (r + pr) / 2;
+	const dr = r - pr;
+	const dg = g - pg;
+	const db = b - pb;
+	return (
+		(2 + mean / 256) * dr * dr +
+		4 * dg * dg +
+		(2 + (255 - mean) / 256) * db * db
+	);
+}
+
 /** 0 for removed paper, else 1 + the palette index of the nearest colour. */
 function labels({ w, h, rgba }, palette = PALETTE) {
 	const n = w * h;
@@ -116,16 +129,7 @@ function labels({ w, h, rgba }, palette = PALETTE) {
 		let best = 0;
 		let bestDist = Number.POSITIVE_INFINITY;
 		for (let p = 0; p < palette.length; p++) {
-			const [pr, pg, pb] = palette[p].rgb;
-			// "Redmean" colour distance: cheap and closer to perception than RGB.
-			const mean = (r + pr) / 2;
-			const dr = r - pr;
-			const dg = g - pg;
-			const db = b - pb;
-			const dist =
-				(2 + mean / 256) * dr * dr +
-				4 * dg * dg +
-				(2 + (255 - mean) / 256) * db * db;
+			const dist = redmean(r, g, b, palette[p].rgb);
 			if (dist < bestDist) {
 				bestDist = dist;
 				best = p;
@@ -225,6 +229,176 @@ export function palette(colours) {
 		...c,
 		rgb: [1, 3, 5].map((i) => Number.parseInt(c.hex.slice(i, i + 2), 16)),
 	}));
+}
+
+// A badge's own colours (`pictureColours`): how far, in redmean, a colour of
+// the picture may be from a coin colour and still be snapped onto it. Wide for
+// Rynke's own colours, so his fur, muzzle and jersey never drift.
+const PULL = {
+	cream: 6500,
+	yellow: 9000,
+	gold: 5000,
+	fur: 9000,
+	muzzle: 6000,
+	blue: 5000,
+	sage: 3000,
+	red: 6000,
+	navy: 4000,
+	ink: 3000,
+};
+// At most this many scenery colours of the picture's own.
+const SCENERY = 5;
+// The picture is looked at this small to find them, in this many clusters.
+const SCENERY_SIZE = 384;
+const CLUSTERS = 16;
+// A cluster is dropped below this share of the drawn pixels, when more than
+// this share of it touches an outline (a blend along the edges), when it is
+// darker and greyer than these (it goes to the outline), or when it is this
+// close to cream (shading that belongs to the paper); clusters closer than
+// SAME are one colour.
+const MIN_SHARE = 0.008;
+const MAX_FRINGE = 0.7;
+const DARK = 75;
+const GREY = 40;
+const NEAR_CREAM = 26000;
+const SAME = 4000;
+// More colours than this and an original is not yet snapped.
+const SNAPPED_MAX = 16;
+
+const hex = (rgb) =>
+	`#${rgb.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("")}`;
+
+/** The coin palette with `extra` colours (hex) between its fills and the ink. */
+const withScenery = (extra) =>
+	palette([
+		...PALETTE.slice(0, -1),
+		...[...extra].sort().map((c, i) => ({ name: `scenery-${i + 1}`, hex: c })),
+		PALETTE.at(-1),
+	]);
+
+/**
+ * The colours a badge's picture is snapped to and traced in: the coin's, plus
+ * up to SCENERY of the picture's own for what the coin has no colour for (a
+ * grey road, a green tree). An original already snapped keeps the colours it
+ * has, so building again changes nothing; for a new one they are found by
+ * clustering the colours no coin colour pulls in.
+ */
+export function pictureColours(file) {
+	const { w, h, rgba } = readImage(file);
+	const seen = new Set();
+	for (let i = 0; i < w * h && seen.size <= SNAPPED_MAX; i++) {
+		if (rgba[i * 4 + 3] < 128) continue;
+		seen.add((rgba[i * 4] << 16) | (rgba[i * 4 + 1] << 8) | rgba[i * 4 + 2]);
+	}
+	const coin = new Set(PALETTE.map((c) => c.hex));
+	if (seen.size <= SNAPPED_MAX) {
+		const own = [...seen]
+			.map((v) => hex([v >> 16, (v >> 8) & 255, v & 255]))
+			.filter((c) => c !== "#ffffff" && !coin.has(c));
+		return withScenery(own);
+	}
+	return withScenery(findScenery(file));
+}
+
+/** Up to SCENERY colours of an unsnapped original (hex), as `pictureColours`. */
+function findScenery(file) {
+	const n = SCENERY_SIZE;
+	const rgb = execFileSync(
+		magick,
+		[file, "-auto-orient", "-resize", `${n}x${n}!`, "-depth", "8", "rgb:-"],
+		{ maxBuffer: n * n * 3 + 1024 },
+	);
+	const ink = PALETTE.at(-1);
+	const isInk = new Uint8Array(n * n);
+	const free = [];
+	let drawn = 0;
+	for (let i = 0; i < n * n; i++) {
+		const [r, g, b] = rgb.subarray(i * 3, i * 3 + 3);
+		const lo = Math.min(r, g, b);
+		if (lo >= PAPER_MIN && Math.max(r, g, b) - lo <= PAPER_CHROMA) continue;
+		drawn++;
+		if (redmean(r, g, b, ink.rgb) < PULL.ink) isInk[i] = 1;
+		if (!PALETTE.some((c) => redmean(r, g, b, c.rgb) < PULL[c.name]))
+			free.push(i);
+	}
+	if (free.length <= 200) return [];
+	// Next to an outline: an ink pixel among the eight around it.
+	const nearInk = (i) => {
+		const x = i % n;
+		const y = (i - x) / n;
+		for (let dy = -1; dy <= 1; dy++)
+			for (let dx = -1; dx <= 1; dx++) {
+				const xx = x + dx;
+				const yy = y + dy;
+				if (xx >= 0 && xx < n && yy >= 0 && yy < n && isInk[yy * n + xx])
+					return true;
+			}
+		return false;
+	};
+	const points = free.map((i) => [...rgb.subarray(i * 3, i * 3 + 3)]);
+	const { centres, label } = kmeans(points, CLUSTERS);
+	const kept = [];
+	for (const [j, c] of centres.entries()) {
+		let size = 0;
+		let fringe = 0;
+		for (const [p, l] of label.entries()) {
+			if (l !== j) continue;
+			size++;
+			if (nearInk(free[p])) fringe++;
+		}
+		const lo = Math.min(...c);
+		const mean = (c[0] + c[1] + c[2]) / 3;
+		if (size / drawn < MIN_SHARE) continue;
+		if (fringe / size > MAX_FRINGE) continue;
+		if (mean < DARK && Math.max(...c) - lo < GREY) continue;
+		if (redmean(...c, PALETTE[0].rgb) < NEAR_CREAM) continue;
+		kept.push({ share: size / drawn, c });
+	}
+	kept.sort((a, b) => b.share - a.share);
+	const merged = [];
+	for (const k of kept) {
+		const same = merged.find((m) => redmean(...k.c, m.c) < SAME);
+		if (same) same.share += k.share;
+		else merged.push({ ...k });
+	}
+	merged.sort((a, b) => b.share - a.share);
+	return merged.slice(0, SCENERY).map((m) => hex(m.c));
+}
+
+/** k-means in RGB from k distinct starting points picked by a fixed seed. */
+function kmeans(points, k) {
+	let seed = 1;
+	const random = () => {
+		seed = (seed * 1103515245 + 12345) % 2 ** 31;
+		return seed / 2 ** 31;
+	};
+	const start = new Set();
+	while (start.size < k) start.add(Math.floor(random() * points.length));
+	let centres = [...start].map((i) => [...points[i]]);
+	const label = new Uint8Array(points.length);
+	for (let round = 0; round < 30; round++) {
+		for (const [p, [r, g, b]] of points.entries()) {
+			let best = 0;
+			let bestDist = Number.POSITIVE_INFINITY;
+			for (const [j, [cr, cg, cb]] of centres.entries()) {
+				const d = (r - cr) ** 2 + (g - cg) ** 2 + (b - cb) ** 2;
+				if (d < bestDist) {
+					bestDist = d;
+					best = j;
+				}
+			}
+			label[p] = best;
+		}
+		const sums = centres.map(() => [0, 0, 0, 0]);
+		for (const [p, l] of label.entries()) {
+			for (let t = 0; t < 3; t++) sums[l][t] += points[p][t];
+			sums[l][3]++;
+		}
+		centres = centres.map((c, j) =>
+			sums[j][3] ? sums[j].slice(0, 3).map((v) => v / sums[j][3]) : c,
+		);
+	}
+	return { centres, label };
 }
 
 /**
@@ -471,11 +645,12 @@ export function snapToPalette(file, out, colours = PALETTE) {
 }
 
 /**
- * Snaps each job's `original` to its `colours` (the coin palette if left out)
- * as `png`, in place and only if that changes the file, then traces it with
- * `options` (see `traceImage`): on every core at once, one worker thread per
- * core. Resolves to `traceImage`'s results in the jobs' order; `done(i)` runs
- * as each job finishes.
+ * Snaps each job's `original` to its `colours` (the coin palette if left out,
+ * or with `ownColours` the picture's own, see `pictureColours`) as `png`, in
+ * place and only if that changes the file, then traces it with `options` (see
+ * `traceImage`): on every core at once, one worker thread per core. Resolves
+ * to `traceImage`'s results in the jobs' order; `done(i)` runs as each job
+ * finishes.
  */
 export function snapAndTrace(jobs, done = () => {}) {
 	const results = new Array(jobs.length);
@@ -494,7 +669,8 @@ export function snapAndTrace(jobs, done = () => {}) {
 				index,
 				job: {
 					...jobs[index],
-					colours: jobs[index].colours ?? PALETTE,
+					colours:
+						jobs[index].colours ?? (jobs[index].ownColours ? null : PALETTE),
 					options: jobs[index].options ?? {},
 				},
 			});

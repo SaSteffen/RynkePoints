@@ -5,8 +5,9 @@
 // - checks the set's list (art/quotes/monkeys.json, art/shows/shows.json); a
 //   problem, or an original without a picture in the list, stops the run
 //   before anything is written;
-// - snaps each original in <art>/originals/ to the set's palette (the coin's;
-//   the unicorn adds the rainbow), in place, as <id>.png;
+// - snaps each original in <art>/originals/ to its colours (the coin's plus up
+//   to five of the picture's own, like the badges; the unicorn's are the coin's
+//   and the rainbow), in place, as <id>.png;
 // - traces it into public/<out>/<id>.svg, the full canvas, 100 units wide,
 //   dropping the enclosed background its `holes` point at and the stray
 //   doodles inside its `erase` boxes,
@@ -201,6 +202,7 @@ export async function buildPictures(
 				original: join(originalsDir, originals.get(id)),
 				png: join(originalsDir, `${id}.png`),
 				colours: await set.palette(id),
+				ownColours: true,
 				options: {
 					holes: holes.get(id) ?? [],
 					erase: erase.get(id) ?? [],

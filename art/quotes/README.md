@@ -25,7 +25,7 @@ Rynke looks like the badges' character.
 - `prompt.txt`: the prompt every monkey uses; `{{scene}}` is the monkey's pose.
 - The reference attached to every prompt is the hero coin's sheet of four
   badge pictures, `art/coin/reference/rynke-hero-reference.png`.
-- `originals/`: one original per monkey, `<id>.png`, snapped to the palette by
+- `originals/`: one original per monkey, `<id>.png`, snapped to its colours by
   `pnpm badge-build` (a fresh download may be `.png` or `.jpg` until then).
 
 ## Making the pictures
@@ -46,7 +46,8 @@ sign-in, pacing and options; it attaches the hero coin's sheet to the
 monkeys' prompts.
 
 `pnpm badge-build` builds the monkeys after the badges: it snaps every
-original to the coin palette in place, traces it into `public/quotes/<id>.svg`
+original to its colours in place (the coin's plus up to five of the
+picture's own, like the badges: `art/badges/README.md`), traces it into `public/quotes/<id>.svg`
 (the full canvas, like the illustrations), skips monkeys whose SVG is
 committed and unchanged unless named, removes SVGs whose original is gone,
 lists the finished ones in `src/http/quote-monkeys.ts` and updates
