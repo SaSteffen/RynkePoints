@@ -48,8 +48,7 @@ export interface CpuDay {
 }
 
 export type CpuResult =
-	| { kind: "ok"; days: CpuDay[] }
-	| { kind: "unavailable"; reason: string };
+	{ kind: "ok"; days: CpuDay[] } | { kind: "unavailable"; reason: string };
 
 export type CpuLevel = "ok" | "warning" | "critical";
 

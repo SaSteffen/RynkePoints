@@ -7,8 +7,7 @@ import { easterSunday, firstAdventSunday } from "../badges/easter";
 
 /** A fixed day `"MM-DD"`, or `offset` days after an anchor of the year. */
 export type DayRef =
-	| `${string}-${string}`
-	| { anchor: "first-advent" | "easter"; offset: number };
+	`${string}-${string}` | { anchor: "first-advent" | "easter"; offset: number };
 
 export interface Holiday {
 	/** Lower-case words joined by dashes; unique in the team. */

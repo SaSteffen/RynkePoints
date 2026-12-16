@@ -18,12 +18,14 @@ A badge is two parts:
   Assumptions). `snippets` are shared descriptions (bike, runner outfit, team,
   coins) that scenes pull in with `{{name}}`.
 - `prompt.txt`: the prompt every badge uses; `{{scene}}` is the badge's scene.
+- `recolour.txt`: the prompt of `pnpm badge-art --recolour`; `{{scene}}` is the
+  badge's `recolour` text, what gets which new colour.
   Each prompt is self-contained, so any one badge can be made again on its own.
 - `reference/badge-*.png`: the badge design with the coin's Rynke, 1024 px,
   attached to every prompt as the character and style reference (`personal` or
   `team` by the badge's group). Made by hand (Gemini, then edited); the frame in
   code follows this design.
-- `originals/`: one original per badge, `<id>.png`, snapped to the palette by
+- `originals/`: one original per badge, `<id>.png`, snapped to its colours by
   `pnpm badge-build` (a fresh download may be `.png` or `.jpg` until then).
 - `scripts/badge-prompts.mjs` checks `badges.json` and assembles the prompts;
   `pnpm badge-art` and `pnpm badge-build` refuse to run when it finds a
@@ -40,7 +42,13 @@ pnpm badge-art                      # every badge without an original
 pnpm badge-art distance-100 running-10
 pnpm badge-art --force distance-100 # a new take of one badge
 pnpm badge-art --print distance-100 # just print the prompt to paste by hand
+pnpm badge-art --recolour surprise-christmas-eve  # new colours, same drawing
 ```
+
+`--recolour` gives Gemini the badge's own original instead of the reference,
+with `recolour.txt` and the badge's `recolour` text from `badges.json`: it
+changes the fills only and keeps the drawing. For a picture whose colours came
+out wrong (gold or cream standing in for green, grey or red).
 
 For each badge the script opens a fresh Gemini chat in Chrome, attaches the
 reference, pastes the prompt, waits for the image (up to 5 minutes) and
@@ -96,9 +104,14 @@ complete.
 It writes the two placeholders (`public/badges/placeholder-{personal,team}.svg`),
 then for each original:
 
-1. snaps it to the coin palette in place, as `originals/<id>.png` (about 50 KB
-   instead of 1 to 2 MB; snapping again changes nothing). The raw download stays
-   on your machine in `~/.cache/rynkepoints/badge-art/raw/`;
+1. snaps it to its colours in place, as `originals/<id>.png` (about 50 KB
+   instead of 1 to 2 MB; snapping again changes nothing). Its colours are the
+   coin's (cream, yellow, gold, fur, muzzle, light blue, sage, red, dark blue,
+   ink: Rynke's always exact) plus up to five of the picture's own for what the
+   coin has no colour for, like green grass or a grey road. Shades that only
+   line the outlines, near-white shading and tiny specks don't get one. An
+   original that is already snapped keeps the colours it has. The raw download
+   stays on your machine in `~/.cache/rynkepoints/badge-art/raw/`;
 2. traces it with the same tracer as the rider-state illustrations
    (`scripts/trace.mjs`): white paper removed, one potrace layer per colour; the
    removed paper lets the window's cream show through;

@@ -11,9 +11,11 @@
 //    Every badge and placeholder is one file without the milestone ribbon
 //    (FR-040b): the page draws the ribbon over it on the cards and in the
 //    large view, and writes the milestone onto it (issue #180).
-// 3. Snaps each original in art/badges/originals/ to the coin palette, in place,
+// 3. Snaps each original in art/badges/originals/ to its colours, in place,
 //    as <id>.png (research R7): a fraction of the generator's file size, and
-//    what tracing needs.
+//    what tracing needs. The colours are the coin's plus up to five of the
+//    picture's own (pictureColours in scripts/trace.mjs); an original already
+//    snapped keeps the ones it has.
 //    A run without ids skips a badge whose public/badges/<id>.svg is
 //    committed and unchanged in git, so it never rebuilds the finished set.
 // 4. Traces it and writes public/badges/<id>.svg: the frame with the picture in
@@ -215,6 +217,7 @@ if (todo.length > 0) {
 		todo.map((id) => ({
 			original: join(ORIGINALS, originals.get(id)),
 			png: join(ORIGINALS, `${id}.png`),
+			ownColours: true,
 		})),
 	);
 	for (const [n, id] of todo.entries()) {
@@ -319,6 +322,7 @@ for (const team of teamArt.keys()) {
 			todo.map((id) => ({
 				original: join(srcDir, own.get(id)),
 				png: join(srcDir, `${id}.png`),
+				ownColours: true,
 			})),
 		);
 		for (const [n, id] of todo.entries()) {

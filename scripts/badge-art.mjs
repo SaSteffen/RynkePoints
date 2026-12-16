@@ -23,6 +23,11 @@
 //   pnpm badge-art --print running-10   print prompts only, no browser
 //   pnpm badge-art --force distance-100 make a new one even if one exists
 //   pnpm badge-art --cdp http://127.0.0.1:9222   use a Chrome you started
+//   pnpm badge-art --recolour surprise-christmas-eve   recolour the original
+//
+// --recolour gives Gemini the badge's own original instead of the reference
+// and asks for new colours only (art/badges/recolour.txt with the badge's
+// "recolour" text from badges.json), so the picture keeps its drawing.
 //
 // The Team page's quote monkeys come along the same way: every monkey in
 // art/quotes/monkeys.json with its art/quotes/prompt.txt and the hero coin's
@@ -83,6 +88,8 @@ const SELECTORS = {
 	response: "model-response",
 	download:
 		/download full[- ]size|herunterladen|in originalgröße|in voller größe|download/i,
+	// The image's own menu, which holds the download.
+	more: /^(more options|weitere optionen)$/i,
 	limit:
 		/(reached|hit) your (daily )?limit|limit (for|on) (image|images)|limit erreicht|kontingent/i,
 	// Not a limit: Gemini is busy right now and asks to be asked again.
@@ -94,6 +101,7 @@ const { values: opts, positionals: only } = parseArgs({
 	allowPositionals: true,
 	options: {
 		force: { type: "boolean", default: false },
+		recolour: { type: "boolean", default: false },
 		print: { type: "boolean", default: false },
 		cdp: { type: "string" },
 		profile: {
@@ -146,6 +154,10 @@ const SETS = [
 	},
 ];
 const problems = [];
+const recolourTemplate = readFileSync(
+	root("art/badges/recolour.txt"),
+	"utf8",
+).trim();
 const items = SETS.flatMap(({ dir, list, key, check }) => {
 	const data = JSON.parse(readFileSync(root(`${dir}/${list}`), "utf8"));
 	const template = readFileSync(root(`${dir}/prompt.txt`), "utf8").trim();
@@ -159,6 +171,17 @@ const items = SETS.flatMap(({ dir, list, key, check }) => {
 		out: root(`${dir}/originals`),
 		reference: REFERENCE[item.group ?? "monkey"],
 		prompt: () => buildPrompt(template, data.snippets ?? {}, item),
+		recolourPrompt: item.recolour
+			? () =>
+					buildPrompt(
+						recolourTemplate,
+						{},
+						{
+							id: item.id,
+							scene: item.recolour,
+						},
+					)
+			: undefined,
 	}));
 });
 // A team's own takes of badges whose shared picture shows another team's
@@ -217,7 +240,23 @@ if (unknown.length > 0) {
 	console.error(`Unknown badge, monkey or show id(s): ${unknown.join(", ")}`);
 	process.exit(2);
 }
-const chosen = items.filter((b) => only.length === 0 || only.includes(b.id));
+let chosen = items.filter((b) => only.length === 0 || only.includes(b.id));
+if (opts.recolour) {
+	const missing = chosen.filter((b) => !b.recolourPrompt || !existing(b));
+	if (only.length > 0 && missing.length > 0) {
+		console.error(
+			`No "recolour" text or no original to recolour: ${missing.map((b) => b.id).join(", ")}`,
+		);
+		process.exit(2);
+	}
+	chosen = chosen
+		.filter((b) => b.recolourPrompt && existing(b))
+		.map((b) => ({
+			...b,
+			reference: join(b.out, existing(b)),
+			prompt: b.recolourPrompt,
+		}));
+}
 
 if (opts.print) {
 	for (const item of chosen) {
@@ -227,7 +266,7 @@ if (opts.print) {
 	process.exit(0);
 }
 
-const todo = chosen.filter((b) => opts.force || !existing(b));
+const todo = chosen.filter((b) => opts.force || opts.recolour || !existing(b));
 if (todo.length === 0) {
 	console.log("Every chosen picture has an original already (use --force).");
 	process.exit(0);
@@ -416,10 +455,25 @@ async function download(page, index, item) {
 	await img.hover();
 	try {
 		const event = page.waitForEvent("download", { timeout: 60_000 });
-		await answer
+		// Awaited below; without this a failed click leaves it to crash the run.
+		event.catch(() => {});
+		const direct = answer
 			.getByRole("button", { name: SELECTORS.download })
-			.first()
-			.click({ timeout: 10_000 });
+			.first();
+		if (await direct.isVisible().catch(() => false))
+			await direct.click({ timeout: 10_000 });
+		else {
+			// Since December 2026 the download sits in the image's "more" menu.
+			await answer
+				.getByRole("button", { name: SELECTORS.more })
+				.first()
+				.click({ timeout: 10_000 });
+			await page
+				.getByRole("menuitem", { name: SELECTORS.download })
+				.or(page.getByRole("button", { name: SELECTORS.download }))
+				.first()
+				.click({ timeout: 10_000 });
+		}
 		const file = await event;
 		const ext = extname(file.suggestedFilename()) || ".png";
 		const path = join(out, `${name}${ext}`);
@@ -506,7 +560,11 @@ for (const [n, badge] of batch.entries()) {
 		await step();
 		const old = existing(badge);
 		const saved = await download(page, result.index, badge);
-		if (old && join(badge.out, old) !== saved.path)
+		if (
+			old &&
+			join(badge.out, old) !== saved.path &&
+			existsSync(join(badge.out, old))
+		)
 			console.log(`  note: ${old} is still there, remove it`);
 		console.log(
 			`  saved ${saved.path}${saved.full ? "" : " (preview size: the full-size download failed)"}`,

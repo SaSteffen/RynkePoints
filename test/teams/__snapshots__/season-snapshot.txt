@@ -433,7 +433,7 @@ Große Ausfahrt
 Nächstes Abzeichen
 Ab 10 Rider
 Trainings-Rynke gemeinsam
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Nächstes Abzeichen
 Noch 1.562 Rynke
 Höhenmeter gemeinsam
@@ -446,7 +446,7 @@ Erstes Abzeichen
 Noch 72 km
 Trainings-Rynke gemeinsam
 Trainings-Rynke aller Rider.
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf]
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff]
 2.500 Rynke
 [img /badges/team-training-rynke-1000.svg?v=fd92f0bb70]
 1.000 Rynke
@@ -456,7 +456,7 @@ Kilometer gemeinsam
 Die Rad-Kilometer des ganzen Teams.
 [img /badges/team-distance-25000.svg?v=37ac0de71c]
 25.000 km
-[img /badges/team-distance-10000.svg?v=50858914bd]
+[img /badges/team-distance-10000.svg?v=d198cbb4f1]
 10.000 km
 [img /badges/team-distance-5000.svg?v=d6ffadab64]
 5.000 km
@@ -486,7 +486,7 @@ Team-Überraschungen
 Staffelstab
 [img /badges/team-surprise-day-off.svg?v=2e01bd42e8]
 Teampause
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Volle Truppe
 Alle Rider zusammen haben in dieser Saison 2.500 Rynke im Training gesammelt.
 erreicht am 29.09.2026
@@ -506,7 +506,7 @@ Halbe Weltreise
 Alle Rider zusammen sind in dieser Saison 25.000 km Rad gefahren.
 erreicht am 04.10.2026
 Teilen
-[img /badges/team-distance-10000.svg?v=50858914bd] 10.000 km
+[img /badges/team-distance-10000.svg?v=d198cbb4f1] 10.000 km
 Bis Kapstadt
 Alle Rider zusammen sind in dieser Saison 10.000 km Rad gefahren.
 erreicht am 15.09.2026
@@ -958,7 +958,7 @@ Große Ausfahrt
 Nächstes Abzeichen
 Ab 10 Rider
 Trainings-Rynke gemeinsam
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Nächstes Abzeichen
 Noch 1.562 Rynke
 Höhenmeter gemeinsam
@@ -971,7 +971,7 @@ Erstes Abzeichen
 Noch 72 km
 Trainings-Rynke gemeinsam
 Trainings-Rynke aller Rider.
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf]
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff]
 2.500 Rynke
 [img /badges/team-training-rynke-1000.svg?v=fd92f0bb70]
 1.000 Rynke
@@ -981,7 +981,7 @@ Kilometer gemeinsam
 Die Rad-Kilometer des ganzen Teams.
 [img /badges/team-distance-25000.svg?v=37ac0de71c]
 25.000 km
-[img /badges/team-distance-10000.svg?v=50858914bd]
+[img /badges/team-distance-10000.svg?v=d198cbb4f1]
 10.000 km
 [img /badges/team-distance-5000.svg?v=d6ffadab64]
 5.000 km
@@ -1021,7 +1021,7 @@ Der erste Rynke
 Du hast in dieser Saison 1 Rynke im Training gesammelt.
 erreicht am 29.09.2026
 Teilen
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Volle Truppe
 Alle Rider zusammen haben in dieser Saison 2.500 Rynke im Training gesammelt.
 erreicht am 29.09.2026
@@ -1041,7 +1041,7 @@ Halbe Weltreise
 Alle Rider zusammen sind in dieser Saison 25.000 km Rad gefahren.
 erreicht am 04.10.2026
 Teilen
-[img /badges/team-distance-10000.svg?v=50858914bd] 10.000 km
+[img /badges/team-distance-10000.svg?v=d198cbb4f1] 10.000 km
 Bis Kapstadt
 Alle Rider zusammen sind in dieser Saison 10.000 km Rad gefahren.
 erreicht am 15.09.2026
@@ -1516,7 +1516,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=d279cd99df] [img /badges/distance-500.svg?v=2f4ed9450e] [img /badges/distance-1000.svg?v=70662251a5] [img /badges/distance-2500.svg?v=9d4a47b041] [img /badges/elevation-1000.svg?v=be22a1d975]
+[img /badges/distance-100.svg?v=d279cd99df] [img /badges/distance-500.svg?v=772a4b814d] [img /badges/distance-1000.svg?v=70662251a5] [img /badges/distance-2500.svg?v=9d4a47b041] [img /badges/elevation-1000.svg?v=be22a1d975]
 20 neue Abzeichen
 Abzeichen
 Deine
@@ -1593,7 +1593,7 @@ Rad-Kilometer mit Trainings-Rynke.
 2.500 km
 [img /badges/distance-1000.svg?v=70662251a5]
 1.000 km
-[img /badges/distance-500.svg?v=2f4ed9450e]
+[img /badges/distance-500.svg?v=772a4b814d]
 500 km
 [img /badges/distance-100.svg?v=d279cd99df]
 100 km
@@ -1601,7 +1601,7 @@ Höhenmeter
 Alle Höhenmeter mit Trainings-Rynke.
 [img /badges/elevation-10000.svg?v=47bfe40f89]
 10.000 m
-[img /badges/elevation-5000.svg?v=03d78143ee]
+[img /badges/elevation-5000.svg?v=c31cffc14b]
 5.000 m
 [img /badges/elevation-1000.svg?v=be22a1d975]
 1.000 m
@@ -1623,7 +1623,7 @@ Alle deine Trainings-Rynke.
 100 Rynke
 [img /badges/training-rynke-50.svg?v=5f4dbab9d0]
 50 Rynke
-[img /badges/training-rynke-25.svg?v=9f2a636489]
+[img /badges/training-rynke-25.svg?v=9d9ad03c03]
 25 Rynke
 [img /badges/training-rynke-1.svg?v=ecc11c6191]
 1 Rynke
@@ -1657,7 +1657,7 @@ Jeder Tag der Tour mit dir.
 ?
 [img /badges/surprise-everesting.svg?v=1bf58a949b]
 Everesting
-[img /badges/surprise-stage-rider.svg?v=c370b34776]
+[img /badges/surprise-stage-rider.svg?v=ff07c8a9d2]
 Etappenfahrer
 Team-Abzeichen Alle Team-Abzeichen (14)
 Team-Überraschungen
@@ -1675,7 +1675,7 @@ Große Ausfahrt
 Nächstes Abzeichen
 Ab 10 Rider
 Trainings-Rynke gemeinsam
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Nächstes Abzeichen
 Noch 1.562 Rynke
 Höhenmeter gemeinsam
@@ -1688,7 +1688,7 @@ Erstes Abzeichen
 Noch 72 km
 Trainings-Rynke gemeinsam
 Trainings-Rynke aller Rider.
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf]
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff]
 2.500 Rynke
 [img /badges/team-training-rynke-1000.svg?v=fd92f0bb70]
 1.000 Rynke
@@ -1698,7 +1698,7 @@ Kilometer gemeinsam
 Die Rad-Kilometer des ganzen Teams.
 [img /badges/team-distance-25000.svg?v=37ac0de71c]
 25.000 km
-[img /badges/team-distance-10000.svg?v=50858914bd]
+[img /badges/team-distance-10000.svg?v=d198cbb4f1]
 10.000 km
 [img /badges/team-distance-5000.svg?v=d6ffadab64]
 5.000 km
@@ -1738,7 +1738,7 @@ Vierstellig
 Du bist in dieser Saison 1.000 km Rad gefahren.
 erreicht am 21.09.2026
 Teilen
-[img /badges/distance-500.svg?v=2f4ed9450e] 500 km
+[img /badges/distance-500.svg?v=772a4b814d] 500 km
 Halber Tausender
 Du bist in dieser Saison 500 km Rad gefahren.
 erreicht am 16.09.2026
@@ -1753,7 +1753,7 @@ Everest abgehakt
 Du bist in dieser Saison mit dem Rad 10.000 m bergauf gefahren.
 erreicht am 25.09.2026
 Teilen
-[img /badges/elevation-5000.svg?v=03d78143ee] 5.000 m
+[img /badges/elevation-5000.svg?v=c31cffc14b] 5.000 m
 Mont Blanc überholt
 Du bist in dieser Saison mit dem Rad 5.000 m bergauf gefahren.
 erreicht am 18.09.2026
@@ -1793,7 +1793,7 @@ Halbe Hundert
 Du hast in dieser Saison 50 Rynke im Training gesammelt.
 erreicht am 15.09.2026
 Teilen
-[img /badges/training-rynke-25.svg?v=9f2a636489] 25 Rynke
+[img /badges/training-rynke-25.svg?v=9d9ad03c03] 25 Rynke
 Warmgefahren
 Du hast in dieser Saison 25 Rynke im Training gesammelt.
 erreicht am 13.09.2026
@@ -1818,12 +1818,12 @@ Gipfelstürmer
 In einem Monat 8.848 Höhenmeter gesammelt – einmal Mount Everest.
 erreicht am 23.09.2026
 Teilen
-[img /badges/surprise-stage-rider.svg?v=c370b34776] Etappenfahrer
+[img /badges/surprise-stage-rider.svg?v=ff07c8a9d2] Etappenfahrer
 Tour de Rynke
 Drei Tage am Stück je 100 Kilometer – wie auf der Tour.
 erreicht am 14.09.2026
 Teilen
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Volle Truppe
 Alle Rider zusammen haben in dieser Saison 2.500 Rynke im Training gesammelt.
 erreicht am 29.09.2026
@@ -1843,7 +1843,7 @@ Halbe Weltreise
 Alle Rider zusammen sind in dieser Saison 25.000 km Rad gefahren.
 erreicht am 04.10.2026
 Teilen
-[img /badges/team-distance-10000.svg?v=50858914bd] 10.000 km
+[img /badges/team-distance-10000.svg?v=d198cbb4f1] 10.000 km
 Bis Kapstadt
 Alle Rider zusammen sind in dieser Saison 10.000 km Rad gefahren.
 erreicht am 15.09.2026
@@ -2330,7 +2330,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=d279cd99df] [img /badges/distance-500.svg?v=2f4ed9450e] [img /badges/distance-1000.svg?v=70662251a5] [img /badges/distance-2500.svg?v=9d4a47b041] [img /badges/elevation-1000.svg?v=be22a1d975]
+[img /badges/distance-100.svg?v=d279cd99df] [img /badges/distance-500.svg?v=772a4b814d] [img /badges/distance-1000.svg?v=70662251a5] [img /badges/distance-2500.svg?v=9d4a47b041] [img /badges/elevation-1000.svg?v=be22a1d975]
 23 neue Abzeichen
 Abzeichen
 Deine
@@ -2356,7 +2356,7 @@ Höhenmeter
 Nächstes Abzeichen
 Noch 1.000 m
 Überraschungen
-[img /badges/surprise-stage-rider.svg?v=c370b34776] Etappenfahrer
+[img /badges/surprise-stage-rider.svg?v=ff07c8a9d2] Etappenfahrer
 Längste Fahrt
 [img /badges/ride-length-100.svg?v=b573b05115] 100 km
 Nächstes Abzeichen
@@ -2405,7 +2405,7 @@ Rad-Kilometer mit Trainings-Rynke.
 2.500 km
 [img /badges/distance-1000.svg?v=70662251a5]
 1.000 km
-[img /badges/distance-500.svg?v=2f4ed9450e]
+[img /badges/distance-500.svg?v=772a4b814d]
 500 km
 [img /badges/distance-100.svg?v=d279cd99df]
 100 km
@@ -2433,7 +2433,7 @@ Alle deine Trainings-Rynke.
 100 Rynke
 [img /badges/training-rynke-50.svg?v=5f4dbab9d0]
 50 Rynke
-[img /badges/training-rynke-25.svg?v=9f2a636489]
+[img /badges/training-rynke-25.svg?v=9d9ad03c03]
 25 Rynke
 [img /badges/training-rynke-1.svg?v=ecc11c6191]
 1 Rynke
@@ -2457,7 +2457,7 @@ Kilometer auf der Rolle und virtuell.
 250 km
 [img /badges/virtual-rides-100.svg?v=267464555e]
 100 km
-[img /badges/virtual-rides-50.svg?v=f5a6934434]
+[img /badges/virtual-rides-50.svg?v=b315ce0b28]
 50 km
 Längstes Schwimmen
 Längstes Schwimmen am Stück.
@@ -2475,7 +2475,7 @@ Tour de Paris
 Jeder Tag der Tour mit dir.
 Überraschungen
 ?
-[img /badges/surprise-stage-rider.svg?v=c370b34776]
+[img /badges/surprise-stage-rider.svg?v=ff07c8a9d2]
 Etappenfahrer
 Team-Abzeichen Alle Team-Abzeichen (14)
 Team-Überraschungen
@@ -2493,7 +2493,7 @@ Große Ausfahrt
 Nächstes Abzeichen
 Ab 10 Rider
 Trainings-Rynke gemeinsam
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Nächstes Abzeichen
 Noch 1.562 Rynke
 Höhenmeter gemeinsam
@@ -2506,7 +2506,7 @@ Erstes Abzeichen
 Noch 72 km
 Trainings-Rynke gemeinsam
 Trainings-Rynke aller Rider.
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf]
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff]
 2.500 Rynke
 [img /badges/team-training-rynke-1000.svg?v=fd92f0bb70]
 1.000 Rynke
@@ -2516,7 +2516,7 @@ Kilometer gemeinsam
 Die Rad-Kilometer des ganzen Teams.
 [img /badges/team-distance-25000.svg?v=37ac0de71c]
 25.000 km
-[img /badges/team-distance-10000.svg?v=50858914bd]
+[img /badges/team-distance-10000.svg?v=d198cbb4f1]
 10.000 km
 [img /badges/team-distance-5000.svg?v=d6ffadab64]
 5.000 km
@@ -2556,7 +2556,7 @@ Vierstellig
 Du bist in dieser Saison 1.000 km Rad gefahren.
 erreicht am 18.09.2026
 Teilen
-[img /badges/distance-500.svg?v=2f4ed9450e] 500 km
+[img /badges/distance-500.svg?v=772a4b814d] 500 km
 Halber Tausender
 Du bist in dieser Saison 500 km Rad gefahren.
 erreicht am 13.09.2026
@@ -2606,7 +2606,7 @@ Halbe Hundert
 Du hast in dieser Saison 50 Rynke im Training gesammelt.
 erreicht am 13.09.2026
 Teilen
-[img /badges/training-rynke-25.svg?v=9f2a636489] 25 Rynke
+[img /badges/training-rynke-25.svg?v=9d9ad03c03] 25 Rynke
 Warmgefahren
 Du hast in dieser Saison 25 Rynke im Training gesammelt.
 erreicht am 11.09.2026
@@ -2646,17 +2646,17 @@ Gegenwind vom Ventilator
 Du bist in dieser Saison 100 km virtuell gefahren.
 erreicht am 09.09.2026
 Teilen
-[img /badges/virtual-rides-50.svg?v=f5a6934434] 50 km
+[img /badges/virtual-rides-50.svg?v=b315ce0b28] 50 km
 Rollenheld
 Du bist in dieser Saison 50 km virtuell gefahren.
 erreicht am 09.09.2026
 Teilen
-[img /badges/surprise-stage-rider.svg?v=c370b34776] Etappenfahrer
+[img /badges/surprise-stage-rider.svg?v=ff07c8a9d2] Etappenfahrer
 Tour de Rynke
 Drei Tage am Stück je 100 Kilometer – wie auf der Tour.
 erreicht am 11.09.2026
 Teilen
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Volle Truppe
 Alle Rider zusammen haben in dieser Saison 2.500 Rynke im Training gesammelt.
 erreicht am 29.09.2026
@@ -2676,7 +2676,7 @@ Halbe Weltreise
 Alle Rider zusammen sind in dieser Saison 25.000 km Rad gefahren.
 erreicht am 04.10.2026
 Teilen
-[img /badges/team-distance-10000.svg?v=50858914bd] 10.000 km
+[img /badges/team-distance-10000.svg?v=d198cbb4f1] 10.000 km
 Bis Kapstadt
 Alle Rider zusammen sind in dieser Saison 10.000 km Rad gefahren.
 erreicht am 15.09.2026
@@ -3071,7 +3071,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/run-length-5.svg?v=ababfb7093] [img /badges/run-length-10.svg?v=f4a2022140] [img /badges/running-10.svg?v=2ca4e448be] [img /badges/ride-length-50.svg?v=2ccedcf2de]
+[img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/run-length-5.svg?v=ababfb7093] [img /badges/run-length-10.svg?v=6e31d40187] [img /badges/running-10.svg?v=2ca4e448be] [img /badges/ride-length-50.svg?v=2ccedcf2de]
 6 neue Abzeichen
 Abzeichen
 Deine
@@ -3091,7 +3091,7 @@ Laufen gesamt
 Nächstes Abzeichen
 Noch 15 km
 Längster Lauf
-[img /badges/run-length-10.svg?v=f4a2022140] 10 km
+[img /badges/run-length-10.svg?v=6e31d40187] 10 km
 Nächstes Abzeichen
 Ab 15 km
 Distanz
@@ -3156,7 +3156,7 @@ Alle deine Trainings-Rynke.
 1 Rynke
 Längster Lauf
 Längster Lauf am Stück, draußen.
-[img /badges/run-length-10.svg?v=f4a2022140]
+[img /badges/run-length-10.svg?v=6e31d40187]
 10 km
 [img /badges/run-length-5.svg?v=ababfb7093]
 5 km
@@ -3202,7 +3202,7 @@ Große Ausfahrt
 Nächstes Abzeichen
 Ab 10 Rider
 Trainings-Rynke gemeinsam
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Nächstes Abzeichen
 Noch 1.562 Rynke
 Höhenmeter gemeinsam
@@ -3215,7 +3215,7 @@ Erstes Abzeichen
 Noch 72 km
 Trainings-Rynke gemeinsam
 Trainings-Rynke aller Rider.
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf]
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff]
 2.500 Rynke
 [img /badges/team-training-rynke-1000.svg?v=fd92f0bb70]
 1.000 Rynke
@@ -3225,7 +3225,7 @@ Kilometer gemeinsam
 Die Rad-Kilometer des ganzen Teams.
 [img /badges/team-distance-25000.svg?v=37ac0de71c]
 25.000 km
-[img /badges/team-distance-10000.svg?v=50858914bd]
+[img /badges/team-distance-10000.svg?v=d198cbb4f1]
 10.000 km
 [img /badges/team-distance-5000.svg?v=d6ffadab64]
 5.000 km
@@ -3260,7 +3260,7 @@ Der erste Rynke
 Du hast in dieser Saison 1 Rynke im Training gesammelt.
 erreicht am 28.09.2026
 Teilen
-[img /badges/run-length-10.svg?v=f4a2022140] 10 km
+[img /badges/run-length-10.svg?v=6e31d40187] 10 km
 Zehner
 Dein längster Lauf dieser Saison: 10 km am Stück.
 erreicht am 27.09.2026
@@ -3280,7 +3280,7 @@ Mit Proviant
 Deine längste Fahrt dieser Saison: 50 km am Stück.
 erreicht am 28.09.2026
 Teilen
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Volle Truppe
 Alle Rider zusammen haben in dieser Saison 2.500 Rynke im Training gesammelt.
 erreicht am 29.09.2026
@@ -3300,7 +3300,7 @@ Halbe Weltreise
 Alle Rider zusammen sind in dieser Saison 25.000 km Rad gefahren.
 erreicht am 04.10.2026
 Teilen
-[img /badges/team-distance-10000.svg?v=50858914bd] 10.000 km
+[img /badges/team-distance-10000.svg?v=d198cbb4f1] 10.000 km
 Bis Kapstadt
 Alle Rider zusammen sind in dieser Saison 10.000 km Rad gefahren.
 erreicht am 15.09.2026
@@ -3783,7 +3783,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=d279cd99df] [img /badges/distance-500.svg?v=2f4ed9450e] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/team-events-1.svg?v=5e93cf3e04] [img /badges/technique-1.svg?v=ca1617454c]
+[img /badges/distance-100.svg?v=d279cd99df] [img /badges/distance-500.svg?v=772a4b814d] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/team-events-1.svg?v=5e93cf3e04] [img /badges/technique-1.svg?v=ca1617454c]
 10 neue Abzeichen
 Abzeichen
 Deine
@@ -3803,7 +3803,7 @@ Teamtermine
 Nächstes Abzeichen
 Noch 2 Termine
 Distanz
-[img /badges/distance-500.svg?v=2f4ed9450e] 500 km
+[img /badges/distance-500.svg?v=772a4b814d] 500 km
 Nächstes Abzeichen
 Noch 100 km
 Höhenmeter
@@ -3856,7 +3856,7 @@ Jeder Tag der Tour mit dir.
 ?
 Distanz
 Rad-Kilometer mit Trainings-Rynke.
-[img /badges/distance-500.svg?v=2f4ed9450e]
+[img /badges/distance-500.svg?v=772a4b814d]
 500 km
 [img /badges/distance-100.svg?v=d279cd99df]
 100 km
@@ -3878,7 +3878,7 @@ Alle deine Trainings-Rynke.
 100 Rynke
 [img /badges/training-rynke-50.svg?v=5f4dbab9d0]
 50 Rynke
-[img /badges/training-rynke-25.svg?v=9f2a636489]
+[img /badges/training-rynke-25.svg?v=9d9ad03c03]
 25 Rynke
 [img /badges/training-rynke-1.svg?v=ecc11c6191]
 1 Rynke
@@ -3922,7 +3922,7 @@ Große Ausfahrt
 Nächstes Abzeichen
 Ab 10 Rider
 Trainings-Rynke gemeinsam
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Nächstes Abzeichen
 Noch 1.562 Rynke
 Höhenmeter gemeinsam
@@ -3935,7 +3935,7 @@ Erstes Abzeichen
 Noch 72 km
 Trainings-Rynke gemeinsam
 Trainings-Rynke aller Rider.
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf]
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff]
 2.500 Rynke
 [img /badges/team-training-rynke-1000.svg?v=fd92f0bb70]
 1.000 Rynke
@@ -3945,7 +3945,7 @@ Kilometer gemeinsam
 Die Rad-Kilometer des ganzen Teams.
 [img /badges/team-distance-25000.svg?v=37ac0de71c]
 25.000 km
-[img /badges/team-distance-10000.svg?v=50858914bd]
+[img /badges/team-distance-10000.svg?v=d198cbb4f1]
 10.000 km
 [img /badges/team-distance-5000.svg?v=d6ffadab64]
 5.000 km
@@ -3975,7 +3975,7 @@ Team-Überraschungen
 Staffelstab
 [img /badges/team-surprise-day-off.svg?v=2e01bd42e8]
 Teampause
-[img /badges/distance-500.svg?v=2f4ed9450e] 500 km
+[img /badges/distance-500.svg?v=772a4b814d] 500 km
 Halber Tausender
 Du bist in dieser Saison 500 km Rad gefahren.
 erreicht am 25.09.2026
@@ -4010,7 +4010,7 @@ Halbe Hundert
 Du hast in dieser Saison 50 Rynke im Training gesammelt.
 erreicht am 23.09.2026
 Teilen
-[img /badges/training-rynke-25.svg?v=9f2a636489] 25 Rynke
+[img /badges/training-rynke-25.svg?v=9d9ad03c03] 25 Rynke
 Warmgefahren
 Du hast in dieser Saison 25 Rynke im Training gesammelt.
 erreicht am 18.09.2026
@@ -4020,7 +4020,7 @@ Der erste Rynke
 Du hast in dieser Saison 1 Rynke im Training gesammelt.
 erreicht am 13.09.2026
 Teilen
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Volle Truppe
 Alle Rider zusammen haben in dieser Saison 2.500 Rynke im Training gesammelt.
 erreicht am 29.09.2026
@@ -4040,7 +4040,7 @@ Halbe Weltreise
 Alle Rider zusammen sind in dieser Saison 25.000 km Rad gefahren.
 erreicht am 04.10.2026
 Teilen
-[img /badges/team-distance-10000.svg?v=50858914bd] 10.000 km
+[img /badges/team-distance-10000.svg?v=d198cbb4f1] 10.000 km
 Bis Kapstadt
 Alle Rider zusammen sind in dieser Saison 10.000 km Rad gefahren.
 erreicht am 15.09.2026
@@ -4382,7 +4382,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=d279cd99df] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/team-events-1.svg?v=5e93cf3e04] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/training-rynke-25.svg?v=9f2a636489]
+[img /badges/distance-100.svg?v=d279cd99df] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/team-events-1.svg?v=5e93cf3e04] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/training-rynke-25.svg?v=9d9ad03c03]
 6 neue Abzeichen
 Abzeichen
 Deine
@@ -4390,7 +4390,7 @@ Team
 Zeigen Neueste Alle
 Deine Abzeichen Alle deine Abzeichen (5)
 Trainings-Rynke
-[img /badges/training-rynke-25.svg?v=9f2a636489] 25 Rynke
+[img /badges/training-rynke-25.svg?v=9d9ad03c03] 25 Rynke
 Nächstes Abzeichen
 Noch 15 Rynke
 Höhenmeter
@@ -4469,7 +4469,7 @@ Techniktraining
 Eins fürs erste, eins für beide.
 Trainings-Rynke
 Alle deine Trainings-Rynke.
-[img /badges/training-rynke-25.svg?v=9f2a636489]
+[img /badges/training-rynke-25.svg?v=9d9ad03c03]
 25 Rynke
 [img /badges/training-rynke-1.svg?v=ecc11c6191]
 1 Rynke
@@ -4513,7 +4513,7 @@ Große Ausfahrt
 Nächstes Abzeichen
 Ab 10 Rider
 Trainings-Rynke gemeinsam
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Nächstes Abzeichen
 Noch 1.562 Rynke
 Höhenmeter gemeinsam
@@ -4526,7 +4526,7 @@ Erstes Abzeichen
 Noch 72 km
 Trainings-Rynke gemeinsam
 Trainings-Rynke aller Rider.
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf]
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff]
 2.500 Rynke
 [img /badges/team-training-rynke-1000.svg?v=fd92f0bb70]
 1.000 Rynke
@@ -4536,7 +4536,7 @@ Kilometer gemeinsam
 Die Rad-Kilometer des ganzen Teams.
 [img /badges/team-distance-25000.svg?v=37ac0de71c]
 25.000 km
-[img /badges/team-distance-10000.svg?v=50858914bd]
+[img /badges/team-distance-10000.svg?v=d198cbb4f1]
 10.000 km
 [img /badges/team-distance-5000.svg?v=d6ffadab64]
 5.000 km
@@ -4581,7 +4581,7 @@ Erstes Teamtreffen
 Du hast in dieser Saison 1 Termin des Teams besucht.
 erreicht am 29.09.2026
 Teilen
-[img /badges/training-rynke-25.svg?v=9f2a636489] 25 Rynke
+[img /badges/training-rynke-25.svg?v=9d9ad03c03] 25 Rynke
 Warmgefahren
 Du hast in dieser Saison 25 Rynke im Training gesammelt.
 erreicht am 03.10.2026
@@ -4591,7 +4591,7 @@ Der erste Rynke
 Du hast in dieser Saison 1 Rynke im Training gesammelt.
 erreicht am 29.09.2026
 Teilen
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Volle Truppe
 Alle Rider zusammen haben in dieser Saison 2.500 Rynke im Training gesammelt.
 erreicht am 29.09.2026
@@ -4611,7 +4611,7 @@ Halbe Weltreise
 Alle Rider zusammen sind in dieser Saison 25.000 km Rad gefahren.
 erreicht am 04.10.2026
 Teilen
-[img /badges/team-distance-10000.svg?v=50858914bd] 10.000 km
+[img /badges/team-distance-10000.svg?v=d198cbb4f1] 10.000 km
 Bis Kapstadt
 Alle Rider zusammen sind in dieser Saison 10.000 km Rad gefahren.
 erreicht am 15.09.2026
@@ -5171,7 +5171,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=d279cd99df] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/team-events-1.svg?v=5e93cf3e04] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/training-rynke-25.svg?v=9f2a636489]
+[img /badges/distance-100.svg?v=d279cd99df] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/team-events-1.svg?v=5e93cf3e04] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/training-rynke-25.svg?v=9d9ad03c03]
 8 neue Abzeichen
 Abzeichen
 Deine
@@ -5260,7 +5260,7 @@ Trainings-Rynke
 Alle deine Trainings-Rynke.
 [img /badges/training-rynke-50.svg?v=5f4dbab9d0]
 50 Rynke
-[img /badges/training-rynke-25.svg?v=9f2a636489]
+[img /badges/training-rynke-25.svg?v=9d9ad03c03]
 25 Rynke
 [img /badges/training-rynke-1.svg?v=ecc11c6191]
 1 Rynke
@@ -5306,7 +5306,7 @@ Große Ausfahrt
 Nächstes Abzeichen
 Ab 10 Rider
 Trainings-Rynke gemeinsam
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Nächstes Abzeichen
 Noch 1.562 Rynke
 Höhenmeter gemeinsam
@@ -5319,7 +5319,7 @@ Erstes Abzeichen
 Noch 72 km
 Trainings-Rynke gemeinsam
 Trainings-Rynke aller Rider.
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf]
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff]
 2.500 Rynke
 [img /badges/team-training-rynke-1000.svg?v=fd92f0bb70]
 1.000 Rynke
@@ -5329,7 +5329,7 @@ Kilometer gemeinsam
 Die Rad-Kilometer des ganzen Teams.
 [img /badges/team-distance-25000.svg?v=37ac0de71c]
 25.000 km
-[img /badges/team-distance-10000.svg?v=50858914bd]
+[img /badges/team-distance-10000.svg?v=d198cbb4f1]
 10.000 km
 [img /badges/team-distance-5000.svg?v=d6ffadab64]
 5.000 km
@@ -5379,7 +5379,7 @@ Halbe Hundert
 Du hast in dieser Saison 50 Rynke im Training gesammelt.
 erreicht am 05.10.2026
 Teilen
-[img /badges/training-rynke-25.svg?v=9f2a636489] 25 Rynke
+[img /badges/training-rynke-25.svg?v=9d9ad03c03] 25 Rynke
 Warmgefahren
 Du hast in dieser Saison 25 Rynke im Training gesammelt.
 erreicht am 01.10.2026
@@ -5394,7 +5394,7 @@ Mit Proviant
 Deine längste Fahrt dieser Saison: 50 km am Stück.
 erreicht am 01.10.2026
 Teilen
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Volle Truppe
 Alle Rider zusammen haben in dieser Saison 2.500 Rynke im Training gesammelt.
 erreicht am 29.09.2026
@@ -5414,7 +5414,7 @@ Halbe Weltreise
 Alle Rider zusammen sind in dieser Saison 25.000 km Rad gefahren.
 erreicht am 04.10.2026
 Teilen
-[img /badges/team-distance-10000.svg?v=50858914bd] 10.000 km
+[img /badges/team-distance-10000.svg?v=d198cbb4f1] 10.000 km
 Bis Kapstadt
 Alle Rider zusammen sind in dieser Saison 10.000 km Rad gefahren.
 erreicht am 15.09.2026
@@ -5823,7 +5823,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=d279cd99df] [img /badges/distance-500.svg?v=2f4ed9450e] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/elevation-5000.svg?v=03d78143ee] [img /badges/team-events-1.svg?v=5e93cf3e04]
+[img /badges/distance-100.svg?v=d279cd99df] [img /badges/distance-500.svg?v=772a4b814d] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/elevation-5000.svg?v=c31cffc14b] [img /badges/team-events-1.svg?v=5e93cf3e04]
 13 neue Abzeichen
 Abzeichen
 Deine
@@ -5837,11 +5837,11 @@ Trainings-Rynke
 Nächstes Abzeichen
 Noch 28 Rynke
 Höhenmeter
-[img /badges/elevation-5000.svg?v=03d78143ee] 5.000 m
+[img /badges/elevation-5000.svg?v=c31cffc14b] 5.000 m
 Nächstes Abzeichen
 Noch 4.000 m
 Distanz
-[img /badges/distance-500.svg?v=2f4ed9450e] 500 km
+[img /badges/distance-500.svg?v=772a4b814d] 500 km
 Nächstes Abzeichen
 Noch 280 km
 Teamtermine
@@ -5894,13 +5894,13 @@ Jeder Tag der Tour mit dir.
 ?
 Distanz
 Rad-Kilometer mit Trainings-Rynke.
-[img /badges/distance-500.svg?v=2f4ed9450e]
+[img /badges/distance-500.svg?v=772a4b814d]
 500 km
 [img /badges/distance-100.svg?v=d279cd99df]
 100 km
 Höhenmeter
 Alle Höhenmeter mit Trainings-Rynke.
-[img /badges/elevation-5000.svg?v=03d78143ee]
+[img /badges/elevation-5000.svg?v=c31cffc14b]
 5.000 m
 [img /badges/elevation-1000.svg?v=be22a1d975]
 1.000 m
@@ -5920,7 +5920,7 @@ Alle deine Trainings-Rynke.
 100 Rynke
 [img /badges/training-rynke-50.svg?v=5f4dbab9d0]
 50 Rynke
-[img /badges/training-rynke-25.svg?v=9f2a636489]
+[img /badges/training-rynke-25.svg?v=9d9ad03c03]
 25 Rynke
 [img /badges/training-rynke-1.svg?v=ecc11c6191]
 1 Rynke
@@ -5966,7 +5966,7 @@ Große Ausfahrt
 Nächstes Abzeichen
 Ab 10 Rider
 Trainings-Rynke gemeinsam
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Nächstes Abzeichen
 Noch 1.562 Rynke
 Höhenmeter gemeinsam
@@ -5979,7 +5979,7 @@ Erstes Abzeichen
 Noch 72 km
 Trainings-Rynke gemeinsam
 Trainings-Rynke aller Rider.
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf]
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff]
 2.500 Rynke
 [img /badges/team-training-rynke-1000.svg?v=fd92f0bb70]
 1.000 Rynke
@@ -5989,7 +5989,7 @@ Kilometer gemeinsam
 Die Rad-Kilometer des ganzen Teams.
 [img /badges/team-distance-25000.svg?v=37ac0de71c]
 25.000 km
-[img /badges/team-distance-10000.svg?v=50858914bd]
+[img /badges/team-distance-10000.svg?v=d198cbb4f1]
 10.000 km
 [img /badges/team-distance-5000.svg?v=d6ffadab64]
 5.000 km
@@ -6019,7 +6019,7 @@ Team-Überraschungen
 Staffelstab
 [img /badges/team-surprise-day-off.svg?v=2e01bd42e8]
 Teampause
-[img /badges/distance-500.svg?v=2f4ed9450e] 500 km
+[img /badges/distance-500.svg?v=772a4b814d] 500 km
 Halber Tausender
 Du bist in dieser Saison 500 km Rad gefahren.
 erreicht am 02.10.2026
@@ -6029,7 +6029,7 @@ Die ersten Hundert
 Du bist in dieser Saison 100 km Rad gefahren.
 erreicht am 25.09.2026
 Teilen
-[img /badges/elevation-5000.svg?v=03d78143ee] 5.000 m
+[img /badges/elevation-5000.svg?v=c31cffc14b] 5.000 m
 Mont Blanc überholt
 Du bist in dieser Saison mit dem Rad 5.000 m bergauf gefahren.
 erreicht am 03.10.2026
@@ -6064,7 +6064,7 @@ Halbe Hundert
 Du hast in dieser Saison 50 Rynke im Training gesammelt.
 erreicht am 29.09.2026
 Teilen
-[img /badges/training-rynke-25.svg?v=9f2a636489] 25 Rynke
+[img /badges/training-rynke-25.svg?v=9d9ad03c03] 25 Rynke
 Warmgefahren
 Du hast in dieser Saison 25 Rynke im Training gesammelt.
 erreicht am 27.09.2026
@@ -6079,7 +6079,7 @@ Mit Proviant
 Deine längste Fahrt dieser Saison: 50 km am Stück.
 erreicht am 24.09.2026
 Teilen
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Volle Truppe
 Alle Rider zusammen haben in dieser Saison 2.500 Rynke im Training gesammelt.
 erreicht am 29.09.2026
@@ -6099,7 +6099,7 @@ Halbe Weltreise
 Alle Rider zusammen sind in dieser Saison 25.000 km Rad gefahren.
 erreicht am 04.10.2026
 Teilen
-[img /badges/team-distance-10000.svg?v=50858914bd] 10.000 km
+[img /badges/team-distance-10000.svg?v=d198cbb4f1] 10.000 km
 Bis Kapstadt
 Alle Rider zusammen sind in dieser Saison 10.000 km Rad gefahren.
 erreicht am 15.09.2026
@@ -6533,7 +6533,7 @@ Große Ausfahrt
 Nächstes Abzeichen
 Ab 10 Rider
 Trainings-Rynke gemeinsam
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Nächstes Abzeichen
 Noch 1.562 Rynke
 Höhenmeter gemeinsam
@@ -6546,7 +6546,7 @@ Erstes Abzeichen
 Noch 72 km
 Trainings-Rynke gemeinsam
 Trainings-Rynke aller Rider.
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf]
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff]
 2.500 Rynke
 [img /badges/team-training-rynke-1000.svg?v=fd92f0bb70]
 1.000 Rynke
@@ -6556,7 +6556,7 @@ Kilometer gemeinsam
 Die Rad-Kilometer des ganzen Teams.
 [img /badges/team-distance-25000.svg?v=37ac0de71c]
 25.000 km
-[img /badges/team-distance-10000.svg?v=50858914bd]
+[img /badges/team-distance-10000.svg?v=d198cbb4f1]
 10.000 km
 [img /badges/team-distance-5000.svg?v=d6ffadab64]
 5.000 km
@@ -6591,7 +6591,7 @@ Der erste Rynke
 Du hast in dieser Saison 1 Rynke im Training gesammelt.
 erreicht am 03.10.2026
 Teilen
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Volle Truppe
 Alle Rider zusammen haben in dieser Saison 2.500 Rynke im Training gesammelt.
 erreicht am 29.09.2026
@@ -6611,7 +6611,7 @@ Halbe Weltreise
 Alle Rider zusammen sind in dieser Saison 25.000 km Rad gefahren.
 erreicht am 04.10.2026
 Teilen
-[img /badges/team-distance-10000.svg?v=50858914bd] 10.000 km
+[img /badges/team-distance-10000.svg?v=d198cbb4f1] 10.000 km
 Bis Kapstadt
 Alle Rider zusammen sind in dieser Saison 10.000 km Rad gefahren.
 erreicht am 15.09.2026
@@ -7107,7 +7107,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=d279cd99df] [img /badges/distance-500.svg?v=2f4ed9450e] [img /badges/distance-1000.svg?v=70662251a5] [img /badges/distance-2500.svg?v=9d4a47b041] [img /badges/distance-5000.svg?v=f795bd7c18]
+[img /badges/distance-100.svg?v=d279cd99df] [img /badges/distance-500.svg?v=772a4b814d] [img /badges/distance-1000.svg?v=70662251a5] [img /badges/distance-2500.svg?v=9d4a47b041] [img /badges/distance-5000.svg?v=f795bd7c18]
 32 neue Abzeichen
 Abzeichen
 Deine
@@ -7127,7 +7127,7 @@ Trainings-Rynke
 Überraschungen
 [img /badges/surprise-everesting.svg?v=1bf58a949b] Everesting
 Längste Fahrt
-[img /badges/ride-length-200.svg?v=37be6919a5] 200 km
+[img /badges/ride-length-200.svg?v=397caeb772] 200 km
 Nächstes Abzeichen
 Ab 250 km
 Längster Lauf
@@ -7176,7 +7176,7 @@ Rad-Kilometer mit Trainings-Rynke.
 2.500 km
 [img /badges/distance-1000.svg?v=70662251a5]
 1.000 km
-[img /badges/distance-500.svg?v=2f4ed9450e]
+[img /badges/distance-500.svg?v=772a4b814d]
 500 km
 [img /badges/distance-100.svg?v=d279cd99df]
 100 km
@@ -7186,7 +7186,7 @@ Alle Höhenmeter mit Trainings-Rynke.
 25.000 m
 [img /badges/elevation-10000.svg?v=47bfe40f89]
 10.000 m
-[img /badges/elevation-5000.svg?v=03d78143ee]
+[img /badges/elevation-5000.svg?v=c31cffc14b]
 5.000 m
 [img /badges/elevation-1000.svg?v=be22a1d975]
 1.000 m
@@ -7224,7 +7224,7 @@ Alle deine Trainings-Rynke.
 100 Rynke
 [img /badges/training-rynke-50.svg?v=5f4dbab9d0]
 50 Rynke
-[img /badges/training-rynke-25.svg?v=9f2a636489]
+[img /badges/training-rynke-25.svg?v=9d9ad03c03]
 25 Rynke
 [img /badges/training-rynke-1.svg?v=ecc11c6191]
 1 Rynke
@@ -7234,7 +7234,7 @@ Laufen gesamt
 Deine Lauf-Kilometer draußen.
 Längste Fahrt
 Längste Fahrt mit Trainings-Rynke.
-[img /badges/ride-length-200.svg?v=37be6919a5]
+[img /badges/ride-length-200.svg?v=397caeb772]
 200 km
 [img /badges/ride-length-150.svg?v=1052ab4a21]
 150 km
@@ -7262,7 +7262,7 @@ Jeder Tag der Tour mit dir.
 ?
 [img /badges/surprise-everesting.svg?v=1bf58a949b]
 Everesting
-[img /badges/surprise-stage-rider.svg?v=c370b34776]
+[img /badges/surprise-stage-rider.svg?v=ff07c8a9d2]
 Etappenfahrer
 Team-Abzeichen Alle Team-Abzeichen (14)
 Team-Überraschungen
@@ -7280,7 +7280,7 @@ Große Ausfahrt
 Nächstes Abzeichen
 Ab 10 Rider
 Trainings-Rynke gemeinsam
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Nächstes Abzeichen
 Noch 1.562 Rynke
 Höhenmeter gemeinsam
@@ -7293,7 +7293,7 @@ Erstes Abzeichen
 Noch 72 km
 Trainings-Rynke gemeinsam
 Trainings-Rynke aller Rider.
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf]
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff]
 2.500 Rynke
 [img /badges/team-training-rynke-1000.svg?v=fd92f0bb70]
 1.000 Rynke
@@ -7303,7 +7303,7 @@ Kilometer gemeinsam
 Die Rad-Kilometer des ganzen Teams.
 [img /badges/team-distance-25000.svg?v=37ac0de71c]
 25.000 km
-[img /badges/team-distance-10000.svg?v=50858914bd]
+[img /badges/team-distance-10000.svg?v=d198cbb4f1]
 10.000 km
 [img /badges/team-distance-5000.svg?v=d6ffadab64]
 5.000 km
@@ -7348,7 +7348,7 @@ Vierstellig
 Du bist in dieser Saison 1.000 km Rad gefahren.
 erreicht am 15.09.2026
 Teilen
-[img /badges/distance-500.svg?v=2f4ed9450e] 500 km
+[img /badges/distance-500.svg?v=772a4b814d] 500 km
 Halber Tausender
 Du bist in dieser Saison 500 km Rad gefahren.
 erreicht am 13.09.2026
@@ -7368,7 +7368,7 @@ Everest abgehakt
 Du bist in dieser Saison mit dem Rad 10.000 m bergauf gefahren.
 erreicht am 20.09.2026
 Teilen
-[img /badges/elevation-5000.svg?v=03d78143ee] 5.000 m
+[img /badges/elevation-5000.svg?v=c31cffc14b] 5.000 m
 Mont Blanc überholt
 Du bist in dieser Saison mit dem Rad 5.000 m bergauf gefahren.
 erreicht am 15.09.2026
@@ -7448,7 +7448,7 @@ Halbe Hundert
 Du hast in dieser Saison 50 Rynke im Training gesammelt.
 erreicht am 12.09.2026
 Teilen
-[img /badges/training-rynke-25.svg?v=9f2a636489] 25 Rynke
+[img /badges/training-rynke-25.svg?v=9d9ad03c03] 25 Rynke
 Warmgefahren
 Du hast in dieser Saison 25 Rynke im Training gesammelt.
 erreicht am 11.09.2026
@@ -7458,7 +7458,7 @@ Der erste Rynke
 Du hast in dieser Saison 1 Rynke im Training gesammelt.
 erreicht am 11.09.2026
 Teilen
-[img /badges/ride-length-200.svg?v=37be6919a5] 200 km
+[img /badges/ride-length-200.svg?v=397caeb772] 200 km
 Von früh bis spät
 Deine längste Fahrt dieser Saison: 200 km am Stück.
 erreicht am 11.09.2026
@@ -7483,12 +7483,12 @@ Gipfelstürmer
 In einem Monat 8.848 Höhenmeter gesammelt – einmal Mount Everest.
 erreicht am 19.09.2026
 Teilen
-[img /badges/surprise-stage-rider.svg?v=c370b34776] Etappenfahrer
+[img /badges/surprise-stage-rider.svg?v=ff07c8a9d2] Etappenfahrer
 Tour de Rynke
 Drei Tage am Stück je 100 Kilometer – wie auf der Tour.
 erreicht am 13.09.2026
 Teilen
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Volle Truppe
 Alle Rider zusammen haben in dieser Saison 2.500 Rynke im Training gesammelt.
 erreicht am 29.09.2026
@@ -7508,7 +7508,7 @@ Halbe Weltreise
 Alle Rider zusammen sind in dieser Saison 25.000 km Rad gefahren.
 erreicht am 04.10.2026
 Teilen
-[img /badges/team-distance-10000.svg?v=50858914bd] 10.000 km
+[img /badges/team-distance-10000.svg?v=d198cbb4f1] 10.000 km
 Bis Kapstadt
 Alle Rider zusammen sind in dieser Saison 10.000 km Rad gefahren.
 erreicht am 15.09.2026
@@ -7957,7 +7957,7 @@ Große Ausfahrt
 Nächstes Abzeichen
 Ab 10 Rider
 Trainings-Rynke gemeinsam
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Nächstes Abzeichen
 Noch 1.562 Rynke
 Höhenmeter gemeinsam
@@ -7970,7 +7970,7 @@ Erstes Abzeichen
 Noch 72 km
 Trainings-Rynke gemeinsam
 Trainings-Rynke aller Rider.
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf]
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff]
 2.500 Rynke
 [img /badges/team-training-rynke-1000.svg?v=fd92f0bb70]
 1.000 Rynke
@@ -7980,7 +7980,7 @@ Kilometer gemeinsam
 Die Rad-Kilometer des ganzen Teams.
 [img /badges/team-distance-25000.svg?v=37ac0de71c]
 25.000 km
-[img /badges/team-distance-10000.svg?v=50858914bd]
+[img /badges/team-distance-10000.svg?v=d198cbb4f1]
 10.000 km
 [img /badges/team-distance-5000.svg?v=d6ffadab64]
 5.000 km
@@ -8035,7 +8035,7 @@ Laufschuhe gefunden
 Du bist in dieser Saison 10 km gelaufen.
 erreicht am 03.10.2026
 Teilen
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Volle Truppe
 Alle Rider zusammen haben in dieser Saison 2.500 Rynke im Training gesammelt.
 erreicht am 29.09.2026
@@ -8055,7 +8055,7 @@ Halbe Weltreise
 Alle Rider zusammen sind in dieser Saison 25.000 km Rad gefahren.
 erreicht am 04.10.2026
 Teilen
-[img /badges/team-distance-10000.svg?v=50858914bd] 10.000 km
+[img /badges/team-distance-10000.svg?v=d198cbb4f1] 10.000 km
 Bis Kapstadt
 Alle Rider zusammen sind in dieser Saison 10.000 km Rad gefahren.
 erreicht am 15.09.2026
@@ -8533,7 +8533,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=d279cd99df] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/training-rynke-25.svg?v=9f2a636489] [img /badges/ride-length-50.svg?v=2ccedcf2de]
+[img /badges/distance-100.svg?v=d279cd99df] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/training-rynke-25.svg?v=9d9ad03c03] [img /badges/ride-length-50.svg?v=2ccedcf2de]
 12 neue Abzeichen
 Abzeichen
 Deine
@@ -8541,7 +8541,7 @@ Team
 Zeigen Neueste Alle
 Deine Abzeichen Alle deine Abzeichen (11)
 Trainings-Rynke
-[img /badges/training-rynke-25.svg?v=9f2a636489] 25 Rynke
+[img /badges/training-rynke-25.svg?v=9d9ad03c03] 25 Rynke
 Nächstes Abzeichen
 Noch 10 Rynke
 Höhenmeter
@@ -8559,7 +8559,7 @@ Längste Fahrt
 Nächstes Abzeichen
 Ab 150 km
 Virtuell
-[img /badges/virtual-rides-50.svg?v=f5a6934434] 50 km
+[img /badges/virtual-rides-50.svg?v=b315ce0b28] 50 km
 Nächstes Abzeichen
 Noch 45 km
 Distanz
@@ -8618,7 +8618,7 @@ Techniktraining
 Eins fürs erste, eins für beide.
 Trainings-Rynke
 Alle deine Trainings-Rynke.
-[img /badges/training-rynke-25.svg?v=9f2a636489]
+[img /badges/training-rynke-25.svg?v=9d9ad03c03]
 25 Rynke
 [img /badges/training-rynke-1.svg?v=ecc11c6191]
 1 Rynke
@@ -8634,7 +8634,7 @@ Längste Fahrt mit Trainings-Rynke.
 50 km
 Virtuell
 Kilometer auf der Rolle und virtuell.
-[img /badges/virtual-rides-50.svg?v=f5a6934434]
+[img /badges/virtual-rides-50.svg?v=b315ce0b28]
 50 km
 Längstes Schwimmen
 Längstes Schwimmen am Stück.
@@ -8676,7 +8676,7 @@ Große Ausfahrt
 Nächstes Abzeichen
 Ab 10 Rider
 Trainings-Rynke gemeinsam
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Nächstes Abzeichen
 Noch 1.562 Rynke
 Höhenmeter gemeinsam
@@ -8689,7 +8689,7 @@ Erstes Abzeichen
 Noch 72 km
 Trainings-Rynke gemeinsam
 Trainings-Rynke aller Rider.
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf]
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff]
 2.500 Rynke
 [img /badges/team-training-rynke-1000.svg?v=fd92f0bb70]
 1.000 Rynke
@@ -8699,7 +8699,7 @@ Kilometer gemeinsam
 Die Rad-Kilometer des ganzen Teams.
 [img /badges/team-distance-25000.svg?v=37ac0de71c]
 25.000 km
-[img /badges/team-distance-10000.svg?v=50858914bd]
+[img /badges/team-distance-10000.svg?v=d198cbb4f1]
 10.000 km
 [img /badges/team-distance-5000.svg?v=d6ffadab64]
 5.000 km
@@ -8739,7 +8739,7 @@ Erster Höhenkilometer
 Du bist in dieser Saison mit dem Rad 1.000 m bergauf gefahren.
 erreicht am 06.10.2026
 Teilen
-[img /badges/training-rynke-25.svg?v=9f2a636489] 25 Rynke
+[img /badges/training-rynke-25.svg?v=9d9ad03c03] 25 Rynke
 Warmgefahren
 Du hast in dieser Saison 25 Rynke im Training gesammelt.
 erreicht am 06.10.2026
@@ -8759,7 +8759,7 @@ Mit Proviant
 Deine längste Fahrt dieser Saison: 50 km am Stück.
 erreicht am 03.10.2026
 Teilen
-[img /badges/virtual-rides-50.svg?v=f5a6934434] 50 km
+[img /badges/virtual-rides-50.svg?v=b315ce0b28] 50 km
 Rollenheld
 Du bist in dieser Saison 50 km virtuell gefahren.
 erreicht am 01.10.2026
@@ -8784,7 +8784,7 @@ Nachteule
 Du bist zwischen 21:30 und 3 Uhr losgefahren.
 erreicht am 27.09.2026
 Teilen
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Volle Truppe
 Alle Rider zusammen haben in dieser Saison 2.500 Rynke im Training gesammelt.
 erreicht am 29.09.2026
@@ -8804,7 +8804,7 @@ Halbe Weltreise
 Alle Rider zusammen sind in dieser Saison 25.000 km Rad gefahren.
 erreicht am 04.10.2026
 Teilen
-[img /badges/team-distance-10000.svg?v=50858914bd] 10.000 km
+[img /badges/team-distance-10000.svg?v=d198cbb4f1] 10.000 km
 Bis Kapstadt
 Alle Rider zusammen sind in dieser Saison 10.000 km Rad gefahren.
 erreicht am 15.09.2026
@@ -9283,7 +9283,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=d279cd99df] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/training-rynke-25.svg?v=9f2a636489] [img /badges/run-length-5.svg?v=ababfb7093]
+[img /badges/distance-100.svg?v=d279cd99df] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/training-rynke-25.svg?v=9d9ad03c03] [img /badges/run-length-5.svg?v=ababfb7093]
 12 neue Abzeichen
 Abzeichen
 Deine
@@ -9291,9 +9291,9 @@ Team
 Zeigen Neueste Alle
 Deine Abzeichen Alle deine Abzeichen (11)
 Überraschungen
-[img /badges/surprise-stage-rider.svg?v=c370b34776] Etappenfahrer
+[img /badges/surprise-stage-rider.svg?v=ff07c8a9d2] Etappenfahrer
 Trainings-Rynke
-[img /badges/training-rynke-25.svg?v=9f2a636489] 25 Rynke
+[img /badges/training-rynke-25.svg?v=9d9ad03c03] 25 Rynke
 Nächstes Abzeichen
 Noch 5 Rynke
 Höhenmeter
@@ -9368,7 +9368,7 @@ Techniktraining
 Eins fürs erste, eins für beide.
 Trainings-Rynke
 Alle deine Trainings-Rynke.
-[img /badges/training-rynke-25.svg?v=9f2a636489]
+[img /badges/training-rynke-25.svg?v=9d9ad03c03]
 25 Rynke
 [img /badges/training-rynke-1.svg?v=ecc11c6191]
 1 Rynke
@@ -9406,7 +9406,7 @@ Tour de Paris
 Jeder Tag der Tour mit dir.
 Überraschungen
 ?
-[img /badges/surprise-stage-rider.svg?v=c370b34776]
+[img /badges/surprise-stage-rider.svg?v=ff07c8a9d2]
 Etappenfahrer
 [img /badges/surprise-triathlon.svg?v=39c04bef03]
 Dreikampf
@@ -9426,7 +9426,7 @@ Große Ausfahrt
 Nächstes Abzeichen
 Ab 10 Rider
 Trainings-Rynke gemeinsam
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Nächstes Abzeichen
 Noch 1.562 Rynke
 Höhenmeter gemeinsam
@@ -9439,7 +9439,7 @@ Erstes Abzeichen
 Noch 72 km
 Trainings-Rynke gemeinsam
 Trainings-Rynke aller Rider.
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf]
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff]
 2.500 Rynke
 [img /badges/team-training-rynke-1000.svg?v=fd92f0bb70]
 1.000 Rynke
@@ -9449,7 +9449,7 @@ Kilometer gemeinsam
 Die Rad-Kilometer des ganzen Teams.
 [img /badges/team-distance-25000.svg?v=37ac0de71c]
 25.000 km
-[img /badges/team-distance-10000.svg?v=50858914bd]
+[img /badges/team-distance-10000.svg?v=d198cbb4f1]
 10.000 km
 [img /badges/team-distance-5000.svg?v=d6ffadab64]
 5.000 km
@@ -9489,7 +9489,7 @@ Erster Höhenkilometer
 Du bist in dieser Saison mit dem Rad 1.000 m bergauf gefahren.
 erreicht am 02.10.2026
 Teilen
-[img /badges/training-rynke-25.svg?v=9f2a636489] 25 Rynke
+[img /badges/training-rynke-25.svg?v=9d9ad03c03] 25 Rynke
 Warmgefahren
 Du hast in dieser Saison 25 Rynke im Training gesammelt.
 erreicht am 02.10.2026
@@ -9524,7 +9524,7 @@ Seepferdchen
 Dein längstes Schwimmen dieser Saison: 0,5 km am Stück.
 erreicht am 28.09.2026
 Teilen
-[img /badges/surprise-stage-rider.svg?v=c370b34776] Etappenfahrer
+[img /badges/surprise-stage-rider.svg?v=ff07c8a9d2] Etappenfahrer
 Tour de Rynke
 Drei Tage am Stück je 100 Kilometer – wie auf der Tour.
 erreicht am 03.10.2026
@@ -9534,7 +9534,7 @@ Dreifach-Held
 Radfahren, Laufen und Schwimmen an einem Tag.
 erreicht am 28.09.2026
 Teilen
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Volle Truppe
 Alle Rider zusammen haben in dieser Saison 2.500 Rynke im Training gesammelt.
 erreicht am 29.09.2026
@@ -9554,7 +9554,7 @@ Halbe Weltreise
 Alle Rider zusammen sind in dieser Saison 25.000 km Rad gefahren.
 erreicht am 04.10.2026
 Teilen
-[img /badges/team-distance-10000.svg?v=50858914bd] 10.000 km
+[img /badges/team-distance-10000.svg?v=d198cbb4f1] 10.000 km
 Bis Kapstadt
 Alle Rider zusammen sind in dieser Saison 10.000 km Rad gefahren.
 erreicht am 15.09.2026
@@ -10009,7 +10009,7 @@ Große Ausfahrt
 Nächstes Abzeichen
 Ab 10 Rider
 Trainings-Rynke gemeinsam
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Nächstes Abzeichen
 Noch 1.562 Rynke
 Höhenmeter gemeinsam
@@ -10022,7 +10022,7 @@ Erstes Abzeichen
 Noch 72 km
 Trainings-Rynke gemeinsam
 Trainings-Rynke aller Rider.
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf]
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff]
 2.500 Rynke
 [img /badges/team-training-rynke-1000.svg?v=fd92f0bb70]
 1.000 Rynke
@@ -10032,7 +10032,7 @@ Kilometer gemeinsam
 Die Rad-Kilometer des ganzen Teams.
 [img /badges/team-distance-25000.svg?v=37ac0de71c]
 25.000 km
-[img /badges/team-distance-10000.svg?v=50858914bd]
+[img /badges/team-distance-10000.svg?v=d198cbb4f1]
 10.000 km
 [img /badges/team-distance-5000.svg?v=d6ffadab64]
 5.000 km
@@ -10072,7 +10072,7 @@ Der erste Rynke
 Du hast in dieser Saison 1 Rynke im Training gesammelt.
 erreicht am 02.10.2026
 Teilen
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Volle Truppe
 Alle Rider zusammen haben in dieser Saison 2.500 Rynke im Training gesammelt.
 erreicht am 29.09.2026
@@ -10092,7 +10092,7 @@ Halbe Weltreise
 Alle Rider zusammen sind in dieser Saison 25.000 km Rad gefahren.
 erreicht am 04.10.2026
 Teilen
-[img /badges/team-distance-10000.svg?v=50858914bd] 10.000 km
+[img /badges/team-distance-10000.svg?v=d198cbb4f1] 10.000 km
 Bis Kapstadt
 Alle Rider zusammen sind in dieser Saison 10.000 km Rad gefahren.
 erreicht am 15.09.2026
@@ -10426,7 +10426,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=d279cd99df] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/training-rynke-25.svg?v=9f2a636489] [img /badges/ride-length-50.svg?v=2ccedcf2de]
+[img /badges/distance-100.svg?v=d279cd99df] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/training-rynke-25.svg?v=9d9ad03c03] [img /badges/ride-length-50.svg?v=2ccedcf2de]
 6 neue Abzeichen
 Abzeichen
 Deine
@@ -10434,7 +10434,7 @@ Team
 Zeigen Neueste Alle
 Deine Abzeichen Alle deine Abzeichen (5)
 Trainings-Rynke
-[img /badges/training-rynke-25.svg?v=9f2a636489] 25 Rynke
+[img /badges/training-rynke-25.svg?v=9d9ad03c03] 25 Rynke
 Nächstes Abzeichen
 Noch 25 Rynke
 Höhenmeter
@@ -10511,7 +10511,7 @@ Techniktraining
 Eins fürs erste, eins für beide.
 Trainings-Rynke
 Alle deine Trainings-Rynke.
-[img /badges/training-rynke-25.svg?v=9f2a636489]
+[img /badges/training-rynke-25.svg?v=9d9ad03c03]
 25 Rynke
 [img /badges/training-rynke-1.svg?v=ecc11c6191]
 1 Rynke
@@ -10557,7 +10557,7 @@ Große Ausfahrt
 Nächstes Abzeichen
 Ab 10 Rider
 Trainings-Rynke gemeinsam
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Nächstes Abzeichen
 Noch 1.562 Rynke
 Höhenmeter gemeinsam
@@ -10570,7 +10570,7 @@ Erstes Abzeichen
 Noch 72 km
 Trainings-Rynke gemeinsam
 Trainings-Rynke aller Rider.
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf]
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff]
 2.500 Rynke
 [img /badges/team-training-rynke-1000.svg?v=fd92f0bb70]
 1.000 Rynke
@@ -10580,7 +10580,7 @@ Kilometer gemeinsam
 Die Rad-Kilometer des ganzen Teams.
 [img /badges/team-distance-25000.svg?v=37ac0de71c]
 25.000 km
-[img /badges/team-distance-10000.svg?v=50858914bd]
+[img /badges/team-distance-10000.svg?v=d198cbb4f1]
 10.000 km
 [img /badges/team-distance-5000.svg?v=d6ffadab64]
 5.000 km
@@ -10620,7 +10620,7 @@ Erster Höhenkilometer
 Du bist in dieser Saison mit dem Rad 1.000 m bergauf gefahren.
 erreicht am 05.10.2026
 Teilen
-[img /badges/training-rynke-25.svg?v=9f2a636489] 25 Rynke
+[img /badges/training-rynke-25.svg?v=9d9ad03c03] 25 Rynke
 Warmgefahren
 Du hast in dieser Saison 25 Rynke im Training gesammelt.
 erreicht am 05.10.2026
@@ -10635,7 +10635,7 @@ Mit Proviant
 Deine längste Fahrt dieser Saison: 50 km am Stück.
 erreicht am 02.10.2026
 Teilen
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Volle Truppe
 Alle Rider zusammen haben in dieser Saison 2.500 Rynke im Training gesammelt.
 erreicht am 29.09.2026
@@ -10655,7 +10655,7 @@ Halbe Weltreise
 Alle Rider zusammen sind in dieser Saison 25.000 km Rad gefahren.
 erreicht am 04.10.2026
 Teilen
-[img /badges/team-distance-10000.svg?v=50858914bd] 10.000 km
+[img /badges/team-distance-10000.svg?v=d198cbb4f1] 10.000 km
 Bis Kapstadt
 Alle Rider zusammen sind in dieser Saison 10.000 km Rad gefahren.
 erreicht am 15.09.2026
@@ -11164,7 +11164,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=d279cd99df] [img /badges/distance-500.svg?v=2f4ed9450e] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/training-rynke-25.svg?v=9f2a636489]
+[img /badges/distance-100.svg?v=d279cd99df] [img /badges/distance-500.svg?v=772a4b814d] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/training-rynke-25.svg?v=9d9ad03c03]
 11 neue Abzeichen
 Abzeichen
 Deine
@@ -11180,7 +11180,7 @@ Trainings-Rynke
 Nächstes Abzeichen
 Noch 8 Rynke
 Distanz
-[img /badges/distance-500.svg?v=2f4ed9450e] 500 km
+[img /badges/distance-500.svg?v=772a4b814d] 500 km
 Nächstes Abzeichen
 Noch 97 km
 Höhenmeter
@@ -11237,7 +11237,7 @@ Jeder Tag der Tour mit dir.
 ?
 Distanz
 Rad-Kilometer mit Trainings-Rynke.
-[img /badges/distance-500.svg?v=2f4ed9450e]
+[img /badges/distance-500.svg?v=772a4b814d]
 500 km
 [img /badges/distance-100.svg?v=d279cd99df]
 100 km
@@ -11253,7 +11253,7 @@ Trainings-Rynke
 Alle deine Trainings-Rynke.
 [img /badges/training-rynke-50.svg?v=5f4dbab9d0]
 50 Rynke
-[img /badges/training-rynke-25.svg?v=9f2a636489]
+[img /badges/training-rynke-25.svg?v=9d9ad03c03]
 25 Rynke
 [img /badges/training-rynke-1.svg?v=ecc11c6191]
 1 Rynke
@@ -11271,7 +11271,7 @@ Kilometer auf der Rolle und virtuell.
 250 km
 [img /badges/virtual-rides-100.svg?v=267464555e]
 100 km
-[img /badges/virtual-rides-50.svg?v=f5a6934434]
+[img /badges/virtual-rides-50.svg?v=b315ce0b28]
 50 km
 Längstes Schwimmen
 Längstes Schwimmen am Stück.
@@ -11305,7 +11305,7 @@ Große Ausfahrt
 Nächstes Abzeichen
 Ab 10 Rider
 Trainings-Rynke gemeinsam
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Nächstes Abzeichen
 Noch 1.562 Rynke
 Höhenmeter gemeinsam
@@ -11318,7 +11318,7 @@ Erstes Abzeichen
 Noch 72 km
 Trainings-Rynke gemeinsam
 Trainings-Rynke aller Rider.
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf]
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff]
 2.500 Rynke
 [img /badges/team-training-rynke-1000.svg?v=fd92f0bb70]
 1.000 Rynke
@@ -11328,7 +11328,7 @@ Kilometer gemeinsam
 Die Rad-Kilometer des ganzen Teams.
 [img /badges/team-distance-25000.svg?v=37ac0de71c]
 25.000 km
-[img /badges/team-distance-10000.svg?v=50858914bd]
+[img /badges/team-distance-10000.svg?v=d198cbb4f1]
 10.000 km
 [img /badges/team-distance-5000.svg?v=d6ffadab64]
 5.000 km
@@ -11358,7 +11358,7 @@ Team-Überraschungen
 Staffelstab
 [img /badges/team-surprise-day-off.svg?v=2e01bd42e8]
 Teampause
-[img /badges/distance-500.svg?v=2f4ed9450e] 500 km
+[img /badges/distance-500.svg?v=772a4b814d] 500 km
 Halber Tausender
 Du bist in dieser Saison 500 km Rad gefahren.
 erreicht am 17.09.2026
@@ -11378,7 +11378,7 @@ Halbe Hundert
 Du hast in dieser Saison 50 Rynke im Training gesammelt.
 erreicht am 17.09.2026
 Teilen
-[img /badges/training-rynke-25.svg?v=9f2a636489] 25 Rynke
+[img /badges/training-rynke-25.svg?v=9d9ad03c03] 25 Rynke
 Warmgefahren
 Du hast in dieser Saison 25 Rynke im Training gesammelt.
 erreicht am 09.09.2026
@@ -11403,12 +11403,12 @@ Gegenwind vom Ventilator
 Du bist in dieser Saison 100 km virtuell gefahren.
 erreicht am 05.09.2026
 Teilen
-[img /badges/virtual-rides-50.svg?v=f5a6934434] 50 km
+[img /badges/virtual-rides-50.svg?v=b315ce0b28] 50 km
 Rollenheld
 Du bist in dieser Saison 50 km virtuell gefahren.
 erreicht am 01.09.2026
 Teilen
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Volle Truppe
 Alle Rider zusammen haben in dieser Saison 2.500 Rynke im Training gesammelt.
 erreicht am 29.09.2026
@@ -11428,7 +11428,7 @@ Halbe Weltreise
 Alle Rider zusammen sind in dieser Saison 25.000 km Rad gefahren.
 erreicht am 04.10.2026
 Teilen
-[img /badges/team-distance-10000.svg?v=50858914bd] 10.000 km
+[img /badges/team-distance-10000.svg?v=d198cbb4f1] 10.000 km
 Bis Kapstadt
 Alle Rider zusammen sind in dieser Saison 10.000 km Rad gefahren.
 erreicht am 15.09.2026
@@ -11913,7 +11913,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=d279cd99df] [img /badges/distance-500.svg?v=2f4ed9450e] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/training-rynke-25.svg?v=9f2a636489]
+[img /badges/distance-100.svg?v=d279cd99df] [img /badges/distance-500.svg?v=772a4b814d] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/training-rynke-25.svg?v=9d9ad03c03]
 11 neue Abzeichen
 Abzeichen
 Deine
@@ -11929,7 +11929,7 @@ Trainings-Rynke
 Nächstes Abzeichen
 Noch 26 Rynke
 Distanz
-[img /badges/distance-500.svg?v=2f4ed9450e] 500 km
+[img /badges/distance-500.svg?v=772a4b814d] 500 km
 Nächstes Abzeichen
 Noch 276 km
 Höhenmeter
@@ -11986,7 +11986,7 @@ Jeder Tag der Tour mit dir.
 ?
 Distanz
 Rad-Kilometer mit Trainings-Rynke.
-[img /badges/distance-500.svg?v=2f4ed9450e]
+[img /badges/distance-500.svg?v=772a4b814d]
 500 km
 [img /badges/distance-100.svg?v=d279cd99df]
 100 km
@@ -12002,7 +12002,7 @@ Trainings-Rynke
 Alle deine Trainings-Rynke.
 [img /badges/training-rynke-50.svg?v=5f4dbab9d0]
 50 Rynke
-[img /badges/training-rynke-25.svg?v=9f2a636489]
+[img /badges/training-rynke-25.svg?v=9d9ad03c03]
 25 Rynke
 [img /badges/training-rynke-1.svg?v=ecc11c6191]
 1 Rynke
@@ -12020,7 +12020,7 @@ Kilometer auf der Rolle und virtuell.
 250 km
 [img /badges/virtual-rides-100.svg?v=267464555e]
 100 km
-[img /badges/virtual-rides-50.svg?v=f5a6934434]
+[img /badges/virtual-rides-50.svg?v=b315ce0b28]
 50 km
 Längstes Schwimmen
 Längstes Schwimmen am Stück.
@@ -12054,7 +12054,7 @@ Große Ausfahrt
 Nächstes Abzeichen
 Ab 10 Rider
 Trainings-Rynke gemeinsam
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Nächstes Abzeichen
 Noch 1.562 Rynke
 Höhenmeter gemeinsam
@@ -12067,7 +12067,7 @@ Erstes Abzeichen
 Noch 72 km
 Trainings-Rynke gemeinsam
 Trainings-Rynke aller Rider.
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf]
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff]
 2.500 Rynke
 [img /badges/team-training-rynke-1000.svg?v=fd92f0bb70]
 1.000 Rynke
@@ -12077,7 +12077,7 @@ Kilometer gemeinsam
 Die Rad-Kilometer des ganzen Teams.
 [img /badges/team-distance-25000.svg?v=37ac0de71c]
 25.000 km
-[img /badges/team-distance-10000.svg?v=50858914bd]
+[img /badges/team-distance-10000.svg?v=d198cbb4f1]
 10.000 km
 [img /badges/team-distance-5000.svg?v=d6ffadab64]
 5.000 km
@@ -12107,7 +12107,7 @@ Team-Überraschungen
 Staffelstab
 [img /badges/team-surprise-day-off.svg?v=2e01bd42e8]
 Teampause
-[img /badges/distance-500.svg?v=2f4ed9450e] 500 km
+[img /badges/distance-500.svg?v=772a4b814d] 500 km
 Halber Tausender
 Du bist in dieser Saison 500 km Rad gefahren.
 erreicht am 23.09.2026
@@ -12127,7 +12127,7 @@ Halbe Hundert
 Du hast in dieser Saison 50 Rynke im Training gesammelt.
 erreicht am 23.09.2026
 Teilen
-[img /badges/training-rynke-25.svg?v=9f2a636489] 25 Rynke
+[img /badges/training-rynke-25.svg?v=9d9ad03c03] 25 Rynke
 Warmgefahren
 Du hast in dieser Saison 25 Rynke im Training gesammelt.
 erreicht am 11.09.2026
@@ -12152,12 +12152,12 @@ Gegenwind vom Ventilator
 Du bist in dieser Saison 100 km virtuell gefahren.
 erreicht am 01.09.2026
 Teilen
-[img /badges/virtual-rides-50.svg?v=f5a6934434] 50 km
+[img /badges/virtual-rides-50.svg?v=b315ce0b28] 50 km
 Rollenheld
 Du bist in dieser Saison 50 km virtuell gefahren.
 erreicht am 01.09.2026
 Teilen
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Volle Truppe
 Alle Rider zusammen haben in dieser Saison 2.500 Rynke im Training gesammelt.
 erreicht am 29.09.2026
@@ -12177,7 +12177,7 @@ Halbe Weltreise
 Alle Rider zusammen sind in dieser Saison 25.000 km Rad gefahren.
 erreicht am 04.10.2026
 Teilen
-[img /badges/team-distance-10000.svg?v=50858914bd] 10.000 km
+[img /badges/team-distance-10000.svg?v=d198cbb4f1] 10.000 km
 Bis Kapstadt
 Alle Rider zusammen sind in dieser Saison 10.000 km Rad gefahren.
 erreicht am 15.09.2026
@@ -12847,7 +12847,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=d279cd99df] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/ride-length-50.svg?v=2ccedcf2de] [img /badges/virtual-rides-50.svg?v=f5a6934434] [img /badges/virtual-rides-100.svg?v=267464555e]
+[img /badges/distance-100.svg?v=d279cd99df] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/ride-length-50.svg?v=2ccedcf2de] [img /badges/virtual-rides-50.svg?v=b315ce0b28] [img /badges/virtual-rides-100.svg?v=267464555e]
 6 neue Abzeichen
 Abzeichen
 Deine
@@ -12944,7 +12944,7 @@ Virtuell
 Kilometer auf der Rolle und virtuell.
 [img /badges/virtual-rides-100.svg?v=267464555e]
 100 km
-[img /badges/virtual-rides-50.svg?v=f5a6934434]
+[img /badges/virtual-rides-50.svg?v=b315ce0b28]
 50 km
 Längstes Schwimmen
 Längstes Schwimmen am Stück.
@@ -12978,7 +12978,7 @@ Große Ausfahrt
 Nächstes Abzeichen
 Ab 10 Rider
 Trainings-Rynke gemeinsam
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Nächstes Abzeichen
 Noch 1.562 Rynke
 Höhenmeter gemeinsam
@@ -12991,7 +12991,7 @@ Erstes Abzeichen
 Noch 72 km
 Trainings-Rynke gemeinsam
 Trainings-Rynke aller Rider.
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf]
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff]
 2.500 Rynke
 [img /badges/team-training-rynke-1000.svg?v=fd92f0bb70]
 1.000 Rynke
@@ -13001,7 +13001,7 @@ Kilometer gemeinsam
 Die Rad-Kilometer des ganzen Teams.
 [img /badges/team-distance-25000.svg?v=37ac0de71c]
 25.000 km
-[img /badges/team-distance-10000.svg?v=50858914bd]
+[img /badges/team-distance-10000.svg?v=d198cbb4f1]
 10.000 km
 [img /badges/team-distance-5000.svg?v=d6ffadab64]
 5.000 km
@@ -13051,12 +13051,12 @@ Gegenwind vom Ventilator
 Du bist in dieser Saison 100 km virtuell gefahren.
 erreicht am 01.09.2026
 Teilen
-[img /badges/virtual-rides-50.svg?v=f5a6934434] 50 km
+[img /badges/virtual-rides-50.svg?v=b315ce0b28] 50 km
 Rollenheld
 Du bist in dieser Saison 50 km virtuell gefahren.
 erreicht am 01.09.2026
 Teilen
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Volle Truppe
 Alle Rider zusammen haben in dieser Saison 2.500 Rynke im Training gesammelt.
 erreicht am 29.09.2026
@@ -13076,7 +13076,7 @@ Halbe Weltreise
 Alle Rider zusammen sind in dieser Saison 25.000 km Rad gefahren.
 erreicht am 04.10.2026
 Teilen
-[img /badges/team-distance-10000.svg?v=50858914bd] 10.000 km
+[img /badges/team-distance-10000.svg?v=d198cbb4f1] 10.000 km
 Bis Kapstadt
 Alle Rider zusammen sind in dieser Saison 10.000 km Rad gefahren.
 erreicht am 15.09.2026
@@ -13569,7 +13569,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=d279cd99df] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/training-rynke-25.svg?v=9f2a636489] [img /badges/training-rynke-50.svg?v=5f4dbab9d0]
+[img /badges/distance-100.svg?v=d279cd99df] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/training-rynke-25.svg?v=9d9ad03c03] [img /badges/training-rynke-50.svg?v=5f4dbab9d0]
 9 neue Abzeichen
 Abzeichen
 Deine
@@ -13656,7 +13656,7 @@ Trainings-Rynke
 Alle deine Trainings-Rynke.
 [img /badges/training-rynke-50.svg?v=5f4dbab9d0]
 50 Rynke
-[img /badges/training-rynke-25.svg?v=9f2a636489]
+[img /badges/training-rynke-25.svg?v=9d9ad03c03]
 25 Rynke
 [img /badges/training-rynke-1.svg?v=ecc11c6191]
 1 Rynke
@@ -13672,7 +13672,7 @@ Virtuell
 Kilometer auf der Rolle und virtuell.
 [img /badges/virtual-rides-100.svg?v=267464555e]
 100 km
-[img /badges/virtual-rides-50.svg?v=f5a6934434]
+[img /badges/virtual-rides-50.svg?v=b315ce0b28]
 50 km
 Längstes Schwimmen
 Längstes Schwimmen am Stück.
@@ -13706,7 +13706,7 @@ Große Ausfahrt
 Nächstes Abzeichen
 Ab 10 Rider
 Trainings-Rynke gemeinsam
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Nächstes Abzeichen
 Noch 1.562 Rynke
 Höhenmeter gemeinsam
@@ -13719,7 +13719,7 @@ Erstes Abzeichen
 Noch 72 km
 Trainings-Rynke gemeinsam
 Trainings-Rynke aller Rider.
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf]
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff]
 2.500 Rynke
 [img /badges/team-training-rynke-1000.svg?v=fd92f0bb70]
 1.000 Rynke
@@ -13729,7 +13729,7 @@ Kilometer gemeinsam
 Die Rad-Kilometer des ganzen Teams.
 [img /badges/team-distance-25000.svg?v=37ac0de71c]
 25.000 km
-[img /badges/team-distance-10000.svg?v=50858914bd]
+[img /badges/team-distance-10000.svg?v=d198cbb4f1]
 10.000 km
 [img /badges/team-distance-5000.svg?v=d6ffadab64]
 5.000 km
@@ -13774,7 +13774,7 @@ Halbe Hundert
 Du hast in dieser Saison 50 Rynke im Training gesammelt.
 erreicht am 05.10.2026
 Teilen
-[img /badges/training-rynke-25.svg?v=9f2a636489] 25 Rynke
+[img /badges/training-rynke-25.svg?v=9d9ad03c03] 25 Rynke
 Warmgefahren
 Du hast in dieser Saison 25 Rynke im Training gesammelt.
 erreicht am 11.09.2026
@@ -13794,12 +13794,12 @@ Gegenwind vom Ventilator
 Du bist in dieser Saison 100 km virtuell gefahren.
 erreicht am 29.09.2026
 Teilen
-[img /badges/virtual-rides-50.svg?v=f5a6934434] 50 km
+[img /badges/virtual-rides-50.svg?v=b315ce0b28] 50 km
 Rollenheld
 Du bist in dieser Saison 50 km virtuell gefahren.
 erreicht am 01.09.2026
 Teilen
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Volle Truppe
 Alle Rider zusammen haben in dieser Saison 2.500 Rynke im Training gesammelt.
 erreicht am 29.09.2026
@@ -13819,7 +13819,7 @@ Halbe Weltreise
 Alle Rider zusammen sind in dieser Saison 25.000 km Rad gefahren.
 erreicht am 04.10.2026
 Teilen
-[img /badges/team-distance-10000.svg?v=50858914bd] 10.000 km
+[img /badges/team-distance-10000.svg?v=d198cbb4f1] 10.000 km
 Bis Kapstadt
 Alle Rider zusammen sind in dieser Saison 10.000 km Rad gefahren.
 erreicht am 15.09.2026
@@ -14310,7 +14310,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=d279cd99df] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/training-rynke-25.svg?v=9f2a636489] [img /badges/ride-length-50.svg?v=2ccedcf2de]
+[img /badges/distance-100.svg?v=d279cd99df] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/training-rynke-25.svg?v=9d9ad03c03] [img /badges/ride-length-50.svg?v=2ccedcf2de]
 8 neue Abzeichen
 Abzeichen
 Deine
@@ -14322,7 +14322,7 @@ Virtuell
 Nächstes Abzeichen
 Noch 76 km
 Trainings-Rynke
-[img /badges/training-rynke-25.svg?v=9f2a636489] 25 Rynke
+[img /badges/training-rynke-25.svg?v=9d9ad03c03] 25 Rynke
 Nächstes Abzeichen
 Noch 7 Rynke
 Höhenmeter
@@ -14395,7 +14395,7 @@ Techniktraining
 Eins fürs erste, eins für beide.
 Trainings-Rynke
 Alle deine Trainings-Rynke.
-[img /badges/training-rynke-25.svg?v=9f2a636489]
+[img /badges/training-rynke-25.svg?v=9d9ad03c03]
 25 Rynke
 [img /badges/training-rynke-1.svg?v=ecc11c6191]
 1 Rynke
@@ -14411,7 +14411,7 @@ Virtuell
 Kilometer auf der Rolle und virtuell.
 [img /badges/virtual-rides-100.svg?v=267464555e]
 100 km
-[img /badges/virtual-rides-50.svg?v=f5a6934434]
+[img /badges/virtual-rides-50.svg?v=b315ce0b28]
 50 km
 Längstes Schwimmen
 Längstes Schwimmen am Stück.
@@ -14445,7 +14445,7 @@ Große Ausfahrt
 Nächstes Abzeichen
 Ab 10 Rider
 Trainings-Rynke gemeinsam
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Nächstes Abzeichen
 Noch 1.562 Rynke
 Höhenmeter gemeinsam
@@ -14458,7 +14458,7 @@ Erstes Abzeichen
 Noch 72 km
 Trainings-Rynke gemeinsam
 Trainings-Rynke aller Rider.
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf]
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff]
 2.500 Rynke
 [img /badges/team-training-rynke-1000.svg?v=fd92f0bb70]
 1.000 Rynke
@@ -14468,7 +14468,7 @@ Kilometer gemeinsam
 Die Rad-Kilometer des ganzen Teams.
 [img /badges/team-distance-25000.svg?v=37ac0de71c]
 25.000 km
-[img /badges/team-distance-10000.svg?v=50858914bd]
+[img /badges/team-distance-10000.svg?v=d198cbb4f1]
 10.000 km
 [img /badges/team-distance-5000.svg?v=d6ffadab64]
 5.000 km
@@ -14508,7 +14508,7 @@ Erster Höhenkilometer
 Du bist in dieser Saison mit dem Rad 1.000 m bergauf gefahren.
 erreicht am 07.09.2026
 Teilen
-[img /badges/training-rynke-25.svg?v=9f2a636489] 25 Rynke
+[img /badges/training-rynke-25.svg?v=9d9ad03c03] 25 Rynke
 Warmgefahren
 Du hast in dieser Saison 25 Rynke im Training gesammelt.
 erreicht am 14.09.2026
@@ -14528,12 +14528,12 @@ Gegenwind vom Ventilator
 Du bist in dieser Saison 100 km virtuell gefahren.
 erreicht am 14.09.2026
 Teilen
-[img /badges/virtual-rides-50.svg?v=f5a6934434] 50 km
+[img /badges/virtual-rides-50.svg?v=b315ce0b28] 50 km
 Rollenheld
 Du bist in dieser Saison 50 km virtuell gefahren.
 erreicht am 01.09.2026
 Teilen
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Volle Truppe
 Alle Rider zusammen haben in dieser Saison 2.500 Rynke im Training gesammelt.
 erreicht am 29.09.2026
@@ -14553,7 +14553,7 @@ Halbe Weltreise
 Alle Rider zusammen sind in dieser Saison 25.000 km Rad gefahren.
 erreicht am 04.10.2026
 Teilen
-[img /badges/team-distance-10000.svg?v=50858914bd] 10.000 km
+[img /badges/team-distance-10000.svg?v=d198cbb4f1] 10.000 km
 Bis Kapstadt
 Alle Rider zusammen sind in dieser Saison 10.000 km Rad gefahren.
 erreicht am 15.09.2026
@@ -15035,7 +15035,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=d279cd99df] [img /badges/distance-500.svg?v=2f4ed9450e] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/elevation-5000.svg?v=03d78143ee] [img /badges/training-rynke-1.svg?v=ecc11c6191]
+[img /badges/distance-100.svg?v=d279cd99df] [img /badges/distance-500.svg?v=772a4b814d] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/elevation-5000.svg?v=c31cffc14b] [img /badges/training-rynke-1.svg?v=ecc11c6191]
 13 neue Abzeichen
 Abzeichen
 Deine
@@ -15051,11 +15051,11 @@ Trainings-Rynke
 Nächstes Abzeichen
 Noch 23 Rynke
 Höhenmeter
-[img /badges/elevation-5000.svg?v=03d78143ee] 5.000 m
+[img /badges/elevation-5000.svg?v=c31cffc14b] 5.000 m
 Nächstes Abzeichen
 Noch 1.945 m
 Distanz
-[img /badges/distance-500.svg?v=2f4ed9450e] 500 km
+[img /badges/distance-500.svg?v=772a4b814d] 500 km
 Nächstes Abzeichen
 Noch 43 km
 Längste Fahrt
@@ -15108,13 +15108,13 @@ Jeder Tag der Tour mit dir.
 ?
 Distanz
 Rad-Kilometer mit Trainings-Rynke.
-[img /badges/distance-500.svg?v=2f4ed9450e]
+[img /badges/distance-500.svg?v=772a4b814d]
 500 km
 [img /badges/distance-100.svg?v=d279cd99df]
 100 km
 Höhenmeter
 Alle Höhenmeter mit Trainings-Rynke.
-[img /badges/elevation-5000.svg?v=03d78143ee]
+[img /badges/elevation-5000.svg?v=c31cffc14b]
 5.000 m
 [img /badges/elevation-1000.svg?v=be22a1d975]
 1.000 m
@@ -15128,7 +15128,7 @@ Alle deine Trainings-Rynke.
 100 Rynke
 [img /badges/training-rynke-50.svg?v=5f4dbab9d0]
 50 Rynke
-[img /badges/training-rynke-25.svg?v=9f2a636489]
+[img /badges/training-rynke-25.svg?v=9d9ad03c03]
 25 Rynke
 [img /badges/training-rynke-1.svg?v=ecc11c6191]
 1 Rynke
@@ -15146,7 +15146,7 @@ Kilometer auf der Rolle und virtuell.
 250 km
 [img /badges/virtual-rides-100.svg?v=267464555e]
 100 km
-[img /badges/virtual-rides-50.svg?v=f5a6934434]
+[img /badges/virtual-rides-50.svg?v=b315ce0b28]
 50 km
 Längstes Schwimmen
 Längstes Schwimmen am Stück.
@@ -15180,7 +15180,7 @@ Große Ausfahrt
 Nächstes Abzeichen
 Ab 10 Rider
 Trainings-Rynke gemeinsam
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Nächstes Abzeichen
 Noch 1.562 Rynke
 Höhenmeter gemeinsam
@@ -15193,7 +15193,7 @@ Erstes Abzeichen
 Noch 72 km
 Trainings-Rynke gemeinsam
 Trainings-Rynke aller Rider.
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf]
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff]
 2.500 Rynke
 [img /badges/team-training-rynke-1000.svg?v=fd92f0bb70]
 1.000 Rynke
@@ -15203,7 +15203,7 @@ Kilometer gemeinsam
 Die Rad-Kilometer des ganzen Teams.
 [img /badges/team-distance-25000.svg?v=37ac0de71c]
 25.000 km
-[img /badges/team-distance-10000.svg?v=50858914bd]
+[img /badges/team-distance-10000.svg?v=d198cbb4f1]
 10.000 km
 [img /badges/team-distance-5000.svg?v=d6ffadab64]
 5.000 km
@@ -15233,7 +15233,7 @@ Team-Überraschungen
 Staffelstab
 [img /badges/team-surprise-day-off.svg?v=2e01bd42e8]
 Teampause
-[img /badges/distance-500.svg?v=2f4ed9450e] 500 km
+[img /badges/distance-500.svg?v=772a4b814d] 500 km
 Halber Tausender
 Du bist in dieser Saison 500 km Rad gefahren.
 erreicht am 17.09.2026
@@ -15243,7 +15243,7 @@ Die ersten Hundert
 Du bist in dieser Saison 100 km Rad gefahren.
 erreicht am 01.09.2026
 Teilen
-[img /badges/elevation-5000.svg?v=03d78143ee] 5.000 m
+[img /badges/elevation-5000.svg?v=c31cffc14b] 5.000 m
 Mont Blanc überholt
 Du bist in dieser Saison mit dem Rad 5.000 m bergauf gefahren.
 erreicht am 19.09.2026
@@ -15263,7 +15263,7 @@ Halbe Hundert
 Du hast in dieser Saison 50 Rynke im Training gesammelt.
 erreicht am 11.09.2026
 Teilen
-[img /badges/training-rynke-25.svg?v=9f2a636489] 25 Rynke
+[img /badges/training-rynke-25.svg?v=9d9ad03c03] 25 Rynke
 Warmgefahren
 Du hast in dieser Saison 25 Rynke im Training gesammelt.
 erreicht am 05.09.2026
@@ -15288,12 +15288,12 @@ Gegenwind vom Ventilator
 Du bist in dieser Saison 100 km virtuell gefahren.
 erreicht am 15.09.2026
 Teilen
-[img /badges/virtual-rides-50.svg?v=f5a6934434] 50 km
+[img /badges/virtual-rides-50.svg?v=b315ce0b28] 50 km
 Rollenheld
 Du bist in dieser Saison 50 km virtuell gefahren.
 erreicht am 09.09.2026
 Teilen
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Volle Truppe
 Alle Rider zusammen haben in dieser Saison 2.500 Rynke im Training gesammelt.
 erreicht am 29.09.2026
@@ -15313,7 +15313,7 @@ Halbe Weltreise
 Alle Rider zusammen sind in dieser Saison 25.000 km Rad gefahren.
 erreicht am 04.10.2026
 Teilen
-[img /badges/team-distance-10000.svg?v=50858914bd] 10.000 km
+[img /badges/team-distance-10000.svg?v=d198cbb4f1] 10.000 km
 Bis Kapstadt
 Alle Rider zusammen sind in dieser Saison 10.000 km Rad gefahren.
 erreicht am 15.09.2026
@@ -15976,7 +15976,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=d279cd99df] [img /badges/distance-500.svg?v=2f4ed9450e] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/elevation-5000.svg?v=03d78143ee] [img /badges/training-rynke-1.svg?v=ecc11c6191]
+[img /badges/distance-100.svg?v=d279cd99df] [img /badges/distance-500.svg?v=772a4b814d] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/elevation-5000.svg?v=c31cffc14b] [img /badges/training-rynke-1.svg?v=ecc11c6191]
 10 neue Abzeichen
 Abzeichen
 Deine
@@ -15984,15 +15984,15 @@ Team
 Zeigen Neueste Alle
 Deine Abzeichen Alle deine Abzeichen (9)
 Distanz
-[img /badges/distance-500.svg?v=2f4ed9450e] 500 km
+[img /badges/distance-500.svg?v=772a4b814d] 500 km
 Nächstes Abzeichen
 Noch 437 km
 Virtuell
-[img /badges/virtual-rides-50.svg?v=f5a6934434] 50 km
+[img /badges/virtual-rides-50.svg?v=b315ce0b28] 50 km
 Nächstes Abzeichen
 Noch 41 km
 Höhenmeter
-[img /badges/elevation-5000.svg?v=03d78143ee] 5.000 m
+[img /badges/elevation-5000.svg?v=c31cffc14b] 5.000 m
 Nächstes Abzeichen
 Noch 3.598 m
 Trainings-Rynke
@@ -16049,13 +16049,13 @@ Jeder Tag der Tour mit dir.
 ?
 Distanz
 Rad-Kilometer mit Trainings-Rynke.
-[img /badges/distance-500.svg?v=2f4ed9450e]
+[img /badges/distance-500.svg?v=772a4b814d]
 500 km
 [img /badges/distance-100.svg?v=d279cd99df]
 100 km
 Höhenmeter
 Alle Höhenmeter mit Trainings-Rynke.
-[img /badges/elevation-5000.svg?v=03d78143ee]
+[img /badges/elevation-5000.svg?v=c31cffc14b]
 5.000 m
 [img /badges/elevation-1000.svg?v=be22a1d975]
 1.000 m
@@ -16067,7 +16067,7 @@ Trainings-Rynke
 Alle deine Trainings-Rynke.
 [img /badges/training-rynke-50.svg?v=5f4dbab9d0]
 50 Rynke
-[img /badges/training-rynke-25.svg?v=9f2a636489]
+[img /badges/training-rynke-25.svg?v=9d9ad03c03]
 25 Rynke
 [img /badges/training-rynke-1.svg?v=ecc11c6191]
 1 Rynke
@@ -16081,7 +16081,7 @@ Längste Fahrt mit Trainings-Rynke.
 50 km
 Virtuell
 Kilometer auf der Rolle und virtuell.
-[img /badges/virtual-rides-50.svg?v=f5a6934434]
+[img /badges/virtual-rides-50.svg?v=b315ce0b28]
 50 km
 Längstes Schwimmen
 Längstes Schwimmen am Stück.
@@ -16115,7 +16115,7 @@ Große Ausfahrt
 Nächstes Abzeichen
 Ab 10 Rider
 Trainings-Rynke gemeinsam
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Nächstes Abzeichen
 Noch 1.562 Rynke
 Höhenmeter gemeinsam
@@ -16128,7 +16128,7 @@ Erstes Abzeichen
 Noch 72 km
 Trainings-Rynke gemeinsam
 Trainings-Rynke aller Rider.
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf]
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff]
 2.500 Rynke
 [img /badges/team-training-rynke-1000.svg?v=fd92f0bb70]
 1.000 Rynke
@@ -16138,7 +16138,7 @@ Kilometer gemeinsam
 Die Rad-Kilometer des ganzen Teams.
 [img /badges/team-distance-25000.svg?v=37ac0de71c]
 25.000 km
-[img /badges/team-distance-10000.svg?v=50858914bd]
+[img /badges/team-distance-10000.svg?v=d198cbb4f1]
 10.000 km
 [img /badges/team-distance-5000.svg?v=d6ffadab64]
 5.000 km
@@ -16168,7 +16168,7 @@ Team-Überraschungen
 Staffelstab
 [img /badges/team-surprise-day-off.svg?v=2e01bd42e8]
 Teampause
-[img /badges/distance-500.svg?v=2f4ed9450e] 500 km
+[img /badges/distance-500.svg?v=772a4b814d] 500 km
 Halber Tausender
 Du bist in dieser Saison 500 km Rad gefahren.
 erreicht am 05.10.2026
@@ -16178,7 +16178,7 @@ Die ersten Hundert
 Du bist in dieser Saison 100 km Rad gefahren.
 erreicht am 01.09.2026
 Teilen
-[img /badges/elevation-5000.svg?v=03d78143ee] 5.000 m
+[img /badges/elevation-5000.svg?v=c31cffc14b] 5.000 m
 Mont Blanc überholt
 Du bist in dieser Saison mit dem Rad 5.000 m bergauf gefahren.
 erreicht am 27.09.2026
@@ -16193,7 +16193,7 @@ Halbe Hundert
 Du hast in dieser Saison 50 Rynke im Training gesammelt.
 erreicht am 19.09.2026
 Teilen
-[img /badges/training-rynke-25.svg?v=9f2a636489] 25 Rynke
+[img /badges/training-rynke-25.svg?v=9d9ad03c03] 25 Rynke
 Warmgefahren
 Du hast in dieser Saison 25 Rynke im Training gesammelt.
 erreicht am 03.09.2026
@@ -16208,12 +16208,12 @@ Mit Proviant
 Deine längste Fahrt dieser Saison: 50 km am Stück.
 erreicht am 01.09.2026
 Teilen
-[img /badges/virtual-rides-50.svg?v=f5a6934434] 50 km
+[img /badges/virtual-rides-50.svg?v=b315ce0b28] 50 km
 Rollenheld
 Du bist in dieser Saison 50 km virtuell gefahren.
 erreicht am 01.10.2026
 Teilen
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Volle Truppe
 Alle Rider zusammen haben in dieser Saison 2.500 Rynke im Training gesammelt.
 erreicht am 29.09.2026
@@ -16233,7 +16233,7 @@ Halbe Weltreise
 Alle Rider zusammen sind in dieser Saison 25.000 km Rad gefahren.
 erreicht am 04.10.2026
 Teilen
-[img /badges/team-distance-10000.svg?v=50858914bd] 10.000 km
+[img /badges/team-distance-10000.svg?v=d198cbb4f1] 10.000 km
 Bis Kapstadt
 Alle Rider zusammen sind in dieser Saison 10.000 km Rad gefahren.
 erreicht am 15.09.2026
@@ -16722,7 +16722,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=d279cd99df] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/training-rynke-25.svg?v=9f2a636489] [img /badges/ride-length-50.svg?v=2ccedcf2de]
+[img /badges/distance-100.svg?v=d279cd99df] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/training-rynke-25.svg?v=9d9ad03c03] [img /badges/ride-length-50.svg?v=2ccedcf2de]
 6 neue Abzeichen
 Abzeichen
 Deine
@@ -16730,7 +16730,7 @@ Team
 Zeigen Neueste Alle
 Deine Abzeichen Alle deine Abzeichen (5)
 Trainings-Rynke
-[img /badges/training-rynke-25.svg?v=9f2a636489] 25 Rynke
+[img /badges/training-rynke-25.svg?v=9d9ad03c03] 25 Rynke
 Nächstes Abzeichen
 Noch 4 Rynke
 Höhenmeter
@@ -16807,7 +16807,7 @@ Techniktraining
 Eins fürs erste, eins für beide.
 Trainings-Rynke
 Alle deine Trainings-Rynke.
-[img /badges/training-rynke-25.svg?v=9f2a636489]
+[img /badges/training-rynke-25.svg?v=9d9ad03c03]
 25 Rynke
 [img /badges/training-rynke-1.svg?v=ecc11c6191]
 1 Rynke
@@ -16853,7 +16853,7 @@ Große Ausfahrt
 Nächstes Abzeichen
 Ab 10 Rider
 Trainings-Rynke gemeinsam
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Nächstes Abzeichen
 Noch 1.562 Rynke
 Höhenmeter gemeinsam
@@ -16866,7 +16866,7 @@ Erstes Abzeichen
 Noch 72 km
 Trainings-Rynke gemeinsam
 Trainings-Rynke aller Rider.
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf]
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff]
 2.500 Rynke
 [img /badges/team-training-rynke-1000.svg?v=fd92f0bb70]
 1.000 Rynke
@@ -16876,7 +16876,7 @@ Kilometer gemeinsam
 Die Rad-Kilometer des ganzen Teams.
 [img /badges/team-distance-25000.svg?v=37ac0de71c]
 25.000 km
-[img /badges/team-distance-10000.svg?v=50858914bd]
+[img /badges/team-distance-10000.svg?v=d198cbb4f1]
 10.000 km
 [img /badges/team-distance-5000.svg?v=d6ffadab64]
 5.000 km
@@ -16916,7 +16916,7 @@ Erster Höhenkilometer
 Du bist in dieser Saison mit dem Rad 1.000 m bergauf gefahren.
 erreicht am 15.09.2026
 Teilen
-[img /badges/training-rynke-25.svg?v=9f2a636489] 25 Rynke
+[img /badges/training-rynke-25.svg?v=9d9ad03c03] 25 Rynke
 Warmgefahren
 Du hast in dieser Saison 25 Rynke im Training gesammelt.
 erreicht am 15.09.2026
@@ -16931,7 +16931,7 @@ Mit Proviant
 Deine längste Fahrt dieser Saison: 50 km am Stück.
 erreicht am 01.09.2026
 Teilen
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Volle Truppe
 Alle Rider zusammen haben in dieser Saison 2.500 Rynke im Training gesammelt.
 erreicht am 29.09.2026
@@ -16951,7 +16951,7 @@ Halbe Weltreise
 Alle Rider zusammen sind in dieser Saison 25.000 km Rad gefahren.
 erreicht am 04.10.2026
 Teilen
-[img /badges/team-distance-10000.svg?v=50858914bd] 10.000 km
+[img /badges/team-distance-10000.svg?v=d198cbb4f1] 10.000 km
 Bis Kapstadt
 Alle Rider zusammen sind in dieser Saison 10.000 km Rad gefahren.
 erreicht am 15.09.2026
@@ -17449,7 +17449,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=d279cd99df] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/ride-length-50.svg?v=2ccedcf2de] [img /badges/virtual-rides-50.svg?v=f5a6934434] [img /badges/team-surprise-relay.svg?v=e68cf2d32b]
+[img /badges/distance-100.svg?v=d279cd99df] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/ride-length-50.svg?v=2ccedcf2de] [img /badges/virtual-rides-50.svg?v=b315ce0b28] [img /badges/team-surprise-relay.svg?v=e68cf2d32b]
 5 neue Abzeichen
 Abzeichen
 Deine
@@ -17457,7 +17457,7 @@ Team
 Zeigen Neueste Alle
 Deine Abzeichen Alle deine Abzeichen (4)
 Virtuell
-[img /badges/virtual-rides-50.svg?v=f5a6934434] 50 km
+[img /badges/virtual-rides-50.svg?v=b315ce0b28] 50 km
 Nächstes Abzeichen
 Noch 23 km
 Längste Fahrt
@@ -17544,7 +17544,7 @@ Längste Fahrt mit Trainings-Rynke.
 50 km
 Virtuell
 Kilometer auf der Rolle und virtuell.
-[img /badges/virtual-rides-50.svg?v=f5a6934434]
+[img /badges/virtual-rides-50.svg?v=b315ce0b28]
 50 km
 Längstes Schwimmen
 Längstes Schwimmen am Stück.
@@ -17578,7 +17578,7 @@ Große Ausfahrt
 Nächstes Abzeichen
 Ab 10 Rider
 Trainings-Rynke gemeinsam
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Nächstes Abzeichen
 Noch 1.562 Rynke
 Höhenmeter gemeinsam
@@ -17591,7 +17591,7 @@ Erstes Abzeichen
 Noch 72 km
 Trainings-Rynke gemeinsam
 Trainings-Rynke aller Rider.
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf]
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff]
 2.500 Rynke
 [img /badges/team-training-rynke-1000.svg?v=fd92f0bb70]
 1.000 Rynke
@@ -17601,7 +17601,7 @@ Kilometer gemeinsam
 Die Rad-Kilometer des ganzen Teams.
 [img /badges/team-distance-25000.svg?v=37ac0de71c]
 25.000 km
-[img /badges/team-distance-10000.svg?v=50858914bd]
+[img /badges/team-distance-10000.svg?v=d198cbb4f1]
 10.000 km
 [img /badges/team-distance-5000.svg?v=d6ffadab64]
 5.000 km
@@ -17646,12 +17646,12 @@ Mit Proviant
 Deine längste Fahrt dieser Saison: 50 km am Stück.
 erreicht am 01.09.2026
 Teilen
-[img /badges/virtual-rides-50.svg?v=f5a6934434] 50 km
+[img /badges/virtual-rides-50.svg?v=b315ce0b28] 50 km
 Rollenheld
 Du bist in dieser Saison 50 km virtuell gefahren.
 erreicht am 01.09.2026
 Teilen
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Volle Truppe
 Alle Rider zusammen haben in dieser Saison 2.500 Rynke im Training gesammelt.
 erreicht am 29.09.2026
@@ -17671,7 +17671,7 @@ Halbe Weltreise
 Alle Rider zusammen sind in dieser Saison 25.000 km Rad gefahren.
 erreicht am 04.10.2026
 Teilen
-[img /badges/team-distance-10000.svg?v=50858914bd] 10.000 km
+[img /badges/team-distance-10000.svg?v=d198cbb4f1] 10.000 km
 Bis Kapstadt
 Alle Rider zusammen sind in dieser Saison 10.000 km Rad gefahren.
 erreicht am 15.09.2026
@@ -18165,7 +18165,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=d279cd99df] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/training-rynke-25.svg?v=9f2a636489] [img /badges/ride-length-50.svg?v=2ccedcf2de]
+[img /badges/distance-100.svg?v=d279cd99df] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/training-rynke-25.svg?v=9d9ad03c03] [img /badges/ride-length-50.svg?v=2ccedcf2de]
 7 neue Abzeichen
 Abzeichen
 Deine
@@ -18173,11 +18173,11 @@ Team
 Zeigen Neueste Alle
 Deine Abzeichen Alle deine Abzeichen (6)
 Virtuell
-[img /badges/virtual-rides-50.svg?v=f5a6934434] 50 km
+[img /badges/virtual-rides-50.svg?v=b315ce0b28] 50 km
 Nächstes Abzeichen
 Noch 25 km
 Trainings-Rynke
-[img /badges/training-rynke-25.svg?v=9f2a636489] 25 Rynke
+[img /badges/training-rynke-25.svg?v=9d9ad03c03] 25 Rynke
 Nächstes Abzeichen
 Noch 4 Rynke
 Höhenmeter
@@ -18250,7 +18250,7 @@ Techniktraining
 Eins fürs erste, eins für beide.
 Trainings-Rynke
 Alle deine Trainings-Rynke.
-[img /badges/training-rynke-25.svg?v=9f2a636489]
+[img /badges/training-rynke-25.svg?v=9d9ad03c03]
 25 Rynke
 [img /badges/training-rynke-1.svg?v=ecc11c6191]
 1 Rynke
@@ -18264,7 +18264,7 @@ Längste Fahrt mit Trainings-Rynke.
 50 km
 Virtuell
 Kilometer auf der Rolle und virtuell.
-[img /badges/virtual-rides-50.svg?v=f5a6934434]
+[img /badges/virtual-rides-50.svg?v=b315ce0b28]
 50 km
 Längstes Schwimmen
 Längstes Schwimmen am Stück.
@@ -18298,7 +18298,7 @@ Große Ausfahrt
 Nächstes Abzeichen
 Ab 10 Rider
 Trainings-Rynke gemeinsam
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Nächstes Abzeichen
 Noch 1.562 Rynke
 Höhenmeter gemeinsam
@@ -18311,7 +18311,7 @@ Erstes Abzeichen
 Noch 72 km
 Trainings-Rynke gemeinsam
 Trainings-Rynke aller Rider.
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf]
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff]
 2.500 Rynke
 [img /badges/team-training-rynke-1000.svg?v=fd92f0bb70]
 1.000 Rynke
@@ -18321,7 +18321,7 @@ Kilometer gemeinsam
 Die Rad-Kilometer des ganzen Teams.
 [img /badges/team-distance-25000.svg?v=37ac0de71c]
 25.000 km
-[img /badges/team-distance-10000.svg?v=50858914bd]
+[img /badges/team-distance-10000.svg?v=d198cbb4f1]
 10.000 km
 [img /badges/team-distance-5000.svg?v=d6ffadab64]
 5.000 km
@@ -18361,7 +18361,7 @@ Erster Höhenkilometer
 Du bist in dieser Saison mit dem Rad 1.000 m bergauf gefahren.
 erreicht am 14.09.2026
 Teilen
-[img /badges/training-rynke-25.svg?v=9f2a636489] 25 Rynke
+[img /badges/training-rynke-25.svg?v=9d9ad03c03] 25 Rynke
 Warmgefahren
 Du hast in dieser Saison 25 Rynke im Training gesammelt.
 erreicht am 14.09.2026
@@ -18376,12 +18376,12 @@ Mit Proviant
 Deine längste Fahrt dieser Saison: 50 km am Stück.
 erreicht am 01.09.2026
 Teilen
-[img /badges/virtual-rides-50.svg?v=f5a6934434] 50 km
+[img /badges/virtual-rides-50.svg?v=b315ce0b28] 50 km
 Rollenheld
 Du bist in dieser Saison 50 km virtuell gefahren.
 erreicht am 28.09.2026
 Teilen
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Volle Truppe
 Alle Rider zusammen haben in dieser Saison 2.500 Rynke im Training gesammelt.
 erreicht am 29.09.2026
@@ -18401,7 +18401,7 @@ Halbe Weltreise
 Alle Rider zusammen sind in dieser Saison 25.000 km Rad gefahren.
 erreicht am 04.10.2026
 Teilen
-[img /badges/team-distance-10000.svg?v=50858914bd] 10.000 km
+[img /badges/team-distance-10000.svg?v=d198cbb4f1] 10.000 km
 Bis Kapstadt
 Alle Rider zusammen sind in dieser Saison 10.000 km Rad gefahren.
 erreicht am 15.09.2026
@@ -19058,7 +19058,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=d279cd99df] [img /badges/distance-500.svg?v=2f4ed9450e] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/training-rynke-25.svg?v=9f2a636489]
+[img /badges/distance-100.svg?v=d279cd99df] [img /badges/distance-500.svg?v=772a4b814d] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/training-rynke-25.svg?v=9d9ad03c03]
 11 neue Abzeichen
 Abzeichen
 Deine
@@ -19070,7 +19070,7 @@ Virtuell
 Nächstes Abzeichen
 Noch 222 km
 Distanz
-[img /badges/distance-500.svg?v=2f4ed9450e] 500 km
+[img /badges/distance-500.svg?v=772a4b814d] 500 km
 Nächstes Abzeichen
 Noch 232 km
 Trainings-Rynke
@@ -19131,7 +19131,7 @@ Jeder Tag der Tour mit dir.
 ?
 Distanz
 Rad-Kilometer mit Trainings-Rynke.
-[img /badges/distance-500.svg?v=2f4ed9450e]
+[img /badges/distance-500.svg?v=772a4b814d]
 500 km
 [img /badges/distance-100.svg?v=d279cd99df]
 100 km
@@ -19147,7 +19147,7 @@ Trainings-Rynke
 Alle deine Trainings-Rynke.
 [img /badges/training-rynke-50.svg?v=5f4dbab9d0]
 50 Rynke
-[img /badges/training-rynke-25.svg?v=9f2a636489]
+[img /badges/training-rynke-25.svg?v=9d9ad03c03]
 25 Rynke
 [img /badges/training-rynke-1.svg?v=ecc11c6191]
 1 Rynke
@@ -19165,7 +19165,7 @@ Kilometer auf der Rolle und virtuell.
 250 km
 [img /badges/virtual-rides-100.svg?v=267464555e]
 100 km
-[img /badges/virtual-rides-50.svg?v=f5a6934434]
+[img /badges/virtual-rides-50.svg?v=b315ce0b28]
 50 km
 Längstes Schwimmen
 Längstes Schwimmen am Stück.
@@ -19199,7 +19199,7 @@ Große Ausfahrt
 Nächstes Abzeichen
 Ab 10 Rider
 Trainings-Rynke gemeinsam
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Nächstes Abzeichen
 Noch 1.562 Rynke
 Höhenmeter gemeinsam
@@ -19212,7 +19212,7 @@ Erstes Abzeichen
 Noch 72 km
 Trainings-Rynke gemeinsam
 Trainings-Rynke aller Rider.
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf]
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff]
 2.500 Rynke
 [img /badges/team-training-rynke-1000.svg?v=fd92f0bb70]
 1.000 Rynke
@@ -19222,7 +19222,7 @@ Kilometer gemeinsam
 Die Rad-Kilometer des ganzen Teams.
 [img /badges/team-distance-25000.svg?v=37ac0de71c]
 25.000 km
-[img /badges/team-distance-10000.svg?v=50858914bd]
+[img /badges/team-distance-10000.svg?v=d198cbb4f1]
 10.000 km
 [img /badges/team-distance-5000.svg?v=d6ffadab64]
 5.000 km
@@ -19252,7 +19252,7 @@ Team-Überraschungen
 Staffelstab
 [img /badges/team-surprise-day-off.svg?v=2e01bd42e8]
 Teampause
-[img /badges/distance-500.svg?v=2f4ed9450e] 500 km
+[img /badges/distance-500.svg?v=772a4b814d] 500 km
 Halber Tausender
 Du bist in dieser Saison 500 km Rad gefahren.
 erreicht am 23.09.2026
@@ -19272,7 +19272,7 @@ Halbe Hundert
 Du hast in dieser Saison 50 Rynke im Training gesammelt.
 erreicht am 17.09.2026
 Teilen
-[img /badges/training-rynke-25.svg?v=9f2a636489] 25 Rynke
+[img /badges/training-rynke-25.svg?v=9d9ad03c03] 25 Rynke
 Warmgefahren
 Du hast in dieser Saison 25 Rynke im Training gesammelt.
 erreicht am 02.09.2026
@@ -19297,12 +19297,12 @@ Gegenwind vom Ventilator
 Du bist in dieser Saison 100 km virtuell gefahren.
 erreicht am 02.09.2026
 Teilen
-[img /badges/virtual-rides-50.svg?v=f5a6934434] 50 km
+[img /badges/virtual-rides-50.svg?v=b315ce0b28] 50 km
 Rollenheld
 Du bist in dieser Saison 50 km virtuell gefahren.
 erreicht am 01.09.2026
 Teilen
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Volle Truppe
 Alle Rider zusammen haben in dieser Saison 2.500 Rynke im Training gesammelt.
 erreicht am 29.09.2026
@@ -19322,7 +19322,7 @@ Halbe Weltreise
 Alle Rider zusammen sind in dieser Saison 25.000 km Rad gefahren.
 erreicht am 04.10.2026
 Teilen
-[img /badges/team-distance-10000.svg?v=50858914bd] 10.000 km
+[img /badges/team-distance-10000.svg?v=d198cbb4f1] 10.000 km
 Bis Kapstadt
 Alle Rider zusammen sind in dieser Saison 10.000 km Rad gefahren.
 erreicht am 15.09.2026
@@ -19812,7 +19812,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=d279cd99df] [img /badges/distance-500.svg?v=2f4ed9450e] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/training-rynke-25.svg?v=9f2a636489]
+[img /badges/distance-100.svg?v=d279cd99df] [img /badges/distance-500.svg?v=772a4b814d] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/training-rynke-25.svg?v=9d9ad03c03]
 9 neue Abzeichen
 Abzeichen
 Deine
@@ -19820,11 +19820,11 @@ Team
 Zeigen Neueste Alle
 Deine Abzeichen Alle deine Abzeichen (8)
 Virtuell
-[img /badges/virtual-rides-50.svg?v=f5a6934434] 50 km
+[img /badges/virtual-rides-50.svg?v=b315ce0b28] 50 km
 Nächstes Abzeichen
 Noch 4 km
 Distanz
-[img /badges/distance-500.svg?v=2f4ed9450e] 500 km
+[img /badges/distance-500.svg?v=772a4b814d] 500 km
 Nächstes Abzeichen
 Noch 421 km
 Trainings-Rynke
@@ -19885,7 +19885,7 @@ Jeder Tag der Tour mit dir.
 ?
 Distanz
 Rad-Kilometer mit Trainings-Rynke.
-[img /badges/distance-500.svg?v=2f4ed9450e]
+[img /badges/distance-500.svg?v=772a4b814d]
 500 km
 [img /badges/distance-100.svg?v=d279cd99df]
 100 km
@@ -19901,7 +19901,7 @@ Trainings-Rynke
 Alle deine Trainings-Rynke.
 [img /badges/training-rynke-50.svg?v=5f4dbab9d0]
 50 Rynke
-[img /badges/training-rynke-25.svg?v=9f2a636489]
+[img /badges/training-rynke-25.svg?v=9d9ad03c03]
 25 Rynke
 [img /badges/training-rynke-1.svg?v=ecc11c6191]
 1 Rynke
@@ -19915,7 +19915,7 @@ Längste Fahrt mit Trainings-Rynke.
 50 km
 Virtuell
 Kilometer auf der Rolle und virtuell.
-[img /badges/virtual-rides-50.svg?v=f5a6934434]
+[img /badges/virtual-rides-50.svg?v=b315ce0b28]
 50 km
 Längstes Schwimmen
 Längstes Schwimmen am Stück.
@@ -19949,7 +19949,7 @@ Große Ausfahrt
 Nächstes Abzeichen
 Ab 10 Rider
 Trainings-Rynke gemeinsam
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Nächstes Abzeichen
 Noch 1.562 Rynke
 Höhenmeter gemeinsam
@@ -19962,7 +19962,7 @@ Erstes Abzeichen
 Noch 72 km
 Trainings-Rynke gemeinsam
 Trainings-Rynke aller Rider.
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf]
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff]
 2.500 Rynke
 [img /badges/team-training-rynke-1000.svg?v=fd92f0bb70]
 1.000 Rynke
@@ -19972,7 +19972,7 @@ Kilometer gemeinsam
 Die Rad-Kilometer des ganzen Teams.
 [img /badges/team-distance-25000.svg?v=37ac0de71c]
 25.000 km
-[img /badges/team-distance-10000.svg?v=50858914bd]
+[img /badges/team-distance-10000.svg?v=d198cbb4f1]
 10.000 km
 [img /badges/team-distance-5000.svg?v=d6ffadab64]
 5.000 km
@@ -20002,7 +20002,7 @@ Team-Überraschungen
 Staffelstab
 [img /badges/team-surprise-day-off.svg?v=2e01bd42e8]
 Teampause
-[img /badges/distance-500.svg?v=2f4ed9450e] 500 km
+[img /badges/distance-500.svg?v=772a4b814d] 500 km
 Halber Tausender
 Du bist in dieser Saison 500 km Rad gefahren.
 erreicht am 01.10.2026
@@ -20022,7 +20022,7 @@ Halbe Hundert
 Du hast in dieser Saison 50 Rynke im Training gesammelt.
 erreicht am 19.09.2026
 Teilen
-[img /badges/training-rynke-25.svg?v=9f2a636489] 25 Rynke
+[img /badges/training-rynke-25.svg?v=9d9ad03c03] 25 Rynke
 Warmgefahren
 Du hast in dieser Saison 25 Rynke im Training gesammelt.
 erreicht am 07.09.2026
@@ -20037,12 +20037,12 @@ Mit Proviant
 Deine längste Fahrt dieser Saison: 50 km am Stück.
 erreicht am 01.09.2026
 Teilen
-[img /badges/virtual-rides-50.svg?v=f5a6934434] 50 km
+[img /badges/virtual-rides-50.svg?v=b315ce0b28] 50 km
 Rollenheld
 Du bist in dieser Saison 50 km virtuell gefahren.
 erreicht am 01.10.2026
 Teilen
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Volle Truppe
 Alle Rider zusammen haben in dieser Saison 2.500 Rynke im Training gesammelt.
 erreicht am 29.09.2026
@@ -20062,7 +20062,7 @@ Halbe Weltreise
 Alle Rider zusammen sind in dieser Saison 25.000 km Rad gefahren.
 erreicht am 04.10.2026
 Teilen
-[img /badges/team-distance-10000.svg?v=50858914bd] 10.000 km
+[img /badges/team-distance-10000.svg?v=d198cbb4f1] 10.000 km
 Bis Kapstadt
 Alle Rider zusammen sind in dieser Saison 10.000 km Rad gefahren.
 erreicht am 15.09.2026
@@ -20553,7 +20553,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=d279cd99df] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/training-rynke-25.svg?v=9f2a636489] [img /badges/training-rynke-50.svg?v=5f4dbab9d0]
+[img /badges/distance-100.svg?v=d279cd99df] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/training-rynke-25.svg?v=9d9ad03c03] [img /badges/training-rynke-50.svg?v=5f4dbab9d0]
 10 neue Abzeichen
 Abzeichen
 Deine
@@ -20640,7 +20640,7 @@ Trainings-Rynke
 Alle deine Trainings-Rynke.
 [img /badges/training-rynke-50.svg?v=5f4dbab9d0]
 50 Rynke
-[img /badges/training-rynke-25.svg?v=9f2a636489]
+[img /badges/training-rynke-25.svg?v=9d9ad03c03]
 25 Rynke
 [img /badges/training-rynke-1.svg?v=ecc11c6191]
 1 Rynke
@@ -20658,7 +20658,7 @@ Kilometer auf der Rolle und virtuell.
 250 km
 [img /badges/virtual-rides-100.svg?v=267464555e]
 100 km
-[img /badges/virtual-rides-50.svg?v=f5a6934434]
+[img /badges/virtual-rides-50.svg?v=b315ce0b28]
 50 km
 Längstes Schwimmen
 Längstes Schwimmen am Stück.
@@ -20692,7 +20692,7 @@ Große Ausfahrt
 Nächstes Abzeichen
 Ab 10 Rider
 Trainings-Rynke gemeinsam
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Nächstes Abzeichen
 Noch 1.562 Rynke
 Höhenmeter gemeinsam
@@ -20705,7 +20705,7 @@ Erstes Abzeichen
 Noch 72 km
 Trainings-Rynke gemeinsam
 Trainings-Rynke aller Rider.
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf]
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff]
 2.500 Rynke
 [img /badges/team-training-rynke-1000.svg?v=fd92f0bb70]
 1.000 Rynke
@@ -20715,7 +20715,7 @@ Kilometer gemeinsam
 Die Rad-Kilometer des ganzen Teams.
 [img /badges/team-distance-25000.svg?v=37ac0de71c]
 25.000 km
-[img /badges/team-distance-10000.svg?v=50858914bd]
+[img /badges/team-distance-10000.svg?v=d198cbb4f1]
 10.000 km
 [img /badges/team-distance-5000.svg?v=d6ffadab64]
 5.000 km
@@ -20760,7 +20760,7 @@ Halbe Hundert
 Du hast in dieser Saison 50 Rynke im Training gesammelt.
 erreicht am 30.09.2026
 Teilen
-[img /badges/training-rynke-25.svg?v=9f2a636489] 25 Rynke
+[img /badges/training-rynke-25.svg?v=9d9ad03c03] 25 Rynke
 Warmgefahren
 Du hast in dieser Saison 25 Rynke im Training gesammelt.
 erreicht am 10.09.2026
@@ -20785,12 +20785,12 @@ Gegenwind vom Ventilator
 Du bist in dieser Saison 100 km virtuell gefahren.
 erreicht am 10.09.2026
 Teilen
-[img /badges/virtual-rides-50.svg?v=f5a6934434] 50 km
+[img /badges/virtual-rides-50.svg?v=b315ce0b28] 50 km
 Rollenheld
 Du bist in dieser Saison 50 km virtuell gefahren.
 erreicht am 01.09.2026
 Teilen
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Volle Truppe
 Alle Rider zusammen haben in dieser Saison 2.500 Rynke im Training gesammelt.
 erreicht am 29.09.2026
@@ -20810,7 +20810,7 @@ Halbe Weltreise
 Alle Rider zusammen sind in dieser Saison 25.000 km Rad gefahren.
 erreicht am 04.10.2026
 Teilen
-[img /badges/team-distance-10000.svg?v=50858914bd] 10.000 km
+[img /badges/team-distance-10000.svg?v=d198cbb4f1] 10.000 km
 Bis Kapstadt
 Alle Rider zusammen sind in dieser Saison 10.000 km Rad gefahren.
 erreicht am 15.09.2026
@@ -21303,7 +21303,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=d279cd99df] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/training-rynke-25.svg?v=9f2a636489] [img /badges/training-rynke-50.svg?v=5f4dbab9d0]
+[img /badges/distance-100.svg?v=d279cd99df] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/training-rynke-25.svg?v=9d9ad03c03] [img /badges/training-rynke-50.svg?v=5f4dbab9d0]
 9 neue Abzeichen
 Abzeichen
 Deine
@@ -21390,7 +21390,7 @@ Trainings-Rynke
 Alle deine Trainings-Rynke.
 [img /badges/training-rynke-50.svg?v=5f4dbab9d0]
 50 Rynke
-[img /badges/training-rynke-25.svg?v=9f2a636489]
+[img /badges/training-rynke-25.svg?v=9d9ad03c03]
 25 Rynke
 [img /badges/training-rynke-1.svg?v=ecc11c6191]
 1 Rynke
@@ -21406,7 +21406,7 @@ Virtuell
 Kilometer auf der Rolle und virtuell.
 [img /badges/virtual-rides-100.svg?v=267464555e]
 100 km
-[img /badges/virtual-rides-50.svg?v=f5a6934434]
+[img /badges/virtual-rides-50.svg?v=b315ce0b28]
 50 km
 Längstes Schwimmen
 Längstes Schwimmen am Stück.
@@ -21440,7 +21440,7 @@ Große Ausfahrt
 Nächstes Abzeichen
 Ab 10 Rider
 Trainings-Rynke gemeinsam
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Nächstes Abzeichen
 Noch 1.562 Rynke
 Höhenmeter gemeinsam
@@ -21453,7 +21453,7 @@ Erstes Abzeichen
 Noch 72 km
 Trainings-Rynke gemeinsam
 Trainings-Rynke aller Rider.
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf]
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff]
 2.500 Rynke
 [img /badges/team-training-rynke-1000.svg?v=fd92f0bb70]
 1.000 Rynke
@@ -21463,7 +21463,7 @@ Kilometer gemeinsam
 Die Rad-Kilometer des ganzen Teams.
 [img /badges/team-distance-25000.svg?v=37ac0de71c]
 25.000 km
-[img /badges/team-distance-10000.svg?v=50858914bd]
+[img /badges/team-distance-10000.svg?v=d198cbb4f1]
 10.000 km
 [img /badges/team-distance-5000.svg?v=d6ffadab64]
 5.000 km
@@ -21508,7 +21508,7 @@ Halbe Hundert
 Du hast in dieser Saison 50 Rynke im Training gesammelt.
 erreicht am 29.09.2026
 Teilen
-[img /badges/training-rynke-25.svg?v=9f2a636489] 25 Rynke
+[img /badges/training-rynke-25.svg?v=9d9ad03c03] 25 Rynke
 Warmgefahren
 Du hast in dieser Saison 25 Rynke im Training gesammelt.
 erreicht am 05.09.2026
@@ -21528,12 +21528,12 @@ Gegenwind vom Ventilator
 Du bist in dieser Saison 100 km virtuell gefahren.
 erreicht am 11.09.2026
 Teilen
-[img /badges/virtual-rides-50.svg?v=f5a6934434] 50 km
+[img /badges/virtual-rides-50.svg?v=b315ce0b28] 50 km
 Rollenheld
 Du bist in dieser Saison 50 km virtuell gefahren.
 erreicht am 01.09.2026
 Teilen
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Volle Truppe
 Alle Rider zusammen haben in dieser Saison 2.500 Rynke im Training gesammelt.
 erreicht am 29.09.2026
@@ -21553,7 +21553,7 @@ Halbe Weltreise
 Alle Rider zusammen sind in dieser Saison 25.000 km Rad gefahren.
 erreicht am 04.10.2026
 Teilen
-[img /badges/team-distance-10000.svg?v=50858914bd] 10.000 km
+[img /badges/team-distance-10000.svg?v=d198cbb4f1] 10.000 km
 Bis Kapstadt
 Alle Rider zusammen sind in dieser Saison 10.000 km Rad gefahren.
 erreicht am 15.09.2026
@@ -22208,7 +22208,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=d279cd99df] [img /badges/distance-500.svg?v=2f4ed9450e] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/training-rynke-25.svg?v=9f2a636489]
+[img /badges/distance-100.svg?v=d279cd99df] [img /badges/distance-500.svg?v=772a4b814d] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/training-rynke-25.svg?v=9d9ad03c03]
 11 neue Abzeichen
 Abzeichen
 Deine
@@ -22224,7 +22224,7 @@ Virtuell
 Nächstes Abzeichen
 Noch 72 km
 Distanz
-[img /badges/distance-500.svg?v=2f4ed9450e] 500 km
+[img /badges/distance-500.svg?v=772a4b814d] 500 km
 Nächstes Abzeichen
 Noch 59 km
 Höhenmeter
@@ -22281,7 +22281,7 @@ Jeder Tag der Tour mit dir.
 ?
 Distanz
 Rad-Kilometer mit Trainings-Rynke.
-[img /badges/distance-500.svg?v=2f4ed9450e]
+[img /badges/distance-500.svg?v=772a4b814d]
 500 km
 [img /badges/distance-100.svg?v=d279cd99df]
 100 km
@@ -22299,7 +22299,7 @@ Alle deine Trainings-Rynke.
 100 Rynke
 [img /badges/training-rynke-50.svg?v=5f4dbab9d0]
 50 Rynke
-[img /badges/training-rynke-25.svg?v=9f2a636489]
+[img /badges/training-rynke-25.svg?v=9d9ad03c03]
 25 Rynke
 [img /badges/training-rynke-1.svg?v=ecc11c6191]
 1 Rynke
@@ -22315,7 +22315,7 @@ Virtuell
 Kilometer auf der Rolle und virtuell.
 [img /badges/virtual-rides-100.svg?v=267464555e]
 100 km
-[img /badges/virtual-rides-50.svg?v=f5a6934434]
+[img /badges/virtual-rides-50.svg?v=b315ce0b28]
 50 km
 Längstes Schwimmen
 Längstes Schwimmen am Stück.
@@ -22349,7 +22349,7 @@ Große Ausfahrt
 Nächstes Abzeichen
 Ab 10 Rider
 Trainings-Rynke gemeinsam
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Nächstes Abzeichen
 Noch 1.562 Rynke
 Höhenmeter gemeinsam
@@ -22362,7 +22362,7 @@ Erstes Abzeichen
 Noch 72 km
 Trainings-Rynke gemeinsam
 Trainings-Rynke aller Rider.
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf]
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff]
 2.500 Rynke
 [img /badges/team-training-rynke-1000.svg?v=fd92f0bb70]
 1.000 Rynke
@@ -22372,7 +22372,7 @@ Kilometer gemeinsam
 Die Rad-Kilometer des ganzen Teams.
 [img /badges/team-distance-25000.svg?v=37ac0de71c]
 25.000 km
-[img /badges/team-distance-10000.svg?v=50858914bd]
+[img /badges/team-distance-10000.svg?v=d198cbb4f1]
 10.000 km
 [img /badges/team-distance-5000.svg?v=d6ffadab64]
 5.000 km
@@ -22402,7 +22402,7 @@ Team-Überraschungen
 Staffelstab
 [img /badges/team-surprise-day-off.svg?v=2e01bd42e8]
 Teampause
-[img /badges/distance-500.svg?v=2f4ed9450e] 500 km
+[img /badges/distance-500.svg?v=772a4b814d] 500 km
 Halber Tausender
 Du bist in dieser Saison 500 km Rad gefahren.
 erreicht am 19.09.2026
@@ -22427,7 +22427,7 @@ Halbe Hundert
 Du hast in dieser Saison 50 Rynke im Training gesammelt.
 erreicht am 17.09.2026
 Teilen
-[img /badges/training-rynke-25.svg?v=9f2a636489] 25 Rynke
+[img /badges/training-rynke-25.svg?v=9d9ad03c03] 25 Rynke
 Warmgefahren
 Du hast in dieser Saison 25 Rynke im Training gesammelt.
 erreicht am 09.09.2026
@@ -22447,12 +22447,12 @@ Gegenwind vom Ventilator
 Du bist in dieser Saison 100 km virtuell gefahren.
 erreicht am 23.09.2026
 Teilen
-[img /badges/virtual-rides-50.svg?v=f5a6934434] 50 km
+[img /badges/virtual-rides-50.svg?v=b315ce0b28] 50 km
 Rollenheld
 Du bist in dieser Saison 50 km virtuell gefahren.
 erreicht am 03.09.2026
 Teilen
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Volle Truppe
 Alle Rider zusammen haben in dieser Saison 2.500 Rynke im Training gesammelt.
 erreicht am 29.09.2026
@@ -22472,7 +22472,7 @@ Halbe Weltreise
 Alle Rider zusammen sind in dieser Saison 25.000 km Rad gefahren.
 erreicht am 04.10.2026
 Teilen
-[img /badges/team-distance-10000.svg?v=50858914bd] 10.000 km
+[img /badges/team-distance-10000.svg?v=d198cbb4f1] 10.000 km
 Bis Kapstadt
 Alle Rider zusammen sind in dieser Saison 10.000 km Rad gefahren.
 erreicht am 15.09.2026
@@ -22959,7 +22959,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=d279cd99df] [img /badges/distance-500.svg?v=2f4ed9450e] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/training-rynke-25.svg?v=9f2a636489]
+[img /badges/distance-100.svg?v=d279cd99df] [img /badges/distance-500.svg?v=772a4b814d] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/training-rynke-25.svg?v=9d9ad03c03]
 10 neue Abzeichen
 Abzeichen
 Deine
@@ -22971,7 +22971,7 @@ Virtuell
 Nächstes Abzeichen
 Noch 144 km
 Distanz
-[img /badges/distance-500.svg?v=2f4ed9450e] 500 km
+[img /badges/distance-500.svg?v=772a4b814d] 500 km
 Nächstes Abzeichen
 Noch 281 km
 Trainings-Rynke
@@ -23032,7 +23032,7 @@ Jeder Tag der Tour mit dir.
 ?
 Distanz
 Rad-Kilometer mit Trainings-Rynke.
-[img /badges/distance-500.svg?v=2f4ed9450e]
+[img /badges/distance-500.svg?v=772a4b814d]
 500 km
 [img /badges/distance-100.svg?v=d279cd99df]
 100 km
@@ -23048,7 +23048,7 @@ Trainings-Rynke
 Alle deine Trainings-Rynke.
 [img /badges/training-rynke-50.svg?v=5f4dbab9d0]
 50 Rynke
-[img /badges/training-rynke-25.svg?v=9f2a636489]
+[img /badges/training-rynke-25.svg?v=9d9ad03c03]
 25 Rynke
 [img /badges/training-rynke-1.svg?v=ecc11c6191]
 1 Rynke
@@ -23064,7 +23064,7 @@ Virtuell
 Kilometer auf der Rolle und virtuell.
 [img /badges/virtual-rides-100.svg?v=267464555e]
 100 km
-[img /badges/virtual-rides-50.svg?v=f5a6934434]
+[img /badges/virtual-rides-50.svg?v=b315ce0b28]
 50 km
 Längstes Schwimmen
 Längstes Schwimmen am Stück.
@@ -23098,7 +23098,7 @@ Große Ausfahrt
 Nächstes Abzeichen
 Ab 10 Rider
 Trainings-Rynke gemeinsam
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Nächstes Abzeichen
 Noch 1.562 Rynke
 Höhenmeter gemeinsam
@@ -23111,7 +23111,7 @@ Erstes Abzeichen
 Noch 72 km
 Trainings-Rynke gemeinsam
 Trainings-Rynke aller Rider.
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf]
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff]
 2.500 Rynke
 [img /badges/team-training-rynke-1000.svg?v=fd92f0bb70]
 1.000 Rynke
@@ -23121,7 +23121,7 @@ Kilometer gemeinsam
 Die Rad-Kilometer des ganzen Teams.
 [img /badges/team-distance-25000.svg?v=37ac0de71c]
 25.000 km
-[img /badges/team-distance-10000.svg?v=50858914bd]
+[img /badges/team-distance-10000.svg?v=d198cbb4f1]
 10.000 km
 [img /badges/team-distance-5000.svg?v=d6ffadab64]
 5.000 km
@@ -23151,7 +23151,7 @@ Team-Überraschungen
 Staffelstab
 [img /badges/team-surprise-day-off.svg?v=2e01bd42e8]
 Teampause
-[img /badges/distance-500.svg?v=2f4ed9450e] 500 km
+[img /badges/distance-500.svg?v=772a4b814d] 500 km
 Halber Tausender
 Du bist in dieser Saison 500 km Rad gefahren.
 erreicht am 23.09.2026
@@ -23171,7 +23171,7 @@ Halbe Hundert
 Du hast in dieser Saison 50 Rynke im Training gesammelt.
 erreicht am 17.09.2026
 Teilen
-[img /badges/training-rynke-25.svg?v=9f2a636489] 25 Rynke
+[img /badges/training-rynke-25.svg?v=9d9ad03c03] 25 Rynke
 Warmgefahren
 Du hast in dieser Saison 25 Rynke im Training gesammelt.
 erreicht am 05.09.2026
@@ -23191,12 +23191,12 @@ Gegenwind vom Ventilator
 Du bist in dieser Saison 100 km virtuell gefahren.
 erreicht am 02.10.2026
 Teilen
-[img /badges/virtual-rides-50.svg?v=f5a6934434] 50 km
+[img /badges/virtual-rides-50.svg?v=b315ce0b28] 50 km
 Rollenheld
 Du bist in dieser Saison 50 km virtuell gefahren.
 erreicht am 14.09.2026
 Teilen
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Volle Truppe
 Alle Rider zusammen haben in dieser Saison 2.500 Rynke im Training gesammelt.
 erreicht am 29.09.2026
@@ -23216,7 +23216,7 @@ Halbe Weltreise
 Alle Rider zusammen sind in dieser Saison 25.000 km Rad gefahren.
 erreicht am 04.10.2026
 Teilen
-[img /badges/team-distance-10000.svg?v=50858914bd] 10.000 km
+[img /badges/team-distance-10000.svg?v=d198cbb4f1] 10.000 km
 Bis Kapstadt
 Alle Rider zusammen sind in dieser Saison 10.000 km Rad gefahren.
 erreicht am 15.09.2026
@@ -23706,7 +23706,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=d279cd99df] [img /badges/distance-500.svg?v=2f4ed9450e] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/training-rynke-25.svg?v=9f2a636489]
+[img /badges/distance-100.svg?v=d279cd99df] [img /badges/distance-500.svg?v=772a4b814d] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/training-rynke-25.svg?v=9d9ad03c03]
 11 neue Abzeichen
 Abzeichen
 Deine
@@ -23718,7 +23718,7 @@ Trainings-Rynke
 Nächstes Abzeichen
 Noch 35 Rynke
 Distanz
-[img /badges/distance-500.svg?v=2f4ed9450e] 500 km
+[img /badges/distance-500.svg?v=772a4b814d] 500 km
 Nächstes Abzeichen
 Noch 403 km
 Virtuell
@@ -23779,7 +23779,7 @@ Jeder Tag der Tour mit dir.
 ?
 Distanz
 Rad-Kilometer mit Trainings-Rynke.
-[img /badges/distance-500.svg?v=2f4ed9450e]
+[img /badges/distance-500.svg?v=772a4b814d]
 500 km
 [img /badges/distance-100.svg?v=d279cd99df]
 100 km
@@ -23795,7 +23795,7 @@ Trainings-Rynke
 Alle deine Trainings-Rynke.
 [img /badges/training-rynke-50.svg?v=5f4dbab9d0]
 50 Rynke
-[img /badges/training-rynke-25.svg?v=9f2a636489]
+[img /badges/training-rynke-25.svg?v=9d9ad03c03]
 25 Rynke
 [img /badges/training-rynke-1.svg?v=ecc11c6191]
 1 Rynke
@@ -23813,7 +23813,7 @@ Kilometer auf der Rolle und virtuell.
 250 km
 [img /badges/virtual-rides-100.svg?v=267464555e]
 100 km
-[img /badges/virtual-rides-50.svg?v=f5a6934434]
+[img /badges/virtual-rides-50.svg?v=b315ce0b28]
 50 km
 Längstes Schwimmen
 Längstes Schwimmen am Stück.
@@ -23847,7 +23847,7 @@ Große Ausfahrt
 Nächstes Abzeichen
 Ab 10 Rider
 Trainings-Rynke gemeinsam
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Nächstes Abzeichen
 Noch 1.562 Rynke
 Höhenmeter gemeinsam
@@ -23860,7 +23860,7 @@ Erstes Abzeichen
 Noch 72 km
 Trainings-Rynke gemeinsam
 Trainings-Rynke aller Rider.
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf]
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff]
 2.500 Rynke
 [img /badges/team-training-rynke-1000.svg?v=fd92f0bb70]
 1.000 Rynke
@@ -23870,7 +23870,7 @@ Kilometer gemeinsam
 Die Rad-Kilometer des ganzen Teams.
 [img /badges/team-distance-25000.svg?v=37ac0de71c]
 25.000 km
-[img /badges/team-distance-10000.svg?v=50858914bd]
+[img /badges/team-distance-10000.svg?v=d198cbb4f1]
 10.000 km
 [img /badges/team-distance-5000.svg?v=d6ffadab64]
 5.000 km
@@ -23900,7 +23900,7 @@ Team-Überraschungen
 Staffelstab
 [img /badges/team-surprise-day-off.svg?v=2e01bd42e8]
 Teampause
-[img /badges/distance-500.svg?v=2f4ed9450e] 500 km
+[img /badges/distance-500.svg?v=772a4b814d] 500 km
 Halber Tausender
 Du bist in dieser Saison 500 km Rad gefahren.
 erreicht am 27.09.2026
@@ -23920,7 +23920,7 @@ Halbe Hundert
 Du hast in dieser Saison 50 Rynke im Training gesammelt.
 erreicht am 27.09.2026
 Teilen
-[img /badges/training-rynke-25.svg?v=9f2a636489] 25 Rynke
+[img /badges/training-rynke-25.svg?v=9d9ad03c03] 25 Rynke
 Warmgefahren
 Du hast in dieser Saison 25 Rynke im Training gesammelt.
 erreicht am 07.09.2026
@@ -23945,12 +23945,12 @@ Gegenwind vom Ventilator
 Du bist in dieser Saison 100 km virtuell gefahren.
 erreicht am 07.09.2026
 Teilen
-[img /badges/virtual-rides-50.svg?v=f5a6934434] 50 km
+[img /badges/virtual-rides-50.svg?v=b315ce0b28] 50 km
 Rollenheld
 Du bist in dieser Saison 50 km virtuell gefahren.
 erreicht am 01.09.2026
 Teilen
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Volle Truppe
 Alle Rider zusammen haben in dieser Saison 2.500 Rynke im Training gesammelt.
 erreicht am 29.09.2026
@@ -23970,7 +23970,7 @@ Halbe Weltreise
 Alle Rider zusammen sind in dieser Saison 25.000 km Rad gefahren.
 erreicht am 04.10.2026
 Teilen
-[img /badges/team-distance-10000.svg?v=50858914bd] 10.000 km
+[img /badges/team-distance-10000.svg?v=d198cbb4f1] 10.000 km
 Bis Kapstadt
 Alle Rider zusammen sind in dieser Saison 10.000 km Rad gefahren.
 erreicht am 15.09.2026
@@ -24460,7 +24460,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=d279cd99df] [img /badges/distance-500.svg?v=2f4ed9450e] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/training-rynke-25.svg?v=9f2a636489]
+[img /badges/distance-100.svg?v=d279cd99df] [img /badges/distance-500.svg?v=772a4b814d] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/training-rynke-25.svg?v=9d9ad03c03]
 10 neue Abzeichen
 Abzeichen
 Deine
@@ -24468,7 +24468,7 @@ Team
 Zeigen Neueste Alle
 Deine Abzeichen Alle deine Abzeichen (9)
 Distanz
-[img /badges/distance-500.svg?v=2f4ed9450e] 500 km
+[img /badges/distance-500.svg?v=772a4b814d] 500 km
 Nächstes Abzeichen
 Noch 480 km
 Trainings-Rynke
@@ -24533,7 +24533,7 @@ Jeder Tag der Tour mit dir.
 ?
 Distanz
 Rad-Kilometer mit Trainings-Rynke.
-[img /badges/distance-500.svg?v=2f4ed9450e]
+[img /badges/distance-500.svg?v=772a4b814d]
 500 km
 [img /badges/distance-100.svg?v=d279cd99df]
 100 km
@@ -24549,7 +24549,7 @@ Trainings-Rynke
 Alle deine Trainings-Rynke.
 [img /badges/training-rynke-50.svg?v=5f4dbab9d0]
 50 Rynke
-[img /badges/training-rynke-25.svg?v=9f2a636489]
+[img /badges/training-rynke-25.svg?v=9d9ad03c03]
 25 Rynke
 [img /badges/training-rynke-1.svg?v=ecc11c6191]
 1 Rynke
@@ -24565,7 +24565,7 @@ Virtuell
 Kilometer auf der Rolle und virtuell.
 [img /badges/virtual-rides-100.svg?v=267464555e]
 100 km
-[img /badges/virtual-rides-50.svg?v=f5a6934434]
+[img /badges/virtual-rides-50.svg?v=b315ce0b28]
 50 km
 Längstes Schwimmen
 Längstes Schwimmen am Stück.
@@ -24599,7 +24599,7 @@ Große Ausfahrt
 Nächstes Abzeichen
 Ab 10 Rider
 Trainings-Rynke gemeinsam
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Nächstes Abzeichen
 Noch 1.562 Rynke
 Höhenmeter gemeinsam
@@ -24612,7 +24612,7 @@ Erstes Abzeichen
 Noch 72 km
 Trainings-Rynke gemeinsam
 Trainings-Rynke aller Rider.
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf]
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff]
 2.500 Rynke
 [img /badges/team-training-rynke-1000.svg?v=fd92f0bb70]
 1.000 Rynke
@@ -24622,7 +24622,7 @@ Kilometer gemeinsam
 Die Rad-Kilometer des ganzen Teams.
 [img /badges/team-distance-25000.svg?v=37ac0de71c]
 25.000 km
-[img /badges/team-distance-10000.svg?v=50858914bd]
+[img /badges/team-distance-10000.svg?v=d198cbb4f1]
 10.000 km
 [img /badges/team-distance-5000.svg?v=d6ffadab64]
 5.000 km
@@ -24652,7 +24652,7 @@ Team-Überraschungen
 Staffelstab
 [img /badges/team-surprise-day-off.svg?v=2e01bd42e8]
 Teampause
-[img /badges/distance-500.svg?v=2f4ed9450e] 500 km
+[img /badges/distance-500.svg?v=772a4b814d] 500 km
 Halber Tausender
 Du bist in dieser Saison 500 km Rad gefahren.
 erreicht am 05.10.2026
@@ -24672,7 +24672,7 @@ Halbe Hundert
 Du hast in dieser Saison 50 Rynke im Training gesammelt.
 erreicht am 30.09.2026
 Teilen
-[img /badges/training-rynke-25.svg?v=9f2a636489] 25 Rynke
+[img /badges/training-rynke-25.svg?v=9d9ad03c03] 25 Rynke
 Warmgefahren
 Du hast in dieser Saison 25 Rynke im Training gesammelt.
 erreicht am 05.09.2026
@@ -24692,12 +24692,12 @@ Gegenwind vom Ventilator
 Du bist in dieser Saison 100 km virtuell gefahren.
 erreicht am 15.09.2026
 Teilen
-[img /badges/virtual-rides-50.svg?v=f5a6934434] 50 km
+[img /badges/virtual-rides-50.svg?v=b315ce0b28] 50 km
 Rollenheld
 Du bist in dieser Saison 50 km virtuell gefahren.
 erreicht am 01.09.2026
 Teilen
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Volle Truppe
 Alle Rider zusammen haben in dieser Saison 2.500 Rynke im Training gesammelt.
 erreicht am 29.09.2026
@@ -24717,7 +24717,7 @@ Halbe Weltreise
 Alle Rider zusammen sind in dieser Saison 25.000 km Rad gefahren.
 erreicht am 04.10.2026
 Teilen
-[img /badges/team-distance-10000.svg?v=50858914bd] 10.000 km
+[img /badges/team-distance-10000.svg?v=d198cbb4f1] 10.000 km
 Bis Kapstadt
 Alle Rider zusammen sind in dieser Saison 10.000 km Rad gefahren.
 erreicht am 15.09.2026
@@ -25384,7 +25384,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=d279cd99df] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/training-rynke-25.svg?v=9f2a636489] [img /badges/ride-length-50.svg?v=2ccedcf2de]
+[img /badges/distance-100.svg?v=d279cd99df] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/training-rynke-25.svg?v=9d9ad03c03] [img /badges/ride-length-50.svg?v=2ccedcf2de]
 8 neue Abzeichen
 Abzeichen
 Deine
@@ -25396,7 +25396,7 @@ Virtuell
 Nächstes Abzeichen
 Noch 101 km
 Trainings-Rynke
-[img /badges/training-rynke-25.svg?v=9f2a636489] 25 Rynke
+[img /badges/training-rynke-25.svg?v=9d9ad03c03] 25 Rynke
 Nächstes Abzeichen
 Noch 4 Rynke
 Längste Fahrt
@@ -25469,7 +25469,7 @@ Techniktraining
 Eins fürs erste, eins für beide.
 Trainings-Rynke
 Alle deine Trainings-Rynke.
-[img /badges/training-rynke-25.svg?v=9f2a636489]
+[img /badges/training-rynke-25.svg?v=9d9ad03c03]
 25 Rynke
 [img /badges/training-rynke-1.svg?v=ecc11c6191]
 1 Rynke
@@ -25485,7 +25485,7 @@ Virtuell
 Kilometer auf der Rolle und virtuell.
 [img /badges/virtual-rides-100.svg?v=267464555e]
 100 km
-[img /badges/virtual-rides-50.svg?v=f5a6934434]
+[img /badges/virtual-rides-50.svg?v=b315ce0b28]
 50 km
 Längstes Schwimmen
 Längstes Schwimmen am Stück.
@@ -25519,7 +25519,7 @@ Große Ausfahrt
 Nächstes Abzeichen
 Ab 10 Rider
 Trainings-Rynke gemeinsam
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Nächstes Abzeichen
 Noch 1.562 Rynke
 Höhenmeter gemeinsam
@@ -25532,7 +25532,7 @@ Erstes Abzeichen
 Noch 72 km
 Trainings-Rynke gemeinsam
 Trainings-Rynke aller Rider.
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf]
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff]
 2.500 Rynke
 [img /badges/team-training-rynke-1000.svg?v=fd92f0bb70]
 1.000 Rynke
@@ -25542,7 +25542,7 @@ Kilometer gemeinsam
 Die Rad-Kilometer des ganzen Teams.
 [img /badges/team-distance-25000.svg?v=37ac0de71c]
 25.000 km
-[img /badges/team-distance-10000.svg?v=50858914bd]
+[img /badges/team-distance-10000.svg?v=d198cbb4f1]
 10.000 km
 [img /badges/team-distance-5000.svg?v=d6ffadab64]
 5.000 km
@@ -25582,7 +25582,7 @@ Erster Höhenkilometer
 Du bist in dieser Saison mit dem Rad 1.000 m bergauf gefahren.
 erreicht am 01.09.2026
 Teilen
-[img /badges/training-rynke-25.svg?v=9f2a636489] 25 Rynke
+[img /badges/training-rynke-25.svg?v=9d9ad03c03] 25 Rynke
 Warmgefahren
 Du hast in dieser Saison 25 Rynke im Training gesammelt.
 erreicht am 14.09.2026
@@ -25602,12 +25602,12 @@ Gegenwind vom Ventilator
 Du bist in dieser Saison 100 km virtuell gefahren.
 erreicht am 28.09.2026
 Teilen
-[img /badges/virtual-rides-50.svg?v=f5a6934434] 50 km
+[img /badges/virtual-rides-50.svg?v=b315ce0b28] 50 km
 Rollenheld
 Du bist in dieser Saison 50 km virtuell gefahren.
 erreicht am 01.09.2026
 Teilen
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Volle Truppe
 Alle Rider zusammen haben in dieser Saison 2.500 Rynke im Training gesammelt.
 erreicht am 29.09.2026
@@ -25627,7 +25627,7 @@ Halbe Weltreise
 Alle Rider zusammen sind in dieser Saison 25.000 km Rad gefahren.
 erreicht am 04.10.2026
 Teilen
-[img /badges/team-distance-10000.svg?v=50858914bd] 10.000 km
+[img /badges/team-distance-10000.svg?v=d198cbb4f1] 10.000 km
 Bis Kapstadt
 Alle Rider zusammen sind in dieser Saison 10.000 km Rad gefahren.
 erreicht am 15.09.2026
@@ -26125,7 +26125,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=d279cd99df] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/ride-length-50.svg?v=2ccedcf2de] [img /badges/virtual-rides-50.svg?v=f5a6934434]
+[img /badges/distance-100.svg?v=d279cd99df] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=ecc11c6191] [img /badges/ride-length-50.svg?v=2ccedcf2de] [img /badges/virtual-rides-50.svg?v=b315ce0b28]
 6 neue Abzeichen
 Abzeichen
 Deine
@@ -26133,7 +26133,7 @@ Team
 Zeigen Neueste Alle
 Deine Abzeichen Alle deine Abzeichen (5)
 Virtuell
-[img /badges/virtual-rides-50.svg?v=f5a6934434] 50 km
+[img /badges/virtual-rides-50.svg?v=b315ce0b28] 50 km
 Nächstes Abzeichen
 Noch 27 km
 Längste Fahrt
@@ -26222,7 +26222,7 @@ Längste Fahrt mit Trainings-Rynke.
 50 km
 Virtuell
 Kilometer auf der Rolle und virtuell.
-[img /badges/virtual-rides-50.svg?v=f5a6934434]
+[img /badges/virtual-rides-50.svg?v=b315ce0b28]
 50 km
 Längstes Schwimmen
 Längstes Schwimmen am Stück.
@@ -26256,7 +26256,7 @@ Große Ausfahrt
 Nächstes Abzeichen
 Ab 10 Rider
 Trainings-Rynke gemeinsam
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Nächstes Abzeichen
 Noch 1.562 Rynke
 Höhenmeter gemeinsam
@@ -26269,7 +26269,7 @@ Erstes Abzeichen
 Noch 72 km
 Trainings-Rynke gemeinsam
 Trainings-Rynke aller Rider.
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf]
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff]
 2.500 Rynke
 [img /badges/team-training-rynke-1000.svg?v=fd92f0bb70]
 1.000 Rynke
@@ -26279,7 +26279,7 @@ Kilometer gemeinsam
 Die Rad-Kilometer des ganzen Teams.
 [img /badges/team-distance-25000.svg?v=37ac0de71c]
 25.000 km
-[img /badges/team-distance-10000.svg?v=50858914bd]
+[img /badges/team-distance-10000.svg?v=d198cbb4f1]
 10.000 km
 [img /badges/team-distance-5000.svg?v=d6ffadab64]
 5.000 km
@@ -26329,12 +26329,12 @@ Mit Proviant
 Deine längste Fahrt dieser Saison: 50 km am Stück.
 erreicht am 01.09.2026
 Teilen
-[img /badges/virtual-rides-50.svg?v=f5a6934434] 50 km
+[img /badges/virtual-rides-50.svg?v=b315ce0b28] 50 km
 Rollenheld
 Du bist in dieser Saison 50 km virtuell gefahren.
 erreicht am 01.09.2026
 Teilen
-[img /badges/team-training-rynke-2500.svg?v=a3c2bbb1cf] 2.500 Rynke
+[img /badges/team-training-rynke-2500.svg?v=49d2adcbff] 2.500 Rynke
 Volle Truppe
 Alle Rider zusammen haben in dieser Saison 2.500 Rynke im Training gesammelt.
 erreicht am 29.09.2026
@@ -26354,7 +26354,7 @@ Halbe Weltreise
 Alle Rider zusammen sind in dieser Saison 25.000 km Rad gefahren.
 erreicht am 04.10.2026
 Teilen
-[img /badges/team-distance-10000.svg?v=50858914bd] 10.000 km
+[img /badges/team-distance-10000.svg?v=d198cbb4f1] 10.000 km
 Bis Kapstadt
 Alle Rider zusammen sind in dieser Saison 10.000 km Rad gefahren.
 erreicht am 15.09.2026

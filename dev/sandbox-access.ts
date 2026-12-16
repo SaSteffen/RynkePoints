@@ -9,12 +9,7 @@ export type AccessSettings = { host: string; teamDomain: string; aud: string };
 
 /** The step a request failed at; the only thing ever logged about it. */
 export type RefusalReason =
-	| "host"
-	| "header"
-	| "token"
-	| "keys"
-	| "signature"
-	| "claims";
+	"host" | "header" | "token" | "keys" | "signature" | "claims";
 
 const SKEW_SECONDS = 60;
 const KEYS_TTL_MS = 60 * 60 * 1000;

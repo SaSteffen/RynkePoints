@@ -26,8 +26,7 @@ export interface PhraseSet {
 
 /** A team's own phrases, in one language, or the common English ones. */
 export type PhraseMode =
-	| { kind: "own"; locale: Locale; set: PhraseSet }
-	| { kind: "common" };
+	{ kind: "own"; locale: Locale; set: PhraseSet } | { kind: "common" };
 
 /** A team's own badge names, in one language, or the catalogs' `badge.name.<id>`. */
 export type BadgeNameMode =
