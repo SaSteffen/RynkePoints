@@ -17,11 +17,7 @@ const CLIENT_SECRET = "test-client-secret";
 const TOKEN_LIFETIME = 6 * 3600;
 
 export type FakeEndpoint =
-	| "token"
-	| "revoke"
-	| "clubs"
-	| "activity"
-	| "activities";
+	"token" | "revoke" | "clubs" | "activity" | "activities";
 
 export interface FakeAthlete {
 	id: string;
@@ -55,8 +51,7 @@ export interface RateHeaders {
 }
 
 type Override =
-	| { status: number; headers?: Record<string, string> }
-	| "network";
+	{ status: number; headers?: Record<string, string> } | "network";
 
 export interface FakeStrava {
 	/** The fake's clock in epoch seconds (token expiry). */
