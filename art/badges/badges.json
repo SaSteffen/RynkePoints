@@ -14,7 +14,7 @@
 			"group": "personal",
 			"category": "distance",
 			"threshold": 100,
-			"scene": "The character riding a road bike, side view, rolling along happily and holding one hand up proudly as if waving to a crowd. A small gold milestone stone at the roadside. {{bike}}"
+			"scene": "The character riding a road bike, side view, rolling along happily and holding one hand up proudly as if waving to a crowd. A small grey milestone stone at the roadside. {{bike}}"
 		},
 		{
 			"id": "distance-500",
@@ -36,14 +36,14 @@
 			"group": "personal",
 			"category": "distance",
 			"threshold": 2500,
-			"scene": "The character riding a road bike through a desert, side view, a small cream neck flap hanging from the back of his helmet against the sun. Two tall cream sand dunes behind, a cactus cheering him on with its arms up, a single sweat drop. Cheeky and unstoppable. {{bike}}"
+			"scene": "The character riding a road bike through a desert, side view, a small cream neck flap hanging from the back of his helmet against the sun. Two tall sandy yellow-brown dunes behind, a cactus cheering him on with its arms up, a single sweat drop. Cheeky and unstoppable. {{bike}}"
 		},
 		{
 			"id": "distance-5000",
 			"group": "personal",
 			"category": "distance",
 			"threshold": 5000,
-			"scene": "The character riding a road bike on top of a small round globe, like riding around the planet. Continents in gold, oceans in light blue, black outlines. Arms raised in triumph while riding, huge grin. {{bike}}"
+			"scene": "The character riding a road bike on top of a small round globe, like riding around the planet. Continents in green, oceans in light blue, black outlines. Arms raised in triumph while riding, huge grin. {{bike}}"
 		},
 		{
 			"id": "elevation-1000",
@@ -57,7 +57,7 @@
 			"group": "personal",
 			"category": "elevation",
 			"threshold": 5000,
-			"scene": "The character riding a road bike up a steep mountain road with tight hairpin bends drawn in cream on a gold mountain, side view near the top, a cream snow cap on the peak, puffed cheeks, tongue out with effort. {{bike}}",
+			"scene": "The character riding a road bike up a steep mountain road with tight grey hairpin bends on a grey-blue rocky mountain with green meadows below, side view near the top, a white snow cap on the peak, puffed cheeks, tongue out with effort. {{bike}}",
 			"recolour": "the mountains grey-blue rock with white snow caps instead of gold; the winding road grey; the meadows below green."
 		},
 		{
@@ -107,14 +107,14 @@
 			"group": "personal",
 			"category": "technique",
 			"threshold": 1,
-			"scene": "The character doing a slow, wobbly track stand on his road bike between three small gold traffic cones, arms out for balance, tongue poking out in concentration, one tiny sweat drop. {{bike}}"
+			"scene": "The character doing a slow, wobbly track stand on his road bike between three small orange traffic cones with white stripes, arms out for balance, tongue poking out in concentration, one tiny sweat drop. {{bike}}"
 		},
 		{
 			"id": "technique-2",
 			"group": "personal",
 			"category": "technique",
 			"threshold": 2,
-			"scene": "The character slaloming smoothly through a row of small gold traffic cones on his road bike, leaning into the curve like a pro, relaxed half-closed eyes and a cool smirk, curved black motion lines tracing his path. {{bike}}"
+			"scene": "The character slaloming smoothly through a row of small orange traffic cones with white stripes on his road bike, leaning into the curve like a pro, relaxed half-closed eyes and a cool smirk, curved black motion lines tracing his path. {{bike}}"
 		},
 		{
 			"id": "training-rynke-1",
@@ -263,7 +263,7 @@
 			"group": "personal",
 			"category": "running",
 			"threshold": 250,
-			"scene": "The character trail running down a rocky hill, leaping from one gold rock to the next, arms out, grinning wildly, a few pebbles flying. {{runner}}"
+			"scene": "The character trail running down a rocky hill, leaping from one grey rock to the next, arms out, grinning wildly, a few pebbles flying. {{runner}}"
 		},
 		{
 			"id": "running-500",
@@ -284,7 +284,7 @@
 			"group": "personal",
 			"category": "ride_length",
 			"threshold": 100,
-			"scene": "The character riding a road bike, side view, two water bottles on the frame, punching one fist into the air as he passes a small gold milestone stone at the roadside, mouth open in a happy shout. {{bike}}"
+			"scene": "The character riding a road bike, side view, two water bottles on the frame, punching one fist into the air as he passes a small grey milestone stone at the roadside, mouth open in a happy shout. {{bike}}"
 		},
 		{
 			"id": "ride-length-150",
@@ -405,7 +405,7 @@
 			"group": "personal",
 			"category": "swimming",
 			"threshold": 50,
-			"scene": "The character swimming in the sea next to a small cream lighthouse with gold stripes on a rock, a seagull standing on his swim cap for a ride, the character rolling his eyes up at it and laughing. {{swimmer}}"
+			"scene": "The character swimming in the sea next to a small white lighthouse with red stripes on a grey rock, a seagull standing on his swim cap for a ride, the character rolling his eyes up at it and laughing. {{swimmer}}"
 		},
 		{
 			"id": "swimming-100",
@@ -440,7 +440,7 @@
 			"group": "personal",
 			"category": "winter_december",
 			"threshold": 1,
-			"scene": "The character riding a road bike in light falling snow, side view, a black and cream bobble hat pulled over his helmet, a small gold-wrapped present strapped behind his saddle, cheerful. {{bike}} {{winter}}",
+			"scene": "The character riding a road bike in light falling snow, side view, a red and white bobble hat pulled over his helmet, a small red-wrapped present with a green ribbon strapped behind his saddle, cheerful. {{bike}} {{winter}}",
 			"recolour": "the present behind the saddle wrapped in red paper (#E32636) with a green ribbon; the bobble hat red and white instead of black and cream; the fir trees green."
 		},
 		{
@@ -493,7 +493,7 @@
 			"group": "personal",
 			"category": "winter_february",
 			"threshold": 5,
-			"scene": "The character riding a road bike past a gold-framed frozen pond, side view, two small black-outlined ducks sliding across the light blue ice and watching him, the character giving them a wave. {{bike}} {{winter}}"
+			"scene": "The character riding a road bike past a frozen pond edged with brown reeds, side view, two small black-outlined ducks sliding across the light blue ice and watching him, the character giving them a wave. {{bike}} {{winter}}"
 		},
 		{
 			"id": "winter-february-10",
@@ -515,7 +515,7 @@
 			"group": "personal",
 			"category": "surprise",
 			"threshold": 2,
-			"scene": "Christmas Eve: the character racing on his road bike with a huge black sack of gold-wrapped presents on his back, far too big for him, a cream and gold Santa hat flapping over his helmet, a tiny fir tree strapped upright behind the saddle, one present flying off the top of the sack, his face panicked like he's late for the delivery. {{bike}}",
+			"scene": "Christmas Eve: the character racing on his road bike with a huge dark brown sack of presents wrapped in bright colours (red, green, blue, purple) on his back, far too big for him, a red Santa hat with a white trim and pom-pom flapping over his helmet, a tiny fir tree strapped upright behind the saddle, one present flying off the top of the sack, his face panicked like he's late for the delivery. {{bike}}",
 			"recolour": "the Santa hat red (#E32636) with a white trim and white pom-pom; the presents wrapped in different bright colours (red, green, blue, purple) with contrasting ribbons; the sack a warm dark brown instead of black; the fir tree green with a brown trunk."
 		},
 		{
@@ -574,7 +574,7 @@
 			"group": "personal",
 			"category": "surprise",
 			"threshold": 10,
-			"scene": "Pi Day: the character on his road bike riding round a perfectly circular gold track, a big round cream pie with one slice missing balanced on his helmet and the missing slice sticking out of his mouth, a black π sign on a little flag behind his saddle. {{bike}}"
+			"scene": "Pi Day: the character on his road bike riding along a country road past green hills, a big round pie with a golden-brown crust and one slice missing balanced on his helmet and the missing slice sticking out of his mouth, a black π sign on a little flag behind his saddle. {{bike}}"
 		},
 		{
 			"id": "surprise-solstice",
@@ -588,7 +588,7 @@
 			"group": "personal",
 			"category": "surprise",
 			"threshold": 12,
-			"scene": "Easter: the character on his road bike with tall cream bunny ears over his helmet and a basket of gold eggs on the handlebar, one egg bouncing out and a small yellow chick hatching from it in mid-air and landing on his helmet, both of them looking equally startled. {{bike}}"
+			"scene": "Easter: the character on his road bike with tall cream bunny ears over his helmet and a basket of brightly painted eggs on the handlebar, one egg bouncing out and a small yellow chick hatching from it in mid-air and landing on his helmet, both of them looking equally startled. {{bike}}"
 		},
 		{
 			"id": "surprise-everesting",
@@ -602,7 +602,7 @@
 			"group": "personal",
 			"category": "surprise",
 			"threshold": 14,
-			"scene": "End of hibernation: the character pedalling slowly out of a snug little snow-covered cave on the road bike, sleepy and content: eyes still half closed, a small happy yawn, rosy and cosy, a tiny cream nightcap with a gold pom-pom perched on top of the helmet. The character is wrapped snugly in a thick, puffy duvet like a cosy burrito: the duvet is CREAM (#FFFDF5), never black, with quilted squares stitched in thin black lines and small yellow stars on it, soft and rounded like a big marshmallow. It is wrapped all the way around the shoulders and body, only the face, the hands on the handlebar and the legs peeking out, its two lower corners resting on the saddle. It hugs the character close and does not flow, flutter or trail behind: it is a blanket, not a cape. A small round gold sun peeks over the snow ahead, and two tiny cream snowdrop flowers poke out of the snow by the cave. In the cave behind, a small round sleepy bear cub with gold fur, tucked in its own little cream blanket, waves goodbye with one paw. {{bike}}"
+			"scene": "End of hibernation: the character pedalling slowly out of a snug little snow-covered cave on the road bike, sleepy and content: eyes still half closed, a small happy yawn, rosy and cosy, a tiny cream nightcap with a gold pom-pom perched on top of the helmet. The character is wrapped snugly in a thick, puffy duvet like a cosy burrito: the duvet is CREAM (#FFFDF5), never black, with quilted squares stitched in thin black lines and small yellow stars on it, soft and rounded like a big marshmallow. It is wrapped all the way around the shoulders and body, only the face, the hands on the handlebar and the legs peeking out, its two lower corners resting on the saddle. It hugs the character close and does not flow, flutter or trail behind: it is a blanket, not a cape. A small round gold sun peeks over the snow ahead, and two tiny cream snowdrop flowers poke out of the snow by the cave. In the cave behind, a small round sleepy bear cub with brown fur, tucked in its own little cream blanket, waves goodbye with one paw. {{bike}}"
 		},
 		{
 			"id": "team-training-rynke-500",

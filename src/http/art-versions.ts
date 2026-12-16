@@ -49,7 +49,7 @@ export const ART_VERSIONS: Readonly<Record<string, string>> = {
 	"/badges/surprise-festive-500.svg": "2472c7ed7e",
 	"/badges/surprise-new-year.svg": "9d0e8835f7",
 	"/badges/surprise-night-owl.svg": "76e9cfe103",
-	"/badges/surprise-pi-day.svg": "66aebbd6e4",
+	"/badges/surprise-pi-day.svg": "ed7d7222a2",
 	"/badges/surprise-rest-day.svg": "df9cfbe507",
 	"/badges/surprise-solstice.svg": "ef55abdbb4",
 	"/badges/surprise-stage-rider.svg": "ff07c8a9d2",
