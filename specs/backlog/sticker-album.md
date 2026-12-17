@@ -50,7 +50,8 @@ No new badges. A sticker is earned by any one of its badges, once per rider. The
 long-ride stickers are the exception: they need one ride of that length from the
 1st of their month on (a March sticker can still be earned in April), so a long
 ride in September doesn't count for them. Every sticker carries the picture of
-one of its badges. The album is A5; the sticker sheets are A4.
+one of its badges. The album is A5 landscape, with both sides of the coin on
+the cover; the sticker sheets are A4.
 `scripts/sticker-album.mjs` draws the
 albums and counts the stickers.
 

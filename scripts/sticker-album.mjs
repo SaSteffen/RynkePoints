@@ -252,12 +252,14 @@ function phasePage(phase, rider, season, startYear, index) {
 
 function coverPage(name, season) {
 	return `<section class="page cover">
+		<div class="coins"><img src="${fileUrl("public", "coin", "rynke-coin-front.svg")}" alt=""><img src="${fileUrl("public", "coin", "rynke-coin-back.svg")}" alt=""></div>
+		<div class="title">
 		<p class="kicker">Team Rynkeby Hamburg · Saison ${season}</p>
 		<h1>Rynke-Album</h1>
-		<img class="coin" src="${fileUrl("public", "coin", "rynke-coin-front.svg")}" alt="">
 		<p class="owner-label">Dieses Album gehört</p>
 		<p class="owner">${esc(name)}</p>
 		<p class="intro">Vier Seiten, ${PHASES.reduce((n, p) => n + p.stickers.length, 0)} Sticker. Für die Badges in der App gibt's die Sticker beim Teamtreffen – kleb sie hier ein.</p>
+		</div>
 	</section>`;
 }
 
@@ -278,18 +280,18 @@ const css = (size) => `
 html, body { margin: 0; padding: 0; }
 body { color: #12304f; font-family: Nunito, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 p, h1, h2 { margin: 0; }
-.page { position: relative; width: 148mm; height: 210mm; overflow: hidden; background: #f3f7fb; break-after: page; padding: 12mm 12mm 10mm; }
+.page { position: relative; width: 210mm; height: 148mm; overflow: hidden; background: #f3f7fb; break-after: page; padding: 12mm 12mm 10mm; }
 .page:last-child { break-after: auto; }
 .kicker { font-size: 6.5pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #3d5a78; }
 h1 { font-size: 28pt; font-weight: 900; margin-top: 2mm; line-height: 1.05; }
-.intro { font-size: 8.5pt; line-height: 1.45; max-width: 115mm; margin-top: 2.5mm; color: #1e3a57; }
-.ladder { margin-top: 6mm; display: flex; flex-direction: column; gap: 4mm; }
-.row { display: flex; align-items: center; gap: 6mm; }
+.intro { font-size: 8.5pt; line-height: 1.45; max-width: 160mm; margin-top: 2.5mm; color: #1e3a57; }
+.ladder { margin-top: 8mm; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4mm; }
+.row { display: flex; flex-direction: column; align-items: center; gap: 3mm; text-align: center; }
 .level { font-size: 6pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #3d5a78; }
-h2 { font-size: 12pt; font-weight: 900; margin-top: .5mm; }
-.text { font-size: 8.5pt; line-height: 1.4; margin-top: .5mm; color: #1e3a57; max-width: 85mm; }
-.grid { margin-top: 10mm; display: grid; grid-template-columns: repeat(4, 1fr); row-gap: 8mm; justify-items: center; }
-.row.cell { flex-direction: column; gap: 3mm; }
+h2 { font-size: 10pt; font-weight: 900; margin-top: .5mm; }
+.text { font-size: 7.5pt; line-height: 1.35; margin-top: .8mm; color: #1e3a57; }
+.grid { margin-top: 6mm; display: grid; grid-template-columns: repeat(4, 1fr); row-gap: 4mm; justify-items: center; }
+.row.cell { gap: 1.5mm; }
 .spot, .sticker { width: var(--d); height: var(--d); border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; }
 .spot { border: .5mm dashed #8a9db3; color: #6b7f96; font-size: 6.5pt; text-align: center; line-height: 1.2; }
 .spot.secret { border-color: #d9a400; background: #fff8dc; color: #8a6a00; font-size: 18pt; font-weight: 900; }
@@ -299,19 +301,20 @@ footer { position: absolute; left: 12mm; right: 12mm; bottom: 9mm; border-top: .
 nav { display: flex; gap: 3.5mm; }
 nav .here { color: #12304f; font-weight: 900; }
 .count { font-weight: 700; color: #12304f; }
-.cover { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 24mm; background: #12304f; color: #fff; }
+.cover { display: flex; align-items: center; gap: 9mm; padding: 0 12mm; background: #12304f; color: #fff; }
 .cover .kicker { color: #aed8f5; }
-.cover h1 { font-size: 34pt; }
-.cover .coin { width: 60mm; height: 60mm; margin: 12mm 0 10mm; }
-.cover .owner-label { font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase; color: #aed8f5; }
-.cover .owner { font-family: Schoolbell, cursive; font-size: 26pt; margin-top: 2mm; border-bottom: .4mm solid #5b7898; padding: 0 12mm 2mm; }
-.cover .intro { color: #d6ecfb; margin-top: 10mm; }
+.cover h1 { font-size: 26pt; }
+.cover .coins { display: flex; gap: 4mm; flex: none; }
+.cover .coins img { width: 50mm; height: 50mm; object-fit: contain; }
+.cover .owner-label { margin-top: 8mm; font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase; color: #aed8f5; }
+.cover .owner { font-family: Schoolbell, cursive; font-size: 26pt; margin-top: 1mm; border-bottom: .4mm solid #5b7898; padding-bottom: 1mm; }
+.cover .intro { color: #d6ecfb; margin-top: 8mm; }
 /* 7 × 10 at a 28 mm pitch, centred: match the label sheet's own template before printing. */
 .sheet { width: 210mm; height: 297mm; background: #fff; padding: 8.5mm 7mm; display: grid; grid-template-columns: repeat(7, 28mm); grid-auto-rows: 28mm; place-items: center; }
 `;
 
-/** The album pages are A5; the sticker sheet is A4, like the label sheets. */
-const html = (body, size = "148mm 210mm") =>
+/** The album pages are A5 landscape; the sticker sheet is A4, like the label sheets. */
+const html = (body, size = "210mm 148mm") =>
 	`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${css(size)}</style></head><body>${body}</body></html>`;
 
 function select(where, sql, persistTo) {
