@@ -44,11 +44,23 @@ riders, showing which stickers each has earned. Keep everything with real rider
 data out of the repo (it is public): write it to a git-ignored folder or a Claude
 Design canvas only."
 
+## Sticker mapping (Hamburg, agreed December 2026)
+
+No new badges. A sticker is earned by any one of its badges, once per rider. The
+long-ride stickers are the exception: they need one ride of that length from the
+1st of their month on (a March sticker can still be earned in April), so a long
+ride in September doesn't count for them. `scripts/sticker-album.mjs` draws the
+albums and counts the stickers.
+
+| Page | Starter | Middle | Middle | Hard | Surprise |
+| --- | --- | --- | --- | --- | --- |
+| Winter | Los geht's: any month's 1-day winter badge | Dranbleiben: any 5-day winter badge | Winterschlaf beendet (the badge's bear art) | Legende: any 10-day winter badge | Christmas Eve, Christmas, New Year or Festive 500 |
+| Frühling | Mit Proviant: a 50 km ride from February | Hundert am Stück: a 100 km ride from March | Stammplatz: 10 team events | Satteltag: a 150 km ride from April | Easter or Pi Day |
+| Aufbau | Gut im Saft: 250 Rynke | Von früh bis spät: 200 km ride badge | Dauerbrenner: 300 Rynke | Durch die Nacht: 250 km ride badge | Solstice or Tour de Rynke |
+| Tour de Paris | one sticker per tour day badge (8) | | | | |
+
 ## Open questions
 
-- Which badges map to starter, middle and hard? Hamburg already has winter badges
-  per month at 1, 5 and 10 rides (`teams/hamburg/badge-names.de.ts`) and surprise
-  badges such as "Winterschlaf beendet".
 - What triggers the surprise sticker?
 - Where to print, and what a batch costs.
 - Who hands out stickers, and at which meetings.

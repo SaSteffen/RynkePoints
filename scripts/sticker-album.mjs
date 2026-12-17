@@ -37,8 +37,10 @@ const months = ["november", "december", "january", "february"];
 const winter = (n) => months.map((m) => `winter-${m}-${n}`);
 
 /**
- * The album's phases. Winter is agreed (2026-12-17); Frühling and Aufbau are
- * drafts to look at, not decisions. Colours: fill, ring, ink.
+ * The album's phases, agreed on 2026-12-17. A sticker is earned by any one of
+ * its `badges`, or with `ride` by one ride of at least `km` from the 1st of
+ * `month` on (a fresh long ride, not the season's first). Colours: fill, ring,
+ * ink.
  */
 const PHASES = [
 	{
@@ -98,38 +100,38 @@ const PHASES = [
 	{
 		title: "Frühling",
 		intro:
-			"März bis Mai. Die Tage werden länger, die Runden auch. Jeder Sticker gehört zu einem Badge in der App.",
+			"März bis Mai. Die Tage werden länger, die Runden auch. Für die langen Fahrten zählt jede ab ihrem Monat.",
 		stickers: [
 			{
 				level: "Einstieg",
-				name: "Hundert am Stück",
-				short: "Hundert",
-				text: "Eine Fahrt mit 100 km.",
-				badges: ["ride-length-100"],
+				name: "Mit Proviant",
+				text: "Eine Fahrt mit 50 km, ab Februar.",
+				ride: { km: 50, month: 2 },
 				icon: "flag",
 				colors: ["#c8e6a0", "#e2f2cc", "#1f3a10"],
 			},
 			{
 				level: "Mittel",
-				name: "Vierstellig",
-				text: "1.000 km in der Saison.",
-				badges: ["distance-1000"],
+				name: "Hundert am Stück",
+				short: "Hundert",
+				text: "Eine Fahrt mit 100 km, ab März.",
+				ride: { km: 100, month: 3 },
 				icon: "bike",
 				colors: ["#7cc47f", "#b9e0ba", "#12301a"],
 			},
 			{
 				level: "Mittel",
-				name: "Halbe Hundert",
-				text: "50 Trainings-Rynke.",
-				badges: ["training-rynke-50"],
+				name: "Stammplatz",
+				text: "Zehn Teamtermine.",
+				badges: ["team-events-10"],
 				icon: "star",
 				colors: ["#3f9a6b", "#93cbad", "#ffffff"],
 			},
 			{
 				level: "Schwer",
 				name: "Satteltag",
-				text: "Eine Fahrt mit 150 km.",
-				badges: ["ride-length-150"],
+				text: "Eine Fahrt mit 150 km, ab April.",
+				ride: { km: 150, month: 4 },
 				icon: "mountain",
 				colors: ["#1f5a3d", "#6f9a83", "#ffffff"],
 			},
@@ -151,37 +153,36 @@ const PHASES = [
 		stickers: [
 			{
 				level: "Einstieg",
-				name: "Dreistellig",
-				text: "100 Trainings-Rynke.",
-				badges: ["training-rynke-100"],
+				name: "Gut im Saft",
+				text: "250 Trainings-Rynke.",
+				badges: ["training-rynke-250"],
 				icon: "star",
 				colors: ["#ffd9a8", "#ffecd2", "#4a2a05"],
 			},
 			{
 				level: "Mittel",
-				name: "Neue Kette fällig",
-				short: "Neue Kette",
-				text: "2.500 km in der Saison.",
-				badges: ["distance-2500"],
-				icon: "bike",
-				colors: ["#f5a65b", "#fad0a6", "#3a1d02"],
-			},
-			{
-				level: "Mittel",
-				name: "Mont Blanc überholt",
-				short: "Mont Blanc",
-				text: "5.000 Höhenmeter in der Saison.",
-				badges: ["elevation-5000"],
-				icon: "mountain",
-				colors: ["#d9733a", "#ebb08f", "#ffffff"],
-			},
-			{
-				level: "Schwer",
 				name: "Von früh bis spät",
 				short: "Früh bis spät",
 				text: "Eine Fahrt mit 200 km.",
 				badges: ["ride-length-200"],
 				icon: "sun",
+				colors: ["#f5a65b", "#fad0a6", "#3a1d02"],
+			},
+			{
+				level: "Mittel",
+				name: "Dauerbrenner",
+				text: "300 Trainings-Rynke.",
+				badges: ["training-rynke-300"],
+				icon: "bike",
+				colors: ["#d9733a", "#ebb08f", "#ffffff"],
+			},
+			{
+				level: "Schwer",
+				name: "Durch die Nacht",
+				short: "Durch die Nacht",
+				text: "Eine Fahrt mit 250 km.",
+				badges: ["ride-length-250"],
+				icon: "mountain",
 				colors: ["#8a3b12", "#c08a6c", "#ffffff"],
 			},
 			{
@@ -248,10 +249,21 @@ function sticker(s, mm) {
 const spot = (mm) =>
 	`<div class="spot" style="--d:${mm}mm"><span>hier<br>kleben</span></div>`;
 
-function phasePage(phase, earned, season, index) {
-	const have = phase.stickers.filter((s) =>
-		s.badges.some((b) => earned.has(b)),
-	);
+/**
+ * Whether `rider` ({ badges: Set, longRides: [{ date, km }], all? }) has the
+ * sticker `s` in the season starting in `startYear`.
+ */
+function earns(s, rider, startYear) {
+	if (rider.all) return true;
+	if (!s.ride) return s.badges.some((b) => rider.badges.has(b));
+	const { km, month } = s.ride;
+	const year = month >= 9 ? startYear : startYear + 1;
+	const from = `${year}-${String(month).padStart(2, "0")}-01`;
+	return rider.longRides.some((r) => r.date >= from && r.km >= km);
+}
+
+function phasePage(phase, rider, season, startYear, index) {
+	const have = phase.stickers.filter((s) => earns(s, rider, startYear));
 	const rows = phase.stickers
 		.map((s) => {
 			const got = have.includes(s);
@@ -421,6 +433,7 @@ async function main(argv) {
 		},
 	});
 	const { listedRiderFilter } = await import("../src/db/organiser.ts");
+	const { isSeasonOnly } = await import("../src/rynke/rides.ts");
 	const rows = select(
 		local ? "--local" : "--remote",
 		`SELECT CAST(r.athlete_id AS TEXT) AS id, r.first_name AS name, b.badge_id AS badge
@@ -430,9 +443,34 @@ async function main(argv) {
 	);
 	const riders = new Map();
 	for (const row of rows) {
-		const rider = riders.get(row.id) ?? { name: row.name, badges: new Set() };
+		const rider = riders.get(row.id) ?? {
+			name: row.name,
+			badges: new Set(),
+			longRides: [],
+		};
 		if (row.badge) rider.badges.add(row.badge);
 		riders.set(row.id, rider);
+	}
+	// The rides the ride stickers read: those the badges count (a counting
+	// ride, or one only outside the qualification window), of 50 km or more.
+	const minKm = Math.min(
+		...PHASES.flatMap((p) =>
+			p.stickers.flatMap((s) => (s.ride ? [s.ride.km] : [])),
+		),
+	);
+	const rides = select(
+		local ? "--local" : "--remote",
+		`SELECT CAST(r.athlete_id AS TEXT) AS id, r.counts, r.reasons,
+			a.distance_m, substr(a.start_date_local, 1, 10) AS date
+		 FROM ride_results r JOIN activities a USING (strava_activity_id)
+		 WHERE a.distance_m >= ${minKm * 1000}`,
+		persistTo,
+	);
+	for (const ride of rides) {
+		const rider = riders.get(ride.id);
+		if (!rider) continue;
+		if (ride.counts !== 1 && !isSeasonOnly(JSON.parse(ride.reasons))) continue;
+		rider.longRides.push({ date: ride.date, km: ride.distance_m / 1000 });
 	}
 
 	const { vars } = parseJsonc(
@@ -488,13 +526,12 @@ async function main(argv) {
 	}
 
 	// A made-up rider with every sticker: how a full album looks.
-	const every = new Set(
-		PHASES.flatMap((p) => p.stickers.flatMap((s) => s.badges)),
-	);
 	await render(
 		"album-beispiel-voll",
 		coverPage("Beispiel", season) +
-			PHASES.map((p, i) => phasePage(p, every, season, i)).join(""),
+			PHASES.map((p, i) =>
+				phasePage(p, { all: true }, season, startYear, i),
+			).join(""),
 	);
 
 	const seen = new Map();
@@ -505,7 +542,9 @@ async function main(argv) {
 		await render(
 			`album-${base}-${n}`,
 			coverPage(rider.name, season) +
-				PHASES.map((p, i) => phasePage(p, rider.badges, season, i)).join(""),
+				PHASES.map((p, i) => phasePage(p, rider, season, startYear, i)).join(
+					"",
+				),
 		);
 	}
 	// One sheet of the five winter designs, 14 of each.
@@ -520,7 +559,7 @@ async function main(argv) {
 		let phaseTotal = 0;
 		console.log(`\n${phase.title}`);
 		for (const s of phase.stickers) {
-			const n = all.filter((r) => s.badges.some((b) => r.badges.has(b))).length;
+			const n = all.filter((r) => earns(s, r, startYear)).length;
 			phaseTotal += n;
 			console.log(`  ${`${s.level} ${s.name}`.padEnd(36)} ${n}`);
 		}
