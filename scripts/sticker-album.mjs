@@ -9,6 +9,7 @@
 //
 //   node scripts/sticker-album.mjs (--local [--persist-to <dir>] | --remote)
 //                                  [--rider <first name or athlete id>]...
+//                                  [--example-owner <name on the full album>]
 //
 // --local defaults to the synthetic riders of `pnpm dev`
 // (.wrangler/fake-state-hamburg) and draws every rider's album. --remote is
@@ -420,6 +421,8 @@ async function main(argv) {
 	if (local === argv.includes("--remote")) {
 		refuse("Name exactly one of --local and --remote.");
 	}
+	const ownerAt = argv.indexOf("--example-owner");
+	const exampleOwner = ownerAt >= 0 ? argv[ownerAt + 1] : "Beispiel";
 	const persistAt = argv.indexOf("--persist-to");
 	if (persistAt !== -1 && !local) refuse("--persist-to goes with --local.");
 	const persistTo = local
@@ -546,7 +549,7 @@ async function main(argv) {
 	await render(
 		"album-beispiel-voll",
 		costPage() +
-			coverPage("Beispiel", season) +
+			coverPage(exampleOwner, season) +
 			PHASES.map((p, i) =>
 				phasePage(p, { all: true }, season, startYear, i),
 			).join(""),
