@@ -23,6 +23,9 @@ breakaway (FR-018, research R13) to the finished US2; T001–T041 are done.
 **Amended**: 2026-10-11 on `feat/016-season-quotes`. Phase 9 adds quotes for one
 season (FR-025, research R10) to the finished US3.
 
+**Amended**: 2026-12-17 on `docs/breakaway-company`. Phase 10 lets riders far
+ahead join a rider alone in the breakaway (FR-018, research R13).
+
 ## Format: `[ID] [P?] [Story] Description`
 
 - **[P]**: can run in parallel (different files, no dependency on an unfinished task)
@@ -547,3 +550,27 @@ gives the list or a summer quote, never a winter one.
 - [X] T057 Run `pnpm lint`, `pnpm typecheck` and `pnpm test`; all pass.
 
 **Checkpoint**: US3 #1–#5 hold; the other stories are unchanged.
+
+---
+
+## Phase 10: Company for a lone breakaway rider (US2, FR-018)
+
+**Goal**: one rider alone past the gap takes every rider with more than twice the
+median along; nobody that far ahead, they stay alone. Labels, hints and layout
+are unchanged.
+
+**Independent Test**: US2 #7 and #8 on the peloton.
+
+- [X] T058 [P] [US2] In `test/unit/breakaway.test.ts`, add US2 #7 (222 and 260
+  join 790: fence 185, groups `[[222, 260], [790]]`), US2 #8 (100 alone over 8
+  to 14), and six riders 1, 2, 3, 10, 10, 100 (100 alone: the breakaway stays
+  below half). Confirm #7 fails.
+- [X] T059 [US2] In `src/rynke/breakaway.ts`, when the riders past the first gap
+  are exactly one, move the bunch's front down to the last total not above
+  twice the median, if that lets anyone in; the groups split as before. T058
+  passes.
+- [X] T060 Run `pnpm lint`, `pnpm typecheck` and the breakaway, charts, team
+  leaderboard and pages-snapshot tests; all pass.
+- [X] T061 Raise the version to 1.11.0 and add its entry to `CHANGELOG.md`.
+
+**Checkpoint**: US2 #1–#8 hold; the other stories are unchanged.
