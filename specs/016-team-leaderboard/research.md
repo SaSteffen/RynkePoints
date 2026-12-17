@@ -294,3 +294,21 @@ exact totals.
 - A broken axis with both sides to scale: one rider far ahead of the other
   breakaway riders would squash them again, and a reader would take both sides
   for one scale.
+
+**Amended 2026-12-17 — company for a lone rider**: with real Training totals one
+rider far ahead rode alone, while the riders behind them climbed in steps just
+under the gap. When the gap leaves exactly one rider in the breakaway,
+`breakaway()` now also lets in every rider with more than twice the median, the
+median the gap already uses, and splits them into groups at the same gaps;
+`fence` becomes the highest total below them. Without such a rider the lone
+rider stays alone. Only the riders on the road change: labels, hints and the
+layout read the result as before.
+
+- Twice the median of the whole team, not of the others: the median rider is
+  never above twice the median, so the breakaway stays below half the team (with
+  the others' median, six riders could put three past the gap).
+- Taking the lone rider out and running the gap rule again: the median barely
+  moves, so it rarely finds a gap the first run missed; with Hamburg's totals it
+  missed by 0.2 Rynke.
+- A minimum breakaway size: rejected, it would force a breakaway on a team where
+  one rider is simply far ahead of an even pack.

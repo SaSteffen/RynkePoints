@@ -27,17 +27,20 @@ function quantile(sorted: readonly number[], p: number): number {
  * The bunch is the riders around the median rider with no gap between
  * neighbours: none further apart than `GAP_SHARE` × the median, and at least 1
  * apart. Everyone ahead of the bunch's first gap rides in the breakaway, split
- * into groups at the same gaps. `null` below five totals or when nobody is
+ * into groups at the same gaps. When only one rider is past the gap, everyone
+ * over twice the median joins them. `null` below five totals or when nobody is
  * ahead of the bunch. The bunch holds the median rider, so the breakaway is
  * always less than half of the riders.
  */
 export function breakaway(totals: readonly number[]): Breakaway | null {
 	if (totals.length < MIN_TOTALS) return null;
 	const sorted = [...totals].sort((a, b) => a - b);
-	const gap = Math.max(1, GAP_SHARE * quantile(sorted, 0.5));
+	const median = quantile(sorted, 0.5);
+	const gap = Math.max(1, GAP_SHARE * median);
 	const apart = (low: number, high: number) => high - low > gap;
 	// The median rider; with an even count the upper one of the middle two.
-	let front = Math.ceil((sorted.length - 1) / 2);
+	const middle = Math.ceil((sorted.length - 1) / 2);
+	let front = middle;
 	while (
 		front < sorted.length - 1 &&
 		!apart(sorted[front] ?? 0, sorted[front + 1] ?? 0)
@@ -45,6 +48,12 @@ export function breakaway(totals: readonly number[]): Breakaway | null {
 		front++;
 	}
 	if (front === sorted.length - 1) return null;
+	// A rider alone past the gap takes everyone over twice the median along
+	// (2026-12-17), never behind the median rider: the breakaway stays below
+	// half of the riders.
+	if (front === sorted.length - 2) {
+		while (front > middle && (sorted[front] ?? 0) > 2 * median) front--;
+	}
 	const groups: number[][] = [];
 	for (const total of new Set(sorted.slice(front + 1))) {
 		const group = groups.at(-1);
