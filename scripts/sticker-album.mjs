@@ -222,9 +222,9 @@ const spot = (mm) =>
 
 const coin = (side) => fileUrl("public", "coin", `rynke-coin-${side}.svg`);
 
-/** Both sides of the coin, overlapping a little. */
+/** Both sides of the coin, overlapping a little, the team's (Hamburg) side on top. */
 const coins = (cls) =>
-	`<div class="${cls}"><img class="back" src="${coin("back")}" alt=""><img class="front" src="${coin("front")}" alt=""></div>`;
+	`<div class="${cls}"><img class="front" src="${coin("front")}" alt=""><img class="back" src="${coin("back")}" alt=""></div>`;
 
 /**
  * Whether `rider` ({ badges: Set, longRides: [{ date, km }], all? }) has the
