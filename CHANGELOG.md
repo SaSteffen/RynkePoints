@@ -13,6 +13,10 @@ English sentences for the administrators, without formatting or links, and
 name no team, place or rider: every team shows the same list.
 -->
 
+## 1.11.0
+
+- In the peloton, a rider far ahead no longer rides alone in the breakaway while others are clearly ahead of the bunch too: everyone with more than twice the middle rider's Rynke now joins them. A rider far ahead of an even team still rides alone.
+
 ## 1.10.0
 
 - Badge pictures now show natural colours: green meadows and trees, grey roads and rock, red Santa hats and colourful presents, where many used to be drawn in gold or cream. 25 badges have new colours; Rynke looks the same everywhere.

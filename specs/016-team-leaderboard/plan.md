@@ -5,7 +5,8 @@
 **Amended**: 2026-10-09 on `016-peloton-breakaway` for the peloton's breakaway
 (FR-018, research R13). Amended 2026-11-13: the breakaway is "gap to the bunch",
 the bunch spreads from its last rider, and every coin shows its total on hover or
-tap.
+tap. Amended 2026-12-17: a rider alone past the gap takes every rider with
+more than twice the median along (R13).
 
 **Input**: Feature specification from `/specs/016-team-leaderboard/spec.md`
 

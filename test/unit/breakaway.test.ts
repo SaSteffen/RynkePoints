@@ -72,6 +72,34 @@ describe("breakaway", () => {
 		});
 	});
 
+	it("lets riders over twice the median join a lone rider (spec US2 #7)", () => {
+		// Median 99.5: a gap is more than 39.8, so only 790 is past it; 222 and
+		// 260 are over 199 and join.
+		const totals = [
+			5, 9, 12, 16, 18, 22, 28, 65, 72, 80, 84, 95, 104, 112, 118, 120, 124,
+			140, 150, 160, 185, 222, 260, 790,
+		];
+		expect(breakaway(totals)).toEqual({
+			fence: 185,
+			groups: [[222, 260], [790]],
+		});
+	});
+
+	it("leaves a lone rider alone with nobody over twice the median (spec US2 #8)", () => {
+		const totals = [
+			8, 8, 9, 9, 10, 10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 100,
+		];
+		expect(breakaway(totals)).toEqual({ fence: 14, groups: [[100]] });
+	});
+
+	it("keeps the breakaway below half when company joins a lone rider", () => {
+		// Median 6.5: the two 10s are not over 13, so 100 stays alone.
+		expect(breakaway([1, 2, 3, 10, 10, 100])).toEqual({
+			fence: 10,
+			groups: [[100]],
+		});
+	});
+
 	it("ignores the input order and leaves the array alone", () => {
 		const totals = [100, 3, 1, 4, 2];
 		expect(breakaway(totals)).toEqual({ fence: 4, groups: [[100]] });

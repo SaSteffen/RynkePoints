@@ -69,7 +69,8 @@ mock-up's team leaderboard, with a `breakaway` tweak for its three sample states
   of the bunch stay in it, because the top of the team climbs in even steps with
   no single gap. Seeing one coin alone up front demotivates the others. Which
   rule? → A: When exactly one rider is past the gap, the other riders with more
-  than twice the median total of the others join the breakaway behind them. One
+  than twice the median total (the one the gap uses) join the breakaway behind
+  them, which keeps the breakaway below half of the riders. One
   rider far ahead of an even team still rides alone; the breakaway is never
   forced. Taking the lone rider out and running the gap rule again on the others
   was considered: the median barely moves, so it rarely finds a gap the first run
@@ -160,11 +161,11 @@ gain, the weekly bars and the best week with sums worked out by hand.
    112, 118, 120, 124, 140, 150, 160, 185, 222, 260 and 790 Training Rynke,
    **When** the peloton is shown, **Then** the 790 rider is the only one past the
    gap (more than 39.8 apart), so the 222 and 260 riders, more than twice the
-   others' median of 95, join the breakaway: 222 and 260 as one group and 790 in
+   median of 99.5, join the breakaway: 222 and 260 as one group and 790 in
    front of them with a little more room.
 8. **Given** 15 riders with 8 to 14 Training Rynke and one with 100, **When** the
    peloton is shown, **Then** the 100 rider rides alone in the breakaway: nobody
-   else has more than twice the others' median.
+   else has more than twice the median of 11.
 
 ---
 
@@ -253,7 +254,7 @@ the overview is refused.
   the scale.
 - A tight pack: no gap, no breakaway; it spreads over the whole road.
 - One rider far ahead of a team that climbs in even steps: the others with more
-  than twice the others' median total ride in the breakaway behind them; with
+  than twice the median total ride in the breakaway behind them; with
   nobody that far ahead, the one rider rides alone (FR-018).
 - A rider without any stored balance yet (no evaluated rides): counted with 0 Rynke.
 - The deadline has passed: the days-to-go card says the deadline has passed; groups
@@ -322,7 +323,7 @@ the overview is refused.
   everyone up to the first gap ahead of them, and every rider ahead of that gap
   rides in the breakaway, in groups split at the same gaps. When that leaves
   exactly one rider in the breakaway, every other rider with more than twice the
-  median total of the others (everyone but that one rider) joins it, in groups
+  median total joins it, in groups
   split at the same gaps, behind the one rider; with nobody that far ahead, the
   one rider rides alone. The bunch then ends at its highest total below the
   breakaway's. The road then shows a
