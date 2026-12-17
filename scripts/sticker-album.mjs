@@ -283,6 +283,24 @@ function coverPage(name, season) {
 	</section>`;
 }
 
+/** A cost estimate for the team, in front of the example album (December 2026, 40 riders). */
+function costPage() {
+	return `<section class="page costs" style="--accent:#1c1b13;--soft:#fbe122">
+		${coins("watermark")}
+		<p class="kicker">Rynke-Album · Kostenschätzung · Stand Dezember 2026</p>
+		<h1><span>Was kostet das?</span></h1>
+		<p class="intro">Für 40 Rider, alles professionell gedruckt. Gerechnet ist der Höchstfall: alle 40 bekommen alle 23 Sticker. Die Preise sind grob geschätzt aus Online-Druckereien, keine Angebote.</p>
+		<table>
+			<tr><th></th><th>Einfach</th><th>Besser</th></tr>
+			<tr><td>Sticker<small>höchstens 920 (23 Motive × 40)</small></td><td>Papier, matt, auf A4-Bögen vorgestanzt<b>ca. 95–110 €</b></td><td>Vinyl, glänzend, wasserfest<b>ca. 140–230 €</b></td></tr>
+			<tr><td>Alben<small>40 Stück, A5 quer, 8 Seiten, geheftet</small></td><td>Normales Papier, 135–170 g<b>ca. 60–70 €</b></td><td>Fester Umschlag 300 g, matt<b>ca. 90–120 €</b></td></tr>
+			<tr><td>Versand</td><td><b>ca. 5–12 €</b></td><td><b>ca. 5–12 €</b></td></tr>
+			<tr class="sum"><td>Zusammen</td><td><b>ca. 160–190 €</b><small>4–5 € pro Rider</small></td><td><b>ca. 235–360 €</b><small>6–9 € pro Rider</small></td></tr>
+		</table>
+		<p class="note">Günstiger wird's, wenn wir von den schweren Stickern und den Überraschungen weniger bestellen (etwa ein Drittel weniger Stickerkosten) oder erst nur die Winter-Sticker drucken (höchstens 200) und dann sehen, wie's läuft.</p>
+	</section>`;
+}
+
 function sheetPage(stickers, perDesign) {
 	const all = stickers.flatMap((s) =>
 		Array.from({ length: perDesign }, () => sticker(s, 25)),
@@ -341,6 +359,15 @@ nav .here { background: var(--accent); border-color: var(--accent); color: #fff;
 .cover .owner-label { margin-top: 8mm; font-size: 7pt; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
 .cover .owner { font-family: Schoolbell, cursive; font-size: 28pt; margin-top: 1mm; border-bottom: .5mm dashed #1c1b13; padding-bottom: 1mm; transform: rotate(-1.5deg); }
 .cover .intro { color: #1c1b13; margin-top: 7mm; }
+.costs table { margin-top: 5mm; width: 150mm; border-collapse: collapse; font-size: 7.5pt; }
+.costs th { text-align: left; font-size: 6.5pt; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; padding: 0 3mm 1.5mm; }
+.costs td { vertical-align: top; padding: 1.6mm 3mm; border-top: .3mm solid #e4dcbc; color: #4a4633; }
+.costs td:first-child { font-weight: 900; color: #1c1b13; width: 42mm; }
+.costs small { display: block; font-size: 6.5pt; font-weight: 400; color: #4a4633; }
+.costs b { display: block; font-weight: 900; color: #1c1b13; font-size: 8.5pt; }
+.costs .sum td { border-top: .6mm solid #1c1b13; background: #fbe122; }
+.costs .sum b { font-size: 11pt; }
+.costs .note { font-size: 7.5pt; line-height: 1.4; max-width: 150mm; margin-top: 4mm; color: #4a4633; }
 /* 7 × 10 at a 28 mm pitch, centred: match the label sheet's own template before printing. */
 .sheet { width: 210mm; height: 297mm; background: #fff; padding: 8.5mm 7mm; display: grid; grid-template-columns: repeat(7, 28mm); grid-auto-rows: 28mm; place-items: center; }
 .sheet .sticker { padding: 0; box-shadow: none; }
@@ -518,7 +545,8 @@ async function main(argv) {
 	// A made-up rider with every sticker: how a full album looks.
 	await render(
 		"album-beispiel-voll",
-		coverPage("Beispiel", season) +
+		costPage() +
+			coverPage("Beispiel", season) +
 			PHASES.map((p, i) =>
 				phasePage(p, { all: true }, season, startYear, i),
 			).join(""),
