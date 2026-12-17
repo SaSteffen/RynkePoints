@@ -39,8 +39,8 @@ const winter = (n) => months.map((m) => `winter-${m}-${n}`);
 /**
  * The album's phases, agreed on 2026-12-17. A sticker is earned by any one of
  * its `badges`, or with `ride` by one ride of at least `km` from the 1st of
- * `month` on (a fresh long ride, not the season's first). Colours: fill, ring,
- * ink.
+ * `month` on (a fresh long ride, not the season's first). `art` is the badge
+ * whose picture the sticker carries.
  */
 const PHASES = [
 	{
@@ -51,39 +51,35 @@ const PHASES = [
 			{
 				level: "Einstieg",
 				name: "Los geht's",
+				art: "winter-december-1",
 				text: "Dein erster Wintertag in einem der vier Wintermonate.",
 				badges: winter(1),
-				icon: "flag",
-				colors: ["#aed8f5", "#d6ecfb", "#12304f"],
 			},
 			{
 				level: "Mittel",
 				name: "Dranbleiben",
+				art: "winter-january-5",
 				text: "Fünf Wintertage in einem Monat.",
 				badges: winter(5),
-				icon: "bike",
-				colors: ["#5fb3a1", "#a9d8cd", "#0f2e29"],
 			},
 			{
 				level: "Mittel",
 				name: "Winterschlaf beendet",
-				short: "Winterschlaf",
+				art: "surprise-winter-sleep",
 				text: "Deine erste Fahrt draußen im neuen Jahr.",
 				badges: ["surprise-winter-sleep"],
-				art: "surprise-winter-sleep",
-				colors: ["#f3e6c8", "#e8d3a4", "#1c1b13"],
 			},
 			{
 				level: "Schwer",
 				name: "Legende",
+				art: "winter-february-10",
 				text: "Zehn Wintertage in einem Monat. Nur die Hartnäckigsten.",
 				badges: winter(10),
-				icon: "mountain",
-				colors: ["#12304f", "#5b7898", "#ffffff"],
 			},
 			{
 				level: "Überraschung",
 				name: "Psst!",
+				art: "surprise-christmas",
 				text: "Was diesen Sticker auslöst, bleibt geheim.",
 				badges: [
 					"surprise-christmas-eve",
@@ -91,8 +87,6 @@ const PHASES = [
 					"surprise-new-year",
 					"surprise-festive-500",
 				],
-				icon: "question",
-				colors: ["#f0b400", "#f7d97a", "#1c1b13"],
 				secret: true,
 			},
 		],
@@ -105,43 +99,37 @@ const PHASES = [
 			{
 				level: "Einstieg",
 				name: "Mit Proviant",
+				art: "ride-length-50",
 				text: "Eine Fahrt mit 50 km, ab Februar.",
 				ride: { km: 50, month: 2 },
-				icon: "flag",
-				colors: ["#c8e6a0", "#e2f2cc", "#1f3a10"],
 			},
 			{
 				level: "Mittel",
 				name: "Hundert am Stück",
-				short: "Hundert",
+				art: "ride-length-100",
 				text: "Eine Fahrt mit 100 km, ab März.",
 				ride: { km: 100, month: 3 },
-				icon: "bike",
-				colors: ["#7cc47f", "#b9e0ba", "#12301a"],
 			},
 			{
 				level: "Mittel",
 				name: "Stammplatz",
+				art: "team-events-10",
 				text: "Zehn Teamtermine.",
 				badges: ["team-events-10"],
-				icon: "star",
-				colors: ["#3f9a6b", "#93cbad", "#ffffff"],
 			},
 			{
 				level: "Schwer",
 				name: "Satteltag",
+				art: "ride-length-150",
 				text: "Eine Fahrt mit 150 km, ab April.",
 				ride: { km: 150, month: 4 },
-				icon: "mountain",
-				colors: ["#1f5a3d", "#6f9a83", "#ffffff"],
 			},
 			{
 				level: "Überraschung",
 				name: "Psst!",
+				art: "surprise-easter",
 				text: "Was diesen Sticker auslöst, bleibt geheim.",
 				badges: ["surprise-easter", "surprise-pi-day"],
-				icon: "question",
-				colors: ["#f0b400", "#f7d97a", "#1c1b13"],
 				secret: true,
 			},
 		],
@@ -154,44 +142,37 @@ const PHASES = [
 			{
 				level: "Einstieg",
 				name: "Gut im Saft",
+				art: "training-rynke-250",
 				text: "250 Trainings-Rynke.",
 				badges: ["training-rynke-250"],
-				icon: "star",
-				colors: ["#ffd9a8", "#ffecd2", "#4a2a05"],
 			},
 			{
 				level: "Mittel",
 				name: "Von früh bis spät",
-				short: "Früh bis spät",
+				art: "ride-length-200",
 				text: "Eine Fahrt mit 200 km.",
 				badges: ["ride-length-200"],
-				icon: "sun",
-				colors: ["#f5a65b", "#fad0a6", "#3a1d02"],
 			},
 			{
 				level: "Mittel",
 				name: "Dauerbrenner",
+				art: "training-rynke-300",
 				text: "300 Trainings-Rynke.",
 				badges: ["training-rynke-300"],
-				icon: "bike",
-				colors: ["#d9733a", "#ebb08f", "#ffffff"],
 			},
 			{
 				level: "Schwer",
 				name: "Durch die Nacht",
-				short: "Durch die Nacht",
+				art: "ride-length-250",
 				text: "Eine Fahrt mit 250 km.",
 				badges: ["ride-length-250"],
-				icon: "mountain",
-				colors: ["#8a3b12", "#c08a6c", "#ffffff"],
 			},
 			{
 				level: "Überraschung",
 				name: "Psst!",
+				art: "surprise-solstice",
 				text: "Was diesen Sticker auslöst, bleibt geheim.",
 				badges: ["surprise-solstice", "surprise-stage-rider"],
-				icon: "question",
-				colors: ["#f0b400", "#f7d97a", "#1c1b13"],
 				secret: true,
 			},
 		],
@@ -203,26 +184,12 @@ const PHASES = [
 		stickers: Array.from({ length: 8 }, (_, i) => ({
 			level: `Tag ${i + 1}`,
 			name: `Tourtag ${i + 1}`,
-			label: `Tag ${i + 1}`,
 			badges: [`tour-de-paris-${i + 1}`],
-			icon: "number",
-			number: i + 1,
-			colors: ["#f6c516", "#fbe28a", "#12304f"],
+			art: `tour-de-paris-${i + 1}`,
 		})),
 		grid: true,
 	},
 ];
-
-/** Simple placeholder icons, 24 × 24, stroked in the sticker's ink. */
-const ICONS = {
-	flag: '<path d="M6 21V4h11l-2 4 2 4H6"/>',
-	bike: '<circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-7h5l3 7M10 9l4 7M13 6h3"/>',
-	mountain: '<path d="M3 19l6-10 4 6 2-3 6 7z"/>',
-	question:
-		'<path d="M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.2-1.5 2.4"/><circle cx="12" cy="18" r=".6"/>',
-	star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
-	sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
-};
 
 const esc = (s) =>
 	String(s).replace(
@@ -232,18 +199,9 @@ const esc = (s) =>
 
 const fileUrl = (...parts) => pathToFileURL(join(ROOT, ...parts)).href;
 
-/** One round sticker, `mm` across. */
+/** One round sticker, `mm` across: the badge's own picture. */
 function sticker(s, mm) {
-	const [fill, ring, ink] = s.colors;
-	const label = s.label ?? s.short ?? s.name;
-	if (s.art) {
-		return `<div class="sticker art" style="--d:${mm}mm;--fill:${fill};--ring:${ring}"><img src="${fileUrl("public", "badges", `${s.art}.svg`)}" alt=""></div>`;
-	}
-	const mark =
-		s.icon === "number"
-			? `<span class="num">${s.number}</span>`
-			: `<svg viewBox="0 0 24 24" fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[s.icon]}</svg>`;
-	return `<div class="sticker" style="--d:${mm}mm;--fill:${fill};--ring:${ring};--ink:${ink}">${mark}<span class="label">${esc(label)}</span></div>`;
+	return `<div class="sticker" style="--d:${mm}mm"><img src="${fileUrl("public", "badges", `${s.art}.svg`)}" alt=""></div>`;
 }
 
 const spot = (mm) =>
@@ -270,7 +228,7 @@ function phasePage(phase, rider, season, startYear, index) {
 			const text = s.text ?? "";
 			return `<div class="row${phase.grid ? " cell" : ""}">
 				${got ? sticker(s, 25) : s.secret ? `<div class="spot secret" style="--d:25mm"><span>?</span></div>` : spot(25)}
-				${phase.grid ? "" : `<div class="what"><p class="level">${esc(s.level)}</p><h2>${esc(s.name)}</h2><p class="text">${esc(text)}</p></div>`}
+				${phase.grid ? `<p class="level">${esc(s.level)}</p>` : `<div class="what"><p class="level">${esc(s.level)}</p><h2>${esc(s.name)}</h2><p class="text">${esc(text)}</p></div>`}
 			</div>`;
 		})
 		.join("");
@@ -310,55 +268,51 @@ function sheetPage(stickers, perDesign) {
 	return `<section class="page sheet">${all.join("")}</section>`;
 }
 
-const CSS = `
+const css = (size) => `
 @font-face { font-family: Nunito; font-weight: 400; src: url("${fileUrl("album", "fonts", "Nunito-Regular.woff2")}"); }
 @font-face { font-family: Nunito; font-weight: 700; src: url("${fileUrl("album", "fonts", "Nunito-Bold.woff2")}"); }
 @font-face { font-family: Nunito; font-weight: 900; src: url("${fileUrl("album", "fonts", "Nunito-Black.woff2")}"); }
 @font-face { font-family: Schoolbell; src: url("${fileUrl("album", "fonts", "Schoolbell-Regular.woff2")}"); }
-@page { size: 210mm 297mm; margin: 0; }
+@page { size: ${size}; margin: 0; }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 body { color: #12304f; font-family: Nunito, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 p, h1, h2 { margin: 0; }
-.page { position: relative; width: 210mm; height: 297mm; overflow: hidden; background: #f3f7fb; break-after: page; padding: 22mm 20mm 18mm; }
+.page { position: relative; width: 148mm; height: 210mm; overflow: hidden; background: #f3f7fb; break-after: page; padding: 12mm 12mm 10mm; }
 .page:last-child { break-after: auto; }
-.kicker { font-size: 8.5pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #3d5a78; }
-h1 { font-size: 40pt; font-weight: 900; margin-top: 3mm; line-height: 1.05; }
-.intro { font-size: 11pt; line-height: 1.5; max-width: 150mm; margin-top: 4mm; color: #1e3a57; }
-.ladder { margin-top: 12mm; display: flex; flex-direction: column; gap: 9mm; }
-.row { display: flex; align-items: center; gap: 9mm; }
-.level { font-size: 8pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #3d5a78; }
-h2 { font-size: 15pt; font-weight: 900; margin-top: 1mm; }
-.text { font-size: 10.5pt; line-height: 1.45; margin-top: 1mm; color: #1e3a57; max-width: 115mm; }
-.grid { margin-top: 16mm; display: grid; grid-template-columns: repeat(4, 1fr); row-gap: 14mm; }
+.kicker { font-size: 6.5pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #3d5a78; }
+h1 { font-size: 28pt; font-weight: 900; margin-top: 2mm; line-height: 1.05; }
+.intro { font-size: 8.5pt; line-height: 1.45; max-width: 115mm; margin-top: 2.5mm; color: #1e3a57; }
+.ladder { margin-top: 6mm; display: flex; flex-direction: column; gap: 4mm; }
+.row { display: flex; align-items: center; gap: 6mm; }
+.level { font-size: 6pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #3d5a78; }
+h2 { font-size: 12pt; font-weight: 900; margin-top: .5mm; }
+.text { font-size: 8.5pt; line-height: 1.4; margin-top: .5mm; color: #1e3a57; max-width: 85mm; }
+.grid { margin-top: 10mm; display: grid; grid-template-columns: repeat(4, 1fr); row-gap: 8mm; justify-items: center; }
 .row.cell { flex-direction: column; gap: 3mm; }
 .spot, .sticker { width: var(--d); height: var(--d); border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; }
-.spot { border: .5mm dashed #8a9db3; color: #6b7f96; font-size: 7.5pt; text-align: center; line-height: 1.2; }
+.spot { border: .5mm dashed #8a9db3; color: #6b7f96; font-size: 6.5pt; text-align: center; line-height: 1.2; }
 .spot.secret { border-color: #d9a400; background: #fff8dc; color: #8a6a00; font-size: 18pt; font-weight: 900; }
-.sticker { background: var(--fill); border: .9mm solid var(--ring); flex-direction: column; gap: .4mm; color: var(--ink); box-shadow: 0 .4mm 1mm rgba(18,48,79,.25); }
-.sticker svg { width: 38%; height: 38%; }
-.sticker .label { font-size: calc(var(--d) * .115); font-weight: 900; max-width: 84%; text-align: center; line-height: 1.05; }
-.sticker .num { font-size: calc(var(--d) * .5); font-weight: 900; line-height: 1; }
-.sticker.art { padding: 0; overflow: hidden; border: none; background: none; }
-.sticker.art img { width: 100%; height: 100%; display: block; }
-footer { position: absolute; left: 20mm; right: 20mm; bottom: 16mm; border-top: .3mm solid #c5d3e2; padding-top: 4mm; display: flex; justify-content: space-between; font-size: 9pt; color: #5b7898; }
-nav { display: flex; gap: 5mm; }
+.sticker { overflow: hidden; }
+.sticker img { width: 100%; height: 100%; display: block; }
+footer { position: absolute; left: 12mm; right: 12mm; bottom: 9mm; border-top: .3mm solid #c5d3e2; padding-top: 2.5mm; display: flex; justify-content: space-between; font-size: 7pt; color: #5b7898; }
+nav { display: flex; gap: 3.5mm; }
 nav .here { color: #12304f; font-weight: 900; }
 .count { font-weight: 700; color: #12304f; }
-.cover { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 40mm; background: #12304f; color: #fff; }
+.cover { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 24mm; background: #12304f; color: #fff; }
 .cover .kicker { color: #aed8f5; }
-.cover h1 { font-size: 48pt; }
-.cover .coin { width: 80mm; height: 80mm; margin: 18mm 0 14mm; }
-.cover .owner-label { font-size: 10pt; letter-spacing: .14em; text-transform: uppercase; color: #aed8f5; }
-.cover .owner { font-family: Schoolbell, cursive; font-size: 34pt; margin-top: 2mm; border-bottom: .4mm solid #5b7898; padding: 0 12mm 2mm; }
-.cover .intro { color: #d6ecfb; margin-top: 14mm; }
+.cover h1 { font-size: 34pt; }
+.cover .coin { width: 60mm; height: 60mm; margin: 12mm 0 10mm; }
+.cover .owner-label { font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase; color: #aed8f5; }
+.cover .owner { font-family: Schoolbell, cursive; font-size: 26pt; margin-top: 2mm; border-bottom: .4mm solid #5b7898; padding: 0 12mm 2mm; }
+.cover .intro { color: #d6ecfb; margin-top: 10mm; }
 /* 7 × 10 at a 28 mm pitch, centred: match the label sheet's own template before printing. */
-.sheet { background: #fff; padding: 8.5mm 7mm; display: grid; grid-template-columns: repeat(7, 28mm); grid-auto-rows: 28mm; place-items: center; }
-.sheet .sticker { box-shadow: none; }
+.sheet { width: 210mm; height: 297mm; background: #fff; padding: 8.5mm 7mm; display: grid; grid-template-columns: repeat(7, 28mm); grid-auto-rows: 28mm; place-items: center; }
 `;
 
-const html = (body) =>
-	`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${CSS}</style></head><body>${body}</body></html>`;
+/** The album pages are A5; the sticker sheet is A4, like the label sheets. */
+const html = (body, size = "148mm 210mm") =>
+	`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${css(size)}</style></head><body>${body}</body></html>`;
 
 function select(where, sql, persistTo) {
 	const out = execFileSync(
@@ -506,9 +460,9 @@ async function main(argv) {
 		viewport: { width: 794, height: 1123 },
 		deviceScaleFactor: 1.5,
 	});
-	async function render(stem, body) {
+	async function render(stem, body, size) {
 		const file = join(out, `${stem}.html`);
-		writeFileSync(file, html(body));
+		writeFileSync(file, html(body, size));
 		await page.goto(pathToFileURL(file).href, { waitUntil: "load" });
 		await page.evaluate(() => document.fonts.ready);
 		await page.pdf({
@@ -548,7 +502,11 @@ async function main(argv) {
 		);
 	}
 	// One sheet of the five winter designs, 14 of each.
-	await render("sheet-winter-25mm", sheetPage(PHASES[0].stickers, 14));
+	await render(
+		"sheet-winter-25mm",
+		sheetPage(PHASES[0].stickers, 14),
+		"210mm 297mm",
+	);
 	await browser.close();
 
 	// How many of each sticker the riders have earned so far, and the sheets.
