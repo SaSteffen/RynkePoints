@@ -45,6 +45,9 @@ const winter = (n) => months.map((m) => `winter-${m}-${n}`);
 const PHASES = [
 	{
 		title: "Winter",
+		accent: "#e2457f",
+		soft: "#fbd3e2",
+		monkey: "mulled-wine",
 		intro:
 			"November bis Februar. Hol dir die Badges in der App – und die Sticker für dein Album gibt's beim nächsten Teamtreffen.",
 		stickers: [
@@ -93,6 +96,9 @@ const PHASES = [
 	},
 	{
 		title: "Frühling",
+		accent: "#3aa65c",
+		soft: "#cdeed5",
+		monkey: "easter",
 		intro:
 			"März bis Mai. Die Tage werden länger, die Runden auch. Für die langen Fahrten zählt jede ab ihrem Monat.",
 		stickers: [
@@ -136,6 +142,9 @@ const PHASES = [
 	},
 	{
 		title: "Aufbau",
+		accent: "#ef7f1a",
+		soft: "#fddcb8",
+		monkey: "flex",
 		intro:
 			"Juni bis zur Tour. Jetzt zählt jeder Kilometer. Jeder Sticker gehört zu einem Badge in der App.",
 		stickers: [
@@ -179,6 +188,9 @@ const PHASES = [
 	},
 	{
 		title: "Tour de Paris",
+		accent: "#1c1b13",
+		soft: "#fbe122",
+		monkey: "paris",
 		intro:
 			"Acht Tage bis Paris. Für jeden Tourtag gibt's einen Sticker – am Abend, wenn alle angekommen sind.",
 		stickers: Array.from({ length: 8 }, (_, i) => ({
@@ -206,6 +218,12 @@ function sticker(s, mm) {
 
 const spot = (mm) =>
 	`<div class="spot" style="--d:${mm}mm"><span>hier<br>kleben</span></div>`;
+
+const coin = (side) => fileUrl("public", "coin", `rynke-coin-${side}.svg`);
+
+/** Both sides of the coin, overlapping a little. */
+const coins = (cls) =>
+	`<div class="${cls}"><img class="back" src="${coin("back")}" alt=""><img class="front" src="${coin("front")}" alt=""></div>`;
 
 /**
  * Whether `rider` ({ badges: Set, longRides: [{ date, km }], all? }) has the
@@ -241,9 +259,11 @@ function phasePage(phase, rider, season, startYear, index) {
 		have.length === total
 			? `Alle ${total} Sticker – voll!`
 			: `Du hast ${have.length} von ${total} Stickern.`;
-	return `<section class="page phase">
+	return `<section class="page phase" style="--accent:${phase.accent};--soft:${phase.soft}">
+		${coins("watermark")}
+		<img class="monkey" src="${fileUrl("public", "quotes", `${phase.monkey}.svg`)}" alt="">
 		<p class="kicker">Rynke-Album · Saison ${season} · Team Rynkeby Hamburg</p>
-		<h1>${esc(phase.title)}</h1>
+		<h1><span>${esc(phase.title)}</span></h1>
 		<p class="intro">${esc(phase.intro)}</p>
 		<div class="${phase.grid ? "grid" : "ladder"}">${rows}</div>
 		<footer><nav>${nav}</nav><span class="count">${line}</span></footer>
@@ -252,10 +272,10 @@ function phasePage(phase, rider, season, startYear, index) {
 
 function coverPage(name, season) {
 	return `<section class="page cover">
-		<div class="coins"><img src="${fileUrl("public", "coin", "rynke-coin-front.svg")}" alt=""><img src="${fileUrl("public", "coin", "rynke-coin-back.svg")}" alt=""></div>
+		${coins("coins")}
 		<div class="title">
 		<p class="kicker">Team Rynkeby Hamburg · Saison ${season}</p>
-		<h1>Rynke-Album</h1>
+		<h1><span>Rynke-Album</span></h1>
 		<p class="owner-label">Dieses Album gehört</p>
 		<p class="owner">${esc(name)}</p>
 		<p class="intro">Vier Seiten, ${PHASES.reduce((n, p) => n + p.stickers.length, 0)} Sticker. Für die Badges in der App gibt's die Sticker beim Teamtreffen – kleb sie hier ein.</p>
@@ -278,39 +298,52 @@ const css = (size) => `
 @page { size: ${size}; margin: 0; }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
-body { color: #12304f; font-family: Nunito, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { color: #1c1b13; font-family: Nunito, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 p, h1, h2 { margin: 0; }
-.page { position: relative; width: 210mm; height: 148mm; overflow: hidden; background: #f3f7fb; break-after: page; padding: 12mm 12mm 10mm; }
+.page { position: relative; width: 210mm; height: 148mm; overflow: hidden; break-after: page; padding: 11mm 12mm 10mm; background: #fffdf5 radial-gradient(#e4dcbc .3mm, transparent .38mm) 0 0 / 5mm 5mm; }
 .page:last-child { break-after: auto; }
-.kicker { font-size: 6.5pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #3d5a78; }
-h1 { font-size: 28pt; font-weight: 900; margin-top: 2mm; line-height: 1.05; }
-.intro { font-size: 8.5pt; line-height: 1.45; max-width: 160mm; margin-top: 2.5mm; color: #1e3a57; }
-.ladder { margin-top: 8mm; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4mm; }
+.page > * { position: relative; z-index: 1; }
+.watermark { position: absolute !important; z-index: 0 !important; right: -26mm; bottom: -30mm; width: 120mm; height: 90mm; opacity: .08; }
+.watermark img { position: absolute; width: 72mm; height: 72mm; }
+.watermark .back { left: 0; top: 4mm; transform: rotate(-14deg); }
+.watermark .front { left: 52mm; top: 0; transform: rotate(9deg); }
+.monkey { position: absolute !important; top: 5mm; right: 10mm; width: 34mm; height: 34mm; object-fit: contain; transform: rotate(6deg); }
+.kicker { font-size: 6.5pt; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; color: var(--accent, #1c1b13); }
+h1 { font-size: 30pt; font-weight: 900; margin-top: 1.5mm; line-height: 1.05; }
+h1 span { display: inline-block; transform: rotate(-1.5deg); padding: 0 2.5mm; margin-left: -2.5mm; background: linear-gradient(transparent 52%, var(--soft, #fbe122) 52%, var(--soft, #fbe122) 92%, transparent 92%); }
+.intro { font-size: 8.5pt; line-height: 1.45; max-width: 135mm; margin-top: 2.5mm; color: #4a4633; }
+.ladder { margin-top: 9mm; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4mm; }
 .row { display: flex; flex-direction: column; align-items: center; gap: 3mm; text-align: center; }
-.level { font-size: 6pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #3d5a78; }
-h2 { font-size: 10pt; font-weight: 900; margin-top: .5mm; }
-.text { font-size: 7.5pt; line-height: 1.35; margin-top: .8mm; color: #1e3a57; }
-.grid { margin-top: 6mm; display: grid; grid-template-columns: repeat(4, 1fr); row-gap: 4mm; justify-items: center; }
-.row.cell { gap: 1.5mm; }
+.row:nth-child(odd) > :first-child { transform: rotate(-5deg); }
+.row:nth-child(even) > :first-child { transform: rotate(4deg) translateY(2mm); }
+.level { display: inline-block; font-size: 5.8pt; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; color: #fff; background: var(--accent); border-radius: 99px; padding: .6mm 2.2mm; }
+h2 { font-size: 10.5pt; font-weight: 900; margin-top: 1.2mm; }
+.text { font-size: 7.5pt; line-height: 1.35; margin-top: .8mm; color: #4a4633; }
+.grid { margin-top: 5mm; display: grid; grid-template-columns: repeat(4, 1fr); row-gap: 3mm; justify-items: center; max-width: 150mm; }
+.row.cell { gap: 2mm; }
 .spot, .sticker { width: var(--d); height: var(--d); border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; }
-.spot { border: .5mm dashed #8a9db3; color: #6b7f96; font-size: 6.5pt; text-align: center; line-height: 1.2; }
-.spot.secret { border-color: #d9a400; background: #fff8dc; color: #8a6a00; font-size: 18pt; font-weight: 900; }
-.sticker { overflow: hidden; }
-.sticker img { width: 100%; height: 100%; display: block; }
-footer { position: absolute; left: 12mm; right: 12mm; bottom: 9mm; border-top: .3mm solid #c5d3e2; padding-top: 2.5mm; display: flex; justify-content: space-between; font-size: 7pt; color: #5b7898; }
-nav { display: flex; gap: 3.5mm; }
-nav .here { color: #12304f; font-weight: 900; }
-.count { font-weight: 700; color: #12304f; }
-.cover { display: flex; align-items: center; gap: 9mm; padding: 0 12mm; background: #12304f; color: #fff; }
-.cover .kicker { color: #aed8f5; }
-.cover h1 { font-size: 26pt; }
-.cover .coins { display: flex; gap: 4mm; flex: none; }
-.cover .coins img { width: 50mm; height: 50mm; object-fit: contain; }
-.cover .owner-label { margin-top: 8mm; font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase; color: #aed8f5; }
-.cover .owner { font-family: Schoolbell, cursive; font-size: 26pt; margin-top: 1mm; border-bottom: .4mm solid #5b7898; padding-bottom: 1mm; }
-.cover .intro { color: #d6ecfb; margin-top: 8mm; }
+.spot { border: .6mm dashed var(--accent); background: rgba(255,255,255,.85); color: var(--accent); font-family: Schoolbell, cursive; font-size: 9pt; text-align: center; line-height: 1.05; }
+.spot.secret { border: .6mm solid #1c1b13; background: #fbe122; color: #1c1b13; font-size: 30pt; }
+.sticker { background: #fff; padding: .8mm; box-shadow: 0 .7mm 1.4mm rgba(28,27,19,.28); }
+.sticker img { width: 100%; height: 100%; display: block; border-radius: 50%; }
+footer { position: absolute !important; left: 12mm; right: 12mm; bottom: 8mm; display: flex; justify-content: space-between; align-items: center; font-size: 7pt; }
+nav { display: flex; gap: 1.5mm; }
+nav span { border: .35mm solid #1c1b13; border-radius: 99px; padding: .5mm 2.5mm; font-weight: 700; background: #fffdf5; }
+nav .here { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 900; }
+.count { font-family: Schoolbell, cursive; font-size: 12pt; transform: rotate(-2deg); }
+.cover { display: flex; align-items: center; gap: 4mm; padding: 0 12mm 0 8mm; background: #fbe122 radial-gradient(rgba(28,27,19,.13) .35mm, transparent .42mm) 0 0 / 5mm 5mm; --soft: #fffdf5; }
+.cover .coins { position: relative; flex: none; width: 104mm; height: 100mm; }
+.cover .coins img { position: absolute; width: 64mm; height: 64mm; filter: drop-shadow(0 1.5mm 2mm rgba(28,27,19,.3)); }
+.cover .coins .back { left: 0; top: 30mm; transform: rotate(-12deg); }
+.cover .coins .front { left: 40mm; top: 6mm; transform: rotate(10deg); }
+.cover .kicker { color: #1c1b13; }
+.cover h1 { font-size: 30pt; }
+.cover .owner-label { margin-top: 8mm; font-size: 7pt; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+.cover .owner { font-family: Schoolbell, cursive; font-size: 28pt; margin-top: 1mm; border-bottom: .5mm dashed #1c1b13; padding-bottom: 1mm; transform: rotate(-1.5deg); }
+.cover .intro { color: #1c1b13; margin-top: 7mm; }
 /* 7 × 10 at a 28 mm pitch, centred: match the label sheet's own template before printing. */
 .sheet { width: 210mm; height: 297mm; background: #fff; padding: 8.5mm 7mm; display: grid; grid-template-columns: repeat(7, 28mm); grid-auto-rows: 28mm; place-items: center; }
+.sheet .sticker { padding: 0; box-shadow: none; }
 `;
 
 /** The album pages are A5 landscape; the sticker sheet is A4, like the label sheets. */
