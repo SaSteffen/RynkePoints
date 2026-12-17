@@ -261,6 +261,7 @@ function phasePage(phase, rider, season, startYear, index) {
 			? `Alle ${total} Sticker – voll!`
 			: `Du hast ${have.length} von ${total} Stickern.`;
 	return `<section class="page phase" style="--accent:${phase.accent};--soft:${phase.soft}">
+		${dots("#e4dcbc")}
 		${coins("watermark")}
 		<img class="monkey" src="${fileUrl("public", "quotes", `${phase.monkey}.svg`)}" alt="">
 		<p class="kicker">Rynke-Album · Saison ${season} · Team Rynkeby Hamburg</p>
@@ -273,6 +274,7 @@ function phasePage(phase, rider, season, startYear, index) {
 
 function coverPage(name, season) {
 	return `<section class="page cover">
+		${dots("rgba(28,27,19,.13)")}
 		${coins("coins")}
 		<div class="title">
 		<p class="kicker">Team Rynkeby Hamburg · Saison ${season}</p>
@@ -287,6 +289,7 @@ function coverPage(name, season) {
 /** A cost estimate for the team, in front of the example album (December 2026, 40 riders). */
 function costPage() {
 	return `<section class="page costs" style="--accent:#1c1b13;--soft:#fbe122">
+		${dots("#e4dcbc")}
 		${coins("watermark")}
 		<p class="kicker">Rynke-Album · Kostenschätzung · Stand Dezember 2026</p>
 		<h1><span>Was kostet das?</span></h1>
@@ -309,6 +312,18 @@ function sheetPage(stickers, perDesign) {
 	return `<section class="page sheet">${all.join("")}</section>`;
 }
 
+/**
+ * Notebook dots, drawn one by one: Chromium prints CSS gradient and image
+ * patterns as blurry crosses.
+ */
+function dots(colour) {
+	const c = [];
+	for (let x = 2.5; x < 210; x += 5)
+		for (let y = 2.5; y < 148; y += 5)
+			c.push(`<circle cx="${x}" cy="${y}" r=".35"/>`);
+	return `<svg class="dots" viewBox="0 0 210 148" fill="${colour}">${c.join("")}</svg>`;
+}
+
 const css = (size) => `
 @font-face { font-family: Nunito; font-weight: 400; src: url("${fileUrl("album", "fonts", "Nunito-Regular.woff2")}"); }
 @font-face { font-family: Nunito; font-weight: 700; src: url("${fileUrl("album", "fonts", "Nunito-Bold.woff2")}"); }
@@ -319,9 +334,10 @@ const css = (size) => `
 html, body { margin: 0; padding: 0; }
 body { color: #1c1b13; font-family: Nunito, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 p, h1, h2 { margin: 0; }
-.page { position: relative; width: 210mm; height: 148mm; overflow: hidden; break-after: page; padding: 11mm 12mm 10mm; background: #fffdf5 radial-gradient(#e4dcbc .3mm, transparent .38mm) 0 0 / 5mm 5mm; }
+.page { position: relative; width: 210mm; height: 148mm; overflow: hidden; break-after: page; padding: 11mm 12mm 10mm; background: #fffdf5; }
 .page:last-child { break-after: auto; }
 .page > * { position: relative; z-index: 1; }
+.dots { position: absolute !important; z-index: 0 !important; inset: 0; width: 210mm; height: 148mm; }
 .watermark { position: absolute !important; z-index: 0 !important; right: -26mm; bottom: -30mm; width: 120mm; height: 90mm; opacity: .08; }
 .watermark img { position: absolute; width: 72mm; height: 72mm; }
 .watermark .back { left: 0; top: 4mm; transform: rotate(-14deg); }
@@ -350,9 +366,9 @@ nav { display: flex; gap: 1.5mm; }
 nav span { border: .35mm solid #1c1b13; border-radius: 99px; padding: .5mm 2.5mm; font-weight: 700; background: #fffdf5; }
 nav .here { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 900; }
 .count { font-family: Schoolbell, cursive; font-size: 12pt; transform: rotate(-2deg); }
-.cover { display: flex; align-items: center; gap: 4mm; padding: 0 12mm 0 8mm; background: #fbe122 radial-gradient(rgba(28,27,19,.13) .35mm, transparent .42mm) 0 0 / 5mm 5mm; --soft: #fffdf5; }
+.cover { display: flex; align-items: center; gap: 4mm; padding: 0 12mm 0 8mm; background: #fbe122; --soft: #fffdf5; }
 .cover .coins { position: relative; flex: none; width: 104mm; height: 100mm; }
-.cover .coins img { position: absolute; width: 64mm; height: 64mm; filter: drop-shadow(0 1.5mm 2mm rgba(28,27,19,.3)); }
+.cover .coins img { position: absolute; width: 64mm; height: 64mm; border-radius: 50%; box-shadow: 0 1.5mm 2.5mm rgba(28,27,19,.3); }
 .cover .coins .back { left: 0; top: 30mm; transform: rotate(-12deg); }
 .cover .coins .front { left: 40mm; top: 6mm; transform: rotate(10deg); }
 .cover .kicker { color: #1c1b13; }
