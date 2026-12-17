@@ -23,6 +23,9 @@ Rynke looks like the badges' character.
   `erase` (optional) are [x0, y0, x1, y1] boxes in the original's pixels:
   every shape wholly inside one, like a stray doodle beside Rynke, is dropped.
 - `prompt.txt`: the prompt every monkey uses; `{{scene}}` is the monkey's pose.
+- `untail.txt`: the prompt of `pnpm badge-art --untail`, which sends Gemini a
+  picture's own original and asks for its tail to go and nothing else to
+  change. It works for badges and shows too.
 - The reference attached to every prompt is the hero coin's sheet of four
   badge pictures, `art/coin/reference/rynke-hero-reference.png`.
 - `originals/`: one original per monkey, `<id>.png`, snapped to its colours by
@@ -37,6 +40,7 @@ They come along with the badges, in the same two commands
 pnpm badge-art                  # every badge and monkey without an original
 pnpm badge-art wave flex        # only these
 pnpm badge-art --force wave     # a new take of one monkey
+pnpm badge-art --untail wave    # the same picture with its tail taken off
 pnpm badge-art --print wave     # just print the prompt to paste by hand
 pnpm badge-build                # trace them into public/quotes/
 ```
