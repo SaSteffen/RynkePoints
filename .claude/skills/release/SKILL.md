@@ -52,13 +52,17 @@ gh pr list --base main --head develop --state open --json url
    anything else the patch number. Start from `main`'s version. If the user named a
    version, use it, as long as it is valid semver and higher than `main`'s.
 
-3. **The entries**: English, in plain words, for administrators for now. Each one is
-   a full sentence saying what changed for whoever uses the app, not how it was
-   built: no file names, code names, issue or pull request numbers, or feature
-   numbers. Combine small technical changes into one line ("Smaller fixes to the
-   Strava import."), and leave out what nobody using the app notices (tests, CI,
-   specs, docs, tooling) unless that was the whole release. Never name a team, its
-   place or a rider: every team shows the same list.
+3. **The entries**: English, in plain words, for administrators for now. Name the
+   part of the app that changed and the gist, in a few words ("Improved the peloton
+   display.", "Badge pictures use natural colours."). Go into detail only when the
+   change affects what counts or what a rider earns (rules, Rynke, badges,
+   imports): then one sentence on what is now different. Never say how it works,
+   why it changed, or what stayed the same. No file names, code names, issue or
+   pull request numbers, or feature numbers. Combine small or technical changes
+   into one line ("Faster pages.", "Smaller fixes to the Strava import."), and
+   leave out what nobody using the app notices (tests, CI, specs, docs, tooling)
+   unless that was the whole release. Never name a team, its place or a rider:
+   every team shows the same list.
 
 4. **Ask the user** to confirm the version and the entries, showing both. Change them
    as asked.
