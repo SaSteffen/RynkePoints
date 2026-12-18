@@ -14,6 +14,11 @@ plain English for the administrators, without formatting or links, and name no
 team, place or rider: every team shows the same list.
 -->
 
+## 1.11.1
+
+- [UI]: Rynke no longer has a tail in any picture (speech-bubble monkeys, page-switch shows and badges).
+- [UI]: More badge pictures in natural colours (green hills, grey roads and bridges, a pink piggy bank, colourful Easter eggs).
+
 ## 1.11.0
 
 - [UI]: Improved peloton display on the Team page (a rider far ahead shares the breakaway with everyone clearly ahead of the bunch).
