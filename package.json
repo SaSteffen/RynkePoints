@@ -1,6 +1,6 @@
 {
 	"name": "rynke-points",
-	"version": "1.11.0",
+	"version": "1.11.1",
 	"private": true,
 	"description": "Strava integration for Team Rynkeby Hamburg: collects riders' activities (with consent), detects event participation, and awards gamified Rynke Points.",
 	"license": "Unlicense",
@@ -47,7 +47,7 @@
 		"@types/node": "^26.6.12",
 		"chart.js": "4.6.3",
 		"chartjs-plugin-zoom": "3.0.2",
-		"lefthook": "^2.3.2",
+		"lefthook": "^2.3.3",
 		"mp4-muxer": "5.2.2",
 		"pdf-lib": "^1.17.1",
 		"typescript": "^7.0.2",

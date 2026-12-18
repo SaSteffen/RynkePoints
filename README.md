@@ -228,14 +228,15 @@ Everything here runs in a Unix shell (bash or zsh), and needs git:
 
 ### 2. Node and pnpm
 
-- **Node 24**, the version in `.nvmrc`. The simplest way to get it is
+- **Node 26**, the version in `.nvmrc`. The simplest way to get it is
   [nvm](https://github.com/nvm-sh/nvm#installing-and-updating): install it, open a
   new terminal, then run `nvm install` in the repository. It reads `.nvmrc`.
-- **pnpm** comes with Node through Corepack. Run `corepack enable` once, and pnpm
-  then uses the version that `package.json` names.
+- **pnpm** comes through Corepack, which Node no longer bundles since Node 25. Run
+  `npm install -g corepack && corepack enable` once, and pnpm then uses the version
+  that `package.json` names.
 
 ```bash
-node --version      # v24.…
+node --version      # v26.…
 pnpm --version      # 10.…
 ```
 
@@ -247,7 +248,7 @@ among it**: only Spec Kit uses it (see step 4).
 ```bash
 git clone https://github.com/SaSteffen/RynkePoints.git
 cd RynkePoints
-nvm install && corepack enable
+nvm install && npm install -g corepack && corepack enable
 pnpm install                # dependencies and git hooks
 pnpm test
 pnpm dev                    # every team with a fake Strava, behind a local gateway
