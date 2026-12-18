@@ -52,25 +52,30 @@ gh pr list --base main --head develop --state open --json url
    anything else the patch number. Start from `main`'s version. If the user named a
    version, use it, as long as it is valid semver and higher than `main`'s.
 
-3. **The entries**: English, in plain words, for administrators for now. Name the
-   part of the app that changed and the gist, in a few words ("Improved the peloton
-   display.", "Badge pictures use natural colours."). Go into detail only when the
-   change affects what counts or what a rider earns (rules, Rynke, badges,
-   imports): say what is now different, then a short hint after a colon (an
-   example, the reason, or what stays as it was) so readers know whom it
-   touches; fragments are fine. Otherwise never say how it works, why it
+3. **The entries**: English, in plain words, for administrators for now. Each
+   starts with the part of the app it touches, as administrators know it from the
+   app (Peloton, Badges, Rules, Team page, Start page, Settings, Usage view,
+   Admin, Orga rider list, Strava import, Ride re-check, Strava gateway, …), then
+   a colon and the gist in a few words ("Peloton: improved display.", "Usage
+   view: fixed the Strava request warning."). The part is what makes even a
+   technical change placeable. Go into detail only when the change affects what
+   counts or what a rider earns (rules, Rynke, badges, imports): say what is now
+   different, then a short hint in brackets (an example, the reason, or what
+   stays as it was) so readers know whom it touches; fragments are fine.
+   Otherwise never say how it works, why it
    changed, or what stayed the same. No file names, code names, issue or
    pull request numbers, or feature numbers. Combine small or technical changes
-   into one line ("Faster pages.", "Smaller fixes to the Strava import."), and
+   into one line ("Rider pages: faster.", "Strava import: smaller fixes."), and
    leave out what nobody using the app notices (tests, CI, specs, docs, tooling)
    unless that was the whole release. Never name a team, its place or a rider:
    every team shows the same list.
 
    | Too long | Right |
    |---|---|
-   | In the peloton, a rider far ahead no longer rides alone in the breakaway while others are clearly ahead of the bunch too: everyone with more than twice the middle rider's Rynke now joins them. | Improved the peloton display. |
-   | Each call to Strava now waits for one database step afterwards instead of three, so imports, new rides and the checks for edited rides get through their work sooner. | Faster imports and admin pages. |
-   | Virtual rides no longer need a lowest average speed where a team's rules say so, so an indoor climb that ends on the summit counts. Rides outdoors keep their lowest speed, and the rules handout names the change. | Virtual rides no longer need a minimum average speed: indoor climbs to the summit count. Outdoor rides unchanged. |
+   | In the peloton, a rider far ahead no longer rides alone in the breakaway while others are clearly ahead of the bunch too: everyone with more than twice the middle rider's Rynke now joins them. | Peloton: improved display. |
+   | Each call to Strava now waits for one database step afterwards instead of three, so imports, new rides and the checks for edited rides get through their work sooner. | Performance: faster imports and admin pages. |
+   | Virtual rides no longer need a lowest average speed where a team's rules say so, so an indoor climb that ends on the summit counts. Rides outdoors keep their lowest speed, and the rules handout names the change. | Rules: virtual rides need no minimum average speed (indoor climbs to the summit count; outdoor rides unchanged). |
+   | Strava updates about a rider reach only the rider's own team. *(right length, but nobody can place it)* | Strava gateway: Strava's notices about a rider reach only the rider's own team, not every team. |
 
 4. **Ask the user** to confirm the version and the entries, showing both. Change them
    as asked.
