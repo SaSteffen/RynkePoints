@@ -36,7 +36,7 @@ team, place or rider: every team shows the same list.
 
 ## 1.8.0
 
-- Rides on an indoor trainer count as virtual rides, even when the trainer app calls them e-bike rides. New rules version.
+- Indoor trainer rides count as virtual rides, even when the trainer app calls them e-bike rides. New rules version.
 
 ## 1.7.1
 
@@ -44,7 +44,7 @@ team, place or rider: every team shows the same list.
 
 ## 1.7.0
 
-- Virtual rides no longer need a minimum average speed.
+- Virtual rides no longer need a minimum average speed: indoor climbs to the summit count. Outdoor rides unchanged.
 
 ## 1.6.2
 
@@ -71,7 +71,7 @@ team, place or rider: every team shows the same list.
 
 ## 1.5.1
 
-- Edits to older rides are no longer picked up.
+- Edits to older rides are no longer picked up: the daily re-check reads only each rider's newest 50 activities.
 
 ## 1.5.0
 
