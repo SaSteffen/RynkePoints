@@ -28,6 +28,9 @@
 // --recolour gives Gemini the badge's own original instead of the reference
 // and asks for new colours only (art/badges/recolour.txt with the badge's
 // "recolour" text from badges.json), so the picture keeps its drawing.
+// --untail does the same with art/quotes/untail.txt for any original: it asks
+// for the tail to go and nothing else to change (Rynke has no tail, issue
+// #393), e.g. pnpm badge-art --untail wave.
 //
 // The Team page's quote monkeys come along the same way: every monkey in
 // art/quotes/monkeys.json with its art/quotes/prompt.txt and the hero coin's
@@ -102,6 +105,7 @@ const { values: opts, positionals: only } = parseArgs({
 	options: {
 		force: { type: "boolean", default: false },
 		recolour: { type: "boolean", default: false },
+		untail: { type: "boolean", default: false },
 		print: { type: "boolean", default: false },
 		cdp: { type: "string" },
 		profile: {
@@ -171,19 +175,15 @@ const items = SETS.flatMap(({ dir, list, key, check }) => {
 		out: root(`${dir}/originals`),
 		reference: REFERENCE[item.group ?? "monkey"],
 		prompt: () => buildPrompt(template, data.snippets ?? {}, item),
-		recolourPrompt: item.recolour
-			? () =>
-					buildPrompt(
-						recolourTemplate,
-						{},
-						{
-							id: item.id,
-							scene: item.recolour,
-						},
-					)
-			: undefined,
+		recolourPrompt: recolourPrompt(item),
 	}));
 });
+/** The --recolour prompt for an item with a "recolour" text, else undefined. */
+function recolourPrompt(item) {
+	if (!item.recolour) return undefined;
+	return () =>
+		buildPrompt(recolourTemplate, {}, { id: item.id, scene: item.recolour });
+}
 // A team's own takes of badges whose shared picture shows another team's
 // motifs (feature 026 FR-024), teams/<team>/art/badges/: the shared badge's
 // group, prompt and snippets with the team's scene; the id is <team>/<badge>.
@@ -207,6 +207,7 @@ for (const team of teamArtDirs()) {
 			out: root(`${dir}/originals`),
 			reference: REFERENCE[group],
 			prompt: () => buildPrompt(badgeTemplate, shared.snippets ?? {}, item),
+			recolourPrompt: recolourPrompt(item),
 		});
 	}
 }
@@ -256,6 +257,20 @@ if (opts.recolour) {
 			reference: join(b.out, existing(b)),
 			prompt: b.recolourPrompt,
 		}));
+} else if (opts.untail) {
+	const missing = chosen.filter((b) => !existing(b));
+	if (missing.length > 0) {
+		console.error(
+			`No original to take the tail off: ${missing.map((b) => b.id).join(", ")}`,
+		);
+		process.exit(2);
+	}
+	const untail = readFileSync(root("art/quotes/untail.txt"), "utf8").trim();
+	chosen = chosen.map((b) => ({
+		...b,
+		reference: join(b.out, existing(b)),
+		prompt: () => untail,
+	}));
 }
 
 if (opts.print) {
@@ -266,7 +281,9 @@ if (opts.print) {
 	process.exit(0);
 }
 
-const todo = chosen.filter((b) => opts.force || opts.recolour || !existing(b));
+const todo = chosen.filter(
+	(b) => opts.force || opts.recolour || opts.untail || !existing(b),
+);
 if (todo.length === 0) {
 	console.log("Every chosen picture has an original already (use --force).");
 	process.exit(0);
