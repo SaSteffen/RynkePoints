@@ -175,19 +175,15 @@ const items = SETS.flatMap(({ dir, list, key, check }) => {
 		out: root(`${dir}/originals`),
 		reference: REFERENCE[item.group ?? "monkey"],
 		prompt: () => buildPrompt(template, data.snippets ?? {}, item),
-		recolourPrompt: item.recolour
-			? () =>
-					buildPrompt(
-						recolourTemplate,
-						{},
-						{
-							id: item.id,
-							scene: item.recolour,
-						},
-					)
-			: undefined,
+		recolourPrompt: recolourPrompt(item),
 	}));
 });
+/** The --recolour prompt for an item with a "recolour" text, else undefined. */
+function recolourPrompt(item) {
+	if (!item.recolour) return undefined;
+	return () =>
+		buildPrompt(recolourTemplate, {}, { id: item.id, scene: item.recolour });
+}
 // A team's own takes of badges whose shared picture shows another team's
 // motifs (feature 026 FR-024), teams/<team>/art/badges/: the shared badge's
 // group, prompt and snippets with the team's scene; the id is <team>/<badge>.
@@ -211,6 +207,7 @@ for (const team of teamArtDirs()) {
 			out: root(`${dir}/originals`),
 			reference: REFERENCE[group],
 			prompt: () => buildPrompt(badgeTemplate, shared.snippets ?? {}, item),
+			recolourPrompt: recolourPrompt(item),
 		});
 	}
 }

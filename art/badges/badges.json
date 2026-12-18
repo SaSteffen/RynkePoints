@@ -14,7 +14,8 @@
 			"group": "personal",
 			"category": "distance",
 			"threshold": 100,
-			"scene": "The character riding a road bike, side view, rolling along happily and holding one hand up proudly as if waving to a crowd. A small grey milestone stone at the roadside. {{bike}}"
+			"scene": "The character riding a road bike, side view, rolling along happily and holding one hand up proudly as if waving to a crowd. A small grey milestone stone at the roadside. {{bike}}",
+			"recolour": "the rolling hills and meadows fresh green (#6DBE45) with darker green (#3E8E3A) details instead of gold and yellow, the distant hills a softer light green; the milestone light grey stone; the little flowers bright (red #E32636, light blue #8CC4F0); the road light grey."
 		},
 		{
 			"id": "distance-500",
@@ -136,7 +137,8 @@
 			"group": "personal",
 			"category": "training_rynke",
 			"threshold": 50,
-			"scene": "The character hugging a round gold piggy bank that is full to bursting, a coin popping out of the slot, the character grinning slyly. {{coins}}"
+			"scene": "The character hugging a round gold piggy bank that is full to bursting, a coin popping out of the slot, the character grinning slyly. {{coins}}",
+			"recolour": "the piggy bank a soft pink (#F4A6B8) with a darker pink (#E07A96) snout, ears and slot instead of gold; the coins, the coin stack and the sparkles stay gold; the coin bag brown; the sweat drops and clouds light blue."
 		},
 		{
 			"id": "training-rynke-100",
@@ -192,7 +194,8 @@
 			"group": "personal",
 			"category": "run_length",
 			"threshold": 5,
-			"scene": "The character jogging happily, side view, mid-stride with both feet off the ground, arms swinging, a little puff of dust behind the back foot. {{runner}}"
+			"scene": "The character jogging happily, side view, mid-stride with both feet off the ground, arms swinging, a little puff of dust behind the back foot. {{runner}}",
+			"recolour": "the bushes and grass tufts fresh green (#6DBE45) with darker green (#3E8E3A) details instead of gold; the ground line a sandy path (#D9B98A); the snail's shell brown."
 		},
 		{
 			"id": "run-length-10",
@@ -214,21 +217,24 @@
 			"group": "personal",
 			"category": "run_length",
 			"threshold": 21.0975,
-			"scene": "The character running past a cheering spot, grabbing a cream paper cup from a small table while running, water splashing out in light blue, cheeky grin, a blank cream race bib on his shirt. {{runner}}"
+			"scene": "The character running past a cheering spot, grabbing a cream paper cup from a small table while running, water splashing out in light blue, cheeky grin, a blank cream race bib on his shirt. {{runner}}",
+			"recolour": "the cheering crowd and the bunting in soft different colours (light blue #8CC4F0, green #6DBE45, coral red #E87060) instead of gold; the little table brown wood (#8B5A2B); the paper cups stay cream."
 		},
 		{
 			"id": "run-length-pi-run",
 			"group": "personal",
 			"category": "run_length",
 			"threshold": 31.4,
-			"scene": "The character running round a perfectly circular cream running track, seen at a slight angle, a big black π sign painted in the middle of the track's lawn, a blank cream race bib on the shirt, a delighted grin, small gold sparkles along the circle. {{runner}}"
+			"scene": "The character running round a perfectly circular cream running track, seen at a slight angle, a big black π sign painted in the middle of the track's lawn, a blank cream race bib on the shirt, a delighted grin, small gold sparkles along the circle. {{runner}}",
+			"recolour": "the running track a terracotta red (#C8553D) with white lane lines instead of gold and cream; the lawn inside the track a fresh green (#6DBE45); the π sign stays black; the sparkles stay gold."
 		},
 		{
 			"id": "run-length-marathon",
 			"group": "personal",
 			"category": "run_length",
 			"threshold": 42.195,
-			"scene": "The character breaking through a cream finish-line tape with both arms raised high, a gold laurel wreath around his head, mouth wide open in a victory shout, the tape flying apart, small gold stars bursting around him. {{runner}}"
+			"scene": "The character breaking through a cream finish-line tape with both arms raised high, a gold laurel wreath around his head, mouth wide open in a victory shout, the tape flying apart, small gold stars bursting around him. {{runner}}",
+			"recolour": "the cheering crowd behind him in soft different colours (light blue #8CC4F0, green #6DBE45, coral red #E87060) instead of gold; the laurel wreath green (#3E8E3A); the stars stay gold; the canopy at the top stays light blue and yellow."
 		},
 		{
 			"id": "running-10",
@@ -249,7 +255,8 @@
 			"group": "personal",
 			"category": "running",
 			"threshold": 50,
-			"scene": "The character jogging at sunrise with black headphones over the sweatband, eyes closed, head bobbing to the beat, a small black music note floating behind him, a big round gold sun low behind. {{runner}}"
+			"scene": "The character jogging at sunrise with black headphones over the sweatband, eyes closed, head bobbing to the beat, a small black music note floating behind him, a big round gold sun low behind. {{runner}}",
+			"recolour": "the big round sun behind him a warm sunrise orange (#F5A04A) instead of gold; the hills and bushes fresh green (#6DBE45) with darker green (#3E8E3A) details; the birds and clouds stay as they are."
 		},
 		{
 			"id": "running-100",
@@ -263,7 +270,8 @@
 			"group": "personal",
 			"category": "running",
 			"threshold": 250,
-			"scene": "The character trail running down a rocky hill, leaping from one grey rock to the next, arms out, grinning wildly, a few pebbles flying. {{runner}}"
+			"scene": "The character trail running down a rocky hill, leaping from one grey rock to the next, arms out, grinning wildly, a few pebbles flying. {{runner}}",
+			"recolour": "the rocks and boulders grey stone (#9AA0A6 with darker grey #6B7178 details) instead of gold and cream; the hillside and grass fresh green (#6DBE45) with darker green (#3E8E3A) details; the pebbles grey."
 		},
 		{
 			"id": "running-500",
@@ -277,7 +285,8 @@
 			"group": "personal",
 			"category": "ride_length",
 			"threshold": 50,
-			"scene": "The character riding a road bike, side view, a sandwich sticking out of his jersey's back pocket and a banana in his hand, cheerfully setting out on a proper long ride. {{bike}}"
+			"scene": "The character riding a road bike, side view, a sandwich sticking out of his jersey's back pocket and a banana in his hand, cheerfully setting out on a proper long ride. {{bike}}",
+			"recolour": "the hills and bushes fresh green (#6DBE45) with darker green (#3E8E3A) details instead of gold; the signpost brown wood (#8B5A2B); the snail's shell brown; the sandwich with green lettuce; the banana stays yellow."
 		},
 		{
 			"id": "ride-length-100",
@@ -313,7 +322,8 @@
 			"group": "personal",
 			"category": "ride_length",
 			"threshold": 300,
-			"scene": "The character lying flat on his back in the grass next to his road bike, arms and legs spread like a starfish, eyes closed and a huge blissful smile, a few small gold stars circling over his helmet; three empty water bottles beside him. {{bike}}"
+			"scene": "The character lying flat on his back in the grass next to his road bike, arms and legs spread like a starfish, eyes closed and a huge blissful smile, a few small gold stars circling over his helmet; three empty water bottles beside him. {{bike}}",
+			"recolour": "the grass he lies in and the background a fresh green (#6DBE45) with darker green (#3E8E3A) details meadow instead of gold; the empty water bottles light blue (#8CC4F0); the little flowers bright (red #E32636, white, light blue); the small stars over his helmet stay gold."
 		},
 		{
 			"id": "virtual-rides-50",
@@ -588,7 +598,8 @@
 			"group": "personal",
 			"category": "surprise",
 			"threshold": 12,
-			"scene": "Easter: the character on his road bike with tall cream bunny ears over his helmet and a basket of brightly painted eggs on the handlebar, one egg bouncing out and a small yellow chick hatching from it in mid-air and landing on his helmet, both of them looking equally startled. {{bike}}"
+			"scene": "Easter: the character on his road bike with tall cream bunny ears over his helmet and a basket of brightly painted eggs on the handlebar, one egg bouncing out and a small yellow chick hatching from it in mid-air and landing on his helmet, both of them looking equally startled. {{bike}}",
+			"recolour": "the eggs in the basket, in the air and on the ground painted in bright Easter colours (pink #F4A6B8, light blue #8CC4F0, lilac #B9A3E3, mint green) with simple white stripes or dots, instead of gold; the basket warm brown wicker; the chick bright yellow with an orange beak; the bunny ears cream with pink (#F4A6B8) insides; the hills, bushes and grass a fresh green."
 		},
 		{
 			"id": "surprise-everesting",
@@ -667,14 +678,16 @@
 			"group": "team",
 			"category": "team_distance",
 			"threshold": 1000,
-			"scene": "Three characters riding road bikes in a line on a road, side view, close together, the front one pointing ahead, all smiling. {{team}} {{bike}}"
+			"scene": "Three characters riding road bikes in a line on a road, side view, close together, the front one pointing ahead, all smiling. {{team}} {{bike}}",
+			"recolour": "the bushes, trees and grass along the road fresh green (#6DBE45) with darker green (#3E8E3A) details instead of gold; the road light grey."
 		},
 		{
 			"id": "team-distance-5000",
 			"group": "team",
 			"category": "team_distance",
 			"threshold": 5000,
-			"scene": "Four characters riding road bikes past a tall signpost with several blank gold arrow signs pointing in all directions (no text on them), side view, everyone looking up at it curiously. {{team}} {{bike}}"
+			"scene": "Four characters riding road bikes past a tall signpost with several blank gold arrow signs pointing in all directions (no text on them), side view, everyone looking up at it curiously. {{team}} {{bike}}",
+			"recolour": "the signpost and its arrow signs brown wood (#8B5A2B) instead of gold; the bushes, grass and tree fresh green (#6DBE45) with darker green (#3E8E3A) details; the path light sandy beige."
 		},
 		{
 			"id": "team-distance-10000",
@@ -689,7 +702,8 @@
 			"group": "team",
 			"category": "team_distance",
 			"threshold": 25000,
-			"scene": "Four characters riding road bikes in a line over the top of a small round globe, continents in gold and oceans in light blue, the riders halfway round, all grinning. {{team}} {{bike}}"
+			"scene": "Four characters riding road bikes in a line over the top of a small round globe, continents in gold and oceans in light blue, the riders halfway round, all grinning. {{team}} {{bike}}",
+			"recolour": "the continents on the globe fresh green (#6DBE45) with darker green (#3E8E3A) details instead of gold; the oceans stay light blue."
 		},
 		{
 			"id": "team-distance-50000",
@@ -703,7 +717,8 @@
 			"group": "team",
 			"category": "team_distance",
 			"threshold": 100000,
-			"scene": "Five characters riding road bikes along a gold ring orbiting a small round globe like a planet's ring, the globe with gold continents and light blue oceans, small cream stars around, everyone cheering. {{team}} {{bike}}"
+			"scene": "Five characters riding road bikes along a gold ring orbiting a small round globe like a planet's ring, the globe with gold continents and light blue oceans, small cream stars around, everyone cheering. {{team}} {{bike}}",
+			"recolour": "the continents on the globe fresh green (#6DBE45) with darker green (#3E8E3A) details instead of gold; the oceans stay light blue; the ring they ride on stays gold."
 		},
 		{
 			"id": "team-elevation-10000",
@@ -745,7 +760,8 @@
 			"group": "team",
 			"category": "team_running",
 			"threshold": 100,
-			"scene": "Three characters jogging together side by side, side view, chatting and laughing while running. {{team}} {{runner}}"
+			"scene": "Three characters jogging together side by side, side view, chatting and laughing while running. {{team}} {{runner}}",
+			"recolour": "the bushes and the land behind them fresh green (#6DBE45) with darker green (#3E8E3A) details instead of orange and gold; the path a light sandy beige (#E8D3B0); the little flowers bright (red #E32636, light blue #8CC4F0); the snail's shell brown."
 		},
 		{
 			"id": "team-running-500",
@@ -774,14 +790,16 @@
 			"group": "team",
 			"category": "team_running",
 			"threshold": 5000,
-			"scene": "Five characters running across the top of a small round globe, continents in gold and oceans in light blue, holding hands in a chain, all laughing. {{team}} {{runner}}"
+			"scene": "Five characters running across the top of a small round globe, continents in gold and oceans in light blue, holding hands in a chain, all laughing. {{team}} {{runner}}",
+			"recolour": "the continents on the globe fresh green (#6DBE45) with darker green (#3E8E3A) details instead of gold; the oceans stay light blue."
 		},
 		{
 			"id": "big-training-5",
 			"group": "team",
 			"category": "big_training",
 			"threshold": 5,
-			"scene": "Five characters riding road bikes in a tight little group, slightly from the front, all grinning at the viewer. {{team}} {{bike}}"
+			"scene": "Five characters riding road bikes in a tight little group, slightly from the front, all grinning at the viewer. {{team}} {{bike}}",
+			"recolour": "the ground and hill under the bikes a fresh green (#6DBE45) with darker green (#3E8E3A) details meadow instead of gold; the little flags in bright colours (red #E32636, light blue #8CC4F0)."
 		},
 		{
 			"id": "big-training-10",
@@ -810,7 +828,8 @@
 			"group": "team",
 			"category": "big_training",
 			"threshold": 30,
-			"scene": "A huge crowd of characters on road bikes seen from above, riding in a formation that makes a big heart shape on a cream road, all looking up and waving. {{team}} {{bike}}"
+			"scene": "A huge crowd of characters on road bikes seen from above, riding in a formation that makes a big heart shape on a cream road, all looking up and waving. {{team}} {{bike}}",
+			"recolour": "the land around the heart a fresh green (#6DBE45) with darker green (#3E8E3A) details meadow instead of gold and brown; the road that forms the heart light grey asphalt instead of cream; trees and bushes green."
 		},
 		{
 			"id": "attendances-25",
@@ -918,7 +937,8 @@
 			"group": "team",
 			"category": "team_surprise",
 			"threshold": 2,
-			"scene": "Everyone out on the same day: a huge, chaotic crowd of characters bursting through a doorway at once, all trying to get out first, on road bikes, in running shoes, squeezed together and tangled up, arms and wheels everywhere, a few falling over each other, all laughing and cheering; the door frame bending under the pressure. {{team}} {{bike}}"
+			"scene": "Everyone out on the same day: a huge, chaotic crowd of characters bursting through a doorway at once, all trying to get out first, on road bikes, in running shoes, squeezed together and tangled up, arms and wheels everywhere, a few falling over each other, all laughing and cheering; the door frame bending under the pressure. {{team}} {{bike}}",
+			"recolour": "the door and the door frame warm brown wood (#8B5A2B) instead of gold; the wall around the door light grey; the grass and the tree fresh green (#6DBE45) with darker green (#3E8E3A) details; the odd sock and the wrapper in bright colours."
 		},
 		{
 			"id": "team-surprise-round-the-clock",
