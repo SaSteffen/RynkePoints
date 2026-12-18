@@ -52,17 +52,36 @@ gh pr list --base main --head develop --state open --json url
    anything else the patch number. Start from `main`'s version. If the user named a
    version, use it, as long as it is valid semver and higher than `main`'s.
 
-3. **The entries**: English, in plain words, for administrators for now. Name the
-   part of the app that changed and the gist, in a few words ("Improved the peloton
-   display.", "Badge pictures use natural colours."). Go into detail only when the
-   change affects what counts or what a rider earns (rules, Rynke, badges,
-   imports): then one sentence on what is now different. Never say how it works,
-   why it changed, or what stayed the same. No file names, code names, issue or
-   pull request numbers, or feature numbers. Combine small or technical changes
-   into one line ("Faster pages.", "Smaller fixes to the Strava import."), and
-   leave out what nobody using the app notices (tests, CI, specs, docs, tooling)
-   unless that was the whole release. Never name a team, its place or a rider:
-   every team shows the same list.
+3. **The entries**: English, in plain words, for administrators for now. Each
+   starts with its category in brackets and a colon, then the gist in a few
+   words that name the page or part it touches ("[UI]: Improved peloton display
+   on the Team page.", "[Admin]: Fixed the Strava request warning in the usage
+   view."). The categories:
+   - **UI**: what riders see and tap, Settings included.
+   - **Rules**: what counts, what earns Rynke or a badge.
+   - **Strava**: the import, the ride re-check, the gateway.
+   - **Orga**: the organisers' views.
+   - **Admin**: the administrators' views, usage and roles.
+   - **Performance**: faster pages or work, nothing else changed.
+   - **Teams**: how riders and teams belong together.
+
+   A short hint in round brackets may follow when it tells readers what they
+   will notice (an example, the reason, or what stays as it was); fragments are
+   fine. **Rules** and changes to what a rider keeps always get one. Never
+   explain how it works in detail: thresholds, numbers of steps and the like. No file names, code names, issue or pull request numbers, or
+   feature numbers. Combine small or technical changes into one line
+   ("[Performance]: Faster rider pages.", "[Strava]: Smaller fixes to the
+   import."), and leave out what nobody using the app notices (tests, CI,
+   specs, docs, tooling) unless that was the whole release. Never name a team,
+   its place or a rider: every team shows the same list. A test checks the
+   "[Category]: " start.
+
+   | Too long | Right |
+   |---|---|
+   | In the peloton, a rider far ahead no longer rides alone in the breakaway while others are clearly ahead of the bunch too: everyone with more than twice the middle rider's Rynke now joins them. | [UI]: Improved peloton display on the Team page (a rider far ahead shares the breakaway with everyone clearly ahead of the bunch). |
+   | Each call to Strava now waits for one database step afterwards instead of three, so imports, new rides and the checks for edited rides get through their work sooner. | [Performance]: Faster imports and admin pages. |
+   | Virtual rides no longer need a lowest average speed where a team's rules say so, so an indoor climb that ends on the summit counts. Rides outdoors keep their lowest speed, and the rules handout names the change. | [Rules]: Virtual rides need no minimum average speed (indoor climbs to the summit count; outdoor rides unchanged). |
+   | Strava updates about a rider reach only the rider's own team. *(right length, but nobody can place it)* | [Strava]: The gateway passes Strava's notices about a rider only to the rider's own team, not every team. |
 
 4. **Ask the user** to confirm the version and the entries, showing both. Change them
    as asked.
