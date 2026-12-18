@@ -16,7 +16,7 @@ team, place or rider: every team shows the same list.
 
 ## 1.11.0
 
-- [UI]: Improved peloton display on the Team page.
+- [UI]: Improved peloton display on the Team page (a rider far ahead shares the breakaway with everyone clearly ahead of the bunch).
 
 ## 1.10.0
 

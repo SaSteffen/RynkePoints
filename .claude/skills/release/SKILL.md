@@ -65,11 +65,10 @@ gh pr list --base main --head develop --state open --json url
    - **Performance**: faster pages or work, nothing else changed.
    - **Teams**: how riders and teams belong together.
 
-   Go into detail only for **Rules** and changes to what a rider keeps: say what
-   is now different, then a short hint in round brackets (an example, the
-   reason, or what stays as it was) so readers know whom it touches; fragments
-   are fine. Otherwise never say how it works, why it changed, or what stayed
-   the same. No file names, code names, issue or pull request numbers, or
+   A short hint in round brackets may follow when it tells readers what they
+   will notice (an example, the reason, or what stays as it was); fragments are
+   fine. **Rules** and changes to what a rider keeps always get one. Never
+   explain how it works in detail: thresholds, numbers of steps and the like. No file names, code names, issue or pull request numbers, or
    feature numbers. Combine small or technical changes into one line
    ("[Performance]: Faster rider pages.", "[Strava]: Smaller fixes to the
    import."), and leave out what nobody using the app notices (tests, CI,
@@ -79,7 +78,7 @@ gh pr list --base main --head develop --state open --json url
 
    | Too long | Right |
    |---|---|
-   | In the peloton, a rider far ahead no longer rides alone in the breakaway while others are clearly ahead of the bunch too: everyone with more than twice the middle rider's Rynke now joins them. | [UI]: Improved peloton display on the Team page. |
+   | In the peloton, a rider far ahead no longer rides alone in the breakaway while others are clearly ahead of the bunch too: everyone with more than twice the middle rider's Rynke now joins them. | [UI]: Improved peloton display on the Team page (a rider far ahead shares the breakaway with everyone clearly ahead of the bunch). |
    | Each call to Strava now waits for one database step afterwards instead of three, so imports, new rides and the checks for edited rides get through their work sooner. | [Performance]: Faster imports and admin pages. |
    | Virtual rides no longer need a lowest average speed where a team's rules say so, so an indoor climb that ends on the summit counts. Rides outdoors keep their lowest speed, and the rules handout names the change. | [Rules]: Virtual rides need no minimum average speed (indoor climbs to the summit count; outdoor rides unchanged). |
    | Strava updates about a rider reach only the rider's own team. *(right length, but nobody can place it)* | [Strava]: The gateway passes Strava's notices about a rider only to the rider's own team, not every team. |
