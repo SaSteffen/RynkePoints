@@ -53,29 +53,36 @@ gh pr list --base main --head develop --state open --json url
    version, use it, as long as it is valid semver and higher than `main`'s.
 
 3. **The entries**: English, in plain words, for administrators for now. Each
-   starts with the part of the app it touches, as administrators know it from the
-   app (Peloton, Badges, Rules, Team page, Start page, Settings, Usage view,
-   Admin, Orga rider list, Strava import, Ride re-check, Strava gateway, …), then
-   a colon and the gist in a few words ("Peloton: improved display.", "Usage
-   view: fixed the Strava request warning."). The part is what makes even a
-   technical change placeable. Go into detail only when the change affects what
-   counts or what a rider earns (rules, Rynke, badges, imports): say what is now
-   different, then a short hint in brackets (an example, the reason, or what
-   stays as it was) so readers know whom it touches; fragments are fine.
-   Otherwise never say how it works, why it
-   changed, or what stayed the same. No file names, code names, issue or
-   pull request numbers, or feature numbers. Combine small or technical changes
-   into one line ("Rider pages: faster.", "Strava import: smaller fixes."), and
-   leave out what nobody using the app notices (tests, CI, specs, docs, tooling)
-   unless that was the whole release. Never name a team, its place or a rider:
-   every team shows the same list.
+   starts with its category in brackets and a colon, then the gist in a few
+   words that name the page or part it touches ("[UI]: Improved peloton display
+   on the Team page.", "[Admin]: Fixed the Strava request warning in the usage
+   view."). The categories:
+   - **UI**: what riders see and tap, Settings included.
+   - **Rules**: what counts, what earns Rynke or a badge.
+   - **Strava**: the import, the ride re-check, the gateway.
+   - **Orga**: the organisers' views.
+   - **Admin**: the administrators' views, usage and roles.
+   - **Performance**: faster pages or work, nothing else changed.
+   - **Teams**: how riders and teams belong together.
+
+   Go into detail only for **Rules** and changes to what a rider keeps: say what
+   is now different, then a short hint in round brackets (an example, the
+   reason, or what stays as it was) so readers know whom it touches; fragments
+   are fine. Otherwise never say how it works, why it changed, or what stayed
+   the same. No file names, code names, issue or pull request numbers, or
+   feature numbers. Combine small or technical changes into one line
+   ("[Performance]: Faster rider pages.", "[Strava]: Smaller fixes to the
+   import."), and leave out what nobody using the app notices (tests, CI,
+   specs, docs, tooling) unless that was the whole release. Never name a team,
+   its place or a rider: every team shows the same list. A test checks the
+   "[Category]: " start.
 
    | Too long | Right |
    |---|---|
-   | In the peloton, a rider far ahead no longer rides alone in the breakaway while others are clearly ahead of the bunch too: everyone with more than twice the middle rider's Rynke now joins them. | Peloton: improved display. |
-   | Each call to Strava now waits for one database step afterwards instead of three, so imports, new rides and the checks for edited rides get through their work sooner. | Performance: faster imports and admin pages. |
-   | Virtual rides no longer need a lowest average speed where a team's rules say so, so an indoor climb that ends on the summit counts. Rides outdoors keep their lowest speed, and the rules handout names the change. | Rules: virtual rides need no minimum average speed (indoor climbs to the summit count; outdoor rides unchanged). |
-   | Strava updates about a rider reach only the rider's own team. *(right length, but nobody can place it)* | Strava gateway: Strava's notices about a rider reach only the rider's own team, not every team. |
+   | In the peloton, a rider far ahead no longer rides alone in the breakaway while others are clearly ahead of the bunch too: everyone with more than twice the middle rider's Rynke now joins them. | [UI]: Improved peloton display on the Team page. |
+   | Each call to Strava now waits for one database step afterwards instead of three, so imports, new rides and the checks for edited rides get through their work sooner. | [Performance]: Faster imports and admin pages. |
+   | Virtual rides no longer need a lowest average speed where a team's rules say so, so an indoor climb that ends on the summit counts. Rides outdoors keep their lowest speed, and the rules handout names the change. | [Rules]: Virtual rides need no minimum average speed (indoor climbs to the summit count; outdoor rides unchanged). |
+   | Strava updates about a rider reach only the rider's own team. *(right length, but nobody can place it)* | [Strava]: The gateway passes Strava's notices about a rider only to the rider's own team, not every team. |
 
 4. **Ask the user** to confirm the version and the entries, showing both. Change them
    as asked.

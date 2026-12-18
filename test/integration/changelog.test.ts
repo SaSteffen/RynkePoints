@@ -70,8 +70,9 @@ describe("CHANGELOG", () => {
 			expect(version).toMatch(SEMVER);
 			expect(changes.length, version).toBeGreaterThan(0);
 			for (const change of changes) {
-				// Plain sentences: the page shows no Markdown formatting.
-				expect(change, version).not.toMatch(/[*`[<]/);
+				// "[Category]: " first, then plain text: the page shows no
+				// Markdown formatting.
+				expect(change, version).toMatch(/^\[[A-Z][A-Za-z ]*\]: [^*`[<]+$/);
 			}
 		}
 		for (let i = 1; i < CHANGELOG.length; i++) {
