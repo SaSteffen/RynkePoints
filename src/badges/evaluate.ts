@@ -472,13 +472,6 @@ function traditions(
 	const triathlon = [...new Set(rides.map((r) => r.date))]
 		.sort()
 		.find((date) => runDays.has(date) && swimDays.has(date));
-	const firstOutdoor = (month: 6 | 12) =>
-		outdoor
-			.filter((r) => isSolstice(r.date, month))
-			.map((r) => r.date)
-			.sort()[0];
-	const winterSolstice = firstOutdoor(12);
-	const summerSolstice = firstOutdoor(6);
 	const easter = [...days].sort().find((date) => {
 		const sunday = easterSunday(Number(date.slice(0, 4)));
 		return date === sunday || date === addDays(sunday, 1);
@@ -495,12 +488,12 @@ function traditions(
 			.filter((r) => monthDay(r.date) === "03-14" && r.distanceM >= PI_M)
 			.map((r) => r.date)
 			.sort()[0],
-		// Both days, dated with the later one (the June solstice in a season
-		// from September).
-		solstice:
-			winterSolstice && summerSolstice
-				? [winterSolstice, summerSolstice].sort()[1]
-				: undefined,
+		// Either day is enough, dated with the first one ridden (the December
+		// solstice in a season from September).
+		solstice: outdoor
+			.filter((r) => isSolstice(r.date, 12) || isSolstice(r.date, 6))
+			.map((r) => r.date)
+			.sort()[0],
 		easter,
 		everesting: firstReached(
 			rides,

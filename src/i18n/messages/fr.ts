@@ -1004,7 +1004,7 @@ export const fr: Catalog = {
 		"Au moins 31,4 kilomètres d'une traite le jour de Pi, le 14 mars.",
 	"badges.surprise.solstice": "Solstice",
 	"badges.surprise.solstice.for":
-		"Sorti·e dehors le jour le plus court et le plus long de l'année.",
+		"Sorti·e dehors le jour le plus court ou le plus long de l'année.",
 	"badges.surprise.easter": "Pâques",
 	"badges.surprise.easter.for": "En sortie à Pâques.",
 	"badges.surprise.everesting": "Everesting",

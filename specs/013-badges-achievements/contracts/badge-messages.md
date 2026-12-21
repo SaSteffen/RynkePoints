@@ -124,7 +124,7 @@ mirroring them:
 | `stage-rider` | Etappenfahrer | "Drei Tage am Stück je 100 Kilometer – wie auf der Tour." |
 | `triathlon` | Dreikampf | "Radfahren, Laufen und Schwimmen an einem Tag." |
 | `pi-day` | Kreiszahl | "Am Pi-Tag, dem 14. März, mindestens 31,4 Kilometer am Stück gefahren." |
-| `solstice` | Sonnenwende | "Draußen gefahren am kürzesten und am längsten Tag des Jahres." |
+| `solstice` | Sonnenwende | "Draußen gefahren am kürzesten oder am längsten Tag des Jahres." |
 | `easter` | Ostern | "An Ostern unterwegs gewesen." |
 | `everesting` | Everesting | "In einem Monat 8.848 Höhenmeter gesammelt – einmal Mount Everest." |
 | `festive-team` | Festive Team | "Zwischen Heiligabend und Silvester ist das ganze Team gefahren." |

@@ -949,7 +949,7 @@ export const is: Catalog = {
 		"Hjólaði minnst 31,4 kílómetra í einni lotu á pí-deginum, 14. mars.",
 	"badges.surprise.solstice": "Sólstöður",
 	"badges.surprise.solstice.for":
-		"Hjólaði úti á stysta og lengsta degi ársins.",
+		"Hjólaði úti á stysta eða lengsta degi ársins.",
 	"badges.surprise.easter": "Páskar",
 	"badges.surprise.easter.for": "Úti á ferðinni um páskana.",
 	"badges.surprise.everesting": "Everesting",

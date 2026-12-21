@@ -97,8 +97,9 @@ export interface Badge {
  * follows the real solstice days.
  * 11: a winter day needs an outdoor ride of at least 2 km, and the pause rule
  * no longer keeps one out (src/badges/winter.ts).
+ * 12: one solstice is enough for the solstice badge, December's or June's.
  */
-export const BADGE_CATALOG_VERSION = 11;
+export const BADGE_CATALOG_VERSION = 12;
 
 /** In the spec's order: personal first, then team. */
 export const BADGE_CATEGORIES: readonly BadgeCategory[] = [
@@ -368,7 +369,7 @@ const SURPRISE_DAYS: Readonly<Record<string, readonly string[]>> = {
 
 /**
  * Whether a season `window` holds the days `badge` can be earned on (feature
- * 039): a winter category's month, a dated surprise's day, both solstices,
+ * 039): a winter category's month, a dated surprise's day, a solstice,
  * Easter Sunday or Monday, and a new year after the season start for
  * Winterschlaf beendet. Every other badge can be earned on any day.
  */
@@ -382,7 +383,7 @@ function inSeason(badge: Badge, dates: readonly string[]): boolean {
 	const name = surpriseName(badge);
 	if (name === null) return true;
 	if (name === "solstice") {
-		return ([6, 12] as const).every((month) =>
+		return ([6, 12] as const).some((month) =>
 			dates.some((d) => isSolstice(d, month)),
 		);
 	}

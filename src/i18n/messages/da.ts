@@ -946,7 +946,7 @@ export const da: Catalog = {
 		"Kørte mindst 31,4 kilometer i ét stræk på pi-dagen, 14. marts.",
 	"badges.surprise.solstice": "Solhverv",
 	"badges.surprise.solstice.for":
-		"Kørte udendørs på årets korteste og længste dag.",
+		"Kørte udendørs på årets korteste eller længste dag.",
 	"badges.surprise.easter": "Påske",
 	"badges.surprise.easter.for": "Ude og cykle i påsken.",
 	"badges.surprise.everesting": "Everesting",

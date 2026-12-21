@@ -965,7 +965,7 @@ export const nl: Catalog = {
 		"Op Pi-dag, 14 maart, minstens 31,4 kilometer in één keer gereden.",
 	"badges.surprise.solstice": "Zonnewende",
 	"badges.surprise.solstice.for":
-		"Buiten gereden op de kortste en de langste dag van het jaar.",
+		"Buiten gereden op de kortste of de langste dag van het jaar.",
 	"badges.surprise.easter": "Pasen",
 	"badges.surprise.easter.for": "Met Pasen onderweg.",
 	"badges.surprise.everesting": "Everesting",

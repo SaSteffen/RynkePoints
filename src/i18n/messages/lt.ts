@@ -987,7 +987,7 @@ export const lt: Catalog = {
 		"Pi dieną, kovo 14-ąją, vienu ypu nuvažiuota bent 31,4 kilometro.",
 	"badges.surprise.solstice": "Saulėgrįža",
 	"badges.surprise.solstice.for":
-		"Važiuota lauke trumpiausią ir ilgiausią metų dieną.",
+		"Važiuota lauke trumpiausią arba ilgiausią metų dieną.",
 	"badges.surprise.easter": "Velykos",
 	"badges.surprise.easter.for": "Lauke per Velykas.",
 	"badges.surprise.everesting": "Everesting",

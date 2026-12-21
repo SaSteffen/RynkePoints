@@ -824,28 +824,36 @@ describe("evaluateBadges for the surprise badges of part F", () => {
 	});
 
 	describe("Sonnenwende", () => {
-		it("is earned on 21 June after a ride on 21 December (US8 6)", () => {
+		it("is earned on either solstice (US8 6)", () => {
+			for (const date of ["2026-12-21", "2027-06-21"]) {
+				expect(surprises({ rides: [outdoor(date, 20)] })).toEqual([
+					{ badgeId: "surprise-solstice", earnedOn: date },
+				]);
+			}
+		});
+
+		it("is earned once, dated with the first solstice ridden", () => {
 			expect(
 				surprises({
-					rides: [outdoor("2026-12-21", 20), outdoor("2027-06-21", 20)],
+					rides: [outdoor("2027-06-21", 20), outdoor("2026-12-21", 20)],
 				}),
-			).toEqual([{ badgeId: "surprise-solstice", earnedOn: "2027-06-21" }]);
+			).toEqual([{ badgeId: "surprise-solstice", earnedOn: "2026-12-21" }]);
 		});
 
 		it("counts outdoor rides only", () => {
 			expect(
 				surprises({
-					rides: [virtual("2026-12-21", 20), outdoor("2027-06-21", 20)],
+					rides: [virtual("2026-12-21", 20), virtual("2027-06-21", 20)],
 				}),
 			).toEqual([]);
 			expect(
 				surprises({
-					rides: [outdoor("2026-12-21", 20), virtual("2027-06-21", 20)],
+					rides: [virtual("2026-12-21", 20), outdoor("2027-06-21", 20)],
 				}),
-			).toEqual([]);
+			).toEqual([{ badgeId: "surprise-solstice", earnedOn: "2027-06-21" }]);
 		});
 
-		it("is dated with the later day when June comes first", () => {
+		it("is dated with the June one when June comes first", () => {
 			const calendarYear = {
 				seasonStart: "2026-01-01",
 				windowStart: "2026-01-01",
@@ -856,12 +864,19 @@ describe("evaluateBadges for the surprise badges of part F", () => {
 					{ rides: [outdoor("2026-06-21", 20), outdoor("2026-12-21", 20)] },
 					calendarYear,
 				),
-			).toEqual([{ badgeId: "surprise-solstice", earnedOn: "2026-12-21" }]);
+			).toEqual([{ badgeId: "surprise-solstice", earnedOn: "2026-06-21" }]);
 		});
 
-		it("needs both days", () => {
-			expect(surprises({ rides: [outdoor("2027-06-21", 20)] })).toEqual([]);
-			expect(surprises({ rides: [outdoor("2026-12-21", 20)] })).toEqual([]);
+		it("needs one of the two days", () => {
+			expect(
+				surprises({
+					rides: [
+						outdoor("2026-12-20", 20),
+						outdoor("2026-12-22", 20),
+						outdoor("2027-06-20", 20),
+					],
+				}),
+			).toEqual([]);
 		});
 
 		it("follows the solstices when they move (22 December, 20 June)", () => {
@@ -875,7 +890,7 @@ describe("evaluateBadges for the surprise badges of part F", () => {
 					{ rides: [outdoor("2027-12-22", 20), outdoor("2028-06-20", 20)] },
 					nextSeason,
 				),
-			).toEqual([{ badgeId: "surprise-solstice", earnedOn: "2028-06-20" }]);
+			).toEqual([{ badgeId: "surprise-solstice", earnedOn: "2027-12-22" }]);
 			expect(
 				surprises(
 					{ rides: [outdoor("2027-12-21", 20), outdoor("2028-06-21", 20)] },

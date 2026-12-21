@@ -162,8 +162,8 @@ describe("badge catalog", () => {
 		expect(new Set(BADGES.map((b) => b.id)).size).toBe(132);
 	});
 
-	it("is at version 11 since the winter days' own ride rule", () => {
-		expect(BADGE_CATALOG_VERSION).toBe(11);
+	it("is at version 12 since one solstice is enough", () => {
+		expect(BADGE_CATALOG_VERSION).toBe(12);
 	});
 
 	it("puts the Tour de Paris after the winter months and before the surprises (021)", () => {

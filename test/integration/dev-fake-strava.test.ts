@@ -802,11 +802,11 @@ describe("sample riders in every state (US2)", { timeout: 20_000 }, () => {
 		]) {
 			expect(earned.has(id)).toBe(true);
 		}
-		// The summer solstice is still to come: nothing for both yet.
-		expect(earned.has("surprise-solstice")).toBe(false);
+		// The December solstice alone earns it; the summer one is still to come.
+		expect(earned.get("surprise-solstice")).toBe("2026-12-21");
 		const page = await mePage("990017");
 		expect(page).toContain(escapeHtml(de["badges.surprise.easter.for"]));
-		expect(page).not.toContain(escapeHtml(de["badges.surprise.solstice.for"]));
+		expect(page).toContain(escapeHtml(de["badges.surprise.solstice.for"]));
 	});
 
 	it("shows every sample rider the team's badges and progress (013 US4)", async () => {
