@@ -75,7 +75,8 @@
 			"fit": {
 				"x": -1,
 				"y": 3.4
-			}
+			},
+			"recolour": "the hills and the summit fresh meadow green (#6DBE45) with a darker green (#3E8E41) for the far hill, the winding path and the road light stone grey (#C9C4BA), the bushes and grass tufts green, the pebbles warm grey-brown, the summit flag bright red (#E2231A), the small stars yellow (#FFD23F), the clouds white; the sky stays white"
 		},
 		{
 			"id": "elevation-5000",
@@ -437,7 +438,7 @@
 			"category": "virtual_rides",
 			"threshold": 250,
 			"scene": "The character pedalling on his road bike on an indoor trainer, facing a big black-framed screen that shows a tiny version of himself riding along a road over rolling gold hills; he leans forward, racing his own picture, tongue out. {{bike}} {{trainer}}",
-			"recolour": "the walls stay white; the floor mat light grey (#C9CDD2); the poster white with a red (#E32636) bike instead of gold; the shelf brown wood (#8B5A2B); the bottles red and green; on the screen green hills (#6DBE45) under the light blue sky instead of gold; the fan stays black."
+			"recolour": "the green patches inside the bike frame and behind the rider become the plain white wall; the floor mat stays light green, the screen stays as it is"
 		},
 		{
 			"id": "virtual-rides-500",
@@ -447,7 +448,8 @@
 			"scene": "The character pedalling on his road bike on an indoor trainer with eyes closed and a dreamy smile, a big cream thought bubble above him showing him riding over snowy mountains in the sunshine. {{bike}} {{trainer}}",
 			"fit": {
 				"zoom": 0.92
-			}
+			},
+			"edit": "remove the round border line and the beige fill inside it, so the room is plain white like the rest; the fan light grey (#B8BCC2) with dark grey blades, the plant green leaves in a terracotta pot (#C8643C), the shelf light wood, the towel light blue (#7FB8E6) with white stripes, the bottle stays; the dream bubble keeps its blue sky and snowy mountains"
 		},
 		{
 			"id": "virtual-rides-1000",
@@ -715,7 +717,8 @@
 			"fit": {
 				"x": -6,
 				"y": 1.7
-			}
+			},
+			"edit": "no black night sky any more: a bright winter day, pale blue winter sky (#CFE6F5) with falling white snowflakes, snowy white ground with a few dark green snowy fir trees in the back; remove the 500 bike computer from the handlebar; keep the rider, the gingerbread, the steam clouds, the penguin and the coloured fairy lights"
 		},
 		{
 			"id": "surprise-stage-rider",
@@ -738,7 +741,8 @@
 			"fit": {
 				"x": -6,
 				"y": 4.2
-			}
+			},
+			"edit": "remove the white cape flying from his neck; everything else stays; the tree in the back green with a brown trunk, the hill green, the energy bottle orange"
 		},
 		{
 			"id": "surprise-pi-day",
@@ -1109,7 +1113,8 @@
 			"group": "personal",
 			"category": "tour_de_paris",
 			"threshold": 1,
-			"scene": "Placeholder until the tour's places are known (feature 021 Phase 2): day 1 of the Tour de Paris, the character riding a stage of it. {{bike}}"
+			"scene": "Placeholder until the tour's places are known (feature 021 Phase 2): day 1 of the Tour de Paris, the character riding a stage of it. {{bike}}",
+			"recolour": "the Eiffel Tower its real bronze brown (#7A5A3A) with darker lattice lines, the café awning red (#C8202A) and white stripes, the café front and chair dark green (#2F5D3A), the café window light blue glass, the pavement kerb light stone grey, the cobblestones grey (#9A9A9A) with darker grey joints instead of mint green, the trees and bushes behind fresh green (#6DBE45), the mouse warm grey-brown, the pigeon blue-grey, the croissant golden brown (#D9963B), the TOUR flag white with black letters, the French flag blue white red; the sky stays blue, the coin-yellow bike and jersey stay"
 		},
 		{
 			"id": "tour-de-paris-2",
