@@ -466,7 +466,7 @@ Höhenmeter gemeinsam
 Die Rad-Höhenmeter des ganzen Teams.
 [img /badges/team-elevation-100000.svg?v=8ae5ce6c86]
 100.000 m
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1]
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9]
 50.000 m
 [img /badges/team-elevation-10000.svg?v=d0aad07ad5]
 10.000 m
@@ -526,7 +526,7 @@ Kármán-Linie
 Alle Rider zusammen sind in dieser Saison 100.000 m bergauf gefahren.
 erreicht am 26.09.2026
 Teilen
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1] 50.000 m
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9] 50.000 m
 Fünfmal Everest
 Alle Rider zusammen sind in dieser Saison 50.000 m bergauf gefahren.
 erreicht am 13.09.2026
@@ -991,7 +991,7 @@ Höhenmeter gemeinsam
 Die Rad-Höhenmeter des ganzen Teams.
 [img /badges/team-elevation-100000.svg?v=8ae5ce6c86]
 100.000 m
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1]
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9]
 50.000 m
 [img /badges/team-elevation-10000.svg?v=d0aad07ad5]
 10.000 m
@@ -1061,7 +1061,7 @@ Kármán-Linie
 Alle Rider zusammen sind in dieser Saison 100.000 m bergauf gefahren.
 erreicht am 26.09.2026
 Teilen
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1] 50.000 m
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9] 50.000 m
 Fünfmal Everest
 Alle Rider zusammen sind in dieser Saison 50.000 m bergauf gefahren.
 erreicht am 13.09.2026
@@ -1613,7 +1613,7 @@ Trainings-Rynke
 Alle deine Trainings-Rynke.
 [img /badges/training-rynke-300.svg?v=f9ae9b351b]
 300 Rynke
-[img /badges/training-rynke-250.svg?v=46e45293b0]
+[img /badges/training-rynke-250.svg?v=3ab568c31e]
 250 Rynke
 [img /badges/training-rynke-200.svg?v=dee853df3a]
 200 Rynke
@@ -1708,7 +1708,7 @@ Höhenmeter gemeinsam
 Die Rad-Höhenmeter des ganzen Teams.
 [img /badges/team-elevation-100000.svg?v=8ae5ce6c86]
 100.000 m
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1]
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9]
 50.000 m
 [img /badges/team-elevation-10000.svg?v=d0aad07ad5]
 10.000 m
@@ -1768,7 +1768,7 @@ Dauerbrenner
 Du hast in dieser Saison 300 Rynke im Training gesammelt.
 erreicht am 03.10.2026
 Teilen
-[img /badges/training-rynke-250.svg?v=46e45293b0] 250 Rynke
+[img /badges/training-rynke-250.svg?v=3ab568c31e] 250 Rynke
 Gut im Saft
 Du hast in dieser Saison 250 Rynke im Training gesammelt.
 erreicht am 30.09.2026
@@ -1863,7 +1863,7 @@ Kármán-Linie
 Alle Rider zusammen sind in dieser Saison 100.000 m bergauf gefahren.
 erreicht am 26.09.2026
 Teilen
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1] 50.000 m
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9] 50.000 m
 Fünfmal Everest
 Alle Rider zusammen sind in dieser Saison 50.000 m bergauf gefahren.
 erreicht am 13.09.2026
@@ -2423,7 +2423,7 @@ Trainings-Rynke
 Alle deine Trainings-Rynke.
 [img /badges/training-rynke-300.svg?v=f9ae9b351b]
 300 Rynke
-[img /badges/training-rynke-250.svg?v=46e45293b0]
+[img /badges/training-rynke-250.svg?v=3ab568c31e]
 250 Rynke
 [img /badges/training-rynke-200.svg?v=dee853df3a]
 200 Rynke
@@ -2526,7 +2526,7 @@ Höhenmeter gemeinsam
 Die Rad-Höhenmeter des ganzen Teams.
 [img /badges/team-elevation-100000.svg?v=8ae5ce6c86]
 100.000 m
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1]
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9]
 50.000 m
 [img /badges/team-elevation-10000.svg?v=d0aad07ad5]
 10.000 m
@@ -2581,7 +2581,7 @@ Dauerbrenner
 Du hast in dieser Saison 300 Rynke im Training gesammelt.
 erreicht am 05.10.2026
 Teilen
-[img /badges/training-rynke-250.svg?v=46e45293b0] 250 Rynke
+[img /badges/training-rynke-250.svg?v=3ab568c31e] 250 Rynke
 Gut im Saft
 Du hast in dieser Saison 250 Rynke im Training gesammelt.
 erreicht am 30.09.2026
@@ -2696,7 +2696,7 @@ Kármán-Linie
 Alle Rider zusammen sind in dieser Saison 100.000 m bergauf gefahren.
 erreicht am 26.09.2026
 Teilen
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1] 50.000 m
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9] 50.000 m
 Fünfmal Everest
 Alle Rider zusammen sind in dieser Saison 50.000 m bergauf gefahren.
 erreicht am 13.09.2026
@@ -3235,7 +3235,7 @@ Höhenmeter gemeinsam
 Die Rad-Höhenmeter des ganzen Teams.
 [img /badges/team-elevation-100000.svg?v=8ae5ce6c86]
 100.000 m
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1]
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9]
 50.000 m
 [img /badges/team-elevation-10000.svg?v=d0aad07ad5]
 10.000 m
@@ -3320,7 +3320,7 @@ Kármán-Linie
 Alle Rider zusammen sind in dieser Saison 100.000 m bergauf gefahren.
 erreicht am 26.09.2026
 Teilen
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1] 50.000 m
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9] 50.000 m
 Fünfmal Everest
 Alle Rider zusammen sind in dieser Saison 50.000 m bergauf gefahren.
 erreicht am 13.09.2026
@@ -3955,7 +3955,7 @@ Höhenmeter gemeinsam
 Die Rad-Höhenmeter des ganzen Teams.
 [img /badges/team-elevation-100000.svg?v=8ae5ce6c86]
 100.000 m
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1]
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9]
 50.000 m
 [img /badges/team-elevation-10000.svg?v=d0aad07ad5]
 10.000 m
@@ -4060,7 +4060,7 @@ Kármán-Linie
 Alle Rider zusammen sind in dieser Saison 100.000 m bergauf gefahren.
 erreicht am 26.09.2026
 Teilen
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1] 50.000 m
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9] 50.000 m
 Fünfmal Everest
 Alle Rider zusammen sind in dieser Saison 50.000 m bergauf gefahren.
 erreicht am 13.09.2026
@@ -4546,7 +4546,7 @@ Höhenmeter gemeinsam
 Die Rad-Höhenmeter des ganzen Teams.
 [img /badges/team-elevation-100000.svg?v=8ae5ce6c86]
 100.000 m
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1]
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9]
 50.000 m
 [img /badges/team-elevation-10000.svg?v=d0aad07ad5]
 10.000 m
@@ -4631,7 +4631,7 @@ Kármán-Linie
 Alle Rider zusammen sind in dieser Saison 100.000 m bergauf gefahren.
 erreicht am 26.09.2026
 Teilen
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1] 50.000 m
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9] 50.000 m
 Fünfmal Everest
 Alle Rider zusammen sind in dieser Saison 50.000 m bergauf gefahren.
 erreicht am 13.09.2026
@@ -5339,7 +5339,7 @@ Höhenmeter gemeinsam
 Die Rad-Höhenmeter des ganzen Teams.
 [img /badges/team-elevation-100000.svg?v=8ae5ce6c86]
 100.000 m
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1]
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9]
 50.000 m
 [img /badges/team-elevation-10000.svg?v=d0aad07ad5]
 10.000 m
@@ -5434,7 +5434,7 @@ Kármán-Linie
 Alle Rider zusammen sind in dieser Saison 100.000 m bergauf gefahren.
 erreicht am 26.09.2026
 Teilen
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1] 50.000 m
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9] 50.000 m
 Fünfmal Everest
 Alle Rider zusammen sind in dieser Saison 50.000 m bergauf gefahren.
 erreicht am 13.09.2026
@@ -5999,7 +5999,7 @@ Höhenmeter gemeinsam
 Die Rad-Höhenmeter des ganzen Teams.
 [img /badges/team-elevation-100000.svg?v=8ae5ce6c86]
 100.000 m
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1]
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9]
 50.000 m
 [img /badges/team-elevation-10000.svg?v=d0aad07ad5]
 10.000 m
@@ -6119,7 +6119,7 @@ Kármán-Linie
 Alle Rider zusammen sind in dieser Saison 100.000 m bergauf gefahren.
 erreicht am 26.09.2026
 Teilen
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1] 50.000 m
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9] 50.000 m
 Fünfmal Everest
 Alle Rider zusammen sind in dieser Saison 50.000 m bergauf gefahren.
 erreicht am 13.09.2026
@@ -6566,7 +6566,7 @@ Höhenmeter gemeinsam
 Die Rad-Höhenmeter des ganzen Teams.
 [img /badges/team-elevation-100000.svg?v=8ae5ce6c86]
 100.000 m
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1]
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9]
 50.000 m
 [img /badges/team-elevation-10000.svg?v=d0aad07ad5]
 10.000 m
@@ -6631,7 +6631,7 @@ Kármán-Linie
 Alle Rider zusammen sind in dieser Saison 100.000 m bergauf gefahren.
 erreicht am 26.09.2026
 Teilen
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1] 50.000 m
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9] 50.000 m
 Fünfmal Everest
 Alle Rider zusammen sind in dieser Saison 50.000 m bergauf gefahren.
 erreicht am 13.09.2026
@@ -7214,7 +7214,7 @@ Alle deine Trainings-Rynke.
 400 Rynke
 [img /badges/training-rynke-300.svg?v=f9ae9b351b]
 300 Rynke
-[img /badges/training-rynke-250.svg?v=46e45293b0]
+[img /badges/training-rynke-250.svg?v=3ab568c31e]
 250 Rynke
 [img /badges/training-rynke-200.svg?v=dee853df3a]
 200 Rynke
@@ -7313,7 +7313,7 @@ Höhenmeter gemeinsam
 Die Rad-Höhenmeter des ganzen Teams.
 [img /badges/team-elevation-100000.svg?v=8ae5ce6c86]
 100.000 m
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1]
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9]
 50.000 m
 [img /badges/team-elevation-10000.svg?v=d0aad07ad5]
 10.000 m
@@ -7423,7 +7423,7 @@ Dauerbrenner
 Du hast in dieser Saison 300 Rynke im Training gesammelt.
 erreicht am 21.09.2026
 Teilen
-[img /badges/training-rynke-250.svg?v=46e45293b0] 250 Rynke
+[img /badges/training-rynke-250.svg?v=3ab568c31e] 250 Rynke
 Gut im Saft
 Du hast in dieser Saison 250 Rynke im Training gesammelt.
 erreicht am 20.09.2026
@@ -7528,7 +7528,7 @@ Kármán-Linie
 Alle Rider zusammen sind in dieser Saison 100.000 m bergauf gefahren.
 erreicht am 26.09.2026
 Teilen
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1] 50.000 m
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9] 50.000 m
 Fünfmal Everest
 Alle Rider zusammen sind in dieser Saison 50.000 m bergauf gefahren.
 erreicht am 13.09.2026
@@ -7990,7 +7990,7 @@ Höhenmeter gemeinsam
 Die Rad-Höhenmeter des ganzen Teams.
 [img /badges/team-elevation-100000.svg?v=8ae5ce6c86]
 100.000 m
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1]
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9]
 50.000 m
 [img /badges/team-elevation-10000.svg?v=d0aad07ad5]
 10.000 m
@@ -8075,7 +8075,7 @@ Kármán-Linie
 Alle Rider zusammen sind in dieser Saison 100.000 m bergauf gefahren.
 erreicht am 26.09.2026
 Teilen
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1] 50.000 m
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9] 50.000 m
 Fünfmal Everest
 Alle Rider zusammen sind in dieser Saison 50.000 m bergauf gefahren.
 erreicht am 13.09.2026
@@ -8709,7 +8709,7 @@ Höhenmeter gemeinsam
 Die Rad-Höhenmeter des ganzen Teams.
 [img /badges/team-elevation-100000.svg?v=8ae5ce6c86]
 100.000 m
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1]
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9]
 50.000 m
 [img /badges/team-elevation-10000.svg?v=d0aad07ad5]
 10.000 m
@@ -8824,7 +8824,7 @@ Kármán-Linie
 Alle Rider zusammen sind in dieser Saison 100.000 m bergauf gefahren.
 erreicht am 26.09.2026
 Teilen
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1] 50.000 m
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9] 50.000 m
 Fünfmal Everest
 Alle Rider zusammen sind in dieser Saison 50.000 m bergauf gefahren.
 erreicht am 13.09.2026
@@ -9459,7 +9459,7 @@ Höhenmeter gemeinsam
 Die Rad-Höhenmeter des ganzen Teams.
 [img /badges/team-elevation-100000.svg?v=8ae5ce6c86]
 100.000 m
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1]
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9]
 50.000 m
 [img /badges/team-elevation-10000.svg?v=d0aad07ad5]
 10.000 m
@@ -9574,7 +9574,7 @@ Kármán-Linie
 Alle Rider zusammen sind in dieser Saison 100.000 m bergauf gefahren.
 erreicht am 26.09.2026
 Teilen
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1] 50.000 m
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9] 50.000 m
 Fünfmal Everest
 Alle Rider zusammen sind in dieser Saison 50.000 m bergauf gefahren.
 erreicht am 13.09.2026
@@ -10042,7 +10042,7 @@ Höhenmeter gemeinsam
 Die Rad-Höhenmeter des ganzen Teams.
 [img /badges/team-elevation-100000.svg?v=8ae5ce6c86]
 100.000 m
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1]
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9]
 50.000 m
 [img /badges/team-elevation-10000.svg?v=d0aad07ad5]
 10.000 m
@@ -10112,7 +10112,7 @@ Kármán-Linie
 Alle Rider zusammen sind in dieser Saison 100.000 m bergauf gefahren.
 erreicht am 26.09.2026
 Teilen
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1] 50.000 m
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9] 50.000 m
 Fünfmal Everest
 Alle Rider zusammen sind in dieser Saison 50.000 m bergauf gefahren.
 erreicht am 13.09.2026
@@ -10590,7 +10590,7 @@ Höhenmeter gemeinsam
 Die Rad-Höhenmeter des ganzen Teams.
 [img /badges/team-elevation-100000.svg?v=8ae5ce6c86]
 100.000 m
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1]
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9]
 50.000 m
 [img /badges/team-elevation-10000.svg?v=d0aad07ad5]
 10.000 m
@@ -10675,7 +10675,7 @@ Kármán-Linie
 Alle Rider zusammen sind in dieser Saison 100.000 m bergauf gefahren.
 erreicht am 26.09.2026
 Teilen
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1] 50.000 m
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9] 50.000 m
 Fünfmal Everest
 Alle Rider zusammen sind in dieser Saison 50.000 m bergauf gefahren.
 erreicht am 13.09.2026
@@ -11338,7 +11338,7 @@ Höhenmeter gemeinsam
 Die Rad-Höhenmeter des ganzen Teams.
 [img /badges/team-elevation-100000.svg?v=8ae5ce6c86]
 100.000 m
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1]
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9]
 50.000 m
 [img /badges/team-elevation-10000.svg?v=d0aad07ad5]
 10.000 m
@@ -11448,7 +11448,7 @@ Kármán-Linie
 Alle Rider zusammen sind in dieser Saison 100.000 m bergauf gefahren.
 erreicht am 26.09.2026
 Teilen
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1] 50.000 m
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9] 50.000 m
 Fünfmal Everest
 Alle Rider zusammen sind in dieser Saison 50.000 m bergauf gefahren.
 erreicht am 13.09.2026
@@ -12087,7 +12087,7 @@ Höhenmeter gemeinsam
 Die Rad-Höhenmeter des ganzen Teams.
 [img /badges/team-elevation-100000.svg?v=8ae5ce6c86]
 100.000 m
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1]
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9]
 50.000 m
 [img /badges/team-elevation-10000.svg?v=d0aad07ad5]
 10.000 m
@@ -12197,7 +12197,7 @@ Kármán-Linie
 Alle Rider zusammen sind in dieser Saison 100.000 m bergauf gefahren.
 erreicht am 26.09.2026
 Teilen
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1] 50.000 m
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9] 50.000 m
 Fünfmal Everest
 Alle Rider zusammen sind in dieser Saison 50.000 m bergauf gefahren.
 erreicht am 13.09.2026
@@ -13011,7 +13011,7 @@ Höhenmeter gemeinsam
 Die Rad-Höhenmeter des ganzen Teams.
 [img /badges/team-elevation-100000.svg?v=8ae5ce6c86]
 100.000 m
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1]
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9]
 50.000 m
 [img /badges/team-elevation-10000.svg?v=d0aad07ad5]
 10.000 m
@@ -13096,7 +13096,7 @@ Kármán-Linie
 Alle Rider zusammen sind in dieser Saison 100.000 m bergauf gefahren.
 erreicht am 26.09.2026
 Teilen
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1] 50.000 m
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9] 50.000 m
 Fünfmal Everest
 Alle Rider zusammen sind in dieser Saison 50.000 m bergauf gefahren.
 erreicht am 13.09.2026
@@ -13739,7 +13739,7 @@ Höhenmeter gemeinsam
 Die Rad-Höhenmeter des ganzen Teams.
 [img /badges/team-elevation-100000.svg?v=8ae5ce6c86]
 100.000 m
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1]
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9]
 50.000 m
 [img /badges/team-elevation-10000.svg?v=d0aad07ad5]
 10.000 m
@@ -13839,7 +13839,7 @@ Kármán-Linie
 Alle Rider zusammen sind in dieser Saison 100.000 m bergauf gefahren.
 erreicht am 26.09.2026
 Teilen
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1] 50.000 m
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9] 50.000 m
 Fünfmal Everest
 Alle Rider zusammen sind in dieser Saison 50.000 m bergauf gefahren.
 erreicht am 13.09.2026
@@ -14478,7 +14478,7 @@ Höhenmeter gemeinsam
 Die Rad-Höhenmeter des ganzen Teams.
 [img /badges/team-elevation-100000.svg?v=8ae5ce6c86]
 100.000 m
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1]
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9]
 50.000 m
 [img /badges/team-elevation-10000.svg?v=d0aad07ad5]
 10.000 m
@@ -14573,7 +14573,7 @@ Kármán-Linie
 Alle Rider zusammen sind in dieser Saison 100.000 m bergauf gefahren.
 erreicht am 26.09.2026
 Teilen
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1] 50.000 m
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9] 50.000 m
 Fünfmal Everest
 Alle Rider zusammen sind in dieser Saison 50.000 m bergauf gefahren.
 erreicht am 13.09.2026
@@ -15213,7 +15213,7 @@ Höhenmeter gemeinsam
 Die Rad-Höhenmeter des ganzen Teams.
 [img /badges/team-elevation-100000.svg?v=8ae5ce6c86]
 100.000 m
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1]
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9]
 50.000 m
 [img /badges/team-elevation-10000.svg?v=d0aad07ad5]
 10.000 m
@@ -15333,7 +15333,7 @@ Kármán-Linie
 Alle Rider zusammen sind in dieser Saison 100.000 m bergauf gefahren.
 erreicht am 26.09.2026
 Teilen
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1] 50.000 m
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9] 50.000 m
 Fünfmal Everest
 Alle Rider zusammen sind in dieser Saison 50.000 m bergauf gefahren.
 erreicht am 13.09.2026
@@ -16148,7 +16148,7 @@ Höhenmeter gemeinsam
 Die Rad-Höhenmeter des ganzen Teams.
 [img /badges/team-elevation-100000.svg?v=8ae5ce6c86]
 100.000 m
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1]
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9]
 50.000 m
 [img /badges/team-elevation-10000.svg?v=d0aad07ad5]
 10.000 m
@@ -16253,7 +16253,7 @@ Kármán-Linie
 Alle Rider zusammen sind in dieser Saison 100.000 m bergauf gefahren.
 erreicht am 26.09.2026
 Teilen
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1] 50.000 m
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9] 50.000 m
 Fünfmal Everest
 Alle Rider zusammen sind in dieser Saison 50.000 m bergauf gefahren.
 erreicht am 13.09.2026
@@ -16886,7 +16886,7 @@ Höhenmeter gemeinsam
 Die Rad-Höhenmeter des ganzen Teams.
 [img /badges/team-elevation-100000.svg?v=8ae5ce6c86]
 100.000 m
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1]
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9]
 50.000 m
 [img /badges/team-elevation-10000.svg?v=d0aad07ad5]
 10.000 m
@@ -16971,7 +16971,7 @@ Kármán-Linie
 Alle Rider zusammen sind in dieser Saison 100.000 m bergauf gefahren.
 erreicht am 26.09.2026
 Teilen
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1] 50.000 m
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9] 50.000 m
 Fünfmal Everest
 Alle Rider zusammen sind in dieser Saison 50.000 m bergauf gefahren.
 erreicht am 13.09.2026
@@ -17611,7 +17611,7 @@ Höhenmeter gemeinsam
 Die Rad-Höhenmeter des ganzen Teams.
 [img /badges/team-elevation-100000.svg?v=8ae5ce6c86]
 100.000 m
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1]
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9]
 50.000 m
 [img /badges/team-elevation-10000.svg?v=d0aad07ad5]
 10.000 m
@@ -17691,7 +17691,7 @@ Kármán-Linie
 Alle Rider zusammen sind in dieser Saison 100.000 m bergauf gefahren.
 erreicht am 26.09.2026
 Teilen
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1] 50.000 m
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9] 50.000 m
 Fünfmal Everest
 Alle Rider zusammen sind in dieser Saison 50.000 m bergauf gefahren.
 erreicht am 13.09.2026
@@ -18331,7 +18331,7 @@ Höhenmeter gemeinsam
 Die Rad-Höhenmeter des ganzen Teams.
 [img /badges/team-elevation-100000.svg?v=8ae5ce6c86]
 100.000 m
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1]
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9]
 50.000 m
 [img /badges/team-elevation-10000.svg?v=d0aad07ad5]
 10.000 m
@@ -18421,7 +18421,7 @@ Kármán-Linie
 Alle Rider zusammen sind in dieser Saison 100.000 m bergauf gefahren.
 erreicht am 26.09.2026
 Teilen
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1] 50.000 m
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9] 50.000 m
 Fünfmal Everest
 Alle Rider zusammen sind in dieser Saison 50.000 m bergauf gefahren.
 erreicht am 13.09.2026
@@ -19232,7 +19232,7 @@ Höhenmeter gemeinsam
 Die Rad-Höhenmeter des ganzen Teams.
 [img /badges/team-elevation-100000.svg?v=8ae5ce6c86]
 100.000 m
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1]
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9]
 50.000 m
 [img /badges/team-elevation-10000.svg?v=d0aad07ad5]
 10.000 m
@@ -19342,7 +19342,7 @@ Kármán-Linie
 Alle Rider zusammen sind in dieser Saison 100.000 m bergauf gefahren.
 erreicht am 26.09.2026
 Teilen
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1] 50.000 m
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9] 50.000 m
 Fünfmal Everest
 Alle Rider zusammen sind in dieser Saison 50.000 m bergauf gefahren.
 erreicht am 13.09.2026
@@ -19982,7 +19982,7 @@ Höhenmeter gemeinsam
 Die Rad-Höhenmeter des ganzen Teams.
 [img /badges/team-elevation-100000.svg?v=8ae5ce6c86]
 100.000 m
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1]
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9]
 50.000 m
 [img /badges/team-elevation-10000.svg?v=d0aad07ad5]
 10.000 m
@@ -20082,7 +20082,7 @@ Kármán-Linie
 Alle Rider zusammen sind in dieser Saison 100.000 m bergauf gefahren.
 erreicht am 26.09.2026
 Teilen
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1] 50.000 m
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9] 50.000 m
 Fünfmal Everest
 Alle Rider zusammen sind in dieser Saison 50.000 m bergauf gefahren.
 erreicht am 13.09.2026
@@ -20725,7 +20725,7 @@ Höhenmeter gemeinsam
 Die Rad-Höhenmeter des ganzen Teams.
 [img /badges/team-elevation-100000.svg?v=8ae5ce6c86]
 100.000 m
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1]
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9]
 50.000 m
 [img /badges/team-elevation-10000.svg?v=d0aad07ad5]
 10.000 m
@@ -20830,7 +20830,7 @@ Kármán-Linie
 Alle Rider zusammen sind in dieser Saison 100.000 m bergauf gefahren.
 erreicht am 26.09.2026
 Teilen
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1] 50.000 m
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9] 50.000 m
 Fünfmal Everest
 Alle Rider zusammen sind in dieser Saison 50.000 m bergauf gefahren.
 erreicht am 13.09.2026
@@ -21473,7 +21473,7 @@ Höhenmeter gemeinsam
 Die Rad-Höhenmeter des ganzen Teams.
 [img /badges/team-elevation-100000.svg?v=8ae5ce6c86]
 100.000 m
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1]
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9]
 50.000 m
 [img /badges/team-elevation-10000.svg?v=d0aad07ad5]
 10.000 m
@@ -21573,7 +21573,7 @@ Kármán-Linie
 Alle Rider zusammen sind in dieser Saison 100.000 m bergauf gefahren.
 erreicht am 26.09.2026
 Teilen
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1] 50.000 m
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9] 50.000 m
 Fünfmal Everest
 Alle Rider zusammen sind in dieser Saison 50.000 m bergauf gefahren.
 erreicht am 13.09.2026
@@ -22382,7 +22382,7 @@ Höhenmeter gemeinsam
 Die Rad-Höhenmeter des ganzen Teams.
 [img /badges/team-elevation-100000.svg?v=8ae5ce6c86]
 100.000 m
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1]
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9]
 50.000 m
 [img /badges/team-elevation-10000.svg?v=d0aad07ad5]
 10.000 m
@@ -22492,7 +22492,7 @@ Kármán-Linie
 Alle Rider zusammen sind in dieser Saison 100.000 m bergauf gefahren.
 erreicht am 26.09.2026
 Teilen
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1] 50.000 m
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9] 50.000 m
 Fünfmal Everest
 Alle Rider zusammen sind in dieser Saison 50.000 m bergauf gefahren.
 erreicht am 13.09.2026
@@ -23131,7 +23131,7 @@ Höhenmeter gemeinsam
 Die Rad-Höhenmeter des ganzen Teams.
 [img /badges/team-elevation-100000.svg?v=8ae5ce6c86]
 100.000 m
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1]
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9]
 50.000 m
 [img /badges/team-elevation-10000.svg?v=d0aad07ad5]
 10.000 m
@@ -23236,7 +23236,7 @@ Kármán-Linie
 Alle Rider zusammen sind in dieser Saison 100.000 m bergauf gefahren.
 erreicht am 26.09.2026
 Teilen
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1] 50.000 m
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9] 50.000 m
 Fünfmal Everest
 Alle Rider zusammen sind in dieser Saison 50.000 m bergauf gefahren.
 erreicht am 13.09.2026
@@ -23880,7 +23880,7 @@ Höhenmeter gemeinsam
 Die Rad-Höhenmeter des ganzen Teams.
 [img /badges/team-elevation-100000.svg?v=8ae5ce6c86]
 100.000 m
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1]
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9]
 50.000 m
 [img /badges/team-elevation-10000.svg?v=d0aad07ad5]
 10.000 m
@@ -23990,7 +23990,7 @@ Kármán-Linie
 Alle Rider zusammen sind in dieser Saison 100.000 m bergauf gefahren.
 erreicht am 26.09.2026
 Teilen
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1] 50.000 m
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9] 50.000 m
 Fünfmal Everest
 Alle Rider zusammen sind in dieser Saison 50.000 m bergauf gefahren.
 erreicht am 13.09.2026
@@ -24632,7 +24632,7 @@ Höhenmeter gemeinsam
 Die Rad-Höhenmeter des ganzen Teams.
 [img /badges/team-elevation-100000.svg?v=8ae5ce6c86]
 100.000 m
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1]
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9]
 50.000 m
 [img /badges/team-elevation-10000.svg?v=d0aad07ad5]
 10.000 m
@@ -24737,7 +24737,7 @@ Kármán-Linie
 Alle Rider zusammen sind in dieser Saison 100.000 m bergauf gefahren.
 erreicht am 26.09.2026
 Teilen
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1] 50.000 m
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9] 50.000 m
 Fünfmal Everest
 Alle Rider zusammen sind in dieser Saison 50.000 m bergauf gefahren.
 erreicht am 13.09.2026
@@ -25552,7 +25552,7 @@ Höhenmeter gemeinsam
 Die Rad-Höhenmeter des ganzen Teams.
 [img /badges/team-elevation-100000.svg?v=8ae5ce6c86]
 100.000 m
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1]
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9]
 50.000 m
 [img /badges/team-elevation-10000.svg?v=d0aad07ad5]
 10.000 m
@@ -25647,7 +25647,7 @@ Kármán-Linie
 Alle Rider zusammen sind in dieser Saison 100.000 m bergauf gefahren.
 erreicht am 26.09.2026
 Teilen
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1] 50.000 m
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9] 50.000 m
 Fünfmal Everest
 Alle Rider zusammen sind in dieser Saison 50.000 m bergauf gefahren.
 erreicht am 13.09.2026
@@ -26289,7 +26289,7 @@ Höhenmeter gemeinsam
 Die Rad-Höhenmeter des ganzen Teams.
 [img /badges/team-elevation-100000.svg?v=8ae5ce6c86]
 100.000 m
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1]
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9]
 50.000 m
 [img /badges/team-elevation-10000.svg?v=d0aad07ad5]
 10.000 m
@@ -26374,7 +26374,7 @@ Kármán-Linie
 Alle Rider zusammen sind in dieser Saison 100.000 m bergauf gefahren.
 erreicht am 26.09.2026
 Teilen
-[img /badges/team-elevation-50000.svg?v=2a27c8a9b1] 50.000 m
+[img /badges/team-elevation-50000.svg?v=6513dc7dd9] 50.000 m
 Fünfmal Everest
 Alle Rider zusammen sind in dieser Saison 50.000 m bergauf gefahren.
 erreicht am 13.09.2026
