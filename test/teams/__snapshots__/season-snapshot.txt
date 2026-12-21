@@ -1516,7 +1516,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=4c0438edb3] [img /badges/distance-500.svg?v=52ff0dc5be] [img /badges/distance-1000.svg?v=a7a9ebf0da] [img /badges/distance-2500.svg?v=d85879e076] [img /badges/elevation-1000.svg?v=be22a1d975]
+[img /badges/distance-100.svg?v=dfd7d13f0b] [img /badges/distance-500.svg?v=52ff0dc5be] [img /badges/distance-1000.svg?v=a7a9ebf0da] [img /badges/distance-2500.svg?v=d85879e076] [img /badges/elevation-1000.svg?v=2c99b7ae1d]
 20 neue Abzeichen
 Abzeichen
 Deine
@@ -1595,7 +1595,7 @@ Rad-Kilometer mit Trainings-Rynke.
 1.000 km
 [img /badges/distance-500.svg?v=52ff0dc5be]
 500 km
-[img /badges/distance-100.svg?v=4c0438edb3]
+[img /badges/distance-100.svg?v=dfd7d13f0b]
 100 km
 Höhenmeter
 Alle Höhenmeter mit Trainings-Rynke.
@@ -1603,7 +1603,7 @@ Alle Höhenmeter mit Trainings-Rynke.
 10.000 m
 [img /badges/elevation-5000.svg?v=79bb166d21]
 5.000 m
-[img /badges/elevation-1000.svg?v=be22a1d975]
+[img /badges/elevation-1000.svg?v=2c99b7ae1d]
 1.000 m
 Teamtermine
 Jeder Teamtermin mit dir.
@@ -1657,7 +1657,7 @@ Jeder Tag der Tour mit dir.
 ?
 [img /badges/surprise-everesting.svg?v=1bf58a949b]
 Everesting
-[img /badges/surprise-stage-rider.svg?v=62af865b8b]
+[img /badges/surprise-stage-rider.svg?v=c68158a61a]
 Etappenfahrer
 Team-Abzeichen Alle Team-Abzeichen (14)
 Team-Überraschungen
@@ -1743,7 +1743,7 @@ Halber Tausender
 Du bist in dieser Saison 500 km Rad gefahren.
 erreicht am 16.09.2026
 Teilen
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Die ersten Hundert
 Du bist in dieser Saison 100 km Rad gefahren.
 erreicht am 12.09.2026
@@ -1758,7 +1758,7 @@ Mont Blanc überholt
 Du bist in dieser Saison mit dem Rad 5.000 m bergauf gefahren.
 erreicht am 18.09.2026
 Teilen
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Erster Höhenkilometer
 Du bist in dieser Saison mit dem Rad 1.000 m bergauf gefahren.
 erreicht am 13.09.2026
@@ -1818,7 +1818,7 @@ Gipfelstürmer
 In einem Monat 8.848 Höhenmeter gesammelt – einmal Mount Everest.
 erreicht am 23.09.2026
 Teilen
-[img /badges/surprise-stage-rider.svg?v=62af865b8b] Etappenfahrer
+[img /badges/surprise-stage-rider.svg?v=c68158a61a] Etappenfahrer
 Tour de Rynke
 Drei Tage am Stück je 100 Kilometer – wie auf der Tour.
 erreicht am 14.09.2026
@@ -2330,7 +2330,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=4c0438edb3] [img /badges/distance-500.svg?v=52ff0dc5be] [img /badges/distance-1000.svg?v=a7a9ebf0da] [img /badges/distance-2500.svg?v=d85879e076] [img /badges/elevation-1000.svg?v=be22a1d975]
+[img /badges/distance-100.svg?v=dfd7d13f0b] [img /badges/distance-500.svg?v=52ff0dc5be] [img /badges/distance-1000.svg?v=a7a9ebf0da] [img /badges/distance-2500.svg?v=d85879e076] [img /badges/elevation-1000.svg?v=2c99b7ae1d]
 23 neue Abzeichen
 Abzeichen
 Deine
@@ -2352,11 +2352,11 @@ Noch 2 Termine
 Virtuell
 [img /badges/virtual-rides-1000.svg?v=45d16604d6] 1.000 km
 Höhenmeter
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Nächstes Abzeichen
 Noch 1.000 m
 Überraschungen
-[img /badges/surprise-stage-rider.svg?v=62af865b8b] Etappenfahrer
+[img /badges/surprise-stage-rider.svg?v=c68158a61a] Etappenfahrer
 Längste Fahrt
 [img /badges/ride-length-100.svg?v=ee5ed61273] 100 km
 Nächstes Abzeichen
@@ -2407,11 +2407,11 @@ Rad-Kilometer mit Trainings-Rynke.
 1.000 km
 [img /badges/distance-500.svg?v=52ff0dc5be]
 500 km
-[img /badges/distance-100.svg?v=4c0438edb3]
+[img /badges/distance-100.svg?v=dfd7d13f0b]
 100 km
 Höhenmeter
 Alle Höhenmeter mit Trainings-Rynke.
-[img /badges/elevation-1000.svg?v=be22a1d975]
+[img /badges/elevation-1000.svg?v=2c99b7ae1d]
 1.000 m
 Teamtermine
 Jeder Teamtermin mit dir.
@@ -2451,11 +2451,11 @@ Virtuell
 Kilometer auf der Rolle und virtuell.
 [img /badges/virtual-rides-1000.svg?v=45d16604d6]
 1.000 km
-[img /badges/virtual-rides-500.svg?v=c0f592eacb]
+[img /badges/virtual-rides-500.svg?v=8a638584bd]
 500 km
-[img /badges/virtual-rides-250.svg?v=862e2de756]
+[img /badges/virtual-rides-250.svg?v=2d219ee83a]
 250 km
-[img /badges/virtual-rides-100.svg?v=fad90e2dd4]
+[img /badges/virtual-rides-100.svg?v=f4265b27cd]
 100 km
 [img /badges/virtual-rides-50.svg?v=b315ce0b28]
 50 km
@@ -2475,7 +2475,7 @@ Tour de Paris
 Jeder Tag der Tour mit dir.
 Überraschungen
 ?
-[img /badges/surprise-stage-rider.svg?v=62af865b8b]
+[img /badges/surprise-stage-rider.svg?v=c68158a61a]
 Etappenfahrer
 Team-Abzeichen Alle Team-Abzeichen (14)
 Team-Überraschungen
@@ -2561,12 +2561,12 @@ Halber Tausender
 Du bist in dieser Saison 500 km Rad gefahren.
 erreicht am 13.09.2026
 Teilen
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Die ersten Hundert
 Du bist in dieser Saison 100 km Rad gefahren.
 erreicht am 09.09.2026
 Teilen
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Erster Höhenkilometer
 Du bist in dieser Saison mit dem Rad 1.000 m bergauf gefahren.
 erreicht am 13.09.2026
@@ -2631,17 +2631,17 @@ Wohnzimmer-Weltall
 Du bist in dieser Saison 1.000 km virtuell gefahren.
 erreicht am 18.09.2026
 Teilen
-[img /badges/virtual-rides-500.svg?v=c0f592eacb] 500 km
+[img /badges/virtual-rides-500.svg?v=8a638584bd] 500 km
 Kopfkino
 Du bist in dieser Saison 500 km virtuell gefahren.
 erreicht am 13.09.2026
 Teilen
-[img /badges/virtual-rides-250.svg?v=862e2de756] 250 km
+[img /badges/virtual-rides-250.svg?v=2d219ee83a] 250 km
 Gegen sich selbst
 Du bist in dieser Saison 250 km virtuell gefahren.
 erreicht am 11.09.2026
 Teilen
-[img /badges/virtual-rides-100.svg?v=fad90e2dd4] 100 km
+[img /badges/virtual-rides-100.svg?v=f4265b27cd] 100 km
 Gegenwind vom Ventilator
 Du bist in dieser Saison 100 km virtuell gefahren.
 erreicht am 09.09.2026
@@ -2651,7 +2651,7 @@ Rollenheld
 Du bist in dieser Saison 50 km virtuell gefahren.
 erreicht am 09.09.2026
 Teilen
-[img /badges/surprise-stage-rider.svg?v=62af865b8b] Etappenfahrer
+[img /badges/surprise-stage-rider.svg?v=c68158a61a] Etappenfahrer
 Tour de Rynke
 Drei Tage am Stück je 100 Kilometer – wie auf der Tour.
 erreicht am 11.09.2026
@@ -3783,7 +3783,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=4c0438edb3] [img /badges/distance-500.svg?v=52ff0dc5be] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/team-events-1.svg?v=23f52a1be1] [img /badges/technique-1.svg?v=45e9da1b0b]
+[img /badges/distance-100.svg?v=dfd7d13f0b] [img /badges/distance-500.svg?v=52ff0dc5be] [img /badges/elevation-1000.svg?v=2c99b7ae1d] [img /badges/team-events-1.svg?v=23f52a1be1] [img /badges/technique-1.svg?v=45e9da1b0b]
 10 neue Abzeichen
 Abzeichen
 Deine
@@ -3807,7 +3807,7 @@ Distanz
 Nächstes Abzeichen
 Noch 100 km
 Höhenmeter
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Nächstes Abzeichen
 Noch 500 m
 Längster Lauf
@@ -3858,11 +3858,11 @@ Distanz
 Rad-Kilometer mit Trainings-Rynke.
 [img /badges/distance-500.svg?v=52ff0dc5be]
 500 km
-[img /badges/distance-100.svg?v=4c0438edb3]
+[img /badges/distance-100.svg?v=dfd7d13f0b]
 100 km
 Höhenmeter
 Alle Höhenmeter mit Trainings-Rynke.
-[img /badges/elevation-1000.svg?v=be22a1d975]
+[img /badges/elevation-1000.svg?v=2c99b7ae1d]
 1.000 m
 Teamtermine
 Jeder Teamtermin mit dir.
@@ -3980,12 +3980,12 @@ Halber Tausender
 Du bist in dieser Saison 500 km Rad gefahren.
 erreicht am 25.09.2026
 Teilen
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Die ersten Hundert
 Du bist in dieser Saison 100 km Rad gefahren.
 erreicht am 15.09.2026
 Teilen
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Erster Höhenkilometer
 Du bist in dieser Saison mit dem Rad 1.000 m bergauf gefahren.
 erreicht am 18.09.2026
@@ -4382,7 +4382,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=4c0438edb3] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/team-events-1.svg?v=23f52a1be1] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/training-rynke-25.svg?v=c36f905edd]
+[img /badges/distance-100.svg?v=dfd7d13f0b] [img /badges/elevation-1000.svg?v=2c99b7ae1d] [img /badges/team-events-1.svg?v=23f52a1be1] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/training-rynke-25.svg?v=c36f905edd]
 6 neue Abzeichen
 Abzeichen
 Deine
@@ -4394,11 +4394,11 @@ Trainings-Rynke
 Nächstes Abzeichen
 Noch 15 Rynke
 Höhenmeter
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Nächstes Abzeichen
 Noch 3.750 m
 Distanz
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Nächstes Abzeichen
 Noch 300 km
 Teamtermine
@@ -4455,11 +4455,11 @@ Jeder Tag der Tour mit dir.
 ?
 Distanz
 Rad-Kilometer mit Trainings-Rynke.
-[img /badges/distance-100.svg?v=4c0438edb3]
+[img /badges/distance-100.svg?v=dfd7d13f0b]
 100 km
 Höhenmeter
 Alle Höhenmeter mit Trainings-Rynke.
-[img /badges/elevation-1000.svg?v=be22a1d975]
+[img /badges/elevation-1000.svg?v=2c99b7ae1d]
 1.000 m
 Teamtermine
 Jeder Teamtermin mit dir.
@@ -4566,12 +4566,12 @@ Team-Überraschungen
 Staffelstab
 [img /badges/team-surprise-day-off.svg?v=2e01bd42e8]
 Teampause
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Die ersten Hundert
 Du bist in dieser Saison 100 km Rad gefahren.
 erreicht am 02.10.2026
 Teilen
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Erster Höhenkilometer
 Du bist in dieser Saison mit dem Rad 1.000 m bergauf gefahren.
 erreicht am 03.10.2026
@@ -5171,7 +5171,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=4c0438edb3] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/team-events-1.svg?v=23f52a1be1] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/training-rynke-25.svg?v=c36f905edd]
+[img /badges/distance-100.svg?v=dfd7d13f0b] [img /badges/elevation-1000.svg?v=2c99b7ae1d] [img /badges/team-events-1.svg?v=23f52a1be1] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/training-rynke-25.svg?v=c36f905edd]
 8 neue Abzeichen
 Abzeichen
 Deine
@@ -5183,11 +5183,11 @@ Trainings-Rynke
 Nächstes Abzeichen
 Noch 40 Rynke
 Höhenmeter
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Nächstes Abzeichen
 Noch 3.000 m
 Distanz
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Nächstes Abzeichen
 Noch 200 km
 Längste Fahrt
@@ -5244,11 +5244,11 @@ Jeder Tag der Tour mit dir.
 ?
 Distanz
 Rad-Kilometer mit Trainings-Rynke.
-[img /badges/distance-100.svg?v=4c0438edb3]
+[img /badges/distance-100.svg?v=dfd7d13f0b]
 100 km
 Höhenmeter
 Alle Höhenmeter mit Trainings-Rynke.
-[img /badges/elevation-1000.svg?v=be22a1d975]
+[img /badges/elevation-1000.svg?v=2c99b7ae1d]
 1.000 m
 Teamtermine
 Jeder Teamtermin mit dir.
@@ -5359,12 +5359,12 @@ Team-Überraschungen
 Staffelstab
 [img /badges/team-surprise-day-off.svg?v=2e01bd42e8]
 Teampause
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Die ersten Hundert
 Du bist in dieser Saison 100 km Rad gefahren.
 erreicht am 02.10.2026
 Teilen
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Erster Höhenkilometer
 Du bist in dieser Saison mit dem Rad 1.000 m bergauf gefahren.
 erreicht am 03.10.2026
@@ -5823,7 +5823,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=4c0438edb3] [img /badges/distance-500.svg?v=52ff0dc5be] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/elevation-5000.svg?v=79bb166d21] [img /badges/team-events-1.svg?v=23f52a1be1]
+[img /badges/distance-100.svg?v=dfd7d13f0b] [img /badges/distance-500.svg?v=52ff0dc5be] [img /badges/elevation-1000.svg?v=2c99b7ae1d] [img /badges/elevation-5000.svg?v=79bb166d21] [img /badges/team-events-1.svg?v=23f52a1be1]
 13 neue Abzeichen
 Abzeichen
 Deine
@@ -5896,13 +5896,13 @@ Distanz
 Rad-Kilometer mit Trainings-Rynke.
 [img /badges/distance-500.svg?v=52ff0dc5be]
 500 km
-[img /badges/distance-100.svg?v=4c0438edb3]
+[img /badges/distance-100.svg?v=dfd7d13f0b]
 100 km
 Höhenmeter
 Alle Höhenmeter mit Trainings-Rynke.
 [img /badges/elevation-5000.svg?v=79bb166d21]
 5.000 m
-[img /badges/elevation-1000.svg?v=be22a1d975]
+[img /badges/elevation-1000.svg?v=2c99b7ae1d]
 1.000 m
 Teamtermine
 Jeder Teamtermin mit dir.
@@ -6024,7 +6024,7 @@ Halber Tausender
 Du bist in dieser Saison 500 km Rad gefahren.
 erreicht am 02.10.2026
 Teilen
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Die ersten Hundert
 Du bist in dieser Saison 100 km Rad gefahren.
 erreicht am 25.09.2026
@@ -6034,7 +6034,7 @@ Mont Blanc überholt
 Du bist in dieser Saison mit dem Rad 5.000 m bergauf gefahren.
 erreicht am 03.10.2026
 Teilen
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Erster Höhenkilometer
 Du bist in dieser Saison mit dem Rad 1.000 m bergauf gefahren.
 erreicht am 25.09.2026
@@ -7107,7 +7107,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=4c0438edb3] [img /badges/distance-500.svg?v=52ff0dc5be] [img /badges/distance-1000.svg?v=a7a9ebf0da] [img /badges/distance-2500.svg?v=d85879e076] [img /badges/distance-5000.svg?v=acad3638d5]
+[img /badges/distance-100.svg?v=dfd7d13f0b] [img /badges/distance-500.svg?v=52ff0dc5be] [img /badges/distance-1000.svg?v=a7a9ebf0da] [img /badges/distance-2500.svg?v=d85879e076] [img /badges/distance-5000.svg?v=acad3638d5]
 32 neue Abzeichen
 Abzeichen
 Deine
@@ -7178,7 +7178,7 @@ Rad-Kilometer mit Trainings-Rynke.
 1.000 km
 [img /badges/distance-500.svg?v=52ff0dc5be]
 500 km
-[img /badges/distance-100.svg?v=4c0438edb3]
+[img /badges/distance-100.svg?v=dfd7d13f0b]
 100 km
 Höhenmeter
 Alle Höhenmeter mit Trainings-Rynke.
@@ -7188,7 +7188,7 @@ Alle Höhenmeter mit Trainings-Rynke.
 10.000 m
 [img /badges/elevation-5000.svg?v=79bb166d21]
 5.000 m
-[img /badges/elevation-1000.svg?v=be22a1d975]
+[img /badges/elevation-1000.svg?v=2c99b7ae1d]
 1.000 m
 Teamtermine
 Jeder Teamtermin mit dir.
@@ -7262,7 +7262,7 @@ Jeder Tag der Tour mit dir.
 ?
 [img /badges/surprise-everesting.svg?v=1bf58a949b]
 Everesting
-[img /badges/surprise-stage-rider.svg?v=62af865b8b]
+[img /badges/surprise-stage-rider.svg?v=c68158a61a]
 Etappenfahrer
 Team-Abzeichen Alle Team-Abzeichen (14)
 Team-Überraschungen
@@ -7353,7 +7353,7 @@ Halber Tausender
 Du bist in dieser Saison 500 km Rad gefahren.
 erreicht am 13.09.2026
 Teilen
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Die ersten Hundert
 Du bist in dieser Saison 100 km Rad gefahren.
 erreicht am 11.09.2026
@@ -7373,7 +7373,7 @@ Mont Blanc überholt
 Du bist in dieser Saison mit dem Rad 5.000 m bergauf gefahren.
 erreicht am 15.09.2026
 Teilen
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Erster Höhenkilometer
 Du bist in dieser Saison mit dem Rad 1.000 m bergauf gefahren.
 erreicht am 11.09.2026
@@ -7483,7 +7483,7 @@ Gipfelstürmer
 In einem Monat 8.848 Höhenmeter gesammelt – einmal Mount Everest.
 erreicht am 19.09.2026
 Teilen
-[img /badges/surprise-stage-rider.svg?v=62af865b8b] Etappenfahrer
+[img /badges/surprise-stage-rider.svg?v=c68158a61a] Etappenfahrer
 Tour de Rynke
 Drei Tage am Stück je 100 Kilometer – wie auf der Tour.
 erreicht am 13.09.2026
@@ -7826,7 +7826,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=4c0438edb3] [img /badges/team-events-1.svg?v=23f52a1be1] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/run-length-5.svg?v=7710315ef2] [img /badges/running-10.svg?v=9be568a871]
+[img /badges/distance-100.svg?v=dfd7d13f0b] [img /badges/team-events-1.svg?v=23f52a1be1] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/run-length-5.svg?v=7710315ef2] [img /badges/running-10.svg?v=9be568a871]
 6 neue Abzeichen
 Abzeichen
 Deine
@@ -7834,7 +7834,7 @@ Team
 Zeigen Neueste Alle
 Deine Abzeichen Alle deine Abzeichen (5)
 Distanz
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Nächstes Abzeichen
 Noch 380 km
 Laufen gesamt
@@ -7899,7 +7899,7 @@ Jeder Tag der Tour mit dir.
 ?
 Distanz
 Rad-Kilometer mit Trainings-Rynke.
-[img /badges/distance-100.svg?v=4c0438edb3]
+[img /badges/distance-100.svg?v=dfd7d13f0b]
 100 km
 Höhenmeter
 Alle Höhenmeter mit Trainings-Rynke.
@@ -8010,7 +8010,7 @@ Team-Überraschungen
 Staffelstab
 [img /badges/team-surprise-day-off.svg?v=2e01bd42e8]
 Teampause
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Die ersten Hundert
 Du bist in dieser Saison 100 km Rad gefahren.
 erreicht am 05.10.2026
@@ -8533,7 +8533,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=4c0438edb3] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/training-rynke-25.svg?v=c36f905edd] [img /badges/ride-length-50.svg?v=1c70148ac4]
+[img /badges/distance-100.svg?v=dfd7d13f0b] [img /badges/elevation-1000.svg?v=2c99b7ae1d] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/training-rynke-25.svg?v=c36f905edd] [img /badges/ride-length-50.svg?v=1c70148ac4]
 12 neue Abzeichen
 Abzeichen
 Deine
@@ -8545,7 +8545,7 @@ Trainings-Rynke
 Nächstes Abzeichen
 Noch 10 Rynke
 Höhenmeter
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Nächstes Abzeichen
 Noch 4.000 m
 Überraschungen
@@ -8563,7 +8563,7 @@ Virtuell
 Nächstes Abzeichen
 Noch 45 km
 Distanz
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Nächstes Abzeichen
 Noch 221 km
 Teamtermine
@@ -8606,11 +8606,11 @@ Tour de Paris
 Jeder Tag der Tour mit dir.
 Distanz
 Rad-Kilometer mit Trainings-Rynke.
-[img /badges/distance-100.svg?v=4c0438edb3]
+[img /badges/distance-100.svg?v=dfd7d13f0b]
 100 km
 Höhenmeter
 Alle Höhenmeter mit Trainings-Rynke.
-[img /badges/elevation-1000.svg?v=be22a1d975]
+[img /badges/elevation-1000.svg?v=2c99b7ae1d]
 1.000 m
 Teamtermine
 Jeder Teamtermin mit dir.
@@ -8729,12 +8729,12 @@ Team-Überraschungen
 Staffelstab
 [img /badges/team-surprise-day-off.svg?v=2e01bd42e8]
 Teampause
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Die ersten Hundert
 Du bist in dieser Saison 100 km Rad gefahren.
 erreicht am 30.09.2026
 Teilen
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Erster Höhenkilometer
 Du bist in dieser Saison mit dem Rad 1.000 m bergauf gefahren.
 erreicht am 06.10.2026
@@ -9283,7 +9283,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=4c0438edb3] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/training-rynke-25.svg?v=c36f905edd] [img /badges/run-length-5.svg?v=7710315ef2]
+[img /badges/distance-100.svg?v=dfd7d13f0b] [img /badges/elevation-1000.svg?v=2c99b7ae1d] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/training-rynke-25.svg?v=c36f905edd] [img /badges/run-length-5.svg?v=7710315ef2]
 12 neue Abzeichen
 Abzeichen
 Deine
@@ -9291,13 +9291,13 @@ Team
 Zeigen Neueste Alle
 Deine Abzeichen Alle deine Abzeichen (11)
 Überraschungen
-[img /badges/surprise-stage-rider.svg?v=62af865b8b] Etappenfahrer
+[img /badges/surprise-stage-rider.svg?v=c68158a61a] Etappenfahrer
 Trainings-Rynke
 [img /badges/training-rynke-25.svg?v=c36f905edd] 25 Rynke
 Nächstes Abzeichen
 Noch 5 Rynke
 Höhenmeter
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Nächstes Abzeichen
 Noch 3.350 m
 Längste Fahrt
@@ -9305,7 +9305,7 @@ Längste Fahrt
 Nächstes Abzeichen
 Ab 150 km
 Distanz
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Nächstes Abzeichen
 Noch 170 km
 Längstes Schwimmen
@@ -9356,11 +9356,11 @@ Tour de Paris
 Jeder Tag der Tour mit dir.
 Distanz
 Rad-Kilometer mit Trainings-Rynke.
-[img /badges/distance-100.svg?v=4c0438edb3]
+[img /badges/distance-100.svg?v=dfd7d13f0b]
 100 km
 Höhenmeter
 Alle Höhenmeter mit Trainings-Rynke.
-[img /badges/elevation-1000.svg?v=be22a1d975]
+[img /badges/elevation-1000.svg?v=2c99b7ae1d]
 1.000 m
 Teamtermine
 Jeder Teamtermin mit dir.
@@ -9406,9 +9406,9 @@ Tour de Paris
 Jeder Tag der Tour mit dir.
 Überraschungen
 ?
-[img /badges/surprise-stage-rider.svg?v=62af865b8b]
+[img /badges/surprise-stage-rider.svg?v=c68158a61a]
 Etappenfahrer
-[img /badges/surprise-triathlon.svg?v=1ee6be4675]
+[img /badges/surprise-triathlon.svg?v=df9ff4e8da]
 Dreikampf
 Team-Abzeichen Alle Team-Abzeichen (14)
 Team-Überraschungen
@@ -9479,12 +9479,12 @@ Team-Überraschungen
 Staffelstab
 [img /badges/team-surprise-day-off.svg?v=2e01bd42e8]
 Teampause
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Die ersten Hundert
 Du bist in dieser Saison 100 km Rad gefahren.
 erreicht am 01.10.2026
 Teilen
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Erster Höhenkilometer
 Du bist in dieser Saison mit dem Rad 1.000 m bergauf gefahren.
 erreicht am 02.10.2026
@@ -9524,12 +9524,12 @@ Seepferdchen
 Dein längstes Schwimmen dieser Saison: 0,5 km am Stück.
 erreicht am 28.09.2026
 Teilen
-[img /badges/surprise-stage-rider.svg?v=62af865b8b] Etappenfahrer
+[img /badges/surprise-stage-rider.svg?v=c68158a61a] Etappenfahrer
 Tour de Rynke
 Drei Tage am Stück je 100 Kilometer – wie auf der Tour.
 erreicht am 03.10.2026
 Teilen
-[img /badges/surprise-triathlon.svg?v=1ee6be4675] Dreikampf
+[img /badges/surprise-triathlon.svg?v=df9ff4e8da] Dreikampf
 Dreifach-Held
 Radfahren, Laufen und Schwimmen an einem Tag.
 erreicht am 28.09.2026
@@ -9884,7 +9884,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=4c0438edb3] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/team-surprise-relay.svg?v=e68cf2d32b]
+[img /badges/distance-100.svg?v=dfd7d13f0b] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/team-surprise-relay.svg?v=e68cf2d32b]
 3 neue Abzeichen
 Abzeichen
 Deine
@@ -9892,7 +9892,7 @@ Team
 Zeigen Neueste Alle
 Deine Abzeichen Alle deine Abzeichen (2)
 Distanz
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Nächstes Abzeichen
 Noch 340 km
 Trainings-Rynke
@@ -9957,7 +9957,7 @@ Jeder Tag der Tour mit dir.
 ?
 Distanz
 Rad-Kilometer mit Trainings-Rynke.
-[img /badges/distance-100.svg?v=4c0438edb3]
+[img /badges/distance-100.svg?v=dfd7d13f0b]
 100 km
 Höhenmeter
 Alle Höhenmeter mit Trainings-Rynke.
@@ -10062,7 +10062,7 @@ Team-Überraschungen
 Staffelstab
 [img /badges/team-surprise-day-off.svg?v=2e01bd42e8]
 Teampause
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Die ersten Hundert
 Du bist in dieser Saison 100 km Rad gefahren.
 erreicht am 04.10.2026
@@ -10426,7 +10426,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=4c0438edb3] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/training-rynke-25.svg?v=c36f905edd] [img /badges/ride-length-50.svg?v=1c70148ac4]
+[img /badges/distance-100.svg?v=dfd7d13f0b] [img /badges/elevation-1000.svg?v=2c99b7ae1d] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/training-rynke-25.svg?v=c36f905edd] [img /badges/ride-length-50.svg?v=1c70148ac4]
 6 neue Abzeichen
 Abzeichen
 Deine
@@ -10438,11 +10438,11 @@ Trainings-Rynke
 Nächstes Abzeichen
 Noch 25 Rynke
 Höhenmeter
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Nächstes Abzeichen
 Noch 3.800 m
 Distanz
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Nächstes Abzeichen
 Noch 300 km
 Längste Fahrt
@@ -10499,11 +10499,11 @@ Jeder Tag der Tour mit dir.
 ?
 Distanz
 Rad-Kilometer mit Trainings-Rynke.
-[img /badges/distance-100.svg?v=4c0438edb3]
+[img /badges/distance-100.svg?v=dfd7d13f0b]
 100 km
 Höhenmeter
 Alle Höhenmeter mit Trainings-Rynke.
-[img /badges/elevation-1000.svg?v=be22a1d975]
+[img /badges/elevation-1000.svg?v=2c99b7ae1d]
 1.000 m
 Teamtermine
 Jeder Teamtermin mit dir.
@@ -10610,12 +10610,12 @@ Team-Überraschungen
 Staffelstab
 [img /badges/team-surprise-day-off.svg?v=2e01bd42e8]
 Teampause
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Die ersten Hundert
 Du bist in dieser Saison 100 km Rad gefahren.
 erreicht am 03.10.2026
 Teilen
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Erster Höhenkilometer
 Du bist in dieser Saison mit dem Rad 1.000 m bergauf gefahren.
 erreicht am 05.10.2026
@@ -11164,7 +11164,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=4c0438edb3] [img /badges/distance-500.svg?v=52ff0dc5be] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/training-rynke-25.svg?v=c36f905edd]
+[img /badges/distance-100.svg?v=dfd7d13f0b] [img /badges/distance-500.svg?v=52ff0dc5be] [img /badges/elevation-1000.svg?v=2c99b7ae1d] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/training-rynke-25.svg?v=c36f905edd]
 11 neue Abzeichen
 Abzeichen
 Deine
@@ -11172,7 +11172,7 @@ Team
 Zeigen Neueste Alle
 Deine Abzeichen Alle deine Abzeichen (10)
 Virtuell
-[img /badges/virtual-rides-250.svg?v=862e2de756] 250 km
+[img /badges/virtual-rides-250.svg?v=2d219ee83a] 250 km
 Nächstes Abzeichen
 Noch 47 km
 Trainings-Rynke
@@ -11184,7 +11184,7 @@ Distanz
 Nächstes Abzeichen
 Noch 97 km
 Höhenmeter
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Nächstes Abzeichen
 Noch 2.294 m
 Längste Fahrt
@@ -11239,11 +11239,11 @@ Distanz
 Rad-Kilometer mit Trainings-Rynke.
 [img /badges/distance-500.svg?v=52ff0dc5be]
 500 km
-[img /badges/distance-100.svg?v=4c0438edb3]
+[img /badges/distance-100.svg?v=dfd7d13f0b]
 100 km
 Höhenmeter
 Alle Höhenmeter mit Trainings-Rynke.
-[img /badges/elevation-1000.svg?v=be22a1d975]
+[img /badges/elevation-1000.svg?v=2c99b7ae1d]
 1.000 m
 Teamtermine
 Jeder Teamtermin mit dir.
@@ -11267,9 +11267,9 @@ Längste Fahrt mit Trainings-Rynke.
 50 km
 Virtuell
 Kilometer auf der Rolle und virtuell.
-[img /badges/virtual-rides-250.svg?v=862e2de756]
+[img /badges/virtual-rides-250.svg?v=2d219ee83a]
 250 km
-[img /badges/virtual-rides-100.svg?v=fad90e2dd4]
+[img /badges/virtual-rides-100.svg?v=f4265b27cd]
 100 km
 [img /badges/virtual-rides-50.svg?v=b315ce0b28]
 50 km
@@ -11363,12 +11363,12 @@ Halber Tausender
 Du bist in dieser Saison 500 km Rad gefahren.
 erreicht am 17.09.2026
 Teilen
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Die ersten Hundert
 Du bist in dieser Saison 100 km Rad gefahren.
 erreicht am 01.09.2026
 Teilen
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Erster Höhenkilometer
 Du bist in dieser Saison mit dem Rad 1.000 m bergauf gefahren.
 erreicht am 11.09.2026
@@ -11393,12 +11393,12 @@ Mit Proviant
 Deine längste Fahrt dieser Saison: 50 km am Stück.
 erreicht am 01.09.2026
 Teilen
-[img /badges/virtual-rides-250.svg?v=862e2de756] 250 km
+[img /badges/virtual-rides-250.svg?v=2d219ee83a] 250 km
 Gegen sich selbst
 Du bist in dieser Saison 250 km virtuell gefahren.
 erreicht am 17.09.2026
 Teilen
-[img /badges/virtual-rides-100.svg?v=fad90e2dd4] 100 km
+[img /badges/virtual-rides-100.svg?v=f4265b27cd] 100 km
 Gegenwind vom Ventilator
 Du bist in dieser Saison 100 km virtuell gefahren.
 erreicht am 05.09.2026
@@ -11913,7 +11913,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=4c0438edb3] [img /badges/distance-500.svg?v=52ff0dc5be] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/training-rynke-25.svg?v=c36f905edd]
+[img /badges/distance-100.svg?v=dfd7d13f0b] [img /badges/distance-500.svg?v=52ff0dc5be] [img /badges/elevation-1000.svg?v=2c99b7ae1d] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/training-rynke-25.svg?v=c36f905edd]
 11 neue Abzeichen
 Abzeichen
 Deine
@@ -11921,7 +11921,7 @@ Team
 Zeigen Neueste Alle
 Deine Abzeichen Alle deine Abzeichen (10)
 Virtuell
-[img /badges/virtual-rides-250.svg?v=862e2de756] 250 km
+[img /badges/virtual-rides-250.svg?v=2d219ee83a] 250 km
 Nächstes Abzeichen
 Noch 149 km
 Trainings-Rynke
@@ -11933,7 +11933,7 @@ Distanz
 Nächstes Abzeichen
 Noch 276 km
 Höhenmeter
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Nächstes Abzeichen
 Noch 2.301 m
 Längste Fahrt
@@ -11988,11 +11988,11 @@ Distanz
 Rad-Kilometer mit Trainings-Rynke.
 [img /badges/distance-500.svg?v=52ff0dc5be]
 500 km
-[img /badges/distance-100.svg?v=4c0438edb3]
+[img /badges/distance-100.svg?v=dfd7d13f0b]
 100 km
 Höhenmeter
 Alle Höhenmeter mit Trainings-Rynke.
-[img /badges/elevation-1000.svg?v=be22a1d975]
+[img /badges/elevation-1000.svg?v=2c99b7ae1d]
 1.000 m
 Teamtermine
 Jeder Teamtermin mit dir.
@@ -12016,9 +12016,9 @@ Längste Fahrt mit Trainings-Rynke.
 50 km
 Virtuell
 Kilometer auf der Rolle und virtuell.
-[img /badges/virtual-rides-250.svg?v=862e2de756]
+[img /badges/virtual-rides-250.svg?v=2d219ee83a]
 250 km
-[img /badges/virtual-rides-100.svg?v=fad90e2dd4]
+[img /badges/virtual-rides-100.svg?v=f4265b27cd]
 100 km
 [img /badges/virtual-rides-50.svg?v=b315ce0b28]
 50 km
@@ -12112,12 +12112,12 @@ Halber Tausender
 Du bist in dieser Saison 500 km Rad gefahren.
 erreicht am 23.09.2026
 Teilen
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Die ersten Hundert
 Du bist in dieser Saison 100 km Rad gefahren.
 erreicht am 01.09.2026
 Teilen
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Erster Höhenkilometer
 Du bist in dieser Saison mit dem Rad 1.000 m bergauf gefahren.
 erreicht am 11.09.2026
@@ -12142,12 +12142,12 @@ Mit Proviant
 Deine längste Fahrt dieser Saison: 50 km am Stück.
 erreicht am 01.09.2026
 Teilen
-[img /badges/virtual-rides-250.svg?v=862e2de756] 250 km
+[img /badges/virtual-rides-250.svg?v=2d219ee83a] 250 km
 Gegen sich selbst
 Du bist in dieser Saison 250 km virtuell gefahren.
 erreicht am 23.09.2026
 Teilen
-[img /badges/virtual-rides-100.svg?v=fad90e2dd4] 100 km
+[img /badges/virtual-rides-100.svg?v=f4265b27cd] 100 km
 Gegenwind vom Ventilator
 Du bist in dieser Saison 100 km virtuell gefahren.
 erreicht am 01.09.2026
@@ -12847,7 +12847,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=4c0438edb3] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/ride-length-50.svg?v=1c70148ac4] [img /badges/virtual-rides-50.svg?v=b315ce0b28] [img /badges/virtual-rides-100.svg?v=fad90e2dd4]
+[img /badges/distance-100.svg?v=dfd7d13f0b] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/ride-length-50.svg?v=1c70148ac4] [img /badges/virtual-rides-50.svg?v=b315ce0b28] [img /badges/virtual-rides-100.svg?v=f4265b27cd]
 6 neue Abzeichen
 Abzeichen
 Deine
@@ -12855,7 +12855,7 @@ Team
 Zeigen Neueste Alle
 Deine Abzeichen Alle deine Abzeichen (5)
 Virtuell
-[img /badges/virtual-rides-100.svg?v=fad90e2dd4] 100 km
+[img /badges/virtual-rides-100.svg?v=f4265b27cd] 100 km
 Nächstes Abzeichen
 Noch 101 km
 Längste Fahrt
@@ -12867,7 +12867,7 @@ Trainings-Rynke
 Nächstes Abzeichen
 Noch 11 Rynke
 Distanz
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Nächstes Abzeichen
 Noch 351 km
 Höhenmeter
@@ -12920,7 +12920,7 @@ Jeder Tag der Tour mit dir.
 ?
 Distanz
 Rad-Kilometer mit Trainings-Rynke.
-[img /badges/distance-100.svg?v=4c0438edb3]
+[img /badges/distance-100.svg?v=dfd7d13f0b]
 100 km
 Höhenmeter
 Alle Höhenmeter mit Trainings-Rynke.
@@ -12942,7 +12942,7 @@ Längste Fahrt mit Trainings-Rynke.
 50 km
 Virtuell
 Kilometer auf der Rolle und virtuell.
-[img /badges/virtual-rides-100.svg?v=fad90e2dd4]
+[img /badges/virtual-rides-100.svg?v=f4265b27cd]
 100 km
 [img /badges/virtual-rides-50.svg?v=b315ce0b28]
 50 km
@@ -13031,7 +13031,7 @@ Team-Überraschungen
 Staffelstab
 [img /badges/team-surprise-day-off.svg?v=2e01bd42e8]
 Teampause
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Die ersten Hundert
 Du bist in dieser Saison 100 km Rad gefahren.
 erreicht am 01.09.2026
@@ -13046,7 +13046,7 @@ Mit Proviant
 Deine längste Fahrt dieser Saison: 50 km am Stück.
 erreicht am 01.09.2026
 Teilen
-[img /badges/virtual-rides-100.svg?v=fad90e2dd4] 100 km
+[img /badges/virtual-rides-100.svg?v=f4265b27cd] 100 km
 Gegenwind vom Ventilator
 Du bist in dieser Saison 100 km virtuell gefahren.
 erreicht am 01.09.2026
@@ -13569,7 +13569,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=4c0438edb3] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/training-rynke-25.svg?v=c36f905edd] [img /badges/training-rynke-50.svg?v=0aa4d3a44d]
+[img /badges/distance-100.svg?v=dfd7d13f0b] [img /badges/elevation-1000.svg?v=2c99b7ae1d] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/training-rynke-25.svg?v=c36f905edd] [img /badges/training-rynke-50.svg?v=0aa4d3a44d]
 9 neue Abzeichen
 Abzeichen
 Deine
@@ -13581,11 +13581,11 @@ Trainings-Rynke
 Nächstes Abzeichen
 Noch 50 Rynke
 Virtuell
-[img /badges/virtual-rides-100.svg?v=fad90e2dd4] 100 km
+[img /badges/virtual-rides-100.svg?v=f4265b27cd] 100 km
 Nächstes Abzeichen
 Noch 114 km
 Höhenmeter
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Nächstes Abzeichen
 Noch 2.008 m
 Längste Fahrt
@@ -13593,7 +13593,7 @@ Längste Fahrt
 Nächstes Abzeichen
 Ab 100 km
 Distanz
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Nächstes Abzeichen
 Noch 58 km
 Teamtermine
@@ -13642,11 +13642,11 @@ Jeder Tag der Tour mit dir.
 ?
 Distanz
 Rad-Kilometer mit Trainings-Rynke.
-[img /badges/distance-100.svg?v=4c0438edb3]
+[img /badges/distance-100.svg?v=dfd7d13f0b]
 100 km
 Höhenmeter
 Alle Höhenmeter mit Trainings-Rynke.
-[img /badges/elevation-1000.svg?v=be22a1d975]
+[img /badges/elevation-1000.svg?v=2c99b7ae1d]
 1.000 m
 Teamtermine
 Jeder Teamtermin mit dir.
@@ -13670,7 +13670,7 @@ Längste Fahrt mit Trainings-Rynke.
 50 km
 Virtuell
 Kilometer auf der Rolle und virtuell.
-[img /badges/virtual-rides-100.svg?v=fad90e2dd4]
+[img /badges/virtual-rides-100.svg?v=f4265b27cd]
 100 km
 [img /badges/virtual-rides-50.svg?v=b315ce0b28]
 50 km
@@ -13759,12 +13759,12 @@ Team-Überraschungen
 Staffelstab
 [img /badges/team-surprise-day-off.svg?v=2e01bd42e8]
 Teampause
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Die ersten Hundert
 Du bist in dieser Saison 100 km Rad gefahren.
 erreicht am 01.09.2026
 Teilen
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Erster Höhenkilometer
 Du bist in dieser Saison mit dem Rad 1.000 m bergauf gefahren.
 erreicht am 05.09.2026
@@ -13789,7 +13789,7 @@ Mit Proviant
 Deine längste Fahrt dieser Saison: 50 km am Stück.
 erreicht am 01.09.2026
 Teilen
-[img /badges/virtual-rides-100.svg?v=fad90e2dd4] 100 km
+[img /badges/virtual-rides-100.svg?v=f4265b27cd] 100 km
 Gegenwind vom Ventilator
 Du bist in dieser Saison 100 km virtuell gefahren.
 erreicht am 29.09.2026
@@ -14310,7 +14310,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=4c0438edb3] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/training-rynke-25.svg?v=c36f905edd] [img /badges/ride-length-50.svg?v=1c70148ac4]
+[img /badges/distance-100.svg?v=dfd7d13f0b] [img /badges/elevation-1000.svg?v=2c99b7ae1d] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/training-rynke-25.svg?v=c36f905edd] [img /badges/ride-length-50.svg?v=1c70148ac4]
 8 neue Abzeichen
 Abzeichen
 Deine
@@ -14318,7 +14318,7 @@ Team
 Zeigen Neueste Alle
 Deine Abzeichen Alle deine Abzeichen (7)
 Virtuell
-[img /badges/virtual-rides-100.svg?v=fad90e2dd4] 100 km
+[img /badges/virtual-rides-100.svg?v=f4265b27cd] 100 km
 Nächstes Abzeichen
 Noch 76 km
 Trainings-Rynke
@@ -14326,7 +14326,7 @@ Trainings-Rynke
 Nächstes Abzeichen
 Noch 7 Rynke
 Höhenmeter
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Nächstes Abzeichen
 Noch 2.447 m
 Längste Fahrt
@@ -14334,7 +14334,7 @@ Längste Fahrt
 Nächstes Abzeichen
 Ab 100 km
 Distanz
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Nächstes Abzeichen
 Noch 115 km
 Teamtermine
@@ -14383,11 +14383,11 @@ Jeder Tag der Tour mit dir.
 ?
 Distanz
 Rad-Kilometer mit Trainings-Rynke.
-[img /badges/distance-100.svg?v=4c0438edb3]
+[img /badges/distance-100.svg?v=dfd7d13f0b]
 100 km
 Höhenmeter
 Alle Höhenmeter mit Trainings-Rynke.
-[img /badges/elevation-1000.svg?v=be22a1d975]
+[img /badges/elevation-1000.svg?v=2c99b7ae1d]
 1.000 m
 Teamtermine
 Jeder Teamtermin mit dir.
@@ -14409,7 +14409,7 @@ Längste Fahrt mit Trainings-Rynke.
 50 km
 Virtuell
 Kilometer auf der Rolle und virtuell.
-[img /badges/virtual-rides-100.svg?v=fad90e2dd4]
+[img /badges/virtual-rides-100.svg?v=f4265b27cd]
 100 km
 [img /badges/virtual-rides-50.svg?v=b315ce0b28]
 50 km
@@ -14498,12 +14498,12 @@ Team-Überraschungen
 Staffelstab
 [img /badges/team-surprise-day-off.svg?v=2e01bd42e8]
 Teampause
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Die ersten Hundert
 Du bist in dieser Saison 100 km Rad gefahren.
 erreicht am 01.09.2026
 Teilen
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Erster Höhenkilometer
 Du bist in dieser Saison mit dem Rad 1.000 m bergauf gefahren.
 erreicht am 07.09.2026
@@ -14523,7 +14523,7 @@ Mit Proviant
 Deine längste Fahrt dieser Saison: 50 km am Stück.
 erreicht am 01.09.2026
 Teilen
-[img /badges/virtual-rides-100.svg?v=fad90e2dd4] 100 km
+[img /badges/virtual-rides-100.svg?v=f4265b27cd] 100 km
 Gegenwind vom Ventilator
 Du bist in dieser Saison 100 km virtuell gefahren.
 erreicht am 14.09.2026
@@ -15035,7 +15035,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=4c0438edb3] [img /badges/distance-500.svg?v=52ff0dc5be] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/elevation-5000.svg?v=79bb166d21] [img /badges/training-rynke-1.svg?v=fbe8a144a5]
+[img /badges/distance-100.svg?v=dfd7d13f0b] [img /badges/distance-500.svg?v=52ff0dc5be] [img /badges/elevation-1000.svg?v=2c99b7ae1d] [img /badges/elevation-5000.svg?v=79bb166d21] [img /badges/training-rynke-1.svg?v=fbe8a144a5]
 13 neue Abzeichen
 Abzeichen
 Deine
@@ -15043,7 +15043,7 @@ Team
 Zeigen Neueste Alle
 Deine Abzeichen Alle deine Abzeichen (12)
 Virtuell
-[img /badges/virtual-rides-250.svg?v=862e2de756] 250 km
+[img /badges/virtual-rides-250.svg?v=2d219ee83a] 250 km
 Nächstes Abzeichen
 Noch 197 km
 Trainings-Rynke
@@ -15110,13 +15110,13 @@ Distanz
 Rad-Kilometer mit Trainings-Rynke.
 [img /badges/distance-500.svg?v=52ff0dc5be]
 500 km
-[img /badges/distance-100.svg?v=4c0438edb3]
+[img /badges/distance-100.svg?v=dfd7d13f0b]
 100 km
 Höhenmeter
 Alle Höhenmeter mit Trainings-Rynke.
 [img /badges/elevation-5000.svg?v=79bb166d21]
 5.000 m
-[img /badges/elevation-1000.svg?v=be22a1d975]
+[img /badges/elevation-1000.svg?v=2c99b7ae1d]
 1.000 m
 Teamtermine
 Jeder Teamtermin mit dir.
@@ -15142,9 +15142,9 @@ Längste Fahrt mit Trainings-Rynke.
 50 km
 Virtuell
 Kilometer auf der Rolle und virtuell.
-[img /badges/virtual-rides-250.svg?v=862e2de756]
+[img /badges/virtual-rides-250.svg?v=2d219ee83a]
 250 km
-[img /badges/virtual-rides-100.svg?v=fad90e2dd4]
+[img /badges/virtual-rides-100.svg?v=f4265b27cd]
 100 km
 [img /badges/virtual-rides-50.svg?v=b315ce0b28]
 50 km
@@ -15238,7 +15238,7 @@ Halber Tausender
 Du bist in dieser Saison 500 km Rad gefahren.
 erreicht am 17.09.2026
 Teilen
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Die ersten Hundert
 Du bist in dieser Saison 100 km Rad gefahren.
 erreicht am 01.09.2026
@@ -15248,7 +15248,7 @@ Mont Blanc überholt
 Du bist in dieser Saison mit dem Rad 5.000 m bergauf gefahren.
 erreicht am 19.09.2026
 Teilen
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Erster Höhenkilometer
 Du bist in dieser Saison mit dem Rad 1.000 m bergauf gefahren.
 erreicht am 01.09.2026
@@ -15278,12 +15278,12 @@ Mit Proviant
 Deine längste Fahrt dieser Saison: 50 km am Stück.
 erreicht am 01.09.2026
 Teilen
-[img /badges/virtual-rides-250.svg?v=862e2de756] 250 km
+[img /badges/virtual-rides-250.svg?v=2d219ee83a] 250 km
 Gegen sich selbst
 Du bist in dieser Saison 250 km virtuell gefahren.
 erreicht am 03.10.2026
 Teilen
-[img /badges/virtual-rides-100.svg?v=fad90e2dd4] 100 km
+[img /badges/virtual-rides-100.svg?v=f4265b27cd] 100 km
 Gegenwind vom Ventilator
 Du bist in dieser Saison 100 km virtuell gefahren.
 erreicht am 15.09.2026
@@ -15976,7 +15976,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=4c0438edb3] [img /badges/distance-500.svg?v=52ff0dc5be] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/elevation-5000.svg?v=79bb166d21] [img /badges/training-rynke-1.svg?v=fbe8a144a5]
+[img /badges/distance-100.svg?v=dfd7d13f0b] [img /badges/distance-500.svg?v=52ff0dc5be] [img /badges/elevation-1000.svg?v=2c99b7ae1d] [img /badges/elevation-5000.svg?v=79bb166d21] [img /badges/training-rynke-1.svg?v=fbe8a144a5]
 10 neue Abzeichen
 Abzeichen
 Deine
@@ -16051,13 +16051,13 @@ Distanz
 Rad-Kilometer mit Trainings-Rynke.
 [img /badges/distance-500.svg?v=52ff0dc5be]
 500 km
-[img /badges/distance-100.svg?v=4c0438edb3]
+[img /badges/distance-100.svg?v=dfd7d13f0b]
 100 km
 Höhenmeter
 Alle Höhenmeter mit Trainings-Rynke.
 [img /badges/elevation-5000.svg?v=79bb166d21]
 5.000 m
-[img /badges/elevation-1000.svg?v=be22a1d975]
+[img /badges/elevation-1000.svg?v=2c99b7ae1d]
 1.000 m
 Teamtermine
 Jeder Teamtermin mit dir.
@@ -16173,7 +16173,7 @@ Halber Tausender
 Du bist in dieser Saison 500 km Rad gefahren.
 erreicht am 05.10.2026
 Teilen
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Die ersten Hundert
 Du bist in dieser Saison 100 km Rad gefahren.
 erreicht am 01.09.2026
@@ -16183,7 +16183,7 @@ Mont Blanc überholt
 Du bist in dieser Saison mit dem Rad 5.000 m bergauf gefahren.
 erreicht am 27.09.2026
 Teilen
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Erster Höhenkilometer
 Du bist in dieser Saison mit dem Rad 1.000 m bergauf gefahren.
 erreicht am 01.09.2026
@@ -16722,7 +16722,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=4c0438edb3] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/training-rynke-25.svg?v=c36f905edd] [img /badges/ride-length-50.svg?v=1c70148ac4]
+[img /badges/distance-100.svg?v=dfd7d13f0b] [img /badges/elevation-1000.svg?v=2c99b7ae1d] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/training-rynke-25.svg?v=c36f905edd] [img /badges/ride-length-50.svg?v=1c70148ac4]
 6 neue Abzeichen
 Abzeichen
 Deine
@@ -16734,7 +16734,7 @@ Trainings-Rynke
 Nächstes Abzeichen
 Noch 4 Rynke
 Höhenmeter
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Nächstes Abzeichen
 Noch 3.212 m
 Längste Fahrt
@@ -16742,7 +16742,7 @@ Längste Fahrt
 Nächstes Abzeichen
 Ab 100 km
 Distanz
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Nächstes Abzeichen
 Noch 30 km
 Teamtermine
@@ -16795,11 +16795,11 @@ Jeder Tag der Tour mit dir.
 ?
 Distanz
 Rad-Kilometer mit Trainings-Rynke.
-[img /badges/distance-100.svg?v=4c0438edb3]
+[img /badges/distance-100.svg?v=dfd7d13f0b]
 100 km
 Höhenmeter
 Alle Höhenmeter mit Trainings-Rynke.
-[img /badges/elevation-1000.svg?v=be22a1d975]
+[img /badges/elevation-1000.svg?v=2c99b7ae1d]
 1.000 m
 Teamtermine
 Jeder Teamtermin mit dir.
@@ -16906,12 +16906,12 @@ Team-Überraschungen
 Staffelstab
 [img /badges/team-surprise-day-off.svg?v=2e01bd42e8]
 Teampause
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Die ersten Hundert
 Du bist in dieser Saison 100 km Rad gefahren.
 erreicht am 01.09.2026
 Teilen
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Erster Höhenkilometer
 Du bist in dieser Saison mit dem Rad 1.000 m bergauf gefahren.
 erreicht am 15.09.2026
@@ -17449,7 +17449,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=4c0438edb3] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/ride-length-50.svg?v=1c70148ac4] [img /badges/virtual-rides-50.svg?v=b315ce0b28] [img /badges/team-surprise-relay.svg?v=e68cf2d32b]
+[img /badges/distance-100.svg?v=dfd7d13f0b] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/ride-length-50.svg?v=1c70148ac4] [img /badges/virtual-rides-50.svg?v=b315ce0b28] [img /badges/team-surprise-relay.svg?v=e68cf2d32b]
 5 neue Abzeichen
 Abzeichen
 Deine
@@ -17469,7 +17469,7 @@ Trainings-Rynke
 Nächstes Abzeichen
 Noch 11 Rynke
 Distanz
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Nächstes Abzeichen
 Noch 341 km
 Höhenmeter
@@ -17522,7 +17522,7 @@ Jeder Tag der Tour mit dir.
 ?
 Distanz
 Rad-Kilometer mit Trainings-Rynke.
-[img /badges/distance-100.svg?v=4c0438edb3]
+[img /badges/distance-100.svg?v=dfd7d13f0b]
 100 km
 Höhenmeter
 Alle Höhenmeter mit Trainings-Rynke.
@@ -17631,7 +17631,7 @@ Team-Überraschungen
 Staffelstab
 [img /badges/team-surprise-day-off.svg?v=2e01bd42e8]
 Teampause
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Die ersten Hundert
 Du bist in dieser Saison 100 km Rad gefahren.
 erreicht am 01.09.2026
@@ -18165,7 +18165,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=4c0438edb3] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/training-rynke-25.svg?v=c36f905edd] [img /badges/ride-length-50.svg?v=1c70148ac4]
+[img /badges/distance-100.svg?v=dfd7d13f0b] [img /badges/elevation-1000.svg?v=2c99b7ae1d] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/training-rynke-25.svg?v=c36f905edd] [img /badges/ride-length-50.svg?v=1c70148ac4]
 7 neue Abzeichen
 Abzeichen
 Deine
@@ -18181,7 +18181,7 @@ Trainings-Rynke
 Nächstes Abzeichen
 Noch 4 Rynke
 Höhenmeter
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Nächstes Abzeichen
 Noch 2.861 m
 Längste Fahrt
@@ -18189,7 +18189,7 @@ Längste Fahrt
 Nächstes Abzeichen
 Ab 100 km
 Distanz
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Nächstes Abzeichen
 Noch 106 km
 Teamtermine
@@ -18238,11 +18238,11 @@ Jeder Tag der Tour mit dir.
 ?
 Distanz
 Rad-Kilometer mit Trainings-Rynke.
-[img /badges/distance-100.svg?v=4c0438edb3]
+[img /badges/distance-100.svg?v=dfd7d13f0b]
 100 km
 Höhenmeter
 Alle Höhenmeter mit Trainings-Rynke.
-[img /badges/elevation-1000.svg?v=be22a1d975]
+[img /badges/elevation-1000.svg?v=2c99b7ae1d]
 1.000 m
 Teamtermine
 Jeder Teamtermin mit dir.
@@ -18351,12 +18351,12 @@ Team-Überraschungen
 Staffelstab
 [img /badges/team-surprise-day-off.svg?v=2e01bd42e8]
 Teampause
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Die ersten Hundert
 Du bist in dieser Saison 100 km Rad gefahren.
 erreicht am 01.09.2026
 Teilen
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Erster Höhenkilometer
 Du bist in dieser Saison mit dem Rad 1.000 m bergauf gefahren.
 erreicht am 14.09.2026
@@ -19058,7 +19058,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=4c0438edb3] [img /badges/distance-500.svg?v=52ff0dc5be] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/training-rynke-25.svg?v=c36f905edd]
+[img /badges/distance-100.svg?v=dfd7d13f0b] [img /badges/distance-500.svg?v=52ff0dc5be] [img /badges/elevation-1000.svg?v=2c99b7ae1d] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/training-rynke-25.svg?v=c36f905edd]
 11 neue Abzeichen
 Abzeichen
 Deine
@@ -19066,7 +19066,7 @@ Team
 Zeigen Neueste Alle
 Deine Abzeichen Alle deine Abzeichen (10)
 Virtuell
-[img /badges/virtual-rides-250.svg?v=862e2de756] 250 km
+[img /badges/virtual-rides-250.svg?v=2d219ee83a] 250 km
 Nächstes Abzeichen
 Noch 222 km
 Distanz
@@ -19078,7 +19078,7 @@ Trainings-Rynke
 Nächstes Abzeichen
 Noch 12 Rynke
 Höhenmeter
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Nächstes Abzeichen
 Noch 76 m
 Längste Fahrt
@@ -19133,11 +19133,11 @@ Distanz
 Rad-Kilometer mit Trainings-Rynke.
 [img /badges/distance-500.svg?v=52ff0dc5be]
 500 km
-[img /badges/distance-100.svg?v=4c0438edb3]
+[img /badges/distance-100.svg?v=dfd7d13f0b]
 100 km
 Höhenmeter
 Alle Höhenmeter mit Trainings-Rynke.
-[img /badges/elevation-1000.svg?v=be22a1d975]
+[img /badges/elevation-1000.svg?v=2c99b7ae1d]
 1.000 m
 Teamtermine
 Jeder Teamtermin mit dir.
@@ -19161,9 +19161,9 @@ Längste Fahrt mit Trainings-Rynke.
 50 km
 Virtuell
 Kilometer auf der Rolle und virtuell.
-[img /badges/virtual-rides-250.svg?v=862e2de756]
+[img /badges/virtual-rides-250.svg?v=2d219ee83a]
 250 km
-[img /badges/virtual-rides-100.svg?v=fad90e2dd4]
+[img /badges/virtual-rides-100.svg?v=f4265b27cd]
 100 km
 [img /badges/virtual-rides-50.svg?v=b315ce0b28]
 50 km
@@ -19257,12 +19257,12 @@ Halber Tausender
 Du bist in dieser Saison 500 km Rad gefahren.
 erreicht am 23.09.2026
 Teilen
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Die ersten Hundert
 Du bist in dieser Saison 100 km Rad gefahren.
 erreicht am 01.09.2026
 Teilen
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Erster Höhenkilometer
 Du bist in dieser Saison mit dem Rad 1.000 m bergauf gefahren.
 erreicht am 02.09.2026
@@ -19287,12 +19287,12 @@ Mit Proviant
 Deine längste Fahrt dieser Saison: 50 km am Stück.
 erreicht am 01.09.2026
 Teilen
-[img /badges/virtual-rides-250.svg?v=862e2de756] 250 km
+[img /badges/virtual-rides-250.svg?v=2d219ee83a] 250 km
 Gegen sich selbst
 Du bist in dieser Saison 250 km virtuell gefahren.
 erreicht am 02.10.2026
 Teilen
-[img /badges/virtual-rides-100.svg?v=fad90e2dd4] 100 km
+[img /badges/virtual-rides-100.svg?v=f4265b27cd] 100 km
 Gegenwind vom Ventilator
 Du bist in dieser Saison 100 km virtuell gefahren.
 erreicht am 02.09.2026
@@ -19812,7 +19812,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=4c0438edb3] [img /badges/distance-500.svg?v=52ff0dc5be] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/training-rynke-25.svg?v=c36f905edd]
+[img /badges/distance-100.svg?v=dfd7d13f0b] [img /badges/distance-500.svg?v=52ff0dc5be] [img /badges/elevation-1000.svg?v=2c99b7ae1d] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/training-rynke-25.svg?v=c36f905edd]
 9 neue Abzeichen
 Abzeichen
 Deine
@@ -19836,7 +19836,7 @@ Längste Fahrt
 Nächstes Abzeichen
 Ab 100 km
 Höhenmeter
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Nächstes Abzeichen
 Noch 220 m
 Teamtermine
@@ -19887,11 +19887,11 @@ Distanz
 Rad-Kilometer mit Trainings-Rynke.
 [img /badges/distance-500.svg?v=52ff0dc5be]
 500 km
-[img /badges/distance-100.svg?v=4c0438edb3]
+[img /badges/distance-100.svg?v=dfd7d13f0b]
 100 km
 Höhenmeter
 Alle Höhenmeter mit Trainings-Rynke.
-[img /badges/elevation-1000.svg?v=be22a1d975]
+[img /badges/elevation-1000.svg?v=2c99b7ae1d]
 1.000 m
 Teamtermine
 Jeder Teamtermin mit dir.
@@ -20007,12 +20007,12 @@ Halber Tausender
 Du bist in dieser Saison 500 km Rad gefahren.
 erreicht am 01.10.2026
 Teilen
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Die ersten Hundert
 Du bist in dieser Saison 100 km Rad gefahren.
 erreicht am 01.09.2026
 Teilen
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Erster Höhenkilometer
 Du bist in dieser Saison mit dem Rad 1.000 m bergauf gefahren.
 erreicht am 01.09.2026
@@ -20553,7 +20553,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=4c0438edb3] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/training-rynke-25.svg?v=c36f905edd] [img /badges/training-rynke-50.svg?v=0aa4d3a44d]
+[img /badges/distance-100.svg?v=dfd7d13f0b] [img /badges/elevation-1000.svg?v=2c99b7ae1d] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/training-rynke-25.svg?v=c36f905edd] [img /badges/training-rynke-50.svg?v=0aa4d3a44d]
 10 neue Abzeichen
 Abzeichen
 Deine
@@ -20561,7 +20561,7 @@ Team
 Zeigen Neueste Alle
 Deine Abzeichen Alle deine Abzeichen (9)
 Virtuell
-[img /badges/virtual-rides-250.svg?v=862e2de756] 250 km
+[img /badges/virtual-rides-250.svg?v=2d219ee83a] 250 km
 Nächstes Abzeichen
 Noch 244 km
 Trainings-Rynke
@@ -20573,11 +20573,11 @@ Längste Fahrt
 Nächstes Abzeichen
 Ab 100 km
 Höhenmeter
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Nächstes Abzeichen
 Noch 1.290 m
 Distanz
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Nächstes Abzeichen
 Noch 1 km
 Teamtermine
@@ -20626,11 +20626,11 @@ Jeder Tag der Tour mit dir.
 ?
 Distanz
 Rad-Kilometer mit Trainings-Rynke.
-[img /badges/distance-100.svg?v=4c0438edb3]
+[img /badges/distance-100.svg?v=dfd7d13f0b]
 100 km
 Höhenmeter
 Alle Höhenmeter mit Trainings-Rynke.
-[img /badges/elevation-1000.svg?v=be22a1d975]
+[img /badges/elevation-1000.svg?v=2c99b7ae1d]
 1.000 m
 Teamtermine
 Jeder Teamtermin mit dir.
@@ -20654,9 +20654,9 @@ Längste Fahrt mit Trainings-Rynke.
 50 km
 Virtuell
 Kilometer auf der Rolle und virtuell.
-[img /badges/virtual-rides-250.svg?v=862e2de756]
+[img /badges/virtual-rides-250.svg?v=2d219ee83a]
 250 km
-[img /badges/virtual-rides-100.svg?v=fad90e2dd4]
+[img /badges/virtual-rides-100.svg?v=f4265b27cd]
 100 km
 [img /badges/virtual-rides-50.svg?v=b315ce0b28]
 50 km
@@ -20745,12 +20745,12 @@ Team-Überraschungen
 Staffelstab
 [img /badges/team-surprise-day-off.svg?v=2e01bd42e8]
 Teampause
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Die ersten Hundert
 Du bist in dieser Saison 100 km Rad gefahren.
 erreicht am 01.09.2026
 Teilen
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Erster Höhenkilometer
 Du bist in dieser Saison mit dem Rad 1.000 m bergauf gefahren.
 erreicht am 01.09.2026
@@ -20775,12 +20775,12 @@ Mit Proviant
 Deine längste Fahrt dieser Saison: 50 km am Stück.
 erreicht am 01.09.2026
 Teilen
-[img /badges/virtual-rides-250.svg?v=862e2de756] 250 km
+[img /badges/virtual-rides-250.svg?v=2d219ee83a] 250 km
 Gegen sich selbst
 Du bist in dieser Saison 250 km virtuell gefahren.
 erreicht am 30.09.2026
 Teilen
-[img /badges/virtual-rides-100.svg?v=fad90e2dd4] 100 km
+[img /badges/virtual-rides-100.svg?v=f4265b27cd] 100 km
 Gegenwind vom Ventilator
 Du bist in dieser Saison 100 km virtuell gefahren.
 erreicht am 10.09.2026
@@ -21303,7 +21303,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=4c0438edb3] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/training-rynke-25.svg?v=c36f905edd] [img /badges/training-rynke-50.svg?v=0aa4d3a44d]
+[img /badges/distance-100.svg?v=dfd7d13f0b] [img /badges/elevation-1000.svg?v=2c99b7ae1d] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/training-rynke-25.svg?v=c36f905edd] [img /badges/training-rynke-50.svg?v=0aa4d3a44d]
 9 neue Abzeichen
 Abzeichen
 Deine
@@ -21315,7 +21315,7 @@ Trainings-Rynke
 Nächstes Abzeichen
 Noch 37 Rynke
 Virtuell
-[img /badges/virtual-rides-100.svg?v=fad90e2dd4] 100 km
+[img /badges/virtual-rides-100.svg?v=f4265b27cd] 100 km
 Nächstes Abzeichen
 Noch 88 km
 Längste Fahrt
@@ -21323,11 +21323,11 @@ Längste Fahrt
 Nächstes Abzeichen
 Ab 100 km
 Höhenmeter
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Nächstes Abzeichen
 Noch 786 m
 Distanz
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Nächstes Abzeichen
 Noch 36 km
 Teamtermine
@@ -21376,11 +21376,11 @@ Jeder Tag der Tour mit dir.
 ?
 Distanz
 Rad-Kilometer mit Trainings-Rynke.
-[img /badges/distance-100.svg?v=4c0438edb3]
+[img /badges/distance-100.svg?v=dfd7d13f0b]
 100 km
 Höhenmeter
 Alle Höhenmeter mit Trainings-Rynke.
-[img /badges/elevation-1000.svg?v=be22a1d975]
+[img /badges/elevation-1000.svg?v=2c99b7ae1d]
 1.000 m
 Teamtermine
 Jeder Teamtermin mit dir.
@@ -21404,7 +21404,7 @@ Längste Fahrt mit Trainings-Rynke.
 50 km
 Virtuell
 Kilometer auf der Rolle und virtuell.
-[img /badges/virtual-rides-100.svg?v=fad90e2dd4]
+[img /badges/virtual-rides-100.svg?v=f4265b27cd]
 100 km
 [img /badges/virtual-rides-50.svg?v=b315ce0b28]
 50 km
@@ -21493,12 +21493,12 @@ Team-Überraschungen
 Staffelstab
 [img /badges/team-surprise-day-off.svg?v=2e01bd42e8]
 Teampause
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Die ersten Hundert
 Du bist in dieser Saison 100 km Rad gefahren.
 erreicht am 01.09.2026
 Teilen
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Erster Höhenkilometer
 Du bist in dieser Saison mit dem Rad 1.000 m bergauf gefahren.
 erreicht am 01.09.2026
@@ -21523,7 +21523,7 @@ Mit Proviant
 Deine längste Fahrt dieser Saison: 50 km am Stück.
 erreicht am 01.09.2026
 Teilen
-[img /badges/virtual-rides-100.svg?v=fad90e2dd4] 100 km
+[img /badges/virtual-rides-100.svg?v=f4265b27cd] 100 km
 Gegenwind vom Ventilator
 Du bist in dieser Saison 100 km virtuell gefahren.
 erreicht am 11.09.2026
@@ -22208,7 +22208,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=4c0438edb3] [img /badges/distance-500.svg?v=52ff0dc5be] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/training-rynke-25.svg?v=c36f905edd]
+[img /badges/distance-100.svg?v=dfd7d13f0b] [img /badges/distance-500.svg?v=52ff0dc5be] [img /badges/elevation-1000.svg?v=2c99b7ae1d] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/training-rynke-25.svg?v=c36f905edd]
 11 neue Abzeichen
 Abzeichen
 Deine
@@ -22220,7 +22220,7 @@ Trainings-Rynke
 Nächstes Abzeichen
 Noch 49 Rynke
 Virtuell
-[img /badges/virtual-rides-100.svg?v=fad90e2dd4] 100 km
+[img /badges/virtual-rides-100.svg?v=f4265b27cd] 100 km
 Nächstes Abzeichen
 Noch 72 km
 Distanz
@@ -22228,7 +22228,7 @@ Distanz
 Nächstes Abzeichen
 Noch 59 km
 Höhenmeter
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Nächstes Abzeichen
 Noch 1.592 m
 Längste Fahrt
@@ -22283,11 +22283,11 @@ Distanz
 Rad-Kilometer mit Trainings-Rynke.
 [img /badges/distance-500.svg?v=52ff0dc5be]
 500 km
-[img /badges/distance-100.svg?v=4c0438edb3]
+[img /badges/distance-100.svg?v=dfd7d13f0b]
 100 km
 Höhenmeter
 Alle Höhenmeter mit Trainings-Rynke.
-[img /badges/elevation-1000.svg?v=be22a1d975]
+[img /badges/elevation-1000.svg?v=2c99b7ae1d]
 1.000 m
 Teamtermine
 Jeder Teamtermin mit dir.
@@ -22313,7 +22313,7 @@ Längste Fahrt mit Trainings-Rynke.
 50 km
 Virtuell
 Kilometer auf der Rolle und virtuell.
-[img /badges/virtual-rides-100.svg?v=fad90e2dd4]
+[img /badges/virtual-rides-100.svg?v=f4265b27cd]
 100 km
 [img /badges/virtual-rides-50.svg?v=b315ce0b28]
 50 km
@@ -22407,12 +22407,12 @@ Halber Tausender
 Du bist in dieser Saison 500 km Rad gefahren.
 erreicht am 19.09.2026
 Teilen
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Die ersten Hundert
 Du bist in dieser Saison 100 km Rad gefahren.
 erreicht am 01.09.2026
 Teilen
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Erster Höhenkilometer
 Du bist in dieser Saison mit dem Rad 1.000 m bergauf gefahren.
 erreicht am 09.09.2026
@@ -22442,7 +22442,7 @@ Mit Proviant
 Deine längste Fahrt dieser Saison: 50 km am Stück.
 erreicht am 01.09.2026
 Teilen
-[img /badges/virtual-rides-100.svg?v=fad90e2dd4] 100 km
+[img /badges/virtual-rides-100.svg?v=f4265b27cd] 100 km
 Gegenwind vom Ventilator
 Du bist in dieser Saison 100 km virtuell gefahren.
 erreicht am 23.09.2026
@@ -22959,7 +22959,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=4c0438edb3] [img /badges/distance-500.svg?v=52ff0dc5be] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/training-rynke-25.svg?v=c36f905edd]
+[img /badges/distance-100.svg?v=dfd7d13f0b] [img /badges/distance-500.svg?v=52ff0dc5be] [img /badges/elevation-1000.svg?v=2c99b7ae1d] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/training-rynke-25.svg?v=c36f905edd]
 10 neue Abzeichen
 Abzeichen
 Deine
@@ -22967,7 +22967,7 @@ Team
 Zeigen Neueste Alle
 Deine Abzeichen Alle deine Abzeichen (9)
 Virtuell
-[img /badges/virtual-rides-100.svg?v=fad90e2dd4] 100 km
+[img /badges/virtual-rides-100.svg?v=f4265b27cd] 100 km
 Nächstes Abzeichen
 Noch 144 km
 Distanz
@@ -22979,7 +22979,7 @@ Trainings-Rynke
 Nächstes Abzeichen
 Noch 19 Rynke
 Höhenmeter
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Nächstes Abzeichen
 Noch 1.670 m
 Längste Fahrt
@@ -23034,11 +23034,11 @@ Distanz
 Rad-Kilometer mit Trainings-Rynke.
 [img /badges/distance-500.svg?v=52ff0dc5be]
 500 km
-[img /badges/distance-100.svg?v=4c0438edb3]
+[img /badges/distance-100.svg?v=dfd7d13f0b]
 100 km
 Höhenmeter
 Alle Höhenmeter mit Trainings-Rynke.
-[img /badges/elevation-1000.svg?v=be22a1d975]
+[img /badges/elevation-1000.svg?v=2c99b7ae1d]
 1.000 m
 Teamtermine
 Jeder Teamtermin mit dir.
@@ -23062,7 +23062,7 @@ Längste Fahrt mit Trainings-Rynke.
 50 km
 Virtuell
 Kilometer auf der Rolle und virtuell.
-[img /badges/virtual-rides-100.svg?v=fad90e2dd4]
+[img /badges/virtual-rides-100.svg?v=f4265b27cd]
 100 km
 [img /badges/virtual-rides-50.svg?v=b315ce0b28]
 50 km
@@ -23156,12 +23156,12 @@ Halber Tausender
 Du bist in dieser Saison 500 km Rad gefahren.
 erreicht am 23.09.2026
 Teilen
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Die ersten Hundert
 Du bist in dieser Saison 100 km Rad gefahren.
 erreicht am 01.09.2026
 Teilen
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Erster Höhenkilometer
 Du bist in dieser Saison mit dem Rad 1.000 m bergauf gefahren.
 erreicht am 02.09.2026
@@ -23186,7 +23186,7 @@ Mit Proviant
 Deine längste Fahrt dieser Saison: 50 km am Stück.
 erreicht am 01.09.2026
 Teilen
-[img /badges/virtual-rides-100.svg?v=fad90e2dd4] 100 km
+[img /badges/virtual-rides-100.svg?v=f4265b27cd] 100 km
 Gegenwind vom Ventilator
 Du bist in dieser Saison 100 km virtuell gefahren.
 erreicht am 02.10.2026
@@ -23706,7 +23706,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=4c0438edb3] [img /badges/distance-500.svg?v=52ff0dc5be] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/training-rynke-25.svg?v=c36f905edd]
+[img /badges/distance-100.svg?v=dfd7d13f0b] [img /badges/distance-500.svg?v=52ff0dc5be] [img /badges/elevation-1000.svg?v=2c99b7ae1d] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/training-rynke-25.svg?v=c36f905edd]
 11 neue Abzeichen
 Abzeichen
 Deine
@@ -23722,11 +23722,11 @@ Distanz
 Nächstes Abzeichen
 Noch 403 km
 Virtuell
-[img /badges/virtual-rides-250.svg?v=862e2de756] 250 km
+[img /badges/virtual-rides-250.svg?v=2d219ee83a] 250 km
 Nächstes Abzeichen
 Noch 189 km
 Höhenmeter
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Nächstes Abzeichen
 Noch 2.351 m
 Längste Fahrt
@@ -23781,11 +23781,11 @@ Distanz
 Rad-Kilometer mit Trainings-Rynke.
 [img /badges/distance-500.svg?v=52ff0dc5be]
 500 km
-[img /badges/distance-100.svg?v=4c0438edb3]
+[img /badges/distance-100.svg?v=dfd7d13f0b]
 100 km
 Höhenmeter
 Alle Höhenmeter mit Trainings-Rynke.
-[img /badges/elevation-1000.svg?v=be22a1d975]
+[img /badges/elevation-1000.svg?v=2c99b7ae1d]
 1.000 m
 Teamtermine
 Jeder Teamtermin mit dir.
@@ -23809,9 +23809,9 @@ Längste Fahrt mit Trainings-Rynke.
 50 km
 Virtuell
 Kilometer auf der Rolle und virtuell.
-[img /badges/virtual-rides-250.svg?v=862e2de756]
+[img /badges/virtual-rides-250.svg?v=2d219ee83a]
 250 km
-[img /badges/virtual-rides-100.svg?v=fad90e2dd4]
+[img /badges/virtual-rides-100.svg?v=f4265b27cd]
 100 km
 [img /badges/virtual-rides-50.svg?v=b315ce0b28]
 50 km
@@ -23905,12 +23905,12 @@ Halber Tausender
 Du bist in dieser Saison 500 km Rad gefahren.
 erreicht am 27.09.2026
 Teilen
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Die ersten Hundert
 Du bist in dieser Saison 100 km Rad gefahren.
 erreicht am 01.09.2026
 Teilen
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Erster Höhenkilometer
 Du bist in dieser Saison mit dem Rad 1.000 m bergauf gefahren.
 erreicht am 07.09.2026
@@ -23935,12 +23935,12 @@ Mit Proviant
 Deine längste Fahrt dieser Saison: 50 km am Stück.
 erreicht am 01.09.2026
 Teilen
-[img /badges/virtual-rides-250.svg?v=862e2de756] 250 km
+[img /badges/virtual-rides-250.svg?v=2d219ee83a] 250 km
 Gegen sich selbst
 Du bist in dieser Saison 250 km virtuell gefahren.
 erreicht am 23.09.2026
 Teilen
-[img /badges/virtual-rides-100.svg?v=fad90e2dd4] 100 km
+[img /badges/virtual-rides-100.svg?v=f4265b27cd] 100 km
 Gegenwind vom Ventilator
 Du bist in dieser Saison 100 km virtuell gefahren.
 erreicht am 07.09.2026
@@ -24460,7 +24460,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=4c0438edb3] [img /badges/distance-500.svg?v=52ff0dc5be] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/training-rynke-25.svg?v=c36f905edd]
+[img /badges/distance-100.svg?v=dfd7d13f0b] [img /badges/distance-500.svg?v=52ff0dc5be] [img /badges/elevation-1000.svg?v=2c99b7ae1d] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/training-rynke-25.svg?v=c36f905edd]
 10 neue Abzeichen
 Abzeichen
 Deine
@@ -24476,11 +24476,11 @@ Trainings-Rynke
 Nächstes Abzeichen
 Noch 44 Rynke
 Virtuell
-[img /badges/virtual-rides-100.svg?v=fad90e2dd4] 100 km
+[img /badges/virtual-rides-100.svg?v=f4265b27cd] 100 km
 Nächstes Abzeichen
 Noch 79 km
 Höhenmeter
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Nächstes Abzeichen
 Noch 2.045 m
 Längste Fahrt
@@ -24535,11 +24535,11 @@ Distanz
 Rad-Kilometer mit Trainings-Rynke.
 [img /badges/distance-500.svg?v=52ff0dc5be]
 500 km
-[img /badges/distance-100.svg?v=4c0438edb3]
+[img /badges/distance-100.svg?v=dfd7d13f0b]
 100 km
 Höhenmeter
 Alle Höhenmeter mit Trainings-Rynke.
-[img /badges/elevation-1000.svg?v=be22a1d975]
+[img /badges/elevation-1000.svg?v=2c99b7ae1d]
 1.000 m
 Teamtermine
 Jeder Teamtermin mit dir.
@@ -24563,7 +24563,7 @@ Längste Fahrt mit Trainings-Rynke.
 50 km
 Virtuell
 Kilometer auf der Rolle und virtuell.
-[img /badges/virtual-rides-100.svg?v=fad90e2dd4]
+[img /badges/virtual-rides-100.svg?v=f4265b27cd]
 100 km
 [img /badges/virtual-rides-50.svg?v=b315ce0b28]
 50 km
@@ -24657,12 +24657,12 @@ Halber Tausender
 Du bist in dieser Saison 500 km Rad gefahren.
 erreicht am 05.10.2026
 Teilen
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Die ersten Hundert
 Du bist in dieser Saison 100 km Rad gefahren.
 erreicht am 01.09.2026
 Teilen
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Erster Höhenkilometer
 Du bist in dieser Saison mit dem Rad 1.000 m bergauf gefahren.
 erreicht am 05.09.2026
@@ -24687,7 +24687,7 @@ Mit Proviant
 Deine längste Fahrt dieser Saison: 50 km am Stück.
 erreicht am 01.09.2026
 Teilen
-[img /badges/virtual-rides-100.svg?v=fad90e2dd4] 100 km
+[img /badges/virtual-rides-100.svg?v=f4265b27cd] 100 km
 Gegenwind vom Ventilator
 Du bist in dieser Saison 100 km virtuell gefahren.
 erreicht am 15.09.2026
@@ -25384,7 +25384,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=4c0438edb3] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/training-rynke-25.svg?v=c36f905edd] [img /badges/ride-length-50.svg?v=1c70148ac4]
+[img /badges/distance-100.svg?v=dfd7d13f0b] [img /badges/elevation-1000.svg?v=2c99b7ae1d] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/training-rynke-25.svg?v=c36f905edd] [img /badges/ride-length-50.svg?v=1c70148ac4]
 8 neue Abzeichen
 Abzeichen
 Deine
@@ -25392,7 +25392,7 @@ Team
 Zeigen Neueste Alle
 Deine Abzeichen Alle deine Abzeichen (7)
 Virtuell
-[img /badges/virtual-rides-100.svg?v=fad90e2dd4] 100 km
+[img /badges/virtual-rides-100.svg?v=f4265b27cd] 100 km
 Nächstes Abzeichen
 Noch 101 km
 Trainings-Rynke
@@ -25404,11 +25404,11 @@ Längste Fahrt
 Nächstes Abzeichen
 Ab 100 km
 Höhenmeter
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Nächstes Abzeichen
 Noch 2.088 m
 Distanz
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Nächstes Abzeichen
 Noch 102 km
 Teamtermine
@@ -25457,11 +25457,11 @@ Jeder Tag der Tour mit dir.
 ?
 Distanz
 Rad-Kilometer mit Trainings-Rynke.
-[img /badges/distance-100.svg?v=4c0438edb3]
+[img /badges/distance-100.svg?v=dfd7d13f0b]
 100 km
 Höhenmeter
 Alle Höhenmeter mit Trainings-Rynke.
-[img /badges/elevation-1000.svg?v=be22a1d975]
+[img /badges/elevation-1000.svg?v=2c99b7ae1d]
 1.000 m
 Teamtermine
 Jeder Teamtermin mit dir.
@@ -25483,7 +25483,7 @@ Längste Fahrt mit Trainings-Rynke.
 50 km
 Virtuell
 Kilometer auf der Rolle und virtuell.
-[img /badges/virtual-rides-100.svg?v=fad90e2dd4]
+[img /badges/virtual-rides-100.svg?v=f4265b27cd]
 100 km
 [img /badges/virtual-rides-50.svg?v=b315ce0b28]
 50 km
@@ -25572,12 +25572,12 @@ Team-Überraschungen
 Staffelstab
 [img /badges/team-surprise-day-off.svg?v=2e01bd42e8]
 Teampause
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Die ersten Hundert
 Du bist in dieser Saison 100 km Rad gefahren.
 erreicht am 01.09.2026
 Teilen
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Erster Höhenkilometer
 Du bist in dieser Saison mit dem Rad 1.000 m bergauf gefahren.
 erreicht am 01.09.2026
@@ -25597,7 +25597,7 @@ Mit Proviant
 Deine längste Fahrt dieser Saison: 50 km am Stück.
 erreicht am 01.09.2026
 Teilen
-[img /badges/virtual-rides-100.svg?v=fad90e2dd4] 100 km
+[img /badges/virtual-rides-100.svg?v=f4265b27cd] 100 km
 Gegenwind vom Ventilator
 Du bist in dieser Saison 100 km virtuell gefahren.
 erreicht am 28.09.2026
@@ -26125,7 +26125,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=4c0438edb3] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/ride-length-50.svg?v=1c70148ac4] [img /badges/virtual-rides-50.svg?v=b315ce0b28]
+[img /badges/distance-100.svg?v=dfd7d13f0b] [img /badges/elevation-1000.svg?v=2c99b7ae1d] [img /badges/training-rynke-1.svg?v=fbe8a144a5] [img /badges/ride-length-50.svg?v=1c70148ac4] [img /badges/virtual-rides-50.svg?v=b315ce0b28]
 6 neue Abzeichen
 Abzeichen
 Deine
@@ -26145,11 +26145,11 @@ Trainings-Rynke
 Nächstes Abzeichen
 Noch 6 Rynke
 Höhenmeter
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Nächstes Abzeichen
 Noch 3.875 m
 Distanz
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Nächstes Abzeichen
 Noch 351 km
 Teamtermine
@@ -26198,11 +26198,11 @@ Jeder Tag der Tour mit dir.
 ?
 Distanz
 Rad-Kilometer mit Trainings-Rynke.
-[img /badges/distance-100.svg?v=4c0438edb3]
+[img /badges/distance-100.svg?v=dfd7d13f0b]
 100 km
 Höhenmeter
 Alle Höhenmeter mit Trainings-Rynke.
-[img /badges/elevation-1000.svg?v=be22a1d975]
+[img /badges/elevation-1000.svg?v=2c99b7ae1d]
 1.000 m
 Teamtermine
 Jeder Teamtermin mit dir.
@@ -26309,12 +26309,12 @@ Team-Überraschungen
 Staffelstab
 [img /badges/team-surprise-day-off.svg?v=2e01bd42e8]
 Teampause
-[img /badges/distance-100.svg?v=4c0438edb3] 100 km
+[img /badges/distance-100.svg?v=dfd7d13f0b] 100 km
 Die ersten Hundert
 Du bist in dieser Saison 100 km Rad gefahren.
 erreicht am 01.09.2026
 Teilen
-[img /badges/elevation-1000.svg?v=be22a1d975] 1.000 m
+[img /badges/elevation-1000.svg?v=2c99b7ae1d] 1.000 m
 Erster Höhenkilometer
 Du bist in dieser Saison mit dem Rad 1.000 m bergauf gefahren.
 erreicht am 01.09.2026
