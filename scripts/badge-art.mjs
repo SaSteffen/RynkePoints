@@ -537,6 +537,11 @@ const context = browser
 	: await chromium.launchPersistentContext(opts.profile, launch);
 // The tab Chrome opens with, so no blank one sits beside the badge's chat.
 const first = browser ? undefined : context.pages()[0];
+// A closed browser fails every badge after it: the run stops instead.
+let closed = false;
+context.on("close", () => {
+	closed = true;
+});
 
 const batch = todo.slice(0, MAX);
 if (todo.length > batch.length)
@@ -610,6 +615,11 @@ for (const [n, badge] of batch.entries()) {
 		failed.push(badge.id);
 	} finally {
 		if (page !== first) await page.close().catch(() => {});
+	}
+	if (closed) {
+		console.error("The browser was closed; stopping. Run again for the rest.");
+		failed.push(...batch.slice(n + 1).map((b) => b.id));
+		break;
 	}
 	if (n < batch.length - 1) {
 		// Twice the rest after a failure, in case Gemini was the trouble.
