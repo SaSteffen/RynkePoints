@@ -14,6 +14,11 @@ plain English for the administrators, without formatting or links, and name no
 team, place or rider: every team shows the same list.
 -->
 
+## 1.12.0
+
+- [Rules]: The solstice badge counts on either solstice (a ride on the shortest day earns it too).
+- [UI]: Brighter badge pictures, many redrawn, and better placed in their frame.
+
 ## 1.11.1
 
 - [UI]: Rynke no longer has a tail in any picture (speech-bubble monkeys, page-switch shows and badges).
