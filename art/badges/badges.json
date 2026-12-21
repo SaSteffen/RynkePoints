@@ -1004,7 +1004,11 @@
 			"category": "team_running",
 			"threshold": 5000,
 			"scene": "Five characters running across the top of a small round globe, continents in gold and oceans in light blue, holding hands in a chain, all laughing. {{team}} {{runner}}",
-			"recolour": "the continents on the globe fresh green (#6DBE45) with darker green (#3E8E3A) details instead of gold; the oceans stay light blue."
+			"recolour": "the continents on the globe fresh green (#6DBE45) with darker green (#3E8E3A) details instead of gold; the oceans stay light blue.",
+			"fit": {
+				"x": 0.2,
+				"y": 5.5
+			}
 		},
 		{
 			"id": "big-training-5",

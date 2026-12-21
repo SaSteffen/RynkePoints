@@ -83,7 +83,7 @@ export const ART_VERSIONS: Readonly<Record<string, string>> = {
 	"/badges/team-running-1000.svg": "36259d836d",
 	"/badges/team-running-2500.svg": "7b061a6465",
 	"/badges/team-running-500.svg": "8f4295b1c2",
-	"/badges/team-running-5000.svg": "f751dbbf87",
+	"/badges/team-running-5000.svg": "8b15fbdb8d",
 	"/badges/team-surprise-all-out.svg": "8d96f27ea5",
 	"/badges/team-surprise-day-off.svg": "2e01bd42e8",
 	"/badges/team-surprise-festive-team.svg": "ad1e142dcd",
