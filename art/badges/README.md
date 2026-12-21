@@ -25,6 +25,8 @@ A badge is two parts:
 - `prompt.txt`: the prompt every badge uses; `{{scene}}` is the badge's scene.
 - `recolour.txt`: the prompt of `pnpm badge-art --recolour`; `{{scene}}` is the
   badge's `recolour` text, what gets which new colour.
+- `edit.txt`: the prompt of `pnpm badge-art --edit`; `{{scene}}` is the badge's
+  `edit` text, a change to the drawing itself.
   Each prompt is self-contained, so any one badge can be made again on its own.
 - `reference/badge-*.png`: the badge design with the coin's Rynke, 1024 px,
   attached to every prompt as the character and style reference (`personal` or
@@ -48,6 +50,7 @@ pnpm badge-art distance-100 running-10
 pnpm badge-art --force distance-100 # a new take of one badge
 pnpm badge-art --print distance-100 # just print the prompt to paste by hand
 pnpm badge-art --recolour surprise-christmas-eve  # new colours, same drawing
+pnpm badge-art --edit training-rynke-400          # change the drawing
 ```
 
 `--recolour` gives Gemini the badge's own original instead of the reference,
@@ -57,7 +60,12 @@ out wrong: gold standing in for the natural colour of a thing, like a cake,
 a present, a helmet, leaves, wood or stone. A background is fine where it
 belongs to the scene, like the sky over a road or a night sky, in that thing's
 own colour; it is never chosen just to add colour, and where nothing belongs
-it stays white. Note that `pnpm badge-build` takes near-white and light grey
+it stays white.
+
+`--edit` works the same way with `edit.txt` and the badge's `edit` text, for a
+change to the drawing that new colours can't make: a bigger figure, scenery
+added or taken away, a helmet redrawn. It keeps the character, his face and the
+style, and may name new colours too, so a picture needs only one pass. Note that `pnpm badge-build` takes near-white and light grey
 (every channel 170 or more and within 18 of each other) around the picture for
 paper and removes it; a pale colour with a clear tint, like a pale sky, stays.
 Check the built SVG.

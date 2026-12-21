@@ -61,7 +61,13 @@ If the user says they are finished but the server still runs, ask them to click
    or the team's `teams/<team>/art/badges/originals/`) and
    `git log --oneline -- <that file>`. If it was recoloured recently, tell the user
    in your report; the mark stands, so do it anyway.
-2. **Write the badge's `recolour` text** in its badges.json from the note: name the
+2. **Recolour or edit?** A note that asks only for colours gets a `recolour`
+   text. A note that asks for a change to the drawing (a bigger figure, scenery
+   added or taken away, a part redrawn, a shape that doesn't fill the window)
+   gets an `edit` text instead, with that change and any colours the note asks
+   for, so the picture goes to Gemini once; run it with `--edit` in place of
+   `--recolour`. When a note could mean two things, ask the user before sending.
+   Write the badge's `recolour` text in its badges.json from the note: name the
    things as they are drawn in this picture and give each its colour, with hex
    codes where it helps. Without a note: natural colours for whatever is drawn in
    gold or cream as a stand-in (cake, presents, wood, leaves, stone, roads),
@@ -82,7 +88,7 @@ If the user says they are finished but the server still runs, ask them to click
    "Gemini ist nicht erreichbar" fails one badge: retry it once. A closed browser
    stops the run; start it again for the rest.
 4. **Check every new picture** beside the old one before building: the drawing
-   unchanged, the colours the note asked for, the background still white unless
+   unchanged (after an edit: only the asked change, the face and pose kept), the colours the note asked for, the background still white unless
    asked, Rynke without a tail (any team, any picture), nothing drawn into the
    bottom strip the ribbon covers. If one is wrong, put the old one back with
    `git checkout -- <file>`, sharpen the `recolour` text and try once more, or
