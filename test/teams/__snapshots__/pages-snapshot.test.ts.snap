@@ -419,7 +419,7 @@ Rynke Nacht Nachtfahrt Wald Pflaume Disco Glitzer
 Hoher Kontrast
 Kontrast hell Kontrast dunkel
 Gilt nur für dieses Gerät.
-[img /badges/distance-100.svg?v=4c0438edb3] [img /badges/distance-500.svg?v=52ff0dc5be] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/team-events-1.svg?v=5a0b3ec79e] [img /badges/technique-1.svg?v=ca1617454c]
+[img /badges/distance-100.svg?v=4c0438edb3] [img /badges/distance-500.svg?v=52ff0dc5be] [img /badges/elevation-1000.svg?v=be22a1d975] [img /badges/team-events-1.svg?v=23f52a1be1] [img /badges/technique-1.svg?v=45e9da1b0b]
 10 neue Abzeichen
 Abzeichen
 Deine
@@ -427,15 +427,15 @@ Team
 Zeigen Neueste Alle
 Deine Abzeichen Alle deine Abzeichen (9)
 Trainings-Rynke
-[img /badges/training-rynke-100.svg?v=7fb2ccb794] 100 Rynke
+[img /badges/training-rynke-100.svg?v=db8d5173b7] 100 Rynke
 Nächstes Abzeichen
 Noch 20 Rynke
 Techniktraining
-[img /badges/technique-1.svg?v=ca1617454c] 1 Training
+[img /badges/technique-1.svg?v=45e9da1b0b] 1 Training
 Nächstes Abzeichen
 Noch 1 Training
 Teamtermine
-[img /badges/team-events-1.svg?v=5a0b3ec79e] 1 Termin
+[img /badges/team-events-1.svg?v=23f52a1be1] 1 Termin
 Nächstes Abzeichen
 Noch 2 Termine
 Distanz
@@ -502,21 +502,21 @@ Alle Höhenmeter mit Trainings-Rynke.
 1.000 m
 Teamtermine
 Jeder Teamtermin mit dir.
-[img /badges/team-events-1.svg?v=5a0b3ec79e]
+[img /badges/team-events-1.svg?v=23f52a1be1]
 1 Termin
 Techniktraining
 Eins fürs erste, eins für beide.
-[img /badges/technique-1.svg?v=ca1617454c]
+[img /badges/technique-1.svg?v=45e9da1b0b]
 1 Training
 Trainings-Rynke
 Alle deine Trainings-Rynke.
-[img /badges/training-rynke-100.svg?v=7fb2ccb794]
+[img /badges/training-rynke-100.svg?v=db8d5173b7]
 100 Rynke
 [img /badges/training-rynke-50.svg?v=0aa4d3a44d]
 50 Rynke
 [img /badges/training-rynke-25.svg?v=c36f905edd]
 25 Rynke
-[img /badges/training-rynke-1.svg?v=ecc11c6191]
+[img /badges/training-rynke-1.svg?v=fbe8a144a5]
 1 Rynke
 Längster Lauf
 Längster Lauf am Stück, draußen.
@@ -581,7 +581,7 @@ Kilometer gemeinsam
 Die Rad-Kilometer des ganzen Teams.
 [img /badges/team-distance-25000.svg?v=4db8fcbe2f]
 25.000 km
-[img /badges/team-distance-10000.svg?v=8b027921ed]
+[img /badges/team-distance-10000.svg?v=00117ce3ec]
 10.000 km
 [img /badges/team-distance-5000.svg?v=cfa72d37cd]
 5.000 km
@@ -626,17 +626,17 @@ Erster Höhenkilometer
 Du bist in dieser Saison mit dem Rad 1.000 m bergauf gefahren.
 erreicht am 18.09.2026
 Teilen
-[img /badges/team-events-1.svg?v=5a0b3ec79e] 1 Termin
+[img /badges/team-events-1.svg?v=23f52a1be1] 1 Termin
 Erstes Teamtreffen
 Du hast in dieser Saison 1 Termin des Teams besucht.
 erreicht am 26.09.2026
 Teilen
-[img /badges/technique-1.svg?v=ca1617454c] 1 Training
+[img /badges/technique-1.svg?v=45e9da1b0b] 1 Training
 Erste Technikstunde
 Du hast in dieser Saison 1 Training zur Fahrtechnik besucht.
 erreicht am 26.09.2026
 Teilen
-[img /badges/training-rynke-100.svg?v=7fb2ccb794] 100 Rynke
+[img /badges/training-rynke-100.svg?v=db8d5173b7] 100 Rynke
 Dreistellig
 Du hast in dieser Saison 100 Rynke im Training gesammelt.
 erreicht am 30.09.2026
@@ -651,7 +651,7 @@ Warmgefahren
 Du hast in dieser Saison 25 Rynke im Training gesammelt.
 erreicht am 18.09.2026
 Teilen
-[img /badges/training-rynke-1.svg?v=ecc11c6191] 1 Rynke
+[img /badges/training-rynke-1.svg?v=fbe8a144a5] 1 Rynke
 Der erste Rynke
 Du hast in dieser Saison 1 Rynke im Training gesammelt.
 erreicht am 13.09.2026
@@ -676,7 +676,7 @@ Halbe Weltreise
 Alle Rider zusammen sind in dieser Saison 25.000 km Rad gefahren.
 erreicht am 04.10.2026
 Teilen
-[img /badges/team-distance-10000.svg?v=8b027921ed] 10.000 km
+[img /badges/team-distance-10000.svg?v=00117ce3ec] 10.000 km
 Bis Kapstadt
 Alle Rider zusammen sind in dieser Saison 10.000 km Rad gefahren.
 erreicht am 15.09.2026
@@ -781,15 +781,15 @@ Team
 Show Newest All
 Your badges All your badges (9)
 Training Rynke
-[img /badges/training-rynke-100.svg?v=7fb2ccb794] 100 Rynke
+[img /badges/training-rynke-100.svg?v=db8d5173b7] 100 Rynke
 Next badge
 20 Rynke to go
 Technique training
-[img /badges/technique-1.svg?v=ca1617454c] 1 training
+[img /badges/technique-1.svg?v=45e9da1b0b] 1 training
 Next badge
 1 training to go
 Team events
-[img /badges/team-events-1.svg?v=5a0b3ec79e] 1 team event
+[img /badges/team-events-1.svg?v=23f52a1be1] 1 team event
 Next badge
 2 team events to go
 Distance
@@ -856,21 +856,21 @@ Elevation on Training Rynke rides.
 1,000 m
 Team events
 Every team event you were at.
-[img /badges/team-events-1.svg?v=5a0b3ec79e]
+[img /badges/team-events-1.svg?v=23f52a1be1]
 1 team event
 Technique training
 One for the first, one for both.
-[img /badges/technique-1.svg?v=ca1617454c]
+[img /badges/technique-1.svg?v=45e9da1b0b]
 1 training
 Training Rynke
 All the Training Rynke you collected.
-[img /badges/training-rynke-100.svg?v=7fb2ccb794]
+[img /badges/training-rynke-100.svg?v=db8d5173b7]
 100 Rynke
 [img /badges/training-rynke-50.svg?v=0aa4d3a44d]
 50 Rynke
 [img /badges/training-rynke-25.svg?v=c36f905edd]
 25 Rynke
-[img /badges/training-rynke-1.svg?v=ecc11c6191]
+[img /badges/training-rynke-1.svg?v=fbe8a144a5]
 1 Rynke
 Longest run
 Your longest single run, outdoors.
@@ -935,7 +935,7 @@ Distance together
 The whole team&#39;s ride kilometres.
 [img /badges/team-distance-25000.svg?v=4db8fcbe2f]
 25,000 km
-[img /badges/team-distance-10000.svg?v=8b027921ed]
+[img /badges/team-distance-10000.svg?v=00117ce3ec]
 10,000 km
 [img /badges/team-distance-5000.svg?v=cfa72d37cd]
 5,000 km
@@ -980,17 +980,17 @@ Erster Höhenkilometer
 You climbed 1,000 m by bike this season.
 earned on 18/09/2026
 Share
-[img /badges/team-events-1.svg?v=5a0b3ec79e] 1 team event
+[img /badges/team-events-1.svg?v=23f52a1be1] 1 team event
 Erstes Teamtreffen
 You joined 1 team event this season.
 earned on 26/09/2026
 Share
-[img /badges/technique-1.svg?v=ca1617454c] 1 training
+[img /badges/technique-1.svg?v=45e9da1b0b] 1 training
 Erste Technikstunde
 You attended 1 training this season.
 earned on 26/09/2026
 Share
-[img /badges/training-rynke-100.svg?v=7fb2ccb794] 100 Rynke
+[img /badges/training-rynke-100.svg?v=db8d5173b7] 100 Rynke
 Dreistellig
 You collected 100 Rynke in training this season.
 earned on 30/09/2026
@@ -1005,7 +1005,7 @@ Warmgefahren
 You collected 25 Rynke in training this season.
 earned on 18/09/2026
 Share
-[img /badges/training-rynke-1.svg?v=ecc11c6191] 1 Rynke
+[img /badges/training-rynke-1.svg?v=fbe8a144a5] 1 Rynke
 Der erste Rynke
 You collected 1 Rynke in training this season.
 earned on 13/09/2026
@@ -1030,7 +1030,7 @@ Halbe Weltreise
 All riders together rode 25,000 km this season.
 earned on 04/10/2026
 Share
-[img /badges/team-distance-10000.svg?v=8b027921ed] 10,000 km
+[img /badges/team-distance-10000.svg?v=00117ce3ec] 10,000 km
 Bis Kapstadt
 All riders together rode 10,000 km this season.
 earned on 15/09/2026
@@ -6297,15 +6297,15 @@ Team
 Zeigen Neueste Alle
 Deine Abzeichen Alle deine Abzeichen (9)
 Trainings-Rynke
-[img /badges/training-rynke-100.svg?v=7fb2ccb794] 100 Rynke
+[img /badges/training-rynke-100.svg?v=db8d5173b7] 100 Rynke
 Nächstes Abzeichen
 Noch 20 Rynke
 Techniktraining
-[img /badges/technique-1.svg?v=ca1617454c] 1 Training
+[img /badges/technique-1.svg?v=45e9da1b0b] 1 Training
 Nächstes Abzeichen
 Noch 1 Training
 Teamtermine
-[img /badges/team-events-1.svg?v=5a0b3ec79e] 1 Termin
+[img /badges/team-events-1.svg?v=23f52a1be1] 1 Termin
 Nächstes Abzeichen
 Noch 2 Termine
 Distanz
@@ -6372,21 +6372,21 @@ Alle Höhenmeter mit Trainings-Rynke.
 1.000 m
 Teamtermine
 Jeder Teamtermin mit dir.
-[img /badges/team-events-1.svg?v=5a0b3ec79e]
+[img /badges/team-events-1.svg?v=23f52a1be1]
 1 Termin
 Techniktraining
 Eins fürs erste, eins für beide.
-[img /badges/technique-1.svg?v=ca1617454c]
+[img /badges/technique-1.svg?v=45e9da1b0b]
 1 Training
 Trainings-Rynke
 Alle deine Trainings-Rynke.
-[img /badges/training-rynke-100.svg?v=7fb2ccb794]
+[img /badges/training-rynke-100.svg?v=db8d5173b7]
 100 Rynke
 [img /badges/training-rynke-50.svg?v=0aa4d3a44d]
 50 Rynke
 [img /badges/training-rynke-25.svg?v=c36f905edd]
 25 Rynke
-[img /badges/training-rynke-1.svg?v=ecc11c6191]
+[img /badges/training-rynke-1.svg?v=fbe8a144a5]
 1 Rynke
 Längster Lauf
 Längster Lauf am Stück, draußen.
@@ -6451,7 +6451,7 @@ Kilometer gemeinsam
 Die Rad-Kilometer des ganzen Teams.
 [img /badges/team-distance-25000.svg?v=4db8fcbe2f]
 25.000 km
-[img /badges/team-distance-10000.svg?v=8b027921ed]
+[img /badges/team-distance-10000.svg?v=00117ce3ec]
 10.000 km
 [img /badges/team-distance-5000.svg?v=cfa72d37cd]
 5.000 km
@@ -6496,17 +6496,17 @@ Erster Höhenkilometer
 Du bist in dieser Saison mit dem Rad 1.000 m bergauf gefahren.
 erreicht am 18.09.2026
 Teilen
-[img /badges/team-events-1.svg?v=5a0b3ec79e] 1 Termin
+[img /badges/team-events-1.svg?v=23f52a1be1] 1 Termin
 Erstes Teamtreffen
 Du hast in dieser Saison 1 Termin des Teams besucht.
 erreicht am 26.09.2026
 Teilen
-[img /badges/technique-1.svg?v=ca1617454c] 1 Training
+[img /badges/technique-1.svg?v=45e9da1b0b] 1 Training
 Erste Technikstunde
 Du hast in dieser Saison 1 Training zur Fahrtechnik besucht.
 erreicht am 26.09.2026
 Teilen
-[img /badges/training-rynke-100.svg?v=7fb2ccb794] 100 Rynke
+[img /badges/training-rynke-100.svg?v=db8d5173b7] 100 Rynke
 Dreistellig
 Du hast in dieser Saison 100 Rynke im Training gesammelt.
 erreicht am 30.09.2026
@@ -6521,7 +6521,7 @@ Warmgefahren
 Du hast in dieser Saison 25 Rynke im Training gesammelt.
 erreicht am 18.09.2026
 Teilen
-[img /badges/training-rynke-1.svg?v=ecc11c6191] 1 Rynke
+[img /badges/training-rynke-1.svg?v=fbe8a144a5] 1 Rynke
 Der erste Rynke
 Du hast in dieser Saison 1 Rynke im Training gesammelt.
 erreicht am 13.09.2026
@@ -6546,7 +6546,7 @@ Halbe Weltreise
 Alle Rider zusammen sind in dieser Saison 25.000 km Rad gefahren.
 erreicht am 04.10.2026
 Teilen
-[img /badges/team-distance-10000.svg?v=8b027921ed] 10.000 km
+[img /badges/team-distance-10000.svg?v=00117ce3ec] 10.000 km
 Bis Kapstadt
 Alle Rider zusammen sind in dieser Saison 10.000 km Rad gefahren.
 erreicht am 15.09.2026
@@ -6652,15 +6652,15 @@ Team
 Show Newest All
 Your badges All your badges (9)
 Training Rynke
-[img /badges/training-rynke-100.svg?v=7fb2ccb794] 100 Rynke
+[img /badges/training-rynke-100.svg?v=db8d5173b7] 100 Rynke
 Next badge
 20 Rynke to go
 Technique training
-[img /badges/technique-1.svg?v=ca1617454c] 1 training
+[img /badges/technique-1.svg?v=45e9da1b0b] 1 training
 Next badge
 1 training to go
 Team events
-[img /badges/team-events-1.svg?v=5a0b3ec79e] 1 team event
+[img /badges/team-events-1.svg?v=23f52a1be1] 1 team event
 Next badge
 2 team events to go
 Distance
@@ -6727,21 +6727,21 @@ Elevation on Training Rynke rides.
 1,000 m
 Team events
 Every team event you were at.
-[img /badges/team-events-1.svg?v=5a0b3ec79e]
+[img /badges/team-events-1.svg?v=23f52a1be1]
 1 team event
 Technique training
 One for the first, one for both.
-[img /badges/technique-1.svg?v=ca1617454c]
+[img /badges/technique-1.svg?v=45e9da1b0b]
 1 training
 Training Rynke
 All the Training Rynke you collected.
-[img /badges/training-rynke-100.svg?v=7fb2ccb794]
+[img /badges/training-rynke-100.svg?v=db8d5173b7]
 100 Rynke
 [img /badges/training-rynke-50.svg?v=0aa4d3a44d]
 50 Rynke
 [img /badges/training-rynke-25.svg?v=c36f905edd]
 25 Rynke
-[img /badges/training-rynke-1.svg?v=ecc11c6191]
+[img /badges/training-rynke-1.svg?v=fbe8a144a5]
 1 Rynke
 Longest run
 Your longest single run, outdoors.
@@ -6806,7 +6806,7 @@ Distance together
 The whole team&#39;s ride kilometres.
 [img /badges/team-distance-25000.svg?v=4db8fcbe2f]
 25,000 km
-[img /badges/team-distance-10000.svg?v=8b027921ed]
+[img /badges/team-distance-10000.svg?v=00117ce3ec]
 10,000 km
 [img /badges/team-distance-5000.svg?v=cfa72d37cd]
 5,000 km
@@ -6851,17 +6851,17 @@ Erster Höhenkilometer
 You climbed 1,000 m by bike this season.
 earned on 18/09/2026
 Share
-[img /badges/team-events-1.svg?v=5a0b3ec79e] 1 team event
+[img /badges/team-events-1.svg?v=23f52a1be1] 1 team event
 Erstes Teamtreffen
 You joined 1 team event this season.
 earned on 26/09/2026
 Share
-[img /badges/technique-1.svg?v=ca1617454c] 1 training
+[img /badges/technique-1.svg?v=45e9da1b0b] 1 training
 Erste Technikstunde
 You attended 1 training this season.
 earned on 26/09/2026
 Share
-[img /badges/training-rynke-100.svg?v=7fb2ccb794] 100 Rynke
+[img /badges/training-rynke-100.svg?v=db8d5173b7] 100 Rynke
 Dreistellig
 You collected 100 Rynke in training this season.
 earned on 30/09/2026
@@ -6876,7 +6876,7 @@ Warmgefahren
 You collected 25 Rynke in training this season.
 earned on 18/09/2026
 Share
-[img /badges/training-rynke-1.svg?v=ecc11c6191] 1 Rynke
+[img /badges/training-rynke-1.svg?v=fbe8a144a5] 1 Rynke
 Der erste Rynke
 You collected 1 Rynke in training this season.
 earned on 13/09/2026
@@ -6901,7 +6901,7 @@ Halbe Weltreise
 All riders together rode 25,000 km this season.
 earned on 04/10/2026
 Share
-[img /badges/team-distance-10000.svg?v=8b027921ed] 10,000 km
+[img /badges/team-distance-10000.svg?v=00117ce3ec] 10,000 km
 Bis Kapstadt
 All riders together rode 10,000 km this season.
 earned on 15/09/2026
