@@ -90,7 +90,7 @@ export const ART_VERSIONS: Readonly<Record<string, string>> = {
 	"/badges/team-surprise-new-years-eve.svg": "d782c3607a",
 	"/badges/team-surprise-relay.svg": "e68cf2d32b",
 	"/badges/team-surprise-round-the-clock.svg": "a9708e880b",
-	"/badges/team-surprise-sunday-outing.svg": "4d0a3afbeb",
+	"/badges/team-surprise-sunday-outing.svg": "77aa564ca0",
 	"/badges/team-training-rynke-1000.svg": "fd92f0bb70",
 	"/badges/team-training-rynke-10000.svg": "9c460cac8d",
 	"/badges/team-training-rynke-15000.svg": "36671afd7f",

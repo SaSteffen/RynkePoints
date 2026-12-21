@@ -1221,7 +1221,7 @@
 			"category": "team_surprise",
 			"threshold": 6,
 			"scene": "A big Sunday outing: a long happy crowd of characters on road bikes rolling past a small cream church with a gold bell ringing in its tower, every rider with a huge picnic basket, cake or thermos strapped somewhere on the bike, one with a whole gold cake on his helmet, a small black dog running alongside with a sandwich in its mouth. {{team}} {{bike}}",
-			"recolour": "the background stays white, the sky stays light blue; the cakes get brown sponge (#A0522D) with white cream and red (#E32636) strawberries instead of gold; the picnic baskets light brown wicker (#B07A3B); the church white with a red (#C1603A) roof; the small flag red (#E32636); the bell stays gold; everything else stays as it is."
+			"recolour": "the light blue sky behind the riders and the church becomes plain white, the same white as the rest of the background, so there is no blue round shape any more; the church stays white with its brown roof and its outlines, the bell stays gold; the cakes, baskets, thermoses, bottles, flowers, birds and the dog stay exactly as they are"
 		},
 		{
 			"id": "team-surprise-festive-team",
