@@ -51,7 +51,7 @@
 			"fit": {
 				"y": -5
 			},
-			"recolour": "the background stays white; the cactus green (#4E9A3E) instead of gold; the desert dunes sandy orange (#E8A85C); the sun warm yellow (#F7C948); the stones grey (#8C939B); everything else stays as it is."
+			"recolour": "the helmet's vents black (#1C1B13) openings instead of gold; the desert ground under the wheels flat sand (#E8C99A) instead of white, one area up to the dunes; the cactus green (#4E9A3E); the dunes sandy orange (#E8A85C); the sun warm yellow (#F7C948); the stones grey (#8C939B); the sky stays white."
 		},
 		{
 			"id": "distance-5000",
@@ -147,21 +147,24 @@
 			"fit": {
 				"x": -0.8,
 				"y": -5.2
-			}
+			},
+			"recolour": "the traffic cones orange (#F28C28) with white stripes instead of gold; the leaves and grass tufts green (#6DBE45); the snail's shell brown (#8B5A2B); the pebbles grey (#8C939B); the background stays white."
 		},
 		{
 			"id": "technique-2",
 			"group": "personal",
 			"category": "technique",
 			"threshold": 2,
-			"scene": "The character slaloming smoothly through a row of small orange traffic cones with white stripes on his road bike, leaning into the curve like a pro, relaxed half-closed eyes and a cool smirk, curved black motion lines tracing his path. {{bike}}"
+			"scene": "The character slaloming smoothly through a row of small orange traffic cones with white stripes on his road bike, leaning into the curve like a pro, relaxed half-closed eyes and a cool smirk, curved black motion lines tracing his path. {{bike}}",
+			"recolour": "the traffic cones orange (#F28C28) with white stripes instead of gold; the grass tufts green (#6DBE45) instead of blue; the pebbles grey (#8C939B); the motion lines stay black; the background stays white."
 		},
 		{
 			"id": "training-rynke-1",
 			"group": "personal",
 			"category": "training_rynke",
 			"threshold": 1,
-			"scene": "The character holding up a single shiny gold coin with both hands, staring at it with huge sparkling eyes and an open-mouthed 'wow', a few small gold sparkles around the coin. {{coins}}"
+			"scene": "The character holding up a single shiny gold coin with both hands, staring at it with huge sparkling eyes and an open-mouthed 'wow', a few small gold sparkles around the coin. {{coins}}",
+			"edit": "redraw his helmet as a rounded yellow cycling helmet (#FBE122) with three black vent openings, like a road cyclist's, instead of the hard hat with a brim; it sits on his head the same way. Everything else stays exactly as it is: his face, the coin, the sparkles and the heaps of coins."
 		},
 		{
 			"id": "training-rynke-25",
@@ -184,7 +187,8 @@
 			"group": "personal",
 			"category": "training_rynke",
 			"threshold": 100,
-			"scene": "The character standing next to a pyramid of gold coins as tall as himself, one hand proudly on the pyramid, the other giving a thumbs up, big confident grin. {{coins}}"
+			"scene": "The character standing next to a pyramid of gold coins as tall as himself, one hand proudly on the pyramid, the other giving a thumbs up, big confident grin. {{coins}}",
+			"edit": "redraw his helmet as a rounded yellow cycling helmet (#FBE122) with three black vent openings, like a road cyclist's, instead of the hard hat with a brim; it sits on his head the same way. Colours: the ground under his feet green grass (#6DBE45) instead of gold; the plant green with a yellow flower; the shovel grey metal with a brown handle; the money sack brown (#8B5A2B); the coins stay gold. Everything else stays exactly as it is."
 		},
 		{
 			"id": "training-rynke-150",
@@ -209,21 +213,24 @@
 			"fit": {
 				"x": -1.4,
 				"y": -4.8
-			}
+			},
+			"edit": "a cleaner background: no clouds, no flying leaves, no flag and no bottle; the small ladybug stays and is bright red (#E32636) with black dots, sitting on a coin stack; the coin stacks on the ground, the giant gold coin and the wobble lines stay; the background is plain white. The character stays exactly as he is."
 		},
 		{
 			"id": "training-rynke-300",
 			"group": "personal",
 			"category": "training_rynke",
 			"threshold": 300,
-			"scene": "The character standing with arms wide open and face turned up, laughing, while gold coins rain down from above around him, a small black umbrella forgotten upside down at his feet filling with coins. {{coins}}"
+			"scene": "The character standing with arms wide open and face turned up, laughing, while gold coins rain down from above around him, a small black umbrella forgotten upside down at his feet filling with coins. {{coins}}",
+			"edit": "redraw his helmet as a rounded yellow cycling helmet (#FBE122) with three black vent openings, like a road cyclist's, instead of the hard hat with a brim; it sits on his head the same way. Everything else stays exactly as it is: his laughing face, the raining gold coins, the black umbrella and the little fly."
 		},
 		{
 			"id": "training-rynke-400",
 			"group": "personal",
 			"category": "training_rynke",
 			"threshold": 400,
-			"scene": "The character sitting on top of a tall, slightly wobbly tower of gold coins that reaches into a few cream clouds, legs dangling, eating a banana, totally relaxed. {{coins}}"
+			"scene": "The character sitting on top of a tall, slightly wobbly tower of gold coins that reaches into a few cream clouds, legs dangling, eating a banana, totally relaxed. {{coins}}",
+			"edit": "redraw the scene as a close-up: the character is now about THREE TIMES as big as in the attached picture, his head and body filling the upper half of the canvas, sitting on the top coins of the tower; only the top four or five coins of the tower are visible below him, cut off at the bottom of the drawing; the clouds small behind him at the sides. Keep him exactly as he is: the same pose, eating the banana with the same relaxed face. The coins gold; the background stays white."
 		},
 		{
 			"id": "training-rynke-500",
@@ -261,7 +268,8 @@
 			"fit": {
 				"x": -1.7,
 				"y": -1.6
-			}
+			},
+			"recolour": "the grass fresh green (#6DBE45) and the bushes a darker green (#3E8E3A); the lane one flat sandy brown (#C9A36B) without texture; the kilometre stone light grey (#C8CDD2); the fence and the bare tree brown (#8B5A2B); the background stays white."
 		},
 		{
 			"id": "run-length-half",
@@ -365,7 +373,8 @@
 			"scene": "The character riding a road bike, side view, eating while riding: a cream rice cake in one hand and a banana peel flying away behind him, cheeks stuffed like a hamster, still pedalling. {{bike}}",
 			"fit": {
 				"y": -3
-			}
+			},
+			"recolour": "the helmet's vents black (#1C1B13) openings instead of gold; the banana peel yellow (#F7D44C) with brown tips; the leaves in the air autumn brown (#A0622D); the grass tufts green (#6DBE45); the rice cake stays cream; the background stays white."
 		},
 		{
 			"id": "ride-length-200",
@@ -480,7 +489,8 @@
 			"fit": {
 				"x": 0.2,
 				"y": 4.2
-			}
+			},
+			"edit": "the picture is drawn as a round shape with a curved bottom edge; extend the pool water and the pool's edge out to the left and right edges of the square canvas, so the water fills the whole lower part straight across like a real pool, ending in a straight line at 1600 px. Keep him, his face, the splash, the diving board and the ladder exactly as they are."
 		},
 		{
 			"id": "swimming-10",
@@ -519,7 +529,8 @@
 			"group": "personal",
 			"category": "winter_november",
 			"threshold": 1,
-			"scene": "The character riding a road bike through an autumn wood, side view, gold and fur-orange leaves falling all around him, one leaf stuck to the front of his helmet, curious face. {{bike}} {{winter}}"
+			"scene": "The character riding a road bike through an autumn wood, side view, gold and fur-orange leaves falling all around him, one leaf stuck to the front of his helmet, curious face. {{bike}} {{winter}}",
+			"recolour": "the fir trees dark green (#2E7D4F) with brown trunks instead of brown, they are needle trees; the bare trees brown (#8B5A2B); the falling leaves autumn orange (#E07B28) and red-brown (#A0442D); the chipmunk stays as it is; the puddles light blue; the background stays white."
 		},
 		{
 			"id": "winter-november-5",
@@ -530,7 +541,8 @@
 			"recolour": "the background stays white; the bike's frame bright yellow (#FBE122) instead of gold, like every bike; the rain, the splash and the puddles stay light blue; the snow at the ground white.",
 			"fit": {
 				"y": -3
-			}
+			},
+			"edit": "turn the long black rain cape into a short black scarf around his neck whose ends flutter a little behind him, not a cape; the space inside the bike frame, between its tubes, white like the background, never green; the rain, the splash and the puddles stay light blue; the bike's frame yellow; the background stays white. Everything else stays exactly as it is."
 		},
 		{
 			"id": "winter-november-10",
@@ -538,7 +550,7 @@
 			"category": "winter_november",
 			"threshold": 10,
 			"scene": "The character riding a road bike through thick fog, side view, cream fog banks swirling around him, a bright cream beam from his black front lamp cutting through, a black crow on a bare branch staring at him in disbelief. {{bike}} {{winter}}",
-			"recolour": "the background stays white; the fog swirls white instead of gold; the branch brown (#8B5A2B); the crow stays black; the icicles and the puddle stay light blue; the reeds brown.",
+			"recolour": "the space inside the bike frame, between its tubes, white like the background, never green; the small breath cloud at his mouth light grey (#C8CDD2) so it shows; the fog swirls white; the branch brown (#8B5A2B); the crow stays black; the icicles and the puddle stay light blue; the reeds brown; the background stays white.",
 			"fit": {
 				"x": -5.5,
 				"y": 2.7
@@ -639,7 +651,8 @@
 			"recolour": "the Santa hat red (#E32636) with a white trim and white pom-pom; the presents wrapped in different bright colours (red, green, blue, purple) with contrasting ribbons; the sack a warm dark brown instead of black; the fir tree green with a brown trunk.",
 			"fit": {
 				"y": -2
-			}
+			},
+			"edit": "add a Christmas Eve night scene around him: a dark night blue (#3A5A99) sky with a few small stars behind everything, edge to edge; a snowy white road under his wheels; a few snow-covered green fir trees and a small house with warm yellow lit windows in the distance; a few falling snowflakes. Keep him, his panicked face, the bike, the sack, the presents, the Santa hat and the little fir tree exactly as they are."
 		},
 		{
 			"id": "surprise-christmas",
@@ -669,7 +682,8 @@
 			"scene": "Early bird: the character riding his road bike at dawn, the gold sun only half over the horizon, still in a cream nightcap over his helmet and one fluffy cream slipper on a pedal, eyes half closed and yawning hugely, a small yellow bird sitting on his helmet and loudly chirping into his ear like an alarm clock, a cream coffee cup balanced in his bottle cage. {{bike}}",
 			"fit": {
 				"y": -3
-			}
+			},
+			"recolour": "the space inside the bike frame, between its tubes, white like the background, never green; the sun warm yellow (#F7C948) instead of gold; the hills stay soft green; the grass tufts green (#6DBE45); the coffee cup cream; the bird yellow; the background stays white."
 		},
 		{
 			"id": "surprise-rest-day",
@@ -695,7 +709,7 @@
 			"category": "surprise",
 			"threshold": 8,
 			"scene": "Three stage days in a row: the character on his road bike so tired that his eyes are closed and he is snoring a little cream bubble while his legs keep spinning on their own, three crumpled race numbers pinned one on top of the other on his back, a tiny gold stage-winner's cap squashed over his helmet, a road sign behind him reading \"Etappe 3\". {{bike}}",
-			"recolour": "the cap on his head red and white (#E32636) instead of gold, like a classic cycling cap; the race number white with black digits; the grass green."
+			"recolour": "the snoring bubble white with black 'zzz' instead of green stripes; the cap red and white (#E32636); the race numbers white with black digits; the bird grey-blue; the grass green (#6DBE45); the background stays white."
 		},
 		{
 			"id": "surprise-triathlon",
@@ -723,7 +737,7 @@
 			"category": "surprise",
 			"threshold": 11,
 			"scene": "The shortest and the longest day: the character on his road bike exactly on the line between two halves of the picture; the front half a bright cream midsummer day under a huge gold sun, where he wears sunglasses and sweats; the back half a black midwinter night with a cream moon and snow, where he is wrapped in a black scarf and shivering. {{bike}}",
-			"recolour": "the day half's white background a sky blue (#BFE3F7) and the big sun warm yellow (#F7C948) instead of gold; the night half a night blue (#3A5A99) instead of black, the moon warm yellow (#F5D35A), the snow stays white; the grass and leaves green (#6DBE45), the sunflower yellow with a brown centre.",
+			"recolour": "the snow on the ground of the night half light ice blue (#CFE6F5) instead of white, so the night half is coloured down to the ground like the day half's grass; the day half's sky stays sky blue (#BFE3F7), the night half's sky stays night blue (#3A5A99); the sun and moon warm yellow; the grass green (#6DBE45).",
 			"fit": {
 				"x": -1.2,
 				"y": -2.5
@@ -756,7 +770,8 @@
 			"fit": {
 				"x": 0.3,
 				"y": -0.4
-			}
+			},
+			"recolour": "make it cheerful: the duvet a happy light blue (#9FD3F5) with yellow (#FBE122) stars and black quilting lines; the nightcap red (#E32636) with a white pom-pom; the bear cub's blanket green (#6DBE45); the sun warm yellow (#F7C948) instead of gold; the snowdrops white with green leaves; the cave warm brown; the sky stays light blue, the snow white."
 		},
 		{
 			"id": "team-training-rynke-500",
@@ -899,7 +914,7 @@
 			"category": "team_elevation",
 			"threshold": 50000,
 			"scene": "Three characters in the black basket of a big round cream balloon, rising high above cream clouds, the characters leaning over the edge of the basket and looking down, amazed. {{team}}",
-			"recolour": "the balloon in bright stripes, alternating red (#E32636) and light blue (#8CC4F0), instead of cream; the background stays white; the clouds stay white; the basket brown wicker (#8B5A2B) instead of black; the birds and the paper plane stay light blue.",
+			"recolour": "the background white instead of blue: all the blue around the balloon and above the clouds becomes white; the balloon in bright segments of red (#E32636), yellow (#FBE122), blue (#3D7DD8) and green (#6DBE45) instead of red and pale blue; the basket brown wicker (#8B5A2B); the clouds white; the birds and the paper plane light blue.",
 			"fit": {
 				"y": 4
 			}
@@ -1031,7 +1046,8 @@
 			"scene": "Four characters sharing a big cake with a gold star on top, cutting slices and laughing, cream cups around. {{team}}",
 			"fit": {
 				"zoom": 0.93
-			}
+			},
+			"recolour": "the cake a chocolate cake: brown (#7B4A2D) layers with pink (#F4A6C1) cream between them and on top, instead of white; the slices on the plates the same; the star on top stays gold; the bunting in bright colours (red, yellow, blue, green); the plates, cups and table white; the background stays white."
 		},
 		{
 			"id": "attendances-100",
@@ -1166,7 +1182,8 @@
 			"fit": {
 				"x": 1.5,
 				"y": 6
-			}
+			},
+			"edit": "take away the city behind them (the buildings, the bridge, the trees, the benches and the grey street band); behind the fireworks a night blue (#3A5A99) sky edge to edge instead; under the wheels a simple dark grey (#4A4F57) road. Redraw the bottom so nothing is cut off: the wheels and the road lie fully inside the picture, above the empty bottom. Keep the five characters, their party hats, the horn, the sparkler, the mummy streamers and the colourful fireworks exactly as they are."
 		},
 		{
 			"id": "team-surprise-sunday-outing",
