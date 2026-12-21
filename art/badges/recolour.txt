@@ -1,6 +1,6 @@
 Recolour the attached picture. It is a finished cartoon drawn with too few colours; give it its proper colours and change nothing else.
 
-Keep the drawing exactly as it is: every shape, line, outline, pose, face, prop and its place stays the same, and the picture keeps its size, its framing and its plain white background with the empty bottom. Do not add, remove, move or redraw anything. Only the fills change. The monkey has no tail: never add one.
+Keep the drawing exactly as it is: every shape, line, outline, pose, face, prop and its place stays the same, and the picture keeps its size, its framing and its empty bottom, with nothing drawn below 1600 px from the top of the canvas. Do not add, remove, move or redraw anything. Only the fills change. The background stays plain white unless the change below gives it a colour; then that colour fills all the white space behind the scene, edge to edge of the canvas, as one flat area without outlines. The monkey has no tail: never add one.
 
 Keep these colours exactly: the character's orange fur #C8641E, light muzzle #F0A868, yellow helmet and jersey #FBE122, black outlines #1C1B13; the bike's yellow frame, black tyres and cream wheel discs; light blue #8CC4F0 for water, ice and sweat drops.
 

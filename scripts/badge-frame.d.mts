@@ -8,6 +8,22 @@ export const WINDOW: { cx: number; cy: number; r: number };
 /** Places a picture traced from the 2048 px canvas into the window. */
 export const PICTURE_TRANSFORM: string;
 
+/** How a badge's picture sits in the window (badges.json `fit`). */
+export interface BadgeFit {
+	/** Right, in percent of the window's width. */
+	x?: number;
+	/** Down, in percent of the window's width. */
+	y?: number;
+	/** Scale around the window's centre; below 1 shows more. */
+	zoom?: number;
+}
+
+/** PICTURE_TRANSFORM moved and scaled by a badge's fit. */
+export function pictureTransform(fit?: BadgeFit): string;
+
+/** A finished badge SVG with its picture placed by `fit`, not traced again. */
+export function placePicture(svg: string, id: string, fit?: BadgeFit): string;
+
 /** The coin's Rynke, as in src/http/coin.ts. */
 export const RYNKE: string;
 

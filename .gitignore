@@ -36,5 +36,8 @@ __pycache__/
 # Content rating rounds (local votes, tools/content-rating)
 tools/content-rating/rounds/
 
+# Badge review marks (pnpm badge-review): pictures waiting to be recoloured
+tools/badge-review/marks.json
+
 # Local art check (scripts/art-overview.mjs)
 art/overview.html

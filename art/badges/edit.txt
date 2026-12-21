@@ -1,0 +1,7 @@
+Change the attached picture as described below. It is a finished cartoon; make only that change and keep everything else.
+
+Keep the character exactly: same head shape, orange fur #C8641E, light muzzle #F0A868, round black eyes, two-dot nose, the same face and expression, yellow jersey #FBE122, and NO tail. His helmet is a rounded yellow cycling helmet (#FBE122) with three black vent openings, never a hard hat with a brim. Keep the style exactly: flat vector-style illustration, uniform black outlines (#1C1B13) about 32 px thick (background elements about 20 px), solid flat fills only, no gradients, no shading, no texture, no highlights, no shadows. Keep every colour that the change does not name.
+
+The picture keeps its square canvas and its empty bottom: nothing drawn below 1600 px from the top of the canvas. Where the scene has no background, it stays plain white.
+
+Change: {{scene}}

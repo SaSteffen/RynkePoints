@@ -3,7 +3,10 @@
 		{
 			"id": "distance-1000",
 			"scene": "The character riding a road bike, side view, on a small road winding across rolling hills: behind him on the left a small wooden signpost with many blank arrows pointing in every direction, ahead on the right the tiny Eiffel Tower, both small and simple in black outline with cream and gold fills. Wide-eyed and amazed at how far he got. {{bike}}",
-			"recolour": "the winding road light grey asphalt instead of gold; the rolling hills and grass fresh green (#6DBE45) with darker green (#3E8E3A) details; the signpost brown wood (#8B5A2B); the Eiffel Tower a warm grey-brown iron."
+			"recolour": "the winding road light grey asphalt instead of gold; the rolling hills and grass fresh green (#6DBE45) with darker green (#3E8E3A) details; the signpost brown wood (#8B5A2B); the Eiffel Tower a warm grey-brown iron.",
+			"fit": {
+				"y": -3
+			}
 		},
 		{
 			"id": "running-100",

@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import {
 	frameSvg,
 	PICTURE_TRANSFORM,
+	pictureTransform,
 	placeholderSvg,
+	placePicture,
 	RIBBON,
 	RYNKE,
 	ribbonSvg,
@@ -44,6 +46,50 @@ describe("the window", () => {
 		expect(cy).toBeCloseTo(50, 5);
 		const [ex] = apply(PICTURE_TRANSFORM, [50 + r, 50]);
 		expect(ex - 50).toBeCloseTo(WINDOW.r, 2);
+	});
+});
+
+describe("pictureTransform", () => {
+	const r = (1800 / 2048) * 50;
+
+	it("is PICTURE_TRANSFORM without a fit", () => {
+		expect(pictureTransform()).toBe(PICTURE_TRANSFORM);
+		expect(pictureTransform({})).toBe(PICTURE_TRANSFORM);
+	});
+
+	it("moves the picture by a percentage of the window's width", () => {
+		const [cx, cy] = apply(pictureTransform({ x: 5, y: -10 }), [50, 50]);
+		expect(cx - 50).toBeCloseTo(0.05 * 2 * WINDOW.r, 1);
+		expect(cy - 50).toBeCloseTo(-0.1 * 2 * WINDOW.r, 1);
+	});
+
+	it("scales it around the window's centre", () => {
+		const t = pictureTransform({ zoom: 0.9 });
+		const [cx, cy] = apply(t, [50, 50]);
+		expect(cx).toBeCloseTo(50, 5);
+		expect(cy).toBeCloseTo(50, 5);
+		const [ex] = apply(t, [50 + r, 50]);
+		expect(ex - 50).toBeCloseTo(WINDOW.r * 0.9, 2);
+	});
+});
+
+describe("placePicture", () => {
+	const picture = '<path d="M0,0"/>';
+
+	it("places a finished badge's picture by a new fit, nothing else", () => {
+		const svg = frameSvg("personal", picture, "a/b");
+		const placed = placePicture(svg, "a/b", { x: 2, zoom: 1.1 });
+		expect(placed).toBe(
+			frameSvg("personal", picture, "a/b", {
+				transform: pictureTransform({ x: 2, zoom: 1.1 }),
+			}),
+		);
+		expect(placePicture(placed, "a/b")).toBe(svg);
+	});
+
+	it("leaves an SVG without that badge's window alone", () => {
+		const svg = frameSvg("personal", picture, "a");
+		expect(placePicture(svg, "b", { x: 2 })).toBe(svg);
 	});
 });
 
