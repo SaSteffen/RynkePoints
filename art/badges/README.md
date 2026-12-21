@@ -57,9 +57,10 @@ out wrong: gold standing in for the natural colour of a thing, like a cake,
 a present, a helmet, leaves, wood or stone. A background is fine where it
 belongs to the scene, like the sky over a road or a night sky, in that thing's
 own colour; it is never chosen just to add colour, and where nothing belongs
-it stays white. Note that `pnpm badge-build` takes any light colour with little
-tint (every channel 170 or more and within 40 of each other) for paper and
-removes it, so check the built SVG.
+it stays white. Note that `pnpm badge-build` takes near-white and light grey
+(every channel 170 or more and within 18 of each other) around the picture for
+paper and removes it; a pale colour with a clear tint, like a pale sky, stays.
+Check the built SVG.
 
 ### The review page
 

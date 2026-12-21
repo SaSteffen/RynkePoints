@@ -33,11 +33,16 @@ export const PALETTE = palette([
 ]);
 
 const MAX_SIZE = 2048;
-// Paper: near-white and grey-ish, which includes the soft edge pixels around
+// Paper: near-white and light grey, which includes the soft edge pixels around
 // the outlines. Only paper connected to the image's border is removed, so
-// cream areas inside an outline stay.
+// cream areas inside an outline stay. A pale colour with a clear tint (a pale
+// sky behind the scene) is not paper: it belongs to the picture.
 const PAPER_MIN = 170;
-const PAPER_CHROMA = 40;
+const PAPER_CHROMA = 18;
+const isPaperColour = (r, g, b) => {
+	const lo = Math.min(r, g, b);
+	return lo >= PAPER_MIN && Math.max(r, g, b) - lo <= PAPER_CHROMA;
+};
 // Side of the majority filter's window; removes 1–2 px colour fringes.
 const SMOOTH = 5;
 // Radius of the blur each layer's mask gets before tracing (cut back to a
@@ -90,10 +95,7 @@ function labels({ w, h, rgba }, palette = PALETTE) {
 	const n = w * h;
 	const isPaper = (i) => {
 		const [r, g, b, a] = rgba.subarray(i * 4, i * 4 + 4);
-		const lo = Math.min(r, g, b);
-		return (
-			a < 128 || (lo >= PAPER_MIN && Math.max(r, g, b) - lo <= PAPER_CHROMA)
-		);
+		return a < 128 || isPaperColour(r, g, b);
 	};
 
 	const paper = new Uint8Array(n);
@@ -233,9 +235,10 @@ export function palette(colours) {
 
 // A badge's own colours (`pictureColours`): how far, in redmean, a colour of
 // the picture may be from a coin colour and still be snapped onto it. Wide for
-// Rynke's own colours, so his fur, muzzle and jersey never drift.
+// Rynke's own colours, so his fur, muzzle and jersey never drift. Narrow for
+// cream, so a pale sky or a pale moon keeps its own colour.
 const PULL = {
-	cream: 6500,
+	cream: 2500,
 	yellow: 9000,
 	gold: 5000,
 	fur: 9000,
@@ -254,13 +257,15 @@ const CLUSTERS = 16;
 // A cluster is dropped below this share of the drawn pixels, when more than
 // this share of it touches an outline (a blend along the edges), when it is
 // darker and greyer than these (it goes to the outline), or when it is this
-// close to cream (shading that belongs to the paper); clusters closer than
-// SAME are one colour.
+// close to cream with no more tint than TINT (shading that belongs to the
+// paper; a pale colour with a clear tint stays); clusters closer than SAME are
+// one colour.
 const MIN_SHARE = 0.008;
 const MAX_FRINGE = 0.7;
 const DARK = 75;
 const GREY = 40;
 const NEAR_CREAM = 26000;
+const TINT = 24;
 const SAME = 4000;
 // More colours than this and an original is not yet snapped.
 const SNAPPED_MAX = 16;
@@ -314,8 +319,7 @@ function findScenery(file) {
 	let drawn = 0;
 	for (let i = 0; i < n * n; i++) {
 		const [r, g, b] = rgb.subarray(i * 3, i * 3 + 3);
-		const lo = Math.min(r, g, b);
-		if (lo >= PAPER_MIN && Math.max(r, g, b) - lo <= PAPER_CHROMA) continue;
+		if (isPaperColour(r, g, b)) continue;
 		drawn++;
 		if (redmean(r, g, b, ink.rgb) < PULL.ink) isInk[i] = 1;
 		if (!PALETTE.some((c) => redmean(r, g, b, c.rgb) < PULL[c.name]))
@@ -351,7 +355,11 @@ function findScenery(file) {
 		if (size / drawn < MIN_SHARE) continue;
 		if (fringe / size > MAX_FRINGE) continue;
 		if (mean < DARK && Math.max(...c) - lo < GREY) continue;
-		if (redmean(...c, PALETTE[0].rgb) < NEAR_CREAM) continue;
+		if (
+			redmean(...c, PALETTE[0].rgb) < NEAR_CREAM &&
+			Math.max(...c) - lo <= TINT
+		)
+			continue;
 		kept.push({ share: size / drawn, c });
 	}
 	kept.sort((a, b) => b.share - a.share);
