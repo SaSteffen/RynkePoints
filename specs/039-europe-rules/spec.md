@@ -266,9 +266,9 @@ same results as before for every sample rider.
   MUST stay.
 - **FR-022**: No team MUST show a badge its season holds no day for, nor count it among the
   outlines: in Europe's season from 1 January to 30 June, the November and December winter badges,
-  Christmas Eve, Christmas, Festive 500, Sonnenwende (it needs 21 December too), Winterschlaf
-  beendet (no new year after the season start), New Year's Eve sparkler and Festive gang
-  (maintainer, 2026-11-17). Hamburg's season holds every badge's days, so it shows them all.
+  Christmas Eve, Christmas, Festive 500, Winterschlaf beendet (no new year after the season start),
+  New Year's Eve sparkler and Festive gang (maintainer, 2026-11-17). Sonnenwende stays: since 2026-12-21 the June solstice alone earns it
+  (013 FR-017). Hamburg's season holds every badge's days, so it shows them all.
 
 **Training Rynke from outside virtual rides**
 

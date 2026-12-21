@@ -55,7 +55,7 @@ beyond a day everyone knows.
 | Kreiszahl (Pi Day) | Mathe und Radfahren passen am 14. März gut zusammen. | On 14 March, maths and cycling go well together. |
 | Sonnenwende, December | Kürzester Tag des Jahres. Eine Runde draußen im wenigen Licht? | Shortest day of the year. A ride outside in what little light there is? |
 | Sonnenwende, December | Um den 21. Dezember wird's am frühesten dunkel. Gerade dann draußen fahren? | Around 21 December it gets dark earliest. Why not ride outside just then? |
-| Sonnenwende, June | Im Dezember bist du am kürzesten Tag gefahren. Jetzt kommt der längste. | You rode on the shortest day in December. The longest one is coming. |
+| Sonnenwende, June | Längster Tag des Jahres. Eine Runde draußen bis in den späten Abend? | Longest day of the year. A ride outside late into the evening? |
 | Sonnenwende, June | Am längsten Tag ist viel Licht für eine Runde draußen. | The longest day has plenty of light for a ride outside. |
 | Easter | Ostern auf dem Rad statt nur auf Eiersuche? | Easter on the bike, not just hunting for eggs? |
 | Easter | Ostersonntag oder Ostermontag: beides gute Tage für eine Runde. | Easter Sunday or Monday, both good days for a ride. |

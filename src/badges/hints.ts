@@ -325,13 +325,8 @@ function surprises(input: HintInput): HintCandidate[] {
 	}
 	const longest = solstice(year, 6);
 	if (today >= addDays(longest, -7) && today <= longest) {
-		const december = solstice(year - 1, 12);
-		const rode = daily.ownDays.some(
-			([date, , outdoor]) => date === december && outdoor === 1,
-		);
-		if (rode && december >= seasonStart) {
-			add("solstice", longest, "solsticeJune");
-		}
+		// The second chance: `add` leaves out whoever earned it in December.
+		add("solstice", longest, "solsticeJune");
 	}
 	const easterMonday = addDays(easterSunday(year), 1);
 	if (today >= addDays(easterMonday, -7) && today <= easterMonday) {

@@ -105,7 +105,7 @@ export const HINTS_DE: HintLines = {
 		],
 		solsticeJune: [
 			() =>
-				"Im Dezember bist du am kürzesten Tag gefahren. Jetzt kommt der längste.",
+				"Längster Tag des Jahres. Eine Runde draußen bis in den späten Abend?",
 			() => "Am längsten Tag ist viel Licht für eine Runde draußen.",
 		],
 		easter: [

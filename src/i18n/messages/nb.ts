@@ -944,7 +944,7 @@ export const nb: Catalog = {
 		"Syklet minst 31,4 kilometer i ett strekk på pi-dagen, 14. mars.",
 	"badges.surprise.solstice": "Solverv",
 	"badges.surprise.solstice.for":
-		"Syklet ute på årets korteste og lengste dag.",
+		"Syklet ute på årets korteste eller lengste dag.",
 	"badges.surprise.easter": "Påske",
 	"badges.surprise.easter.for": "Ute og syklet i påsken.",
 	"badges.surprise.everesting": "Everesting",

@@ -99,8 +99,7 @@ export const HINTS_EN: HintLines = {
 				"Around 21 December it gets dark earliest. Why not ride outside just then?",
 		],
 		solsticeJune: [
-			() =>
-				"You rode on the shortest day in December. The longest one is coming.",
+			() => "Longest day of the year. A ride outside late into the evening?",
 			() => "The longest day has plenty of light for a ride outside.",
 		],
 		easter: [
