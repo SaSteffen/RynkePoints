@@ -58,6 +58,7 @@ export function validateBadges(data) {
 		}
 
 		problems.push(...sceneProblems(where, b?.scene, snippets));
+		problems.push(...fitProblems(where, b?.fit));
 	}
 	return problems;
 }
@@ -81,7 +82,40 @@ export function validateTeamBadges(data, shared) {
 		else if (seen.has(id)) problems.push(`${id}: duplicate id`);
 		seen.add(id);
 		problems.push(...sceneProblems(where, b?.scene, snippets));
+		problems.push(...fitProblems(where, b?.fit));
 	}
+	return problems;
+}
+
+/**
+ * How far a badge's `fit` may move its picture (percent of the window's width)
+ * and scale it: enough to frame a scene better, not so much that the canvas's
+ * edge comes into the window.
+ */
+export const FIT_LIMITS = { shift: 6, zoom: [0.88, 1.15] };
+
+function fitProblems(where, fit) {
+	if (fit === undefined) return [];
+	if (typeof fit !== "object" || fit === null || Array.isArray(fit))
+		return [`${where}: fit must be an object with x, y and/or zoom`];
+	const problems = [];
+	for (const key of Object.keys(fit))
+		if (!["x", "y", "zoom"].includes(key))
+			problems.push(`${where}: fit has an unknown key ${key}`);
+	for (const key of ["x", "y"]) {
+		const v = fit[key];
+		if (v === undefined) continue;
+		if (typeof v !== "number" || !(Math.abs(v) <= FIT_LIMITS.shift))
+			problems.push(
+				`${where}: fit.${key} must be a number from -${FIT_LIMITS.shift} to ${FIT_LIMITS.shift}`,
+			);
+	}
+	const [low, high] = FIT_LIMITS.zoom;
+	if (
+		fit.zoom !== undefined &&
+		!(typeof fit.zoom === "number" && fit.zoom >= low && fit.zoom <= high)
+	)
+		problems.push(`${where}: fit.zoom must be a number from ${low} to ${high}`);
 	return problems;
 }
 

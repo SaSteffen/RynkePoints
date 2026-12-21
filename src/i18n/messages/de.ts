@@ -985,7 +985,7 @@ export const de = {
 		"Am Pi-Tag, dem 14. März, mindestens 31,4 Kilometer am Stück gefahren.",
 	"badges.surprise.solstice": "Sonnenwende",
 	"badges.surprise.solstice.for":
-		"Draußen gefahren am kürzesten und am längsten Tag des Jahres.",
+		"Draußen gefahren am kürzesten oder am längsten Tag des Jahres.",
 	"badges.surprise.easter": "Ostern",
 	"badges.surprise.easter.for": "An Ostern unterwegs gewesen.",
 	"badges.surprise.everesting": "Everesting",

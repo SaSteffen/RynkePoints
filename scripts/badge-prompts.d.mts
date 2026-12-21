@@ -8,6 +8,9 @@ export interface BadgeArt {
 	scene: string;
 }
 
+/** How far a badge's fit may move and scale its picture. */
+export const FIT_LIMITS: { shift: number; zoom: [number, number] };
+
 /** Problems with the badge list (data-model.md), empty when it is valid. */
 export function validateBadges(data: unknown): string[];
 

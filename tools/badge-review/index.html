@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en" data-scheme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Badge review</title>
+<style id="app-style"></style>
+<style>
+body{margin:0;background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface);font-family:var(--md-ref-typeface)}
+.review-bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:10px 16px;background:var(--md-sys-color-surface-container);box-shadow:0 1px 3px #0003}
+.review-bar h1{font-size:18px;margin:0 8px 0 0}
+.review-bar .grow{flex:1}
+.tabs button[aria-pressed=true]{font-weight:700;text-decoration:underline}
+main.badges{max-width:none;margin:0;padding:0 16px 40px}
+.badge-card{cursor:pointer}
+.flag{display:inline-block;margin:2px 0 0 4px;font-size:12px;padding:1px 8px;border-radius:10px;background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container)}
+.flag.recolour{background:#ffd8a8;color:#5a2d00}
+dialog{border:none;border-radius:16px;padding:20px;max-width:min(960px,96vw);width:960px;background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface)}
+dialog::backdrop{background:#0008}
+.editor{display:flex;flex-wrap:wrap;gap:20px}
+.stage{border:none;padding:0;background:none;width:min(480px,90vw);aspect-ratio:1;touch-action:none;cursor:grab;user-select:none}
+.stage.dragging{cursor:grabbing}
+.stage svg{width:100%;height:100%;display:block}
+.side{flex:1;min-width:260px;display:flex;flex-direction:column;gap:12px}
+.side h2{margin:0;font-size:20px}
+.side .about{margin:0;font-size:13px;opacity:.8}
+.side label{display:grid;grid-template-columns:60px 1fr 52px;align-items:center;gap:8px;font-size:14px}
+.side textarea{width:100%;min-height:90px;font:inherit;box-sizing:border-box}
+.side .row{display:flex;gap:8px;flex-wrap:wrap}
+.side .check{display:flex;gap:8px;align-items:center;font-size:15px}
+.hint{font-size:13px;opacity:.75;margin:0}
+.problem{color:#b3261e;font-size:14px;margin:0}
+.finished{padding:40px;font-size:18px}
+</style>
+</head>
+<body>
+<div class="review-bar">
+	<h1>Badge review</h1>
+	<span class="tabs" id="tabs"></span>
+	<label><input type="checkbox" id="only-marked"> only moved or marked</label>
+	<span class="grow"></span>
+	<span id="summary"></span>
+	<button type="button" id="done">Done</button>
+</div>
+<div id="defs"></div>
+<main class="badges" id="grid"><p>Loading the badges…</p></main>
+
+<dialog id="dialog">
+	<div class="editor">
+		<button type="button" class="stage" id="stage" autofocus aria-label="The badge: drag or use the arrow keys to move the picture"></button>
+		<div class="side">
+			<h2 id="title">Badge</h2>
+			<p class="about" id="about"></p>
+			<p class="hint">Drag the picture to move it, scroll to zoom; the arrow keys move it by 0.5. It stops where the edge of the picture would show.</p>
+			<label>Right <input type="range" id="x" step="0.1"> <output id="x-out"></output></label>
+			<label>Down <input type="range" id="y" step="0.1"> <output id="y-out"></output></label>
+			<label>Zoom <input type="range" id="zoom" step="0.01"> <output id="zoom-out"></output></label>
+			<div class="row">
+				<button type="button" id="undo">Back to saved</button>
+				<button type="button" id="centre">Centre (no fit)</button>
+			</div>
+			<label class="check"><input type="checkbox" id="recolour"> Recolour this picture</label>
+			<textarea id="note" placeholder="What should change? For example: the cake brown with red strawberries. Empty: natural colours for whatever is gold, background white."></textarea>
+			<p class="problem" id="problem"></p>
+			<div class="row">
+				<button type="button" id="prev">← Save, previous</button>
+				<button type="button" id="next">Save, next →</button>
+				<button type="button" id="save">Save</button>
+				<button type="button" id="cancel">Cancel</button>
+			</div>
+		</div>
+	</div>
+</dialog>
+
+<script type="module">
+import { pictureTransform, RIBBON, ribbonSvg, WINDOW } from "/scripts/badge-frame.mjs";
+import { FIT_LIMITS } from "/scripts/badge-prompts.mjs";
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+let data;
+let team;
+let marks;
+const stamp = new Map(); // art -> cache buster after a save
+
+const load = async () => {
+	data = await (await fetch("/api/badges")).json();
+	marks = data.marks;
+	$("app-style").textContent = data.style;
+	$("defs").innerHTML = data.defs;
+	team ??= data.teams[0].id;
+	render();
+};
+
+/** The teams showing a picture, for a note that a move changes all of them. */
+const sharers = (art) => data.teams.filter((t) => t.badges.some((b) => b.art === art)).map((t) => t.id);
+const src = (b) => `/public${b.picture}${stamp.has(b.art) ? `?t=${stamp.get(b.art)}` : ""}`;
+const teamBadges = () => {
+	const list = data.teams.find((t) => t.id === team).badges;
+	return $("only-marked").checked ? list.filter((b) => b.fit || b.art in marks) : list;
+};
+
+function card(b) {
+	const size = b.ribbonSize < 8.5 ? ` style="--rp-ribbon-size:${b.ribbonSize}"` : "";
+	const flags = [
+		b.art ? "" : '<span class="flag">no picture yet</span>',
+		b.fit ? `<span class="flag">moved</span>` : "",
+		b.art in marks ? '<span class="flag recolour">recolour</span>' : "",
+	].join("");
+	return `<li class="badge-card" data-id="${b.id}"><h4>${esc(b.name)}</h4><button class="badge" type="button" style="--tilt:${b.tilt}deg;--badge-src:url(${src(b)})"><span class="badge-art"><img src="${src(b)}" alt="" width="200" height="200" loading="lazy">${data.ribbon[b.group]}</span><span class="badge-ribbon-text"${size}>${esc(b.milestone)}</span></button><p class="badge-about">${esc(b.art ?? b.id)}${flags}</p></li>`;
+}
+
+function render() {
+	$("tabs").innerHTML = data.teams.map((t) => `<button type="button" data-team="${t.id}" aria-pressed="${t.id === team}">${esc(t.id)}</button>`).join(" ");
+	const list = teamBadges();
+	$("grid").innerHTML = ["personal", "team"].map((g) => {
+		const cards = list.filter((b) => b.group === g).map(card).join("");
+		return cards ? `<section class="badge-group badge-group-${g}"><h3>${g === "personal" ? "Personal" : "Team"}</h3><ul class="badge-cards">${cards}</ul></section>` : "";
+	}).join("") || "<p>Nothing moved or marked.</p>";
+	const n = Object.keys(marks).length;
+	$("summary").textContent = n ? `${n} to recolour` : "";
+}
+
+$("tabs").onclick = (e) => {
+	const t = e.target.closest("[data-team]");
+	if (t) { team = t.dataset.team; render(); }
+};
+$("only-marked").onchange = render;
+$("grid").onclick = (e) => {
+	const c = e.target.closest(".badge-card");
+	if (c) open(teamBadges().find((b) => b.id === c.dataset.id));
+};
+
+// The editor.
+const [LOW, HIGH] = FIT_LIMITS.zoom;
+const S = FIT_LIMITS.shift;
+for (const [id, min, max] of [["x", -S, S], ["y", -S, S], ["zoom", LOW, HIGH]]) {
+	$(id).min = min;
+	$(id).max = max;
+}
+let current; // the badge open in the editor
+let fit; // its fit as being edited: { x, y, zoom }
+let picture; // the <g> whose transform places the picture
+
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+function show() {
+	fit.x = clamp(Math.round(fit.x * 10) / 10, -S, S);
+	fit.y = clamp(Math.round(fit.y * 10) / 10, -S, S);
+	fit.zoom = clamp(Math.round(fit.zoom * 100) / 100, LOW, HIGH);
+	for (const k of ["x", "y", "zoom"]) {
+		$(k).value = fit[k];
+		$(`${k}-out`).value = fit[k];
+	}
+	if (picture) picture.setAttribute("transform", pictureTransform(fit));
+}
+const asFit = (f) => ({ x: f?.x ?? 0, y: f?.y ?? 0, zoom: f?.zoom ?? 1 });
+
+async function open(b) {
+	if (!b) return;
+	current = b;
+	fit = asFit(b.fit);
+	$("title").textContent = `${b.name} · ${b.milestone}`;
+	const teams = b.art ? sharers(b.art) : [];
+	$("about").textContent = b.art
+		? `${b.art}${teams.length > 1 ? ` · the same picture on ${teams.join(" and ")}: a move or recolour changes it for all of them` : ""}`
+		: `${b.id} has no picture yet: nothing to move.`;
+	$("recolour").checked = b.art in marks;
+	$("note").value = marks[b.art] ?? "";
+	$("problem").textContent = "";
+	for (const id of ["x", "y", "zoom", "undo", "centre", "recolour", "note"]) $(id).disabled = !b.art;
+	$("stage").innerHTML = "";
+	picture = null;
+	if (!$("dialog").open) $("dialog").showModal();
+	show();
+	const svg = await (await fetch(src(b))).text();
+	if (current !== b) return;
+	$("stage").innerHTML = svg;
+	const root = $("stage").querySelector("svg");
+	const { box, text } = RIBBON;
+	root.insertAdjacentHTML("beforeend", `${ribbonSvg(b.group)}<text x="50" y="${box.y + box.height / 2}" text-anchor="middle" dominant-baseline="central" font-size="${b.ribbonSize}" font-weight="600" letter-spacing=".3" fill="${text[b.group]}" style="font-family:var(--md-ref-typeface)">${esc(b.milestone)}</text>`);
+	picture = b.art ? root.querySelector("g[clip-path] > g") : null;
+	show();
+}
+
+// Drag: the pointer's way in badge units, as percent of the window's width.
+let drag = null;
+$("stage").onpointerdown = (e) => {
+	if (!picture) return;
+	drag = { x: e.clientX, y: e.clientY, from: { ...fit } };
+	$("stage").setPointerCapture(e.pointerId);
+	$("stage").classList.add("dragging");
+};
+$("stage").onpointermove = (e) => {
+	if (!drag) return;
+	const percent = 100 / $("stage").clientWidth / (2 * WINDOW.r) * 100;
+	fit.x = drag.from.x + (e.clientX - drag.x) * percent;
+	fit.y = drag.from.y + (e.clientY - drag.y) * percent;
+	show();
+};
+$("stage").onpointerup = $("stage").onpointercancel = () => {
+	drag = null;
+	$("stage").classList.remove("dragging");
+};
+$("stage").onwheel = (e) => {
+	if (!picture) return;
+	e.preventDefault();
+	fit.zoom *= e.deltaY < 0 ? 1.01 : 1 / 1.01;
+	show();
+};
+for (const k of ["x", "y", "zoom"]) $(k).oninput = () => { fit[k] = Number($(k).value); show(); };
+$("dialog").onkeydown = (e) => {
+	if (!picture || e.target.tagName === "TEXTAREA" || e.target.type === "range") return;
+	const step = { ArrowLeft: ["x", -0.5], ArrowRight: ["x", 0.5], ArrowUp: ["y", -0.5], ArrowDown: ["y", 0.5] }[e.key];
+	if (!step) return;
+	e.preventDefault();
+	fit[step[0]] += step[1];
+	show();
+};
+$("undo").onclick = () => { fit = asFit(current.fit); show(); };
+$("centre").onclick = () => { fit = asFit(); show(); };
+$("recolour").onchange = () => { if ($("recolour").checked) $("note").focus(); };
+$("note").oninput = () => { if ($("note").value.trim()) $("recolour").checked = true; };
+
+async function save() {
+	const b = current;
+	if (!b.art) return true;
+	const res = await fetch("/api/save", {
+		method: "POST",
+		headers: { "content-type": "application/json" },
+		body: JSON.stringify({ art: b.art, fit, recolour: $("recolour").checked, note: $("note").value }),
+	});
+	const body = await res.json();
+	if (!res.ok) {
+		$("problem").textContent = body.problems.join("; ");
+		return false;
+	}
+	// Every team showing this picture shares its fit.
+	for (const t of data.teams) for (const other of t.badges) if (other.art === b.art) other.fit = body.fit;
+	if ($("recolour").checked) marks[b.art] = $("note").value.trim();
+	else delete marks[b.art];
+	stamp.set(b.art, Date.now());
+	render();
+	return true;
+}
+const step = async (by) => {
+	if (!(await save())) return;
+	const list = teamBadges();
+	open(list[(list.findIndex((b) => b.id === current.id) + by + list.length) % list.length]);
+};
+$("save").onclick = async () => { if (await save()) $("dialog").close(); };
+$("next").onclick = () => step(1);
+$("prev").onclick = () => step(-1);
+$("cancel").onclick = () => $("dialog").close();
+
+$("done").onclick = async () => {
+	$("done").disabled = true;
+	const res = await fetch("/api/done", { method: "POST" });
+	const { moved, recolour } = await res.json();
+	document.body.innerHTML = `<div class="finished"><h1>Saved</h1><p>Moved: ${esc(moved.join(", ") || "none")}.</p><p>To recolour: ${esc(recolour.join(", ") || "none")}.</p><p>The page has stopped; Claude takes it from here. Run <code>pnpm badge-review</code> to open it again.</p></div>`;
+};
+
+load();
+</script>
+</body>
+</html>

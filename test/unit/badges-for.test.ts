@@ -43,7 +43,6 @@ const OUT_OF_SEASON = [
 	"surprise-christmas-eve",
 	"surprise-christmas",
 	"surprise-festive-500",
-	"surprise-solstice",
 	"surprise-winter-sleep",
 	"team-surprise-new-years-eve",
 	"team-surprise-festive-team",
@@ -96,12 +95,13 @@ describe("badgesFor", () => {
 					!EVENT_ONLY.includes(b.category) && !OUT_OF_SEASON.includes(b.id),
 			),
 		);
-		// New Year, Pi Day and Easter fall in it.
+		// New Year, Pi Day, Easter and the June solstice fall in it.
 		const ids = badgesFor(europe, JANUARY).map((b) => b.id);
 		for (const kept of [
 			"surprise-new-year",
 			"surprise-pi-day",
 			"surprise-easter",
+			"surprise-solstice",
 			"winter-january-1",
 			"winter-february-1",
 		]) {
@@ -133,7 +133,7 @@ describe("badgesFor", () => {
 	});
 
 	it("keeps the catalog version", () => {
-		expect(BADGE_CATALOG_VERSION).toBe(11);
+		expect(BADGE_CATALOG_VERSION).toBe(12);
 	});
 });
 
@@ -169,7 +169,7 @@ describe("listedFor", () => {
 		const surprise = section?.personal?.gallery.find(
 			(g) => g.category === "surprise",
 		);
-		// 14 surprises, 5 out of season, 1 earned.
-		expect(surprise?.unearned).toBe(8);
+		// 14 surprises, 4 out of season, 1 earned.
+		expect(surprise?.unearned).toBe(9);
 	});
 });

@@ -469,29 +469,17 @@ describe("surprise hints", () => {
 		).toBe(false);
 	});
 
-	it("Sonnenwende: 14 to 21 Dec; 14 to 21 Jun after riding outside on 21 Dec", () => {
+	it("Sonnenwende: 14 to 21 Dec; 14 to 21 Jun for whoever hasn't earned it", () => {
 		window("solstice", "2026-12-14", "2026-12-21", "2026-12-13", "2026-12-22");
 		const list = hintCandidates(input("2026-12-14"));
 		expect(find(list, "surprise:solstice")?.line).toBe("solsticeDecember");
-		const rode = { daily: { ownDays: [own("2026-12-21", 15)] } };
-		window(
-			"solstice",
-			"2027-06-14",
-			"2027-06-21",
-			"2027-06-13",
-			"2027-06-22",
-			rode,
-		);
+		window("solstice", "2027-06-14", "2027-06-21", "2027-06-13", "2027-06-22");
 		expect(
-			find(hintCandidates(input("2027-06-14", rode)), "surprise:solstice")
-				?.line,
+			find(hintCandidates(input("2027-06-14")), "surprise:solstice")?.line,
 		).toBe("solsticeJune");
-		expect(has("solstice", "2027-06-15")).toBe(false);
-		expect(
-			has("solstice", "2027-06-15", {
-				daily: { ownDays: [own("2026-12-21", 15, 0)] },
-			}),
-		).toBe(false);
+		const earned = { earned: new Set(["surprise-solstice"]) };
+		expect(has("solstice", "2026-12-21", earned)).toBe(false);
+		expect(has("solstice", "2027-06-15", earned)).toBe(false);
 	});
 
 	it("Sonnenwende: the week before the solstice when it moves (22 Dec, 20 Jun)", () => {
@@ -512,21 +500,14 @@ describe("surprise hints", () => {
 			find(hintCandidates(input("2027-12-15", late)), "surprise:solstice")
 				?.windowEnd,
 		).toBe("2027-12-22");
-		const rode = { ...late, daily: { ownDays: [own("2027-12-22", 15)] } };
 		window(
 			"solstice",
 			"2028-06-13",
 			"2028-06-20",
 			"2028-06-12",
 			"2028-06-21",
-			rode,
+			late,
 		);
-		expect(
-			has("solstice", "2028-06-15", {
-				...late,
-				daily: { ownDays: [own("2027-12-21", 15)] },
-			}),
-		).toBe(false);
 	});
 
 	it("Easter: the 7 days before Easter Monday, and Easter Monday", () => {

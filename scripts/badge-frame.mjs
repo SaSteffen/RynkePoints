@@ -34,6 +34,37 @@ const around = (s) =>
 	`translate(50 50) scale(${Number(s.toFixed(5))}) translate(-50 -50)`;
 export const PICTURE_TRANSFORM = around(WINDOW.r / GENERATED_R);
 
+/**
+ * PICTURE_TRANSFORM with a badge's `fit` from badges.json, for a scene that
+ * sits badly in the round window: `x` and `y` move the picture right and
+ * down by that percentage of the window's width, `zoom` scales it around the
+ * window's centre (below 1 shows more of the scene). Without a fit it is
+ * PICTURE_TRANSFORM itself.
+ */
+export function pictureTransform({ x = 0, y = 0, zoom = 1 } = {}) {
+	const scaled = around((WINDOW.r / GENERATED_R) * zoom);
+	if (x === 0 && y === 0) return scaled;
+	const step = (p) => n((p / 100) * 2 * WINDOW.r);
+	return `translate(${step(x)} ${step(y)}) ${scaled}`;
+}
+
+/**
+ * A finished badge SVG from frameSvg with its picture placed by `fit`
+ * instead, without tracing it again; unchanged when it has no picture
+ * window for `id`.
+ */
+export function placePicture(svg, id, fit) {
+	const at = `<g clip-path="url(#${clipId(id)})"><g transform="`;
+	const start = svg.indexOf(at);
+	if (start < 0) return svg;
+	const from = start + at.length;
+	const to = svg.indexOf('"', from);
+	return svg.slice(0, from) + pictureTransform(fit) + svg.slice(to);
+}
+
+/** The window's clip id, which carries the badge's name (see frameSvg). */
+const clipId = (title) => `window-${String(title).replace(/[^\w-]/g, "_")}`;
+
 /** The coin's Rynke (src/http/coin.ts, front), drawn for its 31-unit face. */
 export const RYNKE = `<path class="c-yellow" d="M33,77 Q50,64 67,77 Q60,80 50,80 Q40,80 33,77 Z" stroke-width="1.4"/><circle class="c-fur" cx="34.5" cy="54" r="4.5" stroke-width="1.2"/><circle class="c-fur" cx="65.5" cy="54" r="4.5" stroke-width="1.2"/><circle class="c-fur" cx="50" cy="55" r="15" stroke-width="1.4"/><ellipse class="c-muzzle" cx="50" cy="60" rx="10" ry="7.5"/><ellipse class="c-ink" cx="45" cy="52" rx="1.9" ry="2.2"/><ellipse class="c-ink" cx="55" cy="52" rx="1.9" ry="2.2"/><circle class="c-ink" cx="48.4" cy="58" r="0.9"/><circle class="c-ink" cx="51.6" cy="58" r="0.9"/><path class="c-line" d="M44.5,61.5 Q50,66.5 55.5,61.5" stroke-width="1.5" stroke-linecap="round"/><path class="c-yellow" d="M34,48 Q34,34 50,34 Q66,34 66,48 Z" stroke-width="1.4" stroke-linejoin="round"/><path class="c-line" d="M45,35 L46,41 M55,35 L54,41 M50,34.5 L50,41" stroke-width="1.1" stroke-linecap="round"/>`;
 const RYNKE_TRANSFORM = around(WINDOW.r / 31);
@@ -164,7 +195,7 @@ export function frameSvg(
 ) {
 	const ring = kind === "team" ? C.team : C.ink;
 	const { cx, cy, r } = WINDOW;
-	const clip = `window-${String(title).replace(/[^\w-]/g, "_")}`;
+	const clip = clipId(title);
 	return (
 		`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><title>${escapeXml(title)}</title>` +
 		`<defs><clipPath id="${clip}"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath>${BACK.def}${FRONT.def}</defs>` +

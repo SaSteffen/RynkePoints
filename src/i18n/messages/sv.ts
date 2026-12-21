@@ -945,7 +945,7 @@ export const sv: Catalog = {
 		"Cyklade minst 31,4 kilometer i ett svep på pi-dagen, 14 mars.",
 	"badges.surprise.solstice": "Solstånd",
 	"badges.surprise.solstice.for":
-		"Cyklade utomhus på årets kortaste och längsta dag.",
+		"Cyklade utomhus på årets kortaste eller längsta dag.",
 	"badges.surprise.easter": "Påsk",
 	"badges.surprise.easter.for": "Ute och cyklade i påsk.",
 	"badges.surprise.everesting": "Everesting",

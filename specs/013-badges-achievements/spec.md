@@ -259,6 +259,16 @@ next one."
   least 2 km, for the winter months only. Every team, Hamburg and Europe alike;
   it is not a rule value of a team's Rynke rules. The cards' short line says so.
 
+### Session 2026-12-21 (part M: one solstice is enough)
+
+- Q (raised by the project owner): Should Sonnenwende need both solstices, or
+  should each be its own badge? → A: One badge with two chances: an outdoor
+  counting ride on the December or on the June solstice earns it, dated with
+  the first one ridden. This replaces "both solstices" of 2026-10-14; the
+  badge, its name and its picture stay.
+- Q: What about rides before the change? → A: The catalog version is raised,
+  so they earn it under FR-031's silent rules, without a celebration.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - See my badges on my page (Priority: P1)
@@ -576,8 +586,9 @@ outlines.
    date, **Then** the Dreikampf badge is earned; with only two of them, not.
 5. **Given** one counting ride of 31.4 km on 14 March, **Then** the Kreiszahl
    badge is earned; two rides of 20 km that day are not enough.
-6. **Given** an outdoor ride on 21 December and another on 21 June, **Then**
-   the Sonnenwende badge is earned, dated 21 June; a Zwift ride on either day
+6. **Given** an outdoor ride on 21 December, **Then** the Sonnenwende badge is
+   earned, dated 21 December, and another on 21 June changes nothing; without
+   the first, the ride on 21 June earns it. A Zwift ride on either day
    doesn't count. In a season whose solstices fall on 22 December and 20 June
    (2027/28), those are the days, and rides on the 21st earn nothing.
 7. **Given** an activity on Easter Sunday 28 March 2027 or Easter Monday 29
@@ -835,9 +846,9 @@ their badge names examples.
     counting rides added up, dated the third;
   - Dreikampf: a counting ride, an outdoor run and a swim on the same date;
   - Kreiszahl: one counting ride of at least 31.4 km on 14 March;
-  - Sonnenwende: an outdoor (not virtual) counting ride on the December
-    solstice and another on the June solstice of the same season, dated the
-    June one. The solstice is the year's own date in Central European time
+  - Sonnenwende: an outdoor (not virtual) counting ride on the December or
+    the June solstice, dated with the first one ridden (Clarifications
+    2026-12-21). The solstice is the year's own date in Central European time
     (20 or 21 June, 21 or 22 December), stored through the season 2046/47;
     later years fall back to 21 June and 21 December;
   - Osterhase: an activity (counting ride, outdoor run or swim) on Easter

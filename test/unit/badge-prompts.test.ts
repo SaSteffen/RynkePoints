@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import data from "../../art/badges/badges.json";
 import {
 	buildPrompt,
+	FIT_LIMITS,
 	validateBadges,
 	validateTeamBadges,
 } from "../../scripts/badge-prompts.mjs";
@@ -19,6 +20,7 @@ type Badge = {
 	category: string;
 	threshold: number;
 	scene: string;
+	fit?: unknown;
 };
 
 const badge = (over: Partial<Badge> = {}): Badge => ({
@@ -113,6 +115,32 @@ describe("validateBadges", () => {
 
 	it("rejects data without a badge list", () => {
 		expect(validateBadges({ snippets: {} }).length).toBeGreaterThan(0);
+	});
+
+	it("accepts a fit within its limits", () => {
+		const { shift, zoom } = FIT_LIMITS;
+		for (const fit of [{ x: shift, y: -shift }, { zoom: zoom[0] }, {}])
+			expect(validateBadges(valid([badge({ fit })]))).toEqual([]);
+	});
+
+	it("rejects a fit beyond its limits, of the wrong kind or with other keys", () => {
+		const { shift, zoom } = FIT_LIMITS;
+		for (const fit of [
+			{ x: shift + 1 },
+			{ y: "2" },
+			{ zoom: zoom[0] - 0.01 },
+			{ zoom: zoom[1] + 0.01 },
+			{ scale: 1 },
+			[1, 2],
+			null,
+		])
+			expect(validateBadges(valid([badge({ fit })]))).toHaveLength(1);
+		expect(
+			validateTeamBadges(
+				{ badges: [{ id: "distance-100", scene: "x", fit: { x: 99 } }] },
+				valid([badge()]),
+			),
+		).toHaveLength(1);
 	});
 });
 

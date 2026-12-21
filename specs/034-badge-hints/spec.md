@@ -278,7 +278,7 @@ rules' names, not the badges' shown names.
 | Etappenfahrer (stage rider) | the season | a day of at least 70 km of counting rides in the season |
 | Dreikampf (ride, run and swim) | the season | FR-007 for both runs and swims |
 | Kreiszahl (Pi Day) | 7 to 14 March | a counting ride of at least 25 km in the season |
-| Sonnenwende | 14 to 21 December; 14 to 21 June | in June only after an outdoor ride on the December solstice |
+| Sonnenwende | 14 to 21 December; 14 to 21 June | either day earns it, so in June only riders without it (maintainer, 2026-12-21) |
 | Easter | the 7 days before Easter Monday, and Easter Monday | |
 | Everesting | each calendar month | FR-006 against the month's end |
 | Winterschlaf beendet | 1 January to the season's end | no outdoor counting ride since 1 January |

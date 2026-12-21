@@ -951,7 +951,7 @@ export const en: Catalog = {
 		"Rode at least 31.4 kilometres in one go on Pi Day, 14 March.",
 	"badges.surprise.solstice": "Solstice",
 	"badges.surprise.solstice.for":
-		"Rode outdoors on the shortest and the longest day of the year.",
+		"Rode outdoors on the shortest or the longest day of the year.",
 	"badges.surprise.easter": "Easter",
 	"badges.surprise.easter.for": "Out and about at Easter.",
 	"badges.surprise.everesting": "Everesting",

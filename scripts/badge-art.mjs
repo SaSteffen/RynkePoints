@@ -24,10 +24,14 @@
 //   pnpm badge-art --force distance-100 make a new one even if one exists
 //   pnpm badge-art --cdp http://127.0.0.1:9222   use a Chrome you started
 //   pnpm badge-art --recolour surprise-christmas-eve   recolour the original
+//   pnpm badge-art --edit training-rynke-400  change the original's drawing
 //
 // --recolour gives Gemini the badge's own original instead of the reference
 // and asks for new colours only (art/badges/recolour.txt with the badge's
 // "recolour" text from badges.json), so the picture keeps its drawing.
+// --edit does the same with art/badges/edit.txt and the badge's "edit" text,
+// for a change to the drawing itself (a bigger figure, a scene added or taken
+// away) that keeps the character, his face and the style.
 // --untail does the same with art/quotes/untail.txt for any original: it asks
 // for the tail to go and nothing else to change (Rynke has no tail, issue
 // #393), e.g. pnpm badge-art --untail wave.
@@ -105,6 +109,7 @@ const { values: opts, positionals: only } = parseArgs({
 	options: {
 		force: { type: "boolean", default: false },
 		recolour: { type: "boolean", default: false },
+		edit: { type: "boolean", default: false },
 		untail: { type: "boolean", default: false },
 		print: { type: "boolean", default: false },
 		cdp: { type: "string" },
@@ -162,6 +167,7 @@ const recolourTemplate = readFileSync(
 	root("art/badges/recolour.txt"),
 	"utf8",
 ).trim();
+const editTemplate = readFileSync(root("art/badges/edit.txt"), "utf8").trim();
 const items = SETS.flatMap(({ dir, list, key, check }) => {
 	const data = JSON.parse(readFileSync(root(`${dir}/${list}`), "utf8"));
 	const template = readFileSync(root(`${dir}/prompt.txt`), "utf8").trim();
@@ -175,14 +181,14 @@ const items = SETS.flatMap(({ dir, list, key, check }) => {
 		out: root(`${dir}/originals`),
 		reference: REFERENCE[item.group ?? "monkey"],
 		prompt: () => buildPrompt(template, data.snippets ?? {}, item),
-		recolourPrompt: recolourPrompt(item),
+		recolourPrompt: changePrompt(recolourTemplate, item, item.recolour),
+		editPrompt: changePrompt(editTemplate, item, item.edit),
 	}));
 });
-/** The --recolour prompt for an item with a "recolour" text, else undefined. */
-function recolourPrompt(item) {
-	if (!item.recolour) return undefined;
-	return () =>
-		buildPrompt(recolourTemplate, {}, { id: item.id, scene: item.recolour });
+/** The --recolour or --edit prompt for an item with that text, else undefined. */
+function changePrompt(template, item, text) {
+	if (!text) return undefined;
+	return () => buildPrompt(template, {}, { id: item.id, scene: text });
 }
 // A team's own takes of badges whose shared picture shows another team's
 // motifs (feature 026 FR-024), teams/<team>/art/badges/: the shared badge's
@@ -207,7 +213,8 @@ for (const team of teamArtDirs()) {
 			out: root(`${dir}/originals`),
 			reference: REFERENCE[group],
 			prompt: () => buildPrompt(badgeTemplate, shared.snippets ?? {}, item),
-			recolourPrompt: recolourPrompt(item),
+			recolourPrompt: changePrompt(recolourTemplate, item, item.recolour),
+			editPrompt: changePrompt(editTemplate, item, item.edit),
 		});
 	}
 }
@@ -242,20 +249,23 @@ if (unknown.length > 0) {
 	process.exit(2);
 }
 let chosen = items.filter((b) => only.length === 0 || only.includes(b.id));
-if (opts.recolour) {
-	const missing = chosen.filter((b) => !b.recolourPrompt || !existing(b));
+if (opts.recolour || opts.edit) {
+	const [key, text] = opts.edit
+		? ["editPrompt", "edit"]
+		: ["recolourPrompt", "recolour"];
+	const missing = chosen.filter((b) => !b[key] || !existing(b));
 	if (only.length > 0 && missing.length > 0) {
 		console.error(
-			`No "recolour" text or no original to recolour: ${missing.map((b) => b.id).join(", ")}`,
+			`No "${text}" text or no original to change: ${missing.map((b) => b.id).join(", ")}`,
 		);
 		process.exit(2);
 	}
 	chosen = chosen
-		.filter((b) => b.recolourPrompt && existing(b))
+		.filter((b) => b[key] && existing(b))
 		.map((b) => ({
 			...b,
 			reference: join(b.out, existing(b)),
-			prompt: b.recolourPrompt,
+			prompt: b[key],
 		}));
 } else if (opts.untail) {
 	const missing = chosen.filter((b) => !existing(b));
@@ -282,7 +292,8 @@ if (opts.print) {
 }
 
 const todo = chosen.filter(
-	(b) => opts.force || opts.recolour || opts.untail || !existing(b),
+	(b) =>
+		opts.force || opts.recolour || opts.edit || opts.untail || !existing(b),
 );
 if (todo.length === 0) {
 	console.log("Every chosen picture has an original already (use --force).");
@@ -537,6 +548,11 @@ const context = browser
 	: await chromium.launchPersistentContext(opts.profile, launch);
 // The tab Chrome opens with, so no blank one sits beside the badge's chat.
 const first = browser ? undefined : context.pages()[0];
+// A closed browser fails every badge after it: the run stops instead.
+let closed = false;
+context.on("close", () => {
+	closed = true;
+});
 
 const batch = todo.slice(0, MAX);
 if (todo.length > batch.length)
@@ -610,6 +626,11 @@ for (const [n, badge] of batch.entries()) {
 		failed.push(badge.id);
 	} finally {
 		if (page !== first) await page.close().catch(() => {});
+	}
+	if (closed) {
+		console.error("The browser was closed; stopping. Run again for the rest.");
+		failed.push(...batch.slice(n + 1).map((b) => b.id));
+		break;
 	}
 	if (n < batch.length - 1) {
 		// Twice the rest after a failure, in case Gemini was the trouble.

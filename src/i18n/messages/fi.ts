@@ -956,7 +956,7 @@ export const fi: Catalog = {
 		"Ajoi vähintään 31,4 kilometriä yhteen menoon piin päivänä 14. maaliskuuta.",
 	"badges.surprise.solstice": "Päivänseisaus",
 	"badges.surprise.solstice.for":
-		"Ajoi ulkona vuoden lyhimpänä ja pisimpänä päivänä.",
+		"Ajoi ulkona vuoden lyhimpänä tai pisimpänä päivänä.",
 	"badges.surprise.easter": "Pääsiäinen",
 	"badges.surprise.easter.for": "Liikkeellä pääsiäisenä.",
 	"badges.surprise.everesting": "Everesting",
