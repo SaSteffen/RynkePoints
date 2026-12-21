@@ -17,7 +17,8 @@
 			"scene": "The character riding a road bike, side view, rolling along happily and holding one hand up proudly as if waving to a crowd. A small grey milestone stone at the roadside. {{bike}}",
 			"recolour": "the rolling hills and meadows fresh green (#6DBE45) with darker green (#3E8E3A) details instead of gold and yellow, the distant hills a softer light green; the milestone light grey stone; the little flowers bright (red #E32636, light blue #8CC4F0); the road light grey.",
 			"fit": {
-				"y": -3
+				"x": -6,
+				"y": -1.4
 			}
 		},
 		{
@@ -70,7 +71,11 @@
 			"group": "personal",
 			"category": "elevation",
 			"threshold": 1000,
-			"scene": "The character pushing his road bike up the last steep bit of a rounded hill, then standing on the top with one foot on the pedal, a small gold flag planted on the summit, proud and a bit out of breath, one sweat drop. {{bike}}"
+			"scene": "The character pushing his road bike up the last steep bit of a rounded hill, then standing on the top with one foot on the pedal, a small gold flag planted on the summit, proud and a bit out of breath, one sweat drop. {{bike}}",
+			"fit": {
+				"x": -1,
+				"y": 3.4
+			}
 		},
 		{
 			"id": "elevation-5000",
@@ -266,8 +271,8 @@
 			"threshold": 15,
 			"scene": "The character running along a country lane past a cream kilometre stone with no number on it, side view, a steady relaxed stride, a small black water bottle in one hand, a content determined smile. {{runner}}",
 			"fit": {
-				"x": -1.7,
-				"y": -1.6
+				"x": 1.5,
+				"y": 2.1
 			},
 			"recolour": "the grass fresh green (#6DBE45) and the bushes a darker green (#3E8E3A); the lane one flat sandy brown (#C9A36B) without texture; the kilometre stone light grey (#C8CDD2); the fence and the bare tree brown (#8B5A2B); the background stays white."
 		},
@@ -420,7 +425,11 @@
 			"category": "virtual_rides",
 			"threshold": 100,
 			"scene": "The character pedalling on his road bike on an indoor trainer, side view, a big black electric fan in front of him blowing so hard that his cheeks and fur flap back, eyes squinting, laughing. {{bike}} {{trainer}}",
-			"recolour": "the background stays white; the sideboard behind him warm brown wood (#8B5A2B) instead of gold; the fan stays black; the drink bottle red (#E32636); the towel on the floor light blue."
+			"recolour": "the background stays white; the sideboard behind him warm brown wood (#8B5A2B) instead of gold; the fan stays black; the drink bottle red (#E32636); the towel on the floor light blue.",
+			"fit": {
+				"x": 0.9,
+				"y": -4.1
+			}
 		},
 		{
 			"id": "virtual-rides-250",
@@ -552,8 +561,8 @@
 			"scene": "The character riding a road bike through thick fog, side view, cream fog banks swirling around him, a bright cream beam from his black front lamp cutting through, a black crow on a bare branch staring at him in disbelief. {{bike}} {{winter}}",
 			"recolour": "the space inside the bike frame, between its tubes, white like the background, never green; the small breath cloud at his mouth light grey (#C8CDD2) so it shows; the fog swirls white; the branch brown (#8B5A2B); the crow stays black; the icicles and the puddle stay light blue; the reeds brown; the background stays white.",
 			"fit": {
-				"x": -5.5,
-				"y": 2.7
+				"x": -4,
+				"y": 3.2
 			}
 		},
 		{
@@ -582,7 +591,11 @@
 			"category": "winter_december",
 			"threshold": 10,
 			"scene": "The character riding a road bike through snow, side view, small black antlers fixed on top of his helmet, pulling a little cream sled with a small black-outlined fir tree on it, snowflakes falling, laughing. {{bike}} {{winter}}",
-			"recolour": "the background stays white, the snow stays white; the fir trees dark green (#2F7D4F) under their snow instead of gold; the sled red (#E32636) with brown runners; the birds robins with red breasts and brown backs; the antlers brown (#8B5A2B); the ice stays light blue."
+			"recolour": "the background stays white, the snow stays white; the fir trees dark green (#2F7D4F) under their snow instead of gold; the sled red (#E32636) with brown runners; the birds robins with red breasts and brown backs; the antlers brown (#8B5A2B); the ice stays light blue.",
+			"fit": {
+				"x": 0.7,
+				"y": 2.1
+			}
 		},
 		{
 			"id": "winter-january-1",
@@ -681,7 +694,8 @@
 			"threshold": 5,
 			"scene": "Early bird: the character riding his road bike at dawn, the gold sun only half over the horizon, still in a cream nightcap over his helmet and one fluffy cream slipper on a pedal, eyes half closed and yawning hugely, a small yellow bird sitting on his helmet and loudly chirping into his ear like an alarm clock, a cream coffee cup balanced in his bottle cage. {{bike}}",
 			"fit": {
-				"y": -3
+				"x": 2,
+				"y": 0.3
 			},
 			"recolour": "the space inside the bike frame, between its tubes, white like the background, never green; the sun warm yellow (#F7C948) instead of gold; the hills stay soft green; the grass tufts green (#6DBE45); the coffee cup cream; the bird yellow; the background stays white."
 		},
@@ -709,7 +723,11 @@
 			"category": "surprise",
 			"threshold": 8,
 			"scene": "Three stage days in a row: the character on his road bike so tired that his eyes are closed and he is snoring a little cream bubble while his legs keep spinning on their own, three crumpled race numbers pinned one on top of the other on his back, a tiny gold stage-winner's cap squashed over his helmet, a road sign behind him reading \"Etappe 3\". {{bike}}",
-			"recolour": "the snoring bubble white with black 'zzz' instead of green stripes; the cap red and white (#E32636); the race numbers white with black digits; the bird grey-blue; the grass green (#6DBE45); the background stays white."
+			"recolour": "the snoring bubble white with black 'zzz' instead of green stripes; the cap red and white (#E32636); the race numbers white with black digits; the bird grey-blue; the grass green (#6DBE45); the background stays white.",
+			"fit": {
+				"x": 2.8,
+				"y": 4.4
+			}
 		},
 		{
 			"id": "surprise-triathlon",
@@ -718,7 +736,8 @@
 			"threshold": 9,
 			"scene": "Swim, ride and run in one day: the character on his road bike still wearing black swim goggles and a dripping yellow swim cap pulled over his helmet, a small puddle trailing behind him, running shoes tied to the handlebar by their laces and swinging wildly, a cream towel flapping behind him like a superhero cape. {{bike}}",
 			"fit": {
-				"y": -4
+				"x": -6,
+				"y": 4.2
 			}
 		},
 		{
@@ -728,6 +747,8 @@
 			"threshold": 10,
 			"scene": "Pi Day: the character on his road bike riding along a country road past green hills, a big round pie with a golden-brown crust and one slice missing balanced on his helmet and the missing slice sticking out of his mouth, a black π sign on a little flag behind his saddle. {{bike}}",
 			"fit": {
+				"x": -0.7,
+				"y": 1.2,
 				"zoom": 0.95
 			}
 		},
@@ -769,7 +790,7 @@
 			"scene": "End of hibernation: the character pedalling slowly out of a snug little snow-covered cave on the road bike, sleepy and content: eyes still half closed, a small happy yawn, rosy and cosy, a tiny cream nightcap with a gold pom-pom perched on top of the helmet. The character is wrapped snugly in a thick, puffy duvet like a cosy burrito: the duvet is CREAM (#FFFDF5), never black, with quilted squares stitched in thin black lines and small yellow stars on it, soft and rounded like a big marshmallow. It is wrapped all the way around the shoulders and body, only the face, the hands on the handlebar and the legs peeking out, its two lower corners resting on the saddle. It hugs the character close and does not flow, flutter or trail behind: it is a blanket, not a cape. A small round gold sun peeks over the snow ahead, and two tiny cream snowdrop flowers poke out of the snow by the cave. In the cave behind, a small round sleepy bear cub with brown fur, tucked in its own little cream blanket, waves goodbye with one paw. {{bike}}",
 			"fit": {
 				"x": 0.3,
-				"y": -0.4
+				"y": -0.6
 			},
 			"recolour": "make it cheerful: the duvet a happy light blue (#9FD3F5) with yellow (#FBE122) stars and black quilting lines; the nightcap red (#E32636) with a white pom-pom; the bear cub's blanket green (#6DBE45); the sun warm yellow (#F7C948) instead of gold; the snowdrops white with green leaves; the cave warm brown; the sky stays light blue, the snow white."
 		},
