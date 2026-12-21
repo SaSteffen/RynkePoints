@@ -146,7 +146,11 @@ describe("forwarding", () => {
 		teams({ [HAMBURG]: 503, [EUROPE]: "down" });
 		const result = await run(batch(["hamburg", "europe"], 3));
 		expect(result.explicitAcks).toEqual([]);
-		expect(result.retryMessages).toEqual([
+		// The messages are forwarded at once, so they may settle in any order.
+		const retried = result.retryMessages.sort((a, b) =>
+			a.msgId.localeCompare(b.msgId),
+		);
+		expect(retried).toEqual([
 			{ msgId: "m0", delaySeconds: retryDelay(3) },
 			{ msgId: "m1", delaySeconds: retryDelay(3) },
 		]);

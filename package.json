@@ -40,19 +40,19 @@
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.6.11",
-		"@cloudflare/vitest-plugin": "^1.11.3",
+		"@cloudflare/vitest-plugin": "^1.13.0",
 		"@commitlint/cli": "^21.3.0",
 		"@commitlint/config-conventional": "^21.3.0",
-		"@playwright/test": "^1.66.0",
+		"@playwright/test": "^1.66.1",
 		"@types/node": "^26.6.12",
 		"chart.js": "4.6.3",
 		"chartjs-plugin-zoom": "3.0.2",
 		"lefthook": "^2.3.3",
 		"mp4-muxer": "5.2.2",
 		"pdf-lib": "^1.17.1",
-		"typescript": "^7.0.2",
+		"typescript": "^7.1.2",
 		"vitest": "^4.1.12",
-		"wrangler": "^4.173.1"
+		"wrangler": "^4.176.0"
 	},
 	"packageManager": "pnpm@10.34.5",
 	"pnpm": {
