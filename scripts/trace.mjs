@@ -90,8 +90,8 @@ function redmean(r, g, b, [pr, pg, pb]) {
 	);
 }
 
-/** 0 for removed paper, else 1 + the palette index of the nearest colour. */
-function labels({ w, h, rgba }, palette = PALETTE) {
+/** 1 for the paper connected to the image's border, which is removed. */
+function paperMask({ w, h, rgba }) {
 	const n = w * h;
 	const isPaper = (i) => {
 		const [r, g, b, a] = rgba.subarray(i * 4, i * 4 + 4);
@@ -123,18 +123,29 @@ function labels({ w, h, rgba }, palette = PALETTE) {
 		if (i >= w) seed(i - w);
 		if (i < n - w) seed(i + w);
 	}
+	return paper;
+}
 
-	const out = new Uint8Array(n);
-	for (let i = 0; i < n; i++) {
+/**
+ * 0 for removed paper, else 1 + the palette index of the nearest colour. A
+ * palette colour's `also` lists more colours that snap onto it.
+ */
+function labels(image, palette = PALETTE) {
+	const { w, h, rgba } = image;
+	const paper = paperMask(image);
+	const out = new Uint8Array(w * h);
+	for (let i = 0; i < w * h; i++) {
 		if (paper[i]) continue;
 		const [r, g, b] = rgba.subarray(i * 4, i * 4 + 3);
 		let best = 0;
 		let bestDist = Number.POSITIVE_INFINITY;
 		for (let p = 0; p < palette.length; p++) {
-			const dist = redmean(r, g, b, palette[p].rgb);
-			if (dist < bestDist) {
-				bestDist = dist;
-				best = p;
+			for (const rgb of [palette[p].rgb, ...(palette[p].also ?? [])]) {
+				const dist = redmean(r, g, b, rgb);
+				if (dist < bestDist) {
+					bestDist = dist;
+					best = p;
+				}
 			}
 		}
 		out[i] = best + 1;
@@ -256,15 +267,16 @@ const SCENERY_SIZE = 384;
 const CLUSTERS = 16;
 // A cluster is dropped below this share of the drawn pixels, when more than
 // this share of it touches an outline (a blend along the edges), when it is
-// darker and greyer than these (it goes to the outline), or when it is this
-// close to cream with no more tint than TINT (shading that belongs to the
-// paper; a pale colour with a clear tint stays); clusters closer than SAME are
-// one colour.
+// darker and greyer than these (it goes to the outline), or when it is an
+// off-white that goes to cream: this close to it and either warm (a beige wheel
+// disc) or with no more tint than TINT (a whitish grey). A cool pale colour (a
+// pale sky) and anything further from cream, like a light grey stone or a pale
+// yellow moon, stays its own colour. Clusters closer than SAME are one colour.
 const MIN_SHARE = 0.008;
 const MAX_FRINGE = 0.7;
 const DARK = 75;
 const GREY = 40;
-const NEAR_CREAM = 26000;
+const NEAR_CREAM = 12000;
 const TINT = 24;
 const SAME = 4000;
 // More colours than this and an original is not yet snapped.
@@ -273,13 +285,16 @@ const SNAPPED_MAX = 16;
 const hex = (rgb) =>
 	`#${rgb.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("")}`;
 
-/** The coin palette with `extra` colours (hex) between its fills and the ink. */
-const withScenery = (extra) =>
+/**
+ * The coin palette with `extra` colours (hex) between its fills and the ink;
+ * the off-whites in `toCream` (rgb) snap onto cream.
+ */
+const withScenery = (extra, toCream = []) =>
 	palette([
 		...PALETTE.slice(0, -1),
 		...[...extra].sort().map((c, i) => ({ name: `scenery-${i + 1}`, hex: c })),
 		PALETTE.at(-1),
-	]);
+	]).map((c) => (c.name === "cream" ? { ...c, also: toCream } : c));
 
 /**
  * The colours a badge's picture is snapped to and traced in: the coin's, plus
@@ -302,30 +317,46 @@ export function pictureColours(file) {
 			.filter((c) => c !== "#ffffff" && !coin.has(c));
 		return withScenery(own);
 	}
-	return withScenery(findScenery(file));
+	const { scenery, toCream } = findScenery(file);
+	return withScenery(scenery, toCream);
 }
 
-/** Up to SCENERY colours of an unsnapped original (hex), as `pictureColours`. */
+/**
+ * Up to SCENERY colours of an unsnapped original (hex), as `pictureColours`,
+ * and the off-white colours (rgb) that go to cream.
+ */
 function findScenery(file) {
 	const n = SCENERY_SIZE;
-	const rgb = execFileSync(
+	const rgba = execFileSync(
 		magick,
-		[file, "-auto-orient", "-resize", `${n}x${n}!`, "-depth", "8", "rgb:-"],
-		{ maxBuffer: n * n * 3 + 1024 },
+		[
+			file,
+			"-auto-orient",
+			"-resize",
+			`${n}x${n}!`,
+			"-alpha",
+			"set",
+			"-depth",
+			"8",
+			"rgba:-",
+		],
+		{ maxBuffer: n * n * 4 + 1024 },
 	);
+	const paper = paperMask({ w: n, h: n, rgba });
+	const rgb = (i) => [...rgba.subarray(i * 4, i * 4 + 3)];
 	const ink = PALETTE.at(-1);
 	const isInk = new Uint8Array(n * n);
 	const free = [];
 	let drawn = 0;
 	for (let i = 0; i < n * n; i++) {
-		const [r, g, b] = rgb.subarray(i * 3, i * 3 + 3);
-		if (isPaperColour(r, g, b)) continue;
+		if (paper[i]) continue;
+		const [r, g, b] = rgb(i);
 		drawn++;
 		if (redmean(r, g, b, ink.rgb) < PULL.ink) isInk[i] = 1;
 		if (!PALETTE.some((c) => redmean(r, g, b, c.rgb) < PULL[c.name]))
 			free.push(i);
 	}
-	if (free.length <= 200) return [];
+	if (free.length <= 200) return { scenery: [], toCream: [] };
 	// Next to an outline: an ink pixel among the eight around it.
 	const nearInk = (i) => {
 		const x = i % n;
@@ -339,9 +370,10 @@ function findScenery(file) {
 			}
 		return false;
 	};
-	const points = free.map((i) => [...rgb.subarray(i * 3, i * 3 + 3)]);
+	const points = free.map(rgb);
 	const { centres, label } = kmeans(points, CLUSTERS);
 	const kept = [];
+	const toCream = [];
 	for (const [j, c] of centres.entries()) {
 		let size = 0;
 		let fringe = 0;
@@ -357,9 +389,11 @@ function findScenery(file) {
 		if (mean < DARK && Math.max(...c) - lo < GREY) continue;
 		if (
 			redmean(...c, PALETTE[0].rgb) < NEAR_CREAM &&
-			Math.max(...c) - lo <= TINT
-		)
+			(c[0] >= c[2] || Math.max(...c) - lo <= TINT)
+		) {
+			toCream.push(c.map(Math.round));
 			continue;
+		}
 		kept.push({ share: size / drawn, c });
 	}
 	kept.sort((a, b) => b.share - a.share);
@@ -370,7 +404,10 @@ function findScenery(file) {
 		else merged.push({ ...k });
 	}
 	merged.sort((a, b) => b.share - a.share);
-	return merged.slice(0, SCENERY).map((m) => hex(m.c));
+	return {
+		scenery: merged.slice(0, SCENERY).map((m) => hex(m.c)),
+		toCream,
+	};
 }
 
 /** k-means in RGB from k distinct starting points picked by a fixed seed. */
