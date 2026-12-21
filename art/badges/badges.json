@@ -38,7 +38,8 @@
 			"threshold": 1000,
 			"scene": "The character riding a road bike, side view, between two tiny landmarks: the wavy-roofed Elbphilharmonie concert hall behind him on the left and the Eiffel Tower ahead on the right, both small and simple in black outline with cream and gold fills. Wide-eyed and amazed at how far he got. {{bike}}",
 			"fit": {
-				"y": -3
+				"x": 0.3,
+				"y": -2.2
 			}
 		},
 		{
@@ -60,7 +61,8 @@
 			"scene": "The character riding a road bike on top of a small round globe, like riding around the planet. Continents in green, oceans in light blue, black outlines. Arms raised in triumph while riding, huge grin. {{bike}}",
 			"recolour": "the background stays white; the globe's land fresh green (#6DBE45) with sandy (#D9B98A) deserts instead of gold, the sea stays light blue; the clouds white; the sparkles yellow; the leaf green.",
 			"fit": {
-				"y": -3
+				"x": -0.6,
+				"y": 0.2
 			}
 		},
 		{
@@ -78,7 +80,8 @@
 			"scene": "The character riding a road bike up a steep mountain road with tight grey hairpin bends on a grey-blue rocky mountain with green meadows below, side view near the top, a white snow cap on the peak, puffed cheeks, tongue out with effort. {{bike}}",
 			"recolour": "the mountains grey-blue rock with white snow caps instead of gold; the winding road grey; the meadows below green.",
 			"fit": {
-				"y": -5
+				"x": 1.1,
+				"y": 4.6
 			}
 		},
 		{
@@ -104,7 +107,11 @@
 			"category": "team_events",
 			"threshold": 1,
 			"scene": "The character standing next to his road bike giving an enthusiastic high five to a second character (the same character design), both grinning, a small gold burst where their hands meet. {{bike}}",
-			"recolour": "the background stays white; the trees and bushes green (#6DBE45) with brown (#8B5A2B) trunks instead of gold; the grass green; the high-five sparkle stays gold; everything else stays as it is."
+			"recolour": "the background stays white; the trees and bushes green (#6DBE45) with brown (#8B5A2B) trunks instead of gold; the grass green; the high-five sparkle stays gold; everything else stays as it is.",
+			"fit": {
+				"x": 0.1,
+				"y": 3.2
+			}
 		},
 		{
 			"id": "team-events-5",
@@ -128,7 +135,7 @@
 			"threshold": 20,
 			"scene": "The character standing proudly with a black captain's armband with a gold star on his upper arm, one foot on his road bike's pedal, chest puffed out, a whistle on a black cord around his neck. Cheeky, knowing smile. {{bike}}",
 			"fit": {
-				"y": -5
+				"y": -2.1
 			}
 		},
 		{
@@ -136,7 +143,11 @@
 			"group": "personal",
 			"category": "technique",
 			"threshold": 1,
-			"scene": "The character doing a slow, wobbly track stand on his road bike between three small orange traffic cones with white stripes, arms out for balance, tongue poking out in concentration, one tiny sweat drop. {{bike}}"
+			"scene": "The character doing a slow, wobbly track stand on his road bike between three small orange traffic cones with white stripes, arms out for balance, tongue poking out in concentration, one tiny sweat drop. {{bike}}",
+			"fit": {
+				"x": -0.8,
+				"y": -5.2
+			}
 		},
 		{
 			"id": "technique-2",
@@ -196,7 +207,8 @@
 			"threshold": 250,
 			"scene": "The character lifting a giant gold coin as big as himself above his head like a weightlifter, knees bent, face scrunched up with effort but grinning, a few small motion lines showing it wobbling. {{coins}}",
 			"fit": {
-				"y": 3
+				"x": -1.4,
+				"y": -4.8
 			}
 		},
 		{
@@ -226,7 +238,11 @@
 			"category": "run_length",
 			"threshold": 5,
 			"scene": "The character jogging happily, side view, mid-stride with both feet off the ground, arms swinging, a little puff of dust behind the back foot. {{runner}}",
-			"recolour": "the bushes and grass tufts fresh green (#6DBE45) with darker green (#3E8E3A) details instead of gold; the ground line a sandy path (#D9B98A); the snail's shell brown."
+			"recolour": "the bushes and grass tufts fresh green (#6DBE45) with darker green (#3E8E3A) details instead of gold; the ground line a sandy path (#D9B98A); the snail's shell brown.",
+			"fit": {
+				"x": -2,
+				"y": 6
+			}
 		},
 		{
 			"id": "run-length-10",
@@ -241,7 +257,11 @@
 			"group": "personal",
 			"category": "run_length",
 			"threshold": 15,
-			"scene": "The character running along a country lane past a cream kilometre stone with no number on it, side view, a steady relaxed stride, a small black water bottle in one hand, a content determined smile. {{runner}}"
+			"scene": "The character running along a country lane past a cream kilometre stone with no number on it, side view, a steady relaxed stride, a small black water bottle in one hand, a content determined smile. {{runner}}",
+			"fit": {
+				"x": -1.7,
+				"y": -1.6
+			}
 		},
 		{
 			"id": "run-length-half",
@@ -456,7 +476,11 @@
 			"group": "personal",
 			"category": "swimming",
 			"threshold": 5,
-			"scene": "The character doing a cannonball jump into a pool, knees hugged to his chest, eyes squeezed shut and grinning, a big light blue splash rising up where he hits the water. {{swimmer}}"
+			"scene": "The character doing a cannonball jump into a pool, knees hugged to his chest, eyes squeezed shut and grinning, a big light blue splash rising up where he hits the water. {{swimmer}}",
+			"fit": {
+				"x": 0.2,
+				"y": 4.2
+			}
 		},
 		{
 			"id": "swimming-10",
@@ -484,7 +508,11 @@
 			"group": "personal",
 			"category": "swimming",
 			"threshold": 100,
-			"scene": "The character swimming butterfly, both arms swinging out of the water at the same time, a big friendly cream whale surfacing beside him and copying the move, light blue spray flying. {{swimmer}}"
+			"scene": "The character swimming butterfly, both arms swinging out of the water at the same time, a big friendly cream whale surfacing beside him and copying the move, light blue spray flying. {{swimmer}}",
+			"fit": {
+				"x": -2.7,
+				"y": 5.4
+			}
 		},
 		{
 			"id": "winter-november-1",
@@ -512,7 +540,8 @@
 			"scene": "The character riding a road bike through thick fog, side view, cream fog banks swirling around him, a bright cream beam from his black front lamp cutting through, a black crow on a bare branch staring at him in disbelief. {{bike}} {{winter}}",
 			"recolour": "the background stays white; the fog swirls white instead of gold; the branch brown (#8B5A2B); the crow stays black; the icicles and the puddle stay light blue; the reeds brown.",
 			"fit": {
-				"y": -4
+				"x": -5.5,
+				"y": 2.7
 			}
 		},
 		{
@@ -521,7 +550,11 @@
 			"category": "winter_december",
 			"threshold": 1,
 			"scene": "The character riding a road bike in light falling snow, side view, a red and white bobble hat pulled over his helmet, a small red-wrapped present with a green ribbon strapped behind his saddle, cheerful. {{bike}} {{winter}}",
-			"recolour": "the present behind the saddle wrapped in red paper (#E32636) with a green ribbon; the bobble hat red and white instead of black and cream; the fir trees green."
+			"recolour": "the present behind the saddle wrapped in red paper (#E32636) with a green ribbon; the bobble hat red and white instead of black and cream; the fir trees green.",
+			"fit": {
+				"x": 0.8,
+				"y": 3.4
+			}
 		},
 		{
 			"id": "winter-december-5",
@@ -616,7 +649,8 @@
 			"scene": "Christmas holidays: the character after a giant feast, belly so round and full that his yellow jersey is stretched tight and one button has popped off flying through the air, still bravely pedalling his road bike, a half-eaten gold drumstick in one hand and a slice of cream Christmas stollen in his mouth, a small fir tree with gold baubles at the roadside watching in shock. {{bike}}",
 			"recolour": "the drumstick golden brown; the stollen pale with a white sugar dusting; the fir tree green with red and gold baubles; the road grey; the grass green.",
 			"fit": {
-				"y": -3
+				"x": -3.2,
+				"y": 6
 			}
 		},
 		{
@@ -649,7 +683,11 @@
 			"group": "personal",
 			"category": "surprise",
 			"threshold": 7,
-			"scene": "Between Christmas and New Year: the character pedalling his road bike through the snow, a string of fairy lights wound round him and the whole bike and still blinking, a gingerbread biscuit clamped in his teeth, a plate of Christmas biscuits balanced on his back with crumbs trailing behind him, a gold kilometre counter on the handlebar showing \"500\" with small cream sparks flying off it. {{bike}}"
+			"scene": "Between Christmas and New Year: the character pedalling his road bike through the snow, a string of fairy lights wound round him and the whole bike and still blinking, a gingerbread biscuit clamped in his teeth, a plate of Christmas biscuits balanced on his back with crumbs trailing behind him, a gold kilometre counter on the handlebar showing \"500\" with small cream sparks flying off it. {{bike}}",
+			"fit": {
+				"x": -6,
+				"y": 1.7
+			}
 		},
 		{
 			"id": "surprise-stage-rider",
@@ -685,7 +723,11 @@
 			"category": "surprise",
 			"threshold": 11,
 			"scene": "The shortest and the longest day: the character on his road bike exactly on the line between two halves of the picture; the front half a bright cream midsummer day under a huge gold sun, where he wears sunglasses and sweats; the back half a black midwinter night with a cream moon and snow, where he is wrapped in a black scarf and shivering. {{bike}}",
-			"recolour": "the day half's white background a sky blue (#BFE3F7) and the big sun warm yellow (#F7C948) instead of gold; the night half a night blue (#3A5A99) instead of black, the moon warm yellow (#F5D35A), the snow stays white; the grass and leaves green (#6DBE45), the sunflower yellow with a brown centre."
+			"recolour": "the day half's white background a sky blue (#BFE3F7) and the big sun warm yellow (#F7C948) instead of gold; the night half a night blue (#3A5A99) instead of black, the moon warm yellow (#F5D35A), the snow stays white; the grass and leaves green (#6DBE45), the sunflower yellow with a brown centre.",
+			"fit": {
+				"x": -1.2,
+				"y": -2.5
+			}
 		},
 		{
 			"id": "surprise-easter",
@@ -712,7 +754,8 @@
 			"threshold": 14,
 			"scene": "End of hibernation: the character pedalling slowly out of a snug little snow-covered cave on the road bike, sleepy and content: eyes still half closed, a small happy yawn, rosy and cosy, a tiny cream nightcap with a gold pom-pom perched on top of the helmet. The character is wrapped snugly in a thick, puffy duvet like a cosy burrito: the duvet is CREAM (#FFFDF5), never black, with quilted squares stitched in thin black lines and small yellow stars on it, soft and rounded like a big marshmallow. It is wrapped all the way around the shoulders and body, only the face, the hands on the handlebar and the legs peeking out, its two lower corners resting on the saddle. It hugs the character close and does not flow, flutter or trail behind: it is a blanket, not a cape. A small round gold sun peeks over the snow ahead, and two tiny cream snowdrop flowers poke out of the snow by the cave. In the cave behind, a small round sleepy bear cub with brown fur, tucked in its own little cream blanket, waves goodbye with one paw. {{bike}}",
 			"fit": {
-				"y": -3
+				"x": 0.3,
+				"y": -0.4
 			}
 		},
 		{
@@ -804,7 +847,11 @@
 			"category": "team_distance",
 			"threshold": 10000,
 			"scene": "Four characters riding road bikes along the top of a long winding wall with small square battlements over gold hills, side view, waving. {{team}} {{bike}}",
-			"recolour": "the Great Wall grey-brown stone instead of gold; the hills green with a hazy blue-green in the distance; the road on the wall warm brown stone; the sun warm yellow-orange."
+			"recolour": "the Great Wall grey-brown stone instead of gold; the hills green with a hazy blue-green in the distance; the road on the wall warm brown stone; the sun warm yellow-orange.",
+			"fit": {
+				"x": -0.7,
+				"y": 5.6
+			}
 		},
 		{
 			"id": "team-distance-25000",
@@ -1014,7 +1061,11 @@
 			"category": "attendances",
 			"threshold": 400,
 			"scene": "A big group of characters all jumping in the air at the same moment for a photo, arms and legs flung out, gold confetti flying. {{team}}",
-			"recolour": "the ground hill green instead of gold; the bunting flags in bright colours (red, blue, green); the confetti in many bright colours (red, blue, green, pink, purple) instead of gold."
+			"recolour": "the ground hill green instead of gold; the bunting flags in bright colours (red, blue, green); the confetti in many bright colours (red, blue, green, pink, purple) instead of gold.",
+			"fit": {
+				"x": 1.1,
+				"y": 5.1
+			}
 		},
 		{
 			"id": "tour-de-paris-1",
@@ -1113,7 +1164,8 @@
 			"scene": "New Year's Eve team ride: five characters on road bikes riding side by side under exploding gold fireworks, every helmet topped with a gold cone party hat, one blowing a party horn, one holding a sparkler that showers cream sparks, one with cream streamers wrapped around his whole body like a mummy, all cheering. {{team}} {{bike}}",
 			"recolour": "the fireworks in many bright colours (red, green, blue, purple, gold) against the light sky; every party hat a different bright colour (red, blue, purple, green) with dots or stripes; the sparkler's sparks gold and white; the streamers bright colours.",
 			"fit": {
-				"y": 5
+				"x": 1.5,
+				"y": 6
 			}
 		},
 		{
@@ -1132,6 +1184,7 @@
 			"scene": "The whole team over Christmas: a long line of characters on road bikes riding through the snow, every one in a cream and gold Santa hat, fairy lights strung from bike to bike connecting them all, the last one towing a little sledge with a fir tree that is far too big for it. {{team}} {{bike}}",
 			"recolour": "MOST IMPORTANT: every rider is dressed, none is a bare orange monkey. On every rider, fill the torso and both arms down to the wrists with the yellow jersey colour (#FBE122), like a long-sleeved yellow cycling jacket, and fill both legs down to the ankles with black (#1C1B13) cycling tights. Orange fur (#C8641E) stays only on the face, ears, hands and feet. Keep the red Santa hats with white trim, the colourful fairy lights, the green fir trees, the brown sledge and the snow as they are now.",
 			"fit": {
+				"x": -4.8,
 				"zoom": 0.94
 			}
 		}
