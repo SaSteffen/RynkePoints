@@ -15,7 +15,10 @@
 			"category": "distance",
 			"threshold": 100,
 			"scene": "The character riding a road bike, side view, rolling along happily and holding one hand up proudly as if waving to a crowd. A small grey milestone stone at the roadside. {{bike}}",
-			"recolour": "the rolling hills and meadows fresh green (#6DBE45) with darker green (#3E8E3A) details instead of gold and yellow, the distant hills a softer light green; the milestone light grey stone; the little flowers bright (red #E32636, light blue #8CC4F0); the road light grey."
+			"recolour": "the rolling hills and meadows fresh green (#6DBE45) with darker green (#3E8E3A) details instead of gold and yellow, the distant hills a softer light green; the milestone light grey stone; the little flowers bright (red #E32636, light blue #8CC4F0); the road light grey.",
+			"fit": {
+				"y": -3
+			}
 		},
 		{
 			"id": "distance-500",
@@ -23,28 +26,42 @@
 			"category": "distance",
 			"threshold": 500,
 			"scene": "The character riding a road bike with a small black saddle bag and a water bottle, side view, a big round gold sun rising behind, determined grin, a few black motion lines behind the rear wheel. {{bike}}",
-			"recolour": "the sky behind him a warm sunset orange and pink instead of gold; the clouds white; the road grey; the fields green."
+			"recolour": "the sky behind him a warm sunset orange and pink instead of gold; the clouds white; the road grey; the fields green.",
+			"fit": {
+				"y": -4
+			}
 		},
 		{
 			"id": "distance-1000",
 			"group": "personal",
 			"category": "distance",
 			"threshold": 1000,
-			"scene": "The character riding a road bike, side view, between two tiny landmarks: the wavy-roofed Elbphilharmonie concert hall behind him on the left and the Eiffel Tower ahead on the right, both small and simple in black outline with cream and gold fills. Wide-eyed and amazed at how far he got. {{bike}}"
+			"scene": "The character riding a road bike, side view, between two tiny landmarks: the wavy-roofed Elbphilharmonie concert hall behind him on the left and the Eiffel Tower ahead on the right, both small and simple in black outline with cream and gold fills. Wide-eyed and amazed at how far he got. {{bike}}",
+			"fit": {
+				"y": -3
+			}
 		},
 		{
 			"id": "distance-2500",
 			"group": "personal",
 			"category": "distance",
 			"threshold": 2500,
-			"scene": "The character riding a road bike through a desert, side view, a small cream neck flap hanging from the back of his helmet against the sun. Two tall sandy yellow-brown dunes behind, a cactus cheering him on with its arms up, a single sweat drop. Cheeky and unstoppable. {{bike}}"
+			"scene": "The character riding a road bike through a desert, side view, a small cream neck flap hanging from the back of his helmet against the sun. Two tall sandy yellow-brown dunes behind, a cactus cheering him on with its arms up, a single sweat drop. Cheeky and unstoppable. {{bike}}",
+			"fit": {
+				"y": -5
+			},
+			"recolour": "the background stays white; the cactus green (#4E9A3E) instead of gold; the desert dunes sandy orange (#E8A85C); the sun warm yellow (#F7C948); the stones grey (#8C939B); everything else stays as it is."
 		},
 		{
 			"id": "distance-5000",
 			"group": "personal",
 			"category": "distance",
 			"threshold": 5000,
-			"scene": "The character riding a road bike on top of a small round globe, like riding around the planet. Continents in green, oceans in light blue, black outlines. Arms raised in triumph while riding, huge grin. {{bike}}"
+			"scene": "The character riding a road bike on top of a small round globe, like riding around the planet. Continents in green, oceans in light blue, black outlines. Arms raised in triumph while riding, huge grin. {{bike}}",
+			"recolour": "the background stays white; the globe's land fresh green (#6DBE45) with sandy (#D9B98A) deserts instead of gold, the sea stays light blue; the clouds white; the sparkles yellow; the leaf green.",
+			"fit": {
+				"y": -3
+			}
 		},
 		{
 			"id": "elevation-1000",
@@ -59,14 +76,20 @@
 			"category": "elevation",
 			"threshold": 5000,
 			"scene": "The character riding a road bike up a steep mountain road with tight grey hairpin bends on a grey-blue rocky mountain with green meadows below, side view near the top, a white snow cap on the peak, puffed cheeks, tongue out with effort. {{bike}}",
-			"recolour": "the mountains grey-blue rock with white snow caps instead of gold; the winding road grey; the meadows below green."
+			"recolour": "the mountains grey-blue rock with white snow caps instead of gold; the winding road grey; the meadows below green.",
+			"fit": {
+				"y": -5
+			}
 		},
 		{
 			"id": "elevation-10000",
 			"group": "personal",
 			"category": "elevation",
 			"threshold": 10000,
-			"scene": "The character on the snowy summit of a very high, pointy mountain, holding his road bike above his head with both hands, a small gold flag next to him, clouds below the summit in cream. Ecstatic, mouth wide open in a cheer. {{bike}}"
+			"scene": "The character on the snowy summit of a very high, pointy mountain, holding his road bike above his head with both hands, a small gold flag next to him, clouds below the summit in cream. Ecstatic, mouth wide open in a cheer. {{bike}}",
+			"fit": {
+				"zoom": 0.9
+			}
 		},
 		{
 			"id": "elevation-25000",
@@ -80,14 +103,16 @@
 			"group": "personal",
 			"category": "team_events",
 			"threshold": 1,
-			"scene": "The character standing next to his road bike giving an enthusiastic high five to a second character (the same character design), both grinning, a small gold burst where their hands meet. {{bike}}"
+			"scene": "The character standing next to his road bike giving an enthusiastic high five to a second character (the same character design), both grinning, a small gold burst where their hands meet. {{bike}}",
+			"recolour": "the background stays white; the trees and bushes green (#6DBE45) with brown (#8B5A2B) trunks instead of gold; the grass green; the high-five sparkle stays gold; everything else stays as it is."
 		},
 		{
 			"id": "team-events-5",
 			"group": "personal",
 			"category": "team_events",
 			"threshold": 5,
-			"scene": "The character at a coffee stop during a group ride: sitting at a tiny round table with a cream coffee cup in one hand and a slice of cake on a plate, his road bike leaning against the table, laughing at a joke. {{bike}}"
+			"scene": "The character at a coffee stop during a group ride: sitting at a tiny round table with a cream coffee cup in one hand and a slice of cake on a plate, his road bike leaning against the table, laughing at a joke. {{bike}}",
+			"recolour": "the background stays white; the café's window frames, shelf and table warm brown wood (#8B5A2B) instead of gold; the coffee machine silver grey (#9AA3AD); the cups white with brown coffee (#6F4E37); the cake slice brown with white cream; the plant green (#6DBE45) in a terracotta pot (#C1603A); the menu board stays black; everything else stays as it is."
 		},
 		{
 			"id": "team-events-10",
@@ -101,7 +126,10 @@
 			"group": "personal",
 			"category": "team_events",
 			"threshold": 20,
-			"scene": "The character standing proudly with a black captain's armband with a gold star on his upper arm, one foot on his road bike's pedal, chest puffed out, a whistle on a black cord around his neck. Cheeky, knowing smile. {{bike}}"
+			"scene": "The character standing proudly with a black captain's armband with a gold star on his upper arm, one foot on his road bike's pedal, chest puffed out, a whistle on a black cord around his neck. Cheeky, knowing smile. {{bike}}",
+			"fit": {
+				"y": -5
+			}
 		},
 		{
 			"id": "technique-1",
@@ -166,7 +194,10 @@
 			"group": "personal",
 			"category": "training_rynke",
 			"threshold": 250,
-			"scene": "The character lifting a giant gold coin as big as himself above his head like a weightlifter, knees bent, face scrunched up with effort but grinning, a few small motion lines showing it wobbling. {{coins}}"
+			"scene": "The character lifting a giant gold coin as big as himself above his head like a weightlifter, knees bent, face scrunched up with effort but grinning, a few small motion lines showing it wobbling. {{coins}}",
+			"fit": {
+				"y": 3
+			}
 		},
 		{
 			"id": "training-rynke-300",
@@ -234,14 +265,18 @@
 			"category": "run_length",
 			"threshold": 42.195,
 			"scene": "The character breaking through a cream finish-line tape with both arms raised high, a gold laurel wreath around his head, mouth wide open in a victory shout, the tape flying apart, small gold stars bursting around him. {{runner}}",
-			"recolour": "the cheering crowd behind him in soft different colours (light blue #8CC4F0, green #6DBE45, coral red #E87060) instead of gold; the laurel wreath green (#3E8E3A); the stars stay gold; the canopy at the top stays light blue and yellow."
+			"recolour": "the cheering crowd behind him in soft different colours (light blue #8CC4F0, green #6DBE45, coral red #E87060) instead of gold; the laurel wreath green (#3E8E3A); the stars stay gold; the canopy at the top stays light blue and yellow.",
+			"fit": {
+				"zoom": 0.94
+			}
 		},
 		{
 			"id": "running-10",
 			"group": "personal",
 			"category": "running",
 			"threshold": 10,
-			"scene": "The character lacing up a pair of brand new black running shoes, sitting on the ground, one shoe on and one in hand, excited eager face, small gold sparkles on the shiny new shoes. {{runner}}"
+			"scene": "The character lacing up a pair of brand new black running shoes, sitting on the ground, one shoe on and one in hand, excited eager face, small gold sparkles on the shiny new shoes. {{runner}}",
+			"recolour": "the background stays white, the sky patches stay light blue; the yellow and gold bushes, leaves and plants green (#6DBE45) and dark green (#2F7D4F) instead; the path light grey (#C9CDD2); the shoe box stays white; the new running shoes stay black; the snail brown (#8B5A2B); the butterfly orange; everything else stays as it is."
 		},
 		{
 			"id": "running-25",
@@ -263,7 +298,8 @@
 			"group": "personal",
 			"category": "running",
 			"threshold": 100,
-			"scene": "The character running along a river bank with small light blue waves, a black harbour crane in the background, side view, relaxed and smiling, one hand waving to the viewer. {{runner}}"
+			"scene": "The character running along a river bank with small light blue waves, a black harbour crane in the background, side view, relaxed and smiling, one hand waving to the viewer. {{runner}}",
+			"recolour": "the background stays white; the sand beige (#E3C58F) instead of gold; the clouds white with a black outline; the buildings across the water grey (#8C939B); the grass green (#6DBE45); the flowers orange and red; the crane stays black; the water stays light blue; everything else stays as it is."
 		},
 		{
 			"id": "running-250",
@@ -286,21 +322,30 @@
 			"category": "ride_length",
 			"threshold": 50,
 			"scene": "The character riding a road bike, side view, a sandwich sticking out of his jersey's back pocket and a banana in his hand, cheerfully setting out on a proper long ride. {{bike}}",
-			"recolour": "the hills and bushes fresh green (#6DBE45) with darker green (#3E8E3A) details instead of gold; the signpost brown wood (#8B5A2B); the snail's shell brown; the sandwich with green lettuce; the banana stays yellow."
+			"recolour": "the hills and bushes fresh green (#6DBE45) with darker green (#3E8E3A) details instead of gold; the signpost brown wood (#8B5A2B); the snail's shell brown; the sandwich with green lettuce; the banana stays yellow.",
+			"fit": {
+				"y": -4
+			}
 		},
 		{
 			"id": "ride-length-100",
 			"group": "personal",
 			"category": "ride_length",
 			"threshold": 100,
-			"scene": "The character riding a road bike, side view, two water bottles on the frame, punching one fist into the air as he passes a small grey milestone stone at the roadside, mouth open in a happy shout. {{bike}}"
+			"scene": "The character riding a road bike, side view, two water bottles on the frame, punching one fist into the air as he passes a small grey milestone stone at the roadside, mouth open in a happy shout. {{bike}}",
+			"fit": {
+				"y": -4
+			}
 		},
 		{
 			"id": "ride-length-150",
 			"group": "personal",
 			"category": "ride_length",
 			"threshold": 150,
-			"scene": "The character riding a road bike, side view, eating while riding: a cream rice cake in one hand and a banana peel flying away behind him, cheeks stuffed like a hamster, still pedalling. {{bike}}"
+			"scene": "The character riding a road bike, side view, eating while riding: a cream rice cake in one hand and a banana peel flying away behind him, cheeks stuffed like a hamster, still pedalling. {{bike}}",
+			"fit": {
+				"y": -3
+			}
 		},
 		{
 			"id": "ride-length-200",
@@ -308,14 +353,21 @@
 			"category": "ride_length",
 			"threshold": 200,
 			"scene": "The character riding a road bike, side view, under a sky that holds both a big round gold sun setting on one side and a small cream crescent moon rising on the other, as if he has ridden all day; tired eyes but a proud grin. {{bike}}",
-			"recolour": "the hills green and the sun-lit distant hills soft green and blue-grey instead of gold; the bushes dark green; the sun or setting light a warm orange; the little flag red."
+			"recolour": "the hills green and the sun-lit distant hills soft green and blue-grey instead of gold; the bushes dark green; the sun or setting light a warm orange; the little flag red.",
+			"fit": {
+				"y": -4
+			}
 		},
 		{
 			"id": "ride-length-250",
 			"group": "personal",
 			"category": "ride_length",
 			"threshold": 250,
-			"scene": "The character riding a road bike at night, side view, a bright cream beam of light shining ahead from a small black front lamp, a gold crescent moon and small cream stars above, an owl on a branch watching him in surprise. {{bike}}"
+			"scene": "The character riding a road bike at night, side view, a bright cream beam of light shining ahead from a small black front lamp, a gold crescent moon and small cream stars above, an owl on a branch watching him in surprise. {{bike}}",
+			"fit": {
+				"y": -4
+			},
+			"recolour": "the black night sky a night blue (#3A5A99); the moon and stars warm yellow (#F5D35A) instead of gold and cream; the branch and tree brown (#8B5A2B) with green (#6DBE45) leaves; the owl brown with a cream belly; the road dark grey (#4A4F57)."
 		},
 		{
 			"id": "ride-length-300",
@@ -338,28 +390,37 @@
 			"group": "personal",
 			"category": "virtual_rides",
 			"threshold": 100,
-			"scene": "The character pedalling on his road bike on an indoor trainer, side view, a big black electric fan in front of him blowing so hard that his cheeks and fur flap back, eyes squinting, laughing. {{bike}} {{trainer}}"
+			"scene": "The character pedalling on his road bike on an indoor trainer, side view, a big black electric fan in front of him blowing so hard that his cheeks and fur flap back, eyes squinting, laughing. {{bike}} {{trainer}}",
+			"recolour": "the background stays white; the sideboard behind him warm brown wood (#8B5A2B) instead of gold; the fan stays black; the drink bottle red (#E32636); the towel on the floor light blue."
 		},
 		{
 			"id": "virtual-rides-250",
 			"group": "personal",
 			"category": "virtual_rides",
 			"threshold": 250,
-			"scene": "The character pedalling on his road bike on an indoor trainer, facing a big black-framed screen that shows a tiny version of himself riding along a road over rolling gold hills; he leans forward, racing his own picture, tongue out. {{bike}} {{trainer}}"
+			"scene": "The character pedalling on his road bike on an indoor trainer, facing a big black-framed screen that shows a tiny version of himself riding along a road over rolling gold hills; he leans forward, racing his own picture, tongue out. {{bike}} {{trainer}}",
+			"recolour": "the walls stay white; the floor mat light grey (#C9CDD2); the poster white with a red (#E32636) bike instead of gold; the shelf brown wood (#8B5A2B); the bottles red and green; on the screen green hills (#6DBE45) under the light blue sky instead of gold; the fan stays black."
 		},
 		{
 			"id": "virtual-rides-500",
 			"group": "personal",
 			"category": "virtual_rides",
 			"threshold": 500,
-			"scene": "The character pedalling on his road bike on an indoor trainer with eyes closed and a dreamy smile, a big cream thought bubble above him showing him riding over snowy mountains in the sunshine. {{bike}} {{trainer}}"
+			"scene": "The character pedalling on his road bike on an indoor trainer with eyes closed and a dreamy smile, a big cream thought bubble above him showing him riding over snowy mountains in the sunshine. {{bike}} {{trainer}}",
+			"fit": {
+				"zoom": 0.92
+			}
 		},
 		{
 			"id": "virtual-rides-1000",
 			"group": "personal",
 			"category": "virtual_rides",
 			"threshold": 1000,
-			"scene": "The character pedalling on his road bike on an indoor trainer that floats in space, small cream stars and a gold ringed planet around him, a light blue sweat drop flying off, grinning wildly as if the trainer took him there. {{bike}} {{trainer}}"
+			"scene": "The character pedalling on his road bike on an indoor trainer that floats in space, small cream stars and a gold ringed planet around him, a light blue sweat drop flying off, grinning wildly as if the trainer took him there. {{bike}} {{trainer}}",
+			"recolour": "the white background a deep space blue (#2B4C8C) with the small stars pale yellow; the ringed planet bright purple (#8E6CCF) with a light blue ring instead of gold; the trainer stays black.",
+			"fit": {
+				"y": -4
+			}
 		},
 		{
 			"id": "swim-length-500",
@@ -380,7 +441,8 @@
 			"group": "personal",
 			"category": "swim_length",
 			"threshold": 1.9,
-			"scene": "The character swimming front crawl in open water, one arm high out of the water, turning his head to breathe with a cheeky grin, a big round gold buoy floating next to him. {{swimmer}}"
+			"scene": "The character swimming front crawl in open water, one arm high out of the water, turning his head to breathe with a cheeky grin, a big round gold buoy floating next to him. {{swimmer}}",
+			"recolour": "the background stays white; the buoy bright orange (#F28C28) with a white stripe instead of gold; the water stays light blue; everything else stays as it is."
 		},
 		{
 			"id": "swim-length-3800",
@@ -436,14 +498,22 @@
 			"group": "personal",
 			"category": "winter_november",
 			"threshold": 5,
-			"scene": "The character riding a road bike through pouring rain, side view, light blue raindrops all around, a light blue spray flying off his rear wheel, a black rain cape flapping behind him, grinning stubbornly through it. {{bike}} {{winter}}"
+			"scene": "The character riding a road bike through pouring rain, side view, light blue raindrops all around, a light blue spray flying off his rear wheel, a black rain cape flapping behind him, grinning stubbornly through it. {{bike}} {{winter}}",
+			"recolour": "the background stays white; the bike's frame bright yellow (#FBE122) instead of gold, like every bike; the rain, the splash and the puddles stay light blue; the snow at the ground white.",
+			"fit": {
+				"y": -3
+			}
 		},
 		{
 			"id": "winter-november-10",
 			"group": "personal",
 			"category": "winter_november",
 			"threshold": 10,
-			"scene": "The character riding a road bike through thick fog, side view, cream fog banks swirling around him, a bright cream beam from his black front lamp cutting through, a black crow on a bare branch staring at him in disbelief. {{bike}} {{winter}}"
+			"scene": "The character riding a road bike through thick fog, side view, cream fog banks swirling around him, a bright cream beam from his black front lamp cutting through, a black crow on a bare branch staring at him in disbelief. {{bike}} {{winter}}",
+			"recolour": "the background stays white; the fog swirls white instead of gold; the branch brown (#8B5A2B); the crow stays black; the icicles and the puddle stay light blue; the reeds brown.",
+			"fit": {
+				"y": -4
+			}
 		},
 		{
 			"id": "winter-december-1",
@@ -466,7 +536,8 @@
 			"group": "personal",
 			"category": "winter_december",
 			"threshold": 10,
-			"scene": "The character riding a road bike through snow, side view, small black antlers fixed on top of his helmet, pulling a little cream sled with a small black-outlined fir tree on it, snowflakes falling, laughing. {{bike}} {{winter}}"
+			"scene": "The character riding a road bike through snow, side view, small black antlers fixed on top of his helmet, pulling a little cream sled with a small black-outlined fir tree on it, snowflakes falling, laughing. {{bike}} {{winter}}",
+			"recolour": "the background stays white, the snow stays white; the fir trees dark green (#2F7D4F) under their snow instead of gold; the sled red (#E32636) with brown runners; the birds robins with red breasts and brown backs; the antlers brown (#8B5A2B); the ice stays light blue."
 		},
 		{
 			"id": "winter-january-1",
@@ -481,14 +552,19 @@
 			"group": "personal",
 			"category": "winter_january",
 			"threshold": 5,
-			"scene": "The character riding a road bike over a frosty road, side view, little light blue icicles hanging from the rim of his helmet and from his eyebrows, teeth chattering but still smiling. {{bike}} {{winter}}"
+			"scene": "The character riding a road bike over a frosty road, side view, little light blue icicles hanging from the rim of his helmet and from his eyebrows, teeth chattering but still smiling. {{bike}} {{winter}}",
+			"recolour": "the white sky a clear winter blue (#A8D2F0), the snow stays white; the fir tree dark green (#2F7D4F) under its snow instead of gold; the bushes, reeds and fence brown (#8B5A2B); the frozen water stays light blue."
 		},
 		{
 			"id": "winter-january-10",
 			"group": "personal",
 			"category": "winter_january",
 			"threshold": 10,
-			"scene": "The character riding a road bike through a snowstorm, side view, a pile of cream snow on top of his helmet, snowflakes swirling, a snowman at the roadside cheering him on with its stick arms up. {{bike}} {{winter}}"
+			"scene": "The character riding a road bike through a snowstorm, side view, a pile of cream snow on top of his helmet, snowflakes swirling, a snowman at the roadside cheering him on with its stick arms up. {{bike}} {{winter}}",
+			"recolour": "the white sky a clear winter blue (#A8D2F0), the snow stays white; the fir tree dark green (#2F7D4F) under its snow; the snowman white with a black top hat, a red (#E32636) scarf and an orange carrot nose; the ice stays light blue.",
+			"fit": {
+				"y": -3
+			}
 		},
 		{
 			"id": "winter-february-1",
@@ -510,7 +586,8 @@
 			"group": "personal",
 			"category": "winter_february",
 			"threshold": 10,
-			"scene": "The character standing proudly next to his road bike, covered from helmet to shoes in a crust of cream frost and light blue icicles, raising one fist, while a gold sun peeks out behind him and three little cream and yellow snowdrop flowers push up through the snow beside him: he made it through winter. {{bike}} {{winter}}"
+			"scene": "The character standing proudly next to his road bike, covered from helmet to shoes in a crust of cream frost and light blue icicles, raising one fist, while a gold sun peeks out behind him and three little cream and yellow snowdrop flowers push up through the snow beside him: he made it through winter. {{bike}} {{winter}}",
+			"recolour": "the white sky a clear winter blue (#A8D2F0), the snow stays white; the sun's rays warm yellow (#F7C948) instead of gold; the snowdrops white with green (#6DBE45) stems and leaves; the frost on the character stays cream and the icicles light blue."
 		},
 		{
 			"id": "surprise-new-year",
@@ -526,7 +603,10 @@
 			"category": "surprise",
 			"threshold": 2,
 			"scene": "Christmas Eve: the character racing on his road bike with a huge dark brown sack of presents wrapped in bright colours (red, green, blue, purple) on his back, far too big for him, a red Santa hat with a white trim and pom-pom flapping over his helmet, a tiny fir tree strapped upright behind the saddle, one present flying off the top of the sack, his face panicked like he's late for the delivery. {{bike}}",
-			"recolour": "the Santa hat red (#E32636) with a white trim and white pom-pom; the presents wrapped in different bright colours (red, green, blue, purple) with contrasting ribbons; the sack a warm dark brown instead of black; the fir tree green with a brown trunk."
+			"recolour": "the Santa hat red (#E32636) with a white trim and white pom-pom; the presents wrapped in different bright colours (red, green, blue, purple) with contrasting ribbons; the sack a warm dark brown instead of black; the fir tree green with a brown trunk.",
+			"fit": {
+				"y": -2
+			}
 		},
 		{
 			"id": "surprise-christmas",
@@ -534,21 +614,28 @@
 			"category": "surprise",
 			"threshold": 3,
 			"scene": "Christmas holidays: the character after a giant feast, belly so round and full that his yellow jersey is stretched tight and one button has popped off flying through the air, still bravely pedalling his road bike, a half-eaten gold drumstick in one hand and a slice of cream Christmas stollen in his mouth, a small fir tree with gold baubles at the roadside watching in shock. {{bike}}",
-			"recolour": "the drumstick golden brown; the stollen pale with a white sugar dusting; the fir tree green with red and gold baubles; the road grey; the grass green."
+			"recolour": "the drumstick golden brown; the stollen pale with a white sugar dusting; the fir tree green with red and gold baubles; the road grey; the grass green.",
+			"fit": {
+				"y": -3
+			}
 		},
 		{
 			"id": "surprise-night-owl",
 			"group": "personal",
 			"category": "surprise",
 			"threshold": 4,
-			"scene": "Night owl: the character riding his road bike at night under a big gold full moon and small cream stars, wearing comically huge round black-rimmed goggles that make his eyes look enormous, and a real owl riding along on his handlebar wearing an identical tiny pair, both staring wide-eyed straight at the viewer with the exact same expression. {{bike}}"
+			"scene": "Night owl: the character riding his road bike at night under a big gold full moon and small cream stars, wearing comically huge round black-rimmed goggles that make his eyes look enormous, and a real owl riding along on his handlebar wearing an identical tiny pair, both staring wide-eyed straight at the viewer with the exact same expression. {{bike}}",
+			"recolour": "the white background a night blue (#3A5A99); the big round moon warm yellow (#F5D35A) instead of gold; the shooting star warm yellow; the leaves green (#6DBE45); the owl brown (#8B5A2B) with a cream belly; the drink bottle green."
 		},
 		{
 			"id": "surprise-early-bird",
 			"group": "personal",
 			"category": "surprise",
 			"threshold": 5,
-			"scene": "Early bird: the character riding his road bike at dawn, the gold sun only half over the horizon, still in a cream nightcap over his helmet and one fluffy cream slipper on a pedal, eyes half closed and yawning hugely, a small yellow bird sitting on his helmet and loudly chirping into his ear like an alarm clock, a cream coffee cup balanced in his bottle cage. {{bike}}"
+			"scene": "Early bird: the character riding his road bike at dawn, the gold sun only half over the horizon, still in a cream nightcap over his helmet and one fluffy cream slipper on a pedal, eyes half closed and yawning hugely, a small yellow bird sitting on his helmet and loudly chirping into his ear like an alarm clock, a cream coffee cup balanced in his bottle cage. {{bike}}",
+			"fit": {
+				"y": -3
+			}
 		},
 		{
 			"id": "surprise-rest-day",
@@ -577,21 +664,28 @@
 			"group": "personal",
 			"category": "surprise",
 			"threshold": 9,
-			"scene": "Swim, ride and run in one day: the character on his road bike still wearing black swim goggles and a dripping yellow swim cap pulled over his helmet, a small puddle trailing behind him, running shoes tied to the handlebar by their laces and swinging wildly, a cream towel flapping behind him like a superhero cape. {{bike}}"
+			"scene": "Swim, ride and run in one day: the character on his road bike still wearing black swim goggles and a dripping yellow swim cap pulled over his helmet, a small puddle trailing behind him, running shoes tied to the handlebar by their laces and swinging wildly, a cream towel flapping behind him like a superhero cape. {{bike}}",
+			"fit": {
+				"y": -4
+			}
 		},
 		{
 			"id": "surprise-pi-day",
 			"group": "personal",
 			"category": "surprise",
 			"threshold": 10,
-			"scene": "Pi Day: the character on his road bike riding along a country road past green hills, a big round pie with a golden-brown crust and one slice missing balanced on his helmet and the missing slice sticking out of his mouth, a black π sign on a little flag behind his saddle. {{bike}}"
+			"scene": "Pi Day: the character on his road bike riding along a country road past green hills, a big round pie with a golden-brown crust and one slice missing balanced on his helmet and the missing slice sticking out of his mouth, a black π sign on a little flag behind his saddle. {{bike}}",
+			"fit": {
+				"zoom": 0.95
+			}
 		},
 		{
 			"id": "surprise-solstice",
 			"group": "personal",
 			"category": "surprise",
 			"threshold": 11,
-			"scene": "The shortest and the longest day: the character on his road bike exactly on the line between two halves of the picture; the front half a bright cream midsummer day under a huge gold sun, where he wears sunglasses and sweats; the back half a black midwinter night with a cream moon and snow, where he is wrapped in a black scarf and shivering. {{bike}}"
+			"scene": "The shortest and the longest day: the character on his road bike exactly on the line between two halves of the picture; the front half a bright cream midsummer day under a huge gold sun, where he wears sunglasses and sweats; the back half a black midwinter night with a cream moon and snow, where he is wrapped in a black scarf and shivering. {{bike}}",
+			"recolour": "the day half's white background a sky blue (#BFE3F7) and the big sun warm yellow (#F7C948) instead of gold; the night half a night blue (#3A5A99) instead of black, the moon warm yellow (#F5D35A), the snow stays white; the grass and leaves green (#6DBE45), the sunflower yellow with a brown centre."
 		},
 		{
 			"id": "surprise-easter",
@@ -599,7 +693,10 @@
 			"category": "surprise",
 			"threshold": 12,
 			"scene": "Easter: the character on his road bike with tall cream bunny ears over his helmet and a basket of brightly painted eggs on the handlebar, one egg bouncing out and a small yellow chick hatching from it in mid-air and landing on his helmet, both of them looking equally startled. {{bike}}",
-			"recolour": "the eggs in the basket, in the air and on the ground painted in bright Easter colours (pink #F4A6B8, light blue #8CC4F0, lilac #B9A3E3, mint green) with simple white stripes or dots, instead of gold; the basket warm brown wicker; the chick bright yellow with an orange beak; the bunny ears cream with pink (#F4A6B8) insides; the hills, bushes and grass a fresh green."
+			"recolour": "the eggs in the basket, in the air and on the ground painted in bright Easter colours (pink #F4A6B8, light blue #8CC4F0, lilac #B9A3E3, mint green) with simple white stripes or dots, instead of gold; the basket warm brown wicker; the chick bright yellow with an orange beak; the bunny ears cream with pink (#F4A6B8) insides; the hills, bushes and grass a fresh green.",
+			"fit": {
+				"y": -3
+			}
 		},
 		{
 			"id": "surprise-everesting",
@@ -613,7 +710,10 @@
 			"group": "personal",
 			"category": "surprise",
 			"threshold": 14,
-			"scene": "End of hibernation: the character pedalling slowly out of a snug little snow-covered cave on the road bike, sleepy and content: eyes still half closed, a small happy yawn, rosy and cosy, a tiny cream nightcap with a gold pom-pom perched on top of the helmet. The character is wrapped snugly in a thick, puffy duvet like a cosy burrito: the duvet is CREAM (#FFFDF5), never black, with quilted squares stitched in thin black lines and small yellow stars on it, soft and rounded like a big marshmallow. It is wrapped all the way around the shoulders and body, only the face, the hands on the handlebar and the legs peeking out, its two lower corners resting on the saddle. It hugs the character close and does not flow, flutter or trail behind: it is a blanket, not a cape. A small round gold sun peeks over the snow ahead, and two tiny cream snowdrop flowers poke out of the snow by the cave. In the cave behind, a small round sleepy bear cub with brown fur, tucked in its own little cream blanket, waves goodbye with one paw. {{bike}}"
+			"scene": "End of hibernation: the character pedalling slowly out of a snug little snow-covered cave on the road bike, sleepy and content: eyes still half closed, a small happy yawn, rosy and cosy, a tiny cream nightcap with a gold pom-pom perched on top of the helmet. The character is wrapped snugly in a thick, puffy duvet like a cosy burrito: the duvet is CREAM (#FFFDF5), never black, with quilted squares stitched in thin black lines and small yellow stars on it, soft and rounded like a big marshmallow. It is wrapped all the way around the shoulders and body, only the face, the hands on the handlebar and the legs peeking out, its two lower corners resting on the saddle. It hugs the character close and does not flow, flutter or trail behind: it is a blanket, not a cape. A small round gold sun peeks over the snow ahead, and two tiny cream snowdrop flowers poke out of the snow by the cave. In the cave behind, a small round sleepy bear cub with brown fur, tucked in its own little cream blanket, waves goodbye with one paw. {{bike}}",
+			"fit": {
+				"y": -3
+			}
 		},
 		{
 			"id": "team-training-rynke-500",
@@ -649,7 +749,10 @@
 			"group": "team",
 			"category": "team_training_rynke",
 			"threshold": 7500,
-			"scene": "Three characters riding road bikes side by side, each with a small black trailer full of gold coins bouncing behind, coins flying out, all laughing. {{team}} {{bike}} {{coins}}"
+			"scene": "Three characters riding road bikes side by side, each with a small black trailer full of gold coins bouncing behind, coins flying out, all laughing. {{team}} {{bike}} {{coins}}",
+			"fit": {
+				"zoom": 0.94
+			}
 		},
 		{
 			"id": "team-training-rynke-10000",
@@ -679,7 +782,10 @@
 			"category": "team_distance",
 			"threshold": 1000,
 			"scene": "Three characters riding road bikes in a line on a road, side view, close together, the front one pointing ahead, all smiling. {{team}} {{bike}}",
-			"recolour": "the bushes, trees and grass along the road fresh green (#6DBE45) with darker green (#3E8E3A) details instead of gold; the road light grey."
+			"recolour": "the bushes, trees and grass along the road fresh green (#6DBE45) with darker green (#3E8E3A) details instead of gold; the road light grey.",
+			"fit": {
+				"zoom": 0.94
+			}
 		},
 		{
 			"id": "team-distance-5000",
@@ -687,7 +793,10 @@
 			"category": "team_distance",
 			"threshold": 5000,
 			"scene": "Four characters riding road bikes past a tall signpost with several blank gold arrow signs pointing in all directions (no text on them), side view, everyone looking up at it curiously. {{team}} {{bike}}",
-			"recolour": "the signpost and its arrow signs brown wood (#8B5A2B) instead of gold; the bushes, grass and tree fresh green (#6DBE45) with darker green (#3E8E3A) details; the path light sandy beige."
+			"recolour": "the signpost and its arrow signs brown wood (#8B5A2B) instead of gold; the bushes, grass and tree fresh green (#6DBE45) with darker green (#3E8E3A) details; the path light sandy beige.",
+			"fit": {
+				"zoom": 0.94
+			}
 		},
 		{
 			"id": "team-distance-10000",
@@ -703,14 +812,20 @@
 			"category": "team_distance",
 			"threshold": 25000,
 			"scene": "Four characters riding road bikes in a line over the top of a small round globe, continents in gold and oceans in light blue, the riders halfway round, all grinning. {{team}} {{bike}}",
-			"recolour": "the continents on the globe fresh green (#6DBE45) with darker green (#3E8E3A) details instead of gold; the oceans stay light blue."
+			"recolour": "the continents on the globe fresh green (#6DBE45) with darker green (#3E8E3A) details instead of gold; the oceans stay light blue.",
+			"fit": {
+				"zoom": 0.94
+			}
 		},
 		{
 			"id": "team-distance-50000",
 			"group": "team",
 			"category": "team_distance",
 			"threshold": 50000,
-			"scene": "Five characters riding road bikes in a circle all the way around a small round globe, continents in gold and oceans in light blue, a black dashed line showing they have already gone round more than once. {{team}} {{bike}}"
+			"scene": "Five characters riding road bikes in a circle all the way around a small round globe, continents in gold and oceans in light blue, a black dashed line showing they have already gone round more than once. {{team}} {{bike}}",
+			"fit": {
+				"zoom": 0.92
+			}
 		},
 		{
 			"id": "team-distance-100000",
@@ -718,21 +833,29 @@
 			"category": "team_distance",
 			"threshold": 100000,
 			"scene": "Five characters riding road bikes along a gold ring orbiting a small round globe like a planet's ring, the globe with gold continents and light blue oceans, small cream stars around, everyone cheering. {{team}} {{bike}}",
-			"recolour": "the continents on the globe fresh green (#6DBE45) with darker green (#3E8E3A) details instead of gold; the oceans stay light blue; the ring they ride on stays gold."
+			"recolour": "the continents on the globe fresh green (#6DBE45) with darker green (#3E8E3A) details instead of gold; the oceans stay light blue; the ring they ride on stays gold.",
+			"fit": {
+				"zoom": 0.92
+			}
 		},
 		{
 			"id": "team-elevation-10000",
 			"group": "team",
 			"category": "team_elevation",
 			"threshold": 10000,
-			"scene": "Three characters on the snowy summit of a pointy mountain peeking above cream clouds, a small black airplane flying past at the same height, the characters waving at the airplane. {{team}}"
+			"scene": "Three characters on the snowy summit of a pointy mountain peeking above cream clouds, a small black airplane flying past at the same height, the characters waving at the airplane. {{team}}",
+			"recolour": "the white sky a sky blue (#BFE3F7); the mountain rock grey (#8C939B) under its white snow; the clouds stay white; the airplane stays dark; the sparkles yellow."
 		},
 		{
 			"id": "team-elevation-50000",
 			"group": "team",
 			"category": "team_elevation",
 			"threshold": 50000,
-			"scene": "Three characters in the black basket of a big round cream balloon, rising high above cream clouds, the characters leaning over the edge of the basket and looking down, amazed. {{team}}"
+			"scene": "Three characters in the black basket of a big round cream balloon, rising high above cream clouds, the characters leaning over the edge of the basket and looking down, amazed. {{team}}",
+			"recolour": "the balloon in bright stripes, alternating red (#E32636) and light blue (#8CC4F0), instead of cream; the background stays white; the clouds stay white; the basket brown wicker (#8B5A2B) instead of black; the birds and the paper plane stay light blue.",
+			"fit": {
+				"y": 4
+			}
 		},
 		{
 			"id": "team-elevation-100000",
@@ -753,7 +876,10 @@
 			"group": "team",
 			"category": "team_elevation",
 			"threshold": 500000,
-			"scene": "Three characters floating weightless in space with their road bikes, upside down and laughing, a simple cream space station with gold solar panels behind them, small cream stars around. {{team}} {{bike}}"
+			"scene": "Three characters floating weightless in space with their road bikes, upside down and laughing, a simple cream space station with gold solar panels behind them, small cream stars around. {{team}} {{bike}}",
+			"fit": {
+				"zoom": 0.94
+			}
 		},
 		{
 			"id": "team-running-100",
@@ -807,21 +933,30 @@
 			"category": "big_training",
 			"threshold": 10,
 			"scene": "A long paceline of characters on road bikes snaking along a winding road, side view, the ones in front small and far, the closest one big and waving. {{team}} {{bike}}",
-			"recolour": "the hillsides and the meadow green instead of gold; the winding road grey; the trees and bushes green; the sky light blue."
+			"recolour": "the hillsides and the meadow green instead of gold; the winding road grey; the trees and bushes green; the sky light blue.",
+			"fit": {
+				"y": -4
+			}
 		},
 		{
 			"id": "big-training-15",
 			"group": "team",
 			"category": "big_training",
 			"threshold": 15,
-			"scene": "A packed peloton of characters on road bikes coming straight towards the viewer, many helmets and grinning faces stacked behind each other, the front one shouting with joy. {{team}} {{bike}}"
+			"scene": "A packed peloton of characters on road bikes coming straight towards the viewer, many helmets and grinning faces stacked behind each other, the front one shouting with joy. {{team}} {{bike}}",
+			"fit": {
+				"zoom": 0.94
+			}
 		},
 		{
 			"id": "big-training-20",
 			"group": "team",
 			"category": "big_training",
 			"threshold": 20,
-			"scene": "A team photo: rows of characters standing behind their road bikes, the front row kneeling, everyone pulling a funny face for the camera, a small black camera on a tripod in the corner. {{team}} {{bike}}"
+			"scene": "A team photo: rows of characters standing behind their road bikes, the front row kneeling, everyone pulling a funny face for the camera, a small black camera on a tripod in the corner. {{team}} {{bike}}",
+			"fit": {
+				"zoom": 0.92
+			}
 		},
 		{
 			"id": "big-training-30",
@@ -829,7 +964,10 @@
 			"category": "big_training",
 			"threshold": 30,
 			"scene": "A huge crowd of characters on road bikes seen from above, riding in a formation that makes a big heart shape on a cream road, all looking up and waving. {{team}} {{bike}}",
-			"recolour": "the land around the heart a fresh green (#6DBE45) with darker green (#3E8E3A) details meadow instead of gold and brown; the road that forms the heart light grey asphalt instead of cream; trees and bushes green."
+			"recolour": "the land around the heart a fresh green (#6DBE45) with darker green (#3E8E3A) details meadow instead of gold and brown; the road that forms the heart light grey asphalt instead of cream; trees and bushes green.",
+			"fit": {
+				"zoom": 0.9
+			}
 		},
 		{
 			"id": "attendances-25",
@@ -843,7 +981,10 @@
 			"group": "team",
 			"category": "attendances",
 			"threshold": 50,
-			"scene": "Four characters sharing a big cake with a gold star on top, cutting slices and laughing, cream cups around. {{team}}"
+			"scene": "Four characters sharing a big cake with a gold star on top, cutting slices and laughing, cream cups around. {{team}}",
+			"fit": {
+				"zoom": 0.93
+			}
 		},
 		{
 			"id": "attendances-100",
@@ -851,7 +992,10 @@
 			"category": "attendances",
 			"threshold": 100,
 			"scene": "Four characters arm in arm, swaying and singing together with mouths wide open, small black music notes floating above. {{team}}",
-			"recolour": "the grass tufts and small plants at their feet green instead of gold; the music notes black."
+			"recolour": "the grass tufts and small plants at their feet green instead of gold; the music notes black.",
+			"fit": {
+				"zoom": 0.92
+			}
 		},
 		{
 			"id": "attendances-200",
@@ -859,7 +1003,10 @@
 			"category": "attendances",
 			"threshold": 200,
 			"scene": "Five characters doing a human pyramid, the one on top holding a small gold flag, the bottom ones wobbling and laughing. {{team}}",
-			"recolour": "the small flag red (#E32636) instead of gold; the ground and grass tufts green instead of gold."
+			"recolour": "the small flag red (#E32636) instead of gold; the ground and grass tufts green instead of gold.",
+			"fit": {
+				"zoom": 0.92
+			}
 		},
 		{
 			"id": "attendances-400",
@@ -945,7 +1092,11 @@
 			"group": "team",
 			"category": "team_surprise",
 			"threshold": 3,
-			"scene": "Round the clock: a giant round cream clock face without any numbers or letters, with characters on road bikes riding in a circle around its rim like a race track, each one at a different spot; one side of the picture has a gold sun, the other a gold crescent moon and cream stars; the clock's two black hands spinning so fast they blur with motion lines. {{team}} {{bike}}"
+			"scene": "Round the clock: a giant round cream clock face without any numbers or letters, with characters on road bikes riding in a circle around its rim like a race track, each one at a different spot; one side of the picture has a gold sun, the other a gold crescent moon and cream stars; the clock's two black hands spinning so fast they blur with motion lines. {{team}} {{bike}}",
+			"fit": {
+				"zoom": 0.9
+			},
+			"recolour": "the background stays white; the clock face stays cream; the hills and grass around the rim green (#6DBE45) and the mountains grey-blue (#8FA6BF); the sun warm yellow (#F7C948) instead of gold; the moon warm yellow (#F5D35A)."
 		},
 		{
 			"id": "team-surprise-relay",
@@ -960,14 +1111,18 @@
 			"category": "team_surprise",
 			"threshold": 5,
 			"scene": "New Year's Eve team ride: five characters on road bikes riding side by side under exploding gold fireworks, every helmet topped with a gold cone party hat, one blowing a party horn, one holding a sparkler that showers cream sparks, one with cream streamers wrapped around his whole body like a mummy, all cheering. {{team}} {{bike}}",
-			"recolour": "the fireworks in many bright colours (red, green, blue, purple, gold) against the light sky; every party hat a different bright colour (red, blue, purple, green) with dots or stripes; the sparkler's sparks gold and white; the streamers bright colours."
+			"recolour": "the fireworks in many bright colours (red, green, blue, purple, gold) against the light sky; every party hat a different bright colour (red, blue, purple, green) with dots or stripes; the sparkler's sparks gold and white; the streamers bright colours.",
+			"fit": {
+				"y": 5
+			}
 		},
 		{
 			"id": "team-surprise-sunday-outing",
 			"group": "team",
 			"category": "team_surprise",
 			"threshold": 6,
-			"scene": "A big Sunday outing: a long happy crowd of characters on road bikes rolling past a small cream church with a gold bell ringing in its tower, every rider with a huge picnic basket, cake or thermos strapped somewhere on the bike, one with a whole gold cake on his helmet, a small black dog running alongside with a sandwich in its mouth. {{team}} {{bike}}"
+			"scene": "A big Sunday outing: a long happy crowd of characters on road bikes rolling past a small cream church with a gold bell ringing in its tower, every rider with a huge picnic basket, cake or thermos strapped somewhere on the bike, one with a whole gold cake on his helmet, a small black dog running alongside with a sandwich in its mouth. {{team}} {{bike}}",
+			"recolour": "the background stays white, the sky stays light blue; the cakes get brown sponge (#A0522D) with white cream and red (#E32636) strawberries instead of gold; the picnic baskets light brown wicker (#B07A3B); the church white with a red (#C1603A) roof; the small flag red (#E32636); the bell stays gold; everything else stays as it is."
 		},
 		{
 			"id": "team-surprise-festive-team",
@@ -975,7 +1130,10 @@
 			"category": "team_surprise",
 			"threshold": 7,
 			"scene": "The whole team over Christmas: a long line of characters on road bikes riding through the snow, every one in a cream and gold Santa hat, fairy lights strung from bike to bike connecting them all, the last one towing a little sledge with a fir tree that is far too big for it. {{team}} {{bike}}",
-			"recolour": "MOST IMPORTANT: every rider is dressed, none is a bare orange monkey. On every rider, fill the torso and both arms down to the wrists with the yellow jersey colour (#FBE122), like a long-sleeved yellow cycling jacket, and fill both legs down to the ankles with black (#1C1B13) cycling tights. Orange fur (#C8641E) stays only on the face, ears, hands and feet. Keep the red Santa hats with white trim, the colourful fairy lights, the green fir trees, the brown sledge and the snow as they are now."
+			"recolour": "MOST IMPORTANT: every rider is dressed, none is a bare orange monkey. On every rider, fill the torso and both arms down to the wrists with the yellow jersey colour (#FBE122), like a long-sleeved yellow cycling jacket, and fill both legs down to the ankles with black (#1C1B13) cycling tights. Orange fur (#C8641E) stays only on the face, ears, hands and feet. Keep the red Santa hats with white trim, the colourful fairy lights, the green fir trees, the brown sledge and the snow as they are now.",
+			"fit": {
+				"zoom": 0.94
+			}
 		}
 	]
 }
