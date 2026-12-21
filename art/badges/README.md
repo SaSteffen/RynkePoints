@@ -16,7 +16,12 @@ A badge is two parts:
 - `badges.json`: every badge (id, group, category, threshold) with its scene,
   the ladders of the spec (`specs/013-badges-achievements/spec.md`,
   Assumptions). `snippets` are shared descriptions (bike, runner outfit, team,
-  coins) that scenes pull in with `{{name}}`.
+  coins) that scenes pull in with `{{name}}`. A badge whose scene sits badly
+  in the round window gets a `fit`: `x` and `y` move the picture right and
+  down by that percentage of the window's width (at most 6), `zoom` scales it
+  around the centre (0.88 to 1.15, below 1 shows more of the scene). Set it on
+  the review page (below); `pnpm badge-build` also puts every picture it
+  builds where its fit says.
 - `prompt.txt`: the prompt every badge uses; `{{scene}}` is the badge's scene.
 - `recolour.txt`: the prompt of `pnpm badge-art --recolour`; `{{scene}}` is the
   badge's `recolour` text, what gets which new colour.
@@ -48,7 +53,29 @@ pnpm badge-art --recolour surprise-christmas-eve  # new colours, same drawing
 `--recolour` gives Gemini the badge's own original instead of the reference,
 with `recolour.txt` and the badge's `recolour` text from `badges.json`: it
 changes the fills only and keeps the drawing. For a picture whose colours came
-out wrong (gold or cream standing in for green, grey or red).
+out wrong: gold standing in for the natural colour of a thing, like a cake,
+a present, a helmet, leaves, wood or stone. A background is fine where it
+belongs to the scene, like the sky over a road or a night sky, in that thing's
+own colour; it is never chosen just to add colour, and where nothing belongs
+it stays white. Note that `pnpm badge-build` takes any light colour with little
+tint (every channel 170 or more and within 40 of each other) for paper and
+removes it, so check the built SVG.
+
+### The review page
+
+```bash
+pnpm badge-review                   # http://localhost:8793
+```
+
+A local page (`tools/badge-review/`, never deployed) with every team's badges
+as the app shows them, ribbon and milestone included, read live from the
+app's catalog. Click a badge to move its picture behind the frame (drag, the
+sliders or the arrow keys; scroll to zoom): saving writes its `fit` and places
+its SVG again at once, without tracing. Tick **Recolour this picture**, with a
+note on what should change, to mark it for `--recolour`; the marks wait in
+`tools/badge-review/marks.json` (git-ignored). **Done** updates the pictures'
+hashes and stops the server. The `badge-review` skill starts the page and
+then recolours, checks, builds and commits what was marked.
 
 For each badge the script opens a fresh Gemini chat in Chrome, attaches the
 reference, pastes the prompt, waits for the image (up to 5 minutes) and
