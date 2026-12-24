@@ -1117,50 +1117,52 @@
 			"group": "personal",
 			"category": "tour_de_paris",
 			"threshold": 1,
-			"scene": "Placeholder until the tour's places are known (feature 021 Phase 2): day 1 of the Tour de Paris, the character riding a stage of it. {{bike}}",
-			"recolour": "the Eiffel Tower its real bronze brown (#7A5A3A) with darker lattice lines, the café awning red (#C8202A) and white stripes, the café front and chair dark green (#2F5D3A), the café window light blue glass, the pavement kerb light stone grey, the cobblestones grey (#9A9A9A) with darker grey joints instead of mint green, the trees and bushes behind fresh green (#6DBE45), the mouse warm grey-brown, the pigeon blue-grey, the croissant golden brown (#D9963B), the TOUR flag white with black letters, the French flag blue white red; the sky stays blue, the coin-yellow bike and jersey stay"
+			"scene": "Hamburg, the start of the tour: the Hamburg Rathaus seen across its wide grey cobbled square, a big sandstone-coloured town hall with a long, richly decorated front, its tall central clock tower with a green copper spire and green copper roofs. In front, a small team of four characters sets off across the square in a tidy double line, the character himself at the front. A red flag with a white three-towered castle on a tall pole, a few grey pigeons on the cobbles. Light blue sky. {{bike}}",
+			"prompt": "prompt-tour.txt"
 		},
 		{
 			"id": "tour-de-paris-2",
 			"group": "personal",
 			"category": "tour_de_paris",
 			"threshold": 2,
-			"scene": "Placeholder until the tour's places are known (feature 021 Phase 2): day 2 of the Tour de Paris, the character riding a stage of it. {{bike}}"
+			"scene": "A Münsterland moated castle: a red-brick manor house with white window frames and a round corner tower with a dark grey slate bell-shaped roof, standing in a light blue moat. The character rides over the little red-brick bridge across the moat; two brown ducks paddle below, a grey heron stands in the reeds at the bank looking unimpressed. Green trees and meadow behind, light blue sky. {{bike}}"
 		},
 		{
 			"id": "tour-de-paris-3",
 			"group": "personal",
 			"category": "tour_de_paris",
 			"threshold": 3,
-			"scene": "Placeholder until the tour's places are known (feature 021 Phase 2): day 3 of the Tour de Paris, the character riding a stage of it. {{bike}}"
+			"scene": "The Bergisches Land: a house clad all over in dark grey slate tiles, with white window frames and bright green wooden shutters, a shiny grey pewter coffee pot with a little tap standing on the windowsill. The character climbs the steep grey road past it out of the saddle, a few light blue sweat drops flying, green wooded hills behind. {{bike}}"
 		},
 		{
 			"id": "tour-de-paris-4",
 			"group": "personal",
 			"category": "tour_de_paris",
 			"threshold": 4,
-			"scene": "Placeholder until the tour's places are known (feature 021 Phase 2): day 4 of the Tour de Paris, the character riding a stage of it. {{bike}}"
+			"scene": "Trier: the Porta Nigra, the huge Roman city gate of weathered dark grey, almost black sandstone blocks, with two big round archways at street level, three floors of round-arched windows above and a taller tower part on one side, seen slightly from the side. A small team of four characters rides past it on the grey cobbled street in a tidy double line, the character at the front. A few green trees, light blue sky. {{bike}}",
+			"prompt": "prompt-tour.txt"
 		},
 		{
 			"id": "tour-de-paris-5",
 			"group": "personal",
 			"category": "tour_de_paris",
 			"threshold": 5,
-			"scene": "Placeholder until the tour's places are known (feature 021 Phase 2): day 5 of the Tour de Paris, the character riding a stage of it. {{bike}}"
+			"scene": "The border bridge over the Moselle into Luxembourg: the character rides across a light grey road bridge; below, the light blue river with a small white riverboat; steep green vineyard slopes in neat rows on both banks with little white villages and a church spire; a German flag (black, red, gold stripes) on a pole at the near end of the bridge and a Luxembourg flag (red, white, light blue stripes) at the far end. {{bike}}"
 		},
 		{
 			"id": "tour-de-paris-6",
 			"group": "personal",
 			"category": "tour_de_paris",
 			"threshold": 6,
-			"scene": "Placeholder until the tour's places are known (feature 021 Phase 2): day 6 of the Tour de Paris, the character riding a stage of it. {{bike}}"
+			"scene": "Champagne: the basilica of Notre-Dame de l'Épine, a big ornate late-Gothic church of pale cream stone with two tall openwork spires and a round rose window over the portal, standing alone at the edge of a small village among wide flat fields of green and gold. A small team of four characters rides along the straight grey country road in front of it in a tidy double line, the character at the front. Light blue sky. {{bike}}",
+			"prompt": "prompt-tour.txt"
 		},
 		{
 			"id": "tour-de-paris-7",
 			"group": "personal",
 			"category": "tour_de_paris",
 			"threshold": 7,
-			"scene": "Placeholder until the tour's places are known (feature 021 Phase 2): day 7 of the Tour de Paris, the character riding a stage of it. {{bike}}"
+			"scene": "Crécy-la-Chapelle, the little Venice of the Brie: narrow light blue canals lined with small old wash-houses of brown wood with red-brown tiled roofs hanging over the water, a green weeping willow; the character rides over a small brown wooden footbridge while a white duck paddles below and follows him. {{bike}}"
 		},
 		{
 			"id": "tour-de-paris-8",

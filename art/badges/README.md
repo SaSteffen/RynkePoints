@@ -87,9 +87,20 @@ hashes and stops the server. The `badge-review` skill starts the page and
 then recolours, checks, builds and commits what was marked.
 
 For each badge the script opens a fresh Gemini chat in Chrome, attaches the
-reference, pastes the prompt, waits for the image (up to 5 minutes) and
-downloads it at full size into `originals/`. It skips badges that already have
-an original, so an interrupted run just continues.
+reference, pastes the prompt and waits until Gemini has finished its answer:
+it may draw a draft first and the real picture after, or write SVG code. While
+Gemini shows its stop button or says it is creating the image, the script waits
+on, up to an hour in all (`--max-wait`); otherwise it gives up when the chat
+hasn't changed for 15 minutes (`--timeout`), each change starting that over. Every picture of the answer, at full size where it
+can, goes into `~/.cache/rynkepoints/badge-art/raw/` as
+`<id>-<time>-<n>.<ext>`, to be sorted later; the last image becomes the badge's
+original in `originals/`. Every answer in the badge's chat counts, also one to
+a message you type into it by hand while the script waits. An answer without an image counts as failed. It
+skips badges that already have an original, so an interrupted run just
+continues.
+
+A badge with a `prompt` in `badges.json`, like `prompt-tour.txt`, uses that
+file beside `prompt.txt` instead: for a series with a look of its own.
 
 To go easy on Gemini it works strictly one badge at a time, in one tab:
 
@@ -126,6 +137,11 @@ each picture; to retry one, delete it or use `--force`.
   usual"), the script rests 2 to 5 minutes and asks again in the same chat, up
   to 3 times (`--busy 120-300`, `--retries 3`); then that badge counts as
   failed and the run goes on.
+- **Error**: when an answer ends without a picture on an error or a vague
+  refusal ("I'm having a hard time fulfilling your request", "I encountered an
+  error"), the script rests 10 to 15 minutes and asks again in the same chat,
+  up to 3 times (`--again 600-900`, `--retries 3`): asked again too soon, it
+  fails again.
 - When the full-size download fails, the script keeps the preview image instead
   and says so; it is smaller but usually still traces well.
 

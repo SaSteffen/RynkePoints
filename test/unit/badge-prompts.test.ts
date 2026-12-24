@@ -21,6 +21,7 @@ type Badge = {
 	threshold: number;
 	scene: string;
 	fit?: unknown;
+	prompt?: string;
 };
 
 const badge = (over: Partial<Badge> = {}): Badge => ({
@@ -141,6 +142,19 @@ describe("validateBadges", () => {
 				valid([badge()]),
 			),
 		).toHaveLength(1);
+	});
+
+	it("accepts a badge's own prompt file and rejects anything else there", () => {
+		expect(
+			validateBadges(valid([badge({ prompt: "prompt-tour.txt" })])),
+		).toEqual([]);
+		for (const prompt of [
+			"tour.txt",
+			"../prompt.txt",
+			"prompt-Tour.txt",
+			1 as unknown as string,
+		])
+			expect(validateBadges(valid([badge({ prompt })]))).toHaveLength(1);
 	});
 });
 

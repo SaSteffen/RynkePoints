@@ -7,6 +7,8 @@
 const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const GROUPS = new Set(["personal", "team"]);
 const PLACEHOLDER = /{{(\w+)}}/g;
+// A badge's own prompt template instead of prompt.txt, beside it in art/badges.
+const PROMPT_FILE = /^prompt-[a-z0-9]+(-[a-z0-9]+)*\.txt$/;
 
 /** Problems with the badge list, one line each; empty when it is valid. */
 export function validateBadges(data) {
@@ -59,6 +61,13 @@ export function validateBadges(data) {
 
 		problems.push(...sceneProblems(where, b?.scene, snippets));
 		problems.push(...fitProblems(where, b?.fit));
+		if (
+			b?.prompt !== undefined &&
+			!(typeof b.prompt === "string" && PROMPT_FILE.test(b.prompt))
+		)
+			problems.push(
+				`${where}: prompt must name a file like prompt-tour.txt in art/badges`,
+			);
 	}
 	return problems;
 }

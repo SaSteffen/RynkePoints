@@ -6,6 +6,8 @@ export interface BadgeArt {
 	category: string;
 	threshold: number;
 	scene: string;
+	/** Its own prompt template in art/badges, instead of prompt.txt. */
+	prompt?: string;
 }
 
 /** How far a badge's fit may move and scale its picture. */

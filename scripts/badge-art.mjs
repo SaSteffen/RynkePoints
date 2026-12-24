@@ -3,10 +3,13 @@
 // way the rider-state illustrations were made, without the copy and paste: for
 // every badge in art/badges/badges.json it opens a fresh Gemini chat, attaches
 // the badge base reference, pastes the badge's prompt (art/badges/prompt.txt
-// with the badge's scene filled in), waits for the image and downloads it at
-// full size to art/badges/originals/<id>.<ext>. Badges that already have an
-// original are skipped unless --force. The originals are then traced into SVGs
-// like the illustrations (art/badges/README.md).
+// with the badge's scene filled in, or the badge's own template that its
+// "prompt" names), waits until Gemini has finished its answer (it may draw a
+// draft before the real picture), downloads every picture of the answer to
+// the raw folder below and makes the last one art/badges/originals/<id>.<ext>.
+// Badges that already have an original are skipped unless --force. The
+// originals are then traced into SVGs like the illustrations
+// (art/badges/README.md).
 //
 // It drives a real, signed-in Chrome with Playwright; nothing here runs in CI
 // or tests. To go easy on Gemini it works strictly one badge at a time in one
@@ -45,12 +48,17 @@
 // teams/<team>/art/badges/, has the id <team>/<badge>, e.g. europe/running-100.
 //
 // Other options: --profile <dir> (default ~/.cache/rynkepoints/gemini-profile),
-// --browser chrome|chromium (default chrome), --timeout <seconds> per image
-// (default 300). Pacing, in seconds, as a fixed value or a random range:
+// --browser chrome|chromium (default chrome), --timeout <seconds> an answer may
+// sit unchanged while Gemini isn't working on it (default 900; while it shows
+// its stop button or "creating your image" it waits on), --max-wait <seconds>
+// for an answer in all (default 3600). Pacing, in seconds, as a fixed value
+// or a random range:
 // --step <s> between the steps of a badge (default 3-8), --pause <s> between
 // badges (default 90-180), --busy <s> before asking a busy Gemini again
-// (default 120-300), --retries <n> such asks per badge (default 3), --max <n>
-// badges per run (default 10).
+// (default 120-300), --again <s> before asking again after an answer that
+// ended on an error or a vague refusal without a picture (default 600-900),
+// --retries <n> such asks per badge (default 3), --max <n> badges per run
+// (default 10).
 import {
 	copyFileSync,
 	existsSync,
@@ -96,11 +104,22 @@ const SELECTORS = {
 	download:
 		/download full[- ]size|herunterladen|in originalgröße|in voller größe|download/i,
 	// The image's own menu, which holds the download.
-	more: /^(more options|weitere optionen)$/i,
+	more: /^(more options|weitere optionen)( anzeigen)?$/i,
+	// SVG code Gemini wrote out, downloaded as a take of its own.
+	svg: /svg (herunterladen|download)|download svg/i,
+	// While Gemini is still at it: its stop button, or its note that it is
+	// still drawing (it may draw a draft first and the real picture after).
+	stop: /^(stop response|stop generating|antwort stoppen|generierung (stoppen|beenden))$/i,
+	working:
+		/wird mit .{0,40} erstellt|bild wird erstellt|is being (created|generated)|(creating|generating) (your )?image/i,
 	limit:
 		/(reached|hit) your (daily )?limit|limit (for|on) (image|images)|limit erreicht|kontingent/i,
 	// Not a limit: Gemini is busy right now and asks to be asked again.
 	busy: /ask me again later|more images than usual|später (noch )?(einmal|mal) (fragen|versuchen)|mehr bilder als (sonst|üblich)/i,
+	// An answer that ends without a picture on an error or a vague refusal:
+	// asked again later in the same chat it often works.
+	error:
+		/hard time fulfilling|encounter(ing|ed) an error|could you try again|something went wrong|(nur|just|only) (ein|a) (sprachmodell|language model)|kann dabei nicht helfen|can't help with that|ein fehler ist aufgetreten|versuch(e|en sie) es (noch einmal|später)/i,
 	again: "Please try again.",
 };
 
@@ -121,9 +140,11 @@ const { values: opts, positionals: only } = parseArgs({
 		step: { type: "string", default: "3-8" },
 		pause: { type: "string", default: "90-180" },
 		busy: { type: "string", default: "120-300" },
+		again: { type: "string", default: "600-900" },
 		retries: { type: "string", default: "3" },
 		max: { type: "string", default: "10" },
-		timeout: { type: "string", default: "300" },
+		timeout: { type: "string", default: "900" },
+		"max-wait": { type: "string", default: "3600" },
 	},
 });
 
@@ -175,16 +196,35 @@ const items = SETS.flatMap(({ dir, list, key, check }) => {
 	if (!template.includes("{{scene}}"))
 		problems.push(`${dir}/prompt.txt: no {{scene}}`);
 	if (!Array.isArray(data[key])) return [];
-	return data[key].map((item) => ({
-		...item,
-		file: item.id,
-		out: root(`${dir}/originals`),
-		reference: REFERENCE[item.group ?? "monkey"],
-		prompt: () => buildPrompt(template, data.snippets ?? {}, item),
-		recolourPrompt: changePrompt(recolourTemplate, item, item.recolour),
-		editPrompt: changePrompt(editTemplate, item, item.edit),
-	}));
+	return data[key].map((item) => {
+		const own = ownTemplate(dir, item) ?? template;
+		return {
+			...item,
+			file: item.id,
+			out: root(`${dir}/originals`),
+			reference: REFERENCE[item.group ?? "monkey"],
+			prompt: () => buildPrompt(own, data.snippets ?? {}, item),
+			recolourPrompt: changePrompt(recolourTemplate, item, item.recolour),
+			editPrompt: changePrompt(editTemplate, item, item.edit),
+		};
+	});
 });
+/**
+ * A badge's own prompt template, the file its "prompt" names beside the list
+ * (a series with a look of its own, like the Tour de Paris), else undefined.
+ */
+function ownTemplate(dir, item) {
+	if (!item.prompt) return undefined;
+	const path = root(`${dir}/${item.prompt}`);
+	if (!existsSync(path)) {
+		problems.push(`${dir}: ${item.id}: no ${item.prompt}`);
+		return undefined;
+	}
+	const text = readFileSync(path, "utf8").trim();
+	if (!text.includes("{{scene}}"))
+		problems.push(`${dir}/${item.prompt}: no {{scene}}`);
+	return text;
+}
 /** The --recolour or --edit prompt for an item with that text, else undefined. */
 function changePrompt(template, item, text) {
 	if (!text) return undefined;
@@ -205,14 +245,15 @@ for (const team of teamArtDirs()) {
 	problems.push(...found.map((p) => `${dir}: ${p}`));
 	if (found.length > 0) continue;
 	for (const item of data.badges) {
-		const group = shared.badges.find((b) => b.id === item.id).group;
+		const base = shared.badges.find((b) => b.id === item.id);
+		const own = ownTemplate("art/badges", base) ?? badgeTemplate;
 		items.push({
 			...item,
 			id: `${team}/${item.id}`,
 			file: item.id,
 			out: root(`${dir}/originals`),
-			reference: REFERENCE[group],
-			prompt: () => buildPrompt(badgeTemplate, shared.snippets ?? {}, item),
+			reference: REFERENCE[base.group],
+			prompt: () => buildPrompt(own, shared.snippets ?? {}, item),
 			recolourPrompt: changePrompt(recolourTemplate, item, item.recolour),
 			editPrompt: changePrompt(editTemplate, item, item.edit),
 		});
@@ -325,6 +366,20 @@ if (!(Number.isInteger(MAX) && MAX > 0)) {
 	process.exit(2);
 }
 const BUSY = range("busy", opts.busy);
+// Asked again too soon, an answer that ended on an error fails again.
+const AGAIN = range("again", opts.again);
+// How long an answer may sit without any change while Gemini isn't working on
+// it (--timeout), and how long it may take in all, working or not (--max-wait).
+const IDLE = Number(opts.timeout);
+const MAX_WAIT = Number(opts["max-wait"]);
+for (const [name, value] of [
+	["timeout", IDLE],
+	["max-wait", MAX_WAIT],
+])
+	if (!(value > 0)) {
+		console.error(`--${name} needs a number of seconds above 0`);
+		process.exit(2);
+	}
 const RETRIES = Number(opts.retries);
 if (!(Number.isInteger(RETRIES) && RETRIES >= 0)) {
 	console.error(`--retries needs a whole number, not ${opts.retries}`);
@@ -420,37 +475,104 @@ async function send(page, editor, text) {
 		await sleep(0.5);
 	if (await button.isEnabled().catch(() => false)) await button.click();
 	else await editor.press("Enter");
+	// Still in the box: the click didn't send it (seen with "Please try again").
+	await sleep(3);
+	if ((await editor.innerText().catch(() => "")).trim())
+		await editor.press("Enter");
 }
 
 /**
- * Waits for a full image in the first answer after the `before` earlier ones;
- * returns its index there, or what Gemini said instead (limit or busy).
+ * Full-size images in the answers after the `since` earlier ones: also one
+ * that came to a message someone typed into the chat by hand.
  */
-async function waitForImage(page, seconds, before) {
-	const handle = await page.waitForFunction(
-		({ response, limit, busy, before }) => {
-			const answers = document.querySelectorAll(response);
-			if (answers.length <= before) return false;
-			const last = answers[answers.length - 1];
-			const text = last.textContent ?? "";
-			if (new RegExp(limit.source, limit.flags).test(text))
-				return { limit: true };
-			if (new RegExp(busy.source, busy.flags).test(text)) return { busy: true };
-			const imgs = [...last.querySelectorAll("img")];
-			const i = imgs.findIndex(
-				(img) => img.complete && img.naturalWidth >= 512,
-			);
-			return i >= 0 ? { index: i } : false;
-		},
-		{
-			response: SELECTORS.response,
-			limit: { source: SELECTORS.limit.source, flags: SELECTORS.limit.flags },
-			busy: { source: SELECTORS.busy.source, flags: SELECTORS.busy.flags },
-			before,
-		},
-		{ timeout: seconds * 1000, polling: 2000 },
+async function imagesSince(page, since) {
+	return page.locator(SELECTORS.response).evaluateAll(
+		(answers, since) =>
+			answers
+				.slice(since)
+				.flatMap((a) => [...a.querySelectorAll("img")])
+				.filter((img) => img.complete && img.naturalWidth >= 512).length,
+		since,
 	);
-	return handle.jsonValue();
+}
+
+/**
+ * Waits until Gemini has finished its answer after the `before` earlier ones:
+ * it may draw a draft first and then go on to the real picture, so a first
+ * image is no sign that it's done. Done means no stop button, no "creating
+ * your image" note and nothing new for a few polls in a row. Returns how many
+ * full-size images the answer holds, or what Gemini said instead (limit or
+ * busy). Past the timeout it returns what's there, or throws if that's none.
+ */
+async function waitForAnswer(page, before) {
+	const start = Date.now();
+	let changed = start;
+	let last = "";
+	let quiet = 0;
+	for (;;) {
+		const state = await page.evaluate(
+			({ response, limit, busy, error, stop, working, before }) => {
+				const answers = document.querySelectorAll(response);
+				if (answers.length <= before) return { started: false };
+				const answer = answers[answers.length - 1];
+				const text = answer.textContent ?? "";
+				const stopping = [...document.querySelectorAll("button")].some((b) =>
+					new RegExp(stop.source, stop.flags).test(
+						(b.getAttribute("aria-label") ?? b.textContent ?? "").trim(),
+					),
+				);
+				return {
+					started: true,
+					limit: new RegExp(limit.source, limit.flags).test(text),
+					busy: new RegExp(busy.source, busy.flags).test(text),
+					error: new RegExp(error.source, error.flags).test(text),
+					generating:
+						stopping || new RegExp(working.source, working.flags).test(text),
+					images: [...answer.querySelectorAll("img")].filter(
+						(img) => img.complete && img.naturalWidth >= 512,
+					).length,
+					text: text.trim().slice(0, 160),
+				};
+			},
+			{
+				response: SELECTORS.response,
+				limit: regex(SELECTORS.limit),
+				busy: regex(SELECTORS.busy),
+				error: regex(SELECTORS.error),
+				stop: regex(SELECTORS.stop),
+				working: regex(SELECTORS.working),
+				before,
+			},
+		);
+		if (state.limit) return { limit: true };
+		if (state.busy) return { busy: true };
+		const now = JSON.stringify([state.images, state.text?.length]);
+		const moving = now !== last || state.generating;
+		quiet = state.started && !moving ? quiet + 1 : 0;
+		if (now !== last) changed = Date.now();
+		last = now;
+		if (quiet >= 4)
+			return state.error && state.images === 0
+				? { busy: true, error: true, text: state.text }
+				: { images: state.images, text: state.text };
+		// Still at it: only the overall limit counts. Else the idle one, from
+		// the last change in the chat.
+		const over =
+			Date.now() - start > MAX_WAIT * 1000 ||
+			(!state.generating && Date.now() - changed > IDLE * 1000);
+		if (over) {
+			if (state.images > 0) return { images: state.images, text: state.text };
+			throw new Error(
+				`no picture after ${Math.round((Date.now() - start) / 1000)} s`,
+			);
+		}
+		await sleep(3);
+	}
+}
+
+/** A RegExp as plain data, for page.evaluate. */
+function regex(r) {
+	return { source: r.source, flags: r.flags };
 }
 
 /**
@@ -464,35 +586,99 @@ function dropOthers(path, { file, out }) {
 	}
 }
 
-/** A copy of the raw download, by id and time, so retakes don't overwrite it. */
-function keepRaw(path, id) {
-	mkdirSync(RAW, { recursive: true });
+/**
+ * Downloads every picture of Gemini's answers after the `since` earlier ones
+ * (all of the badge's chat), drafts and SVG code included, into the raw
+ * folder as <id>-<time>-<n>.<ext>, to be sorted later; the last full-size
+ * image, the finished picture, becomes the badge's original. Returns the
+ * takes and the original.
+ */
+async function downloadAll(page, item, since) {
 	const stamp = new Date().toISOString().replace(/[:.]/g, "-");
-	copyFileSync(
-		path,
-		join(RAW, `${id.replaceAll("/", "-")}-${stamp}${extname(path)}`),
-	);
+	const base = join(RAW, `${item.id.replaceAll("/", "-")}-${stamp}`);
+	mkdirSync(RAW, { recursive: true });
+	const takes = [];
+	const images = [];
+	const count = await page.locator(SELECTORS.response).count();
+	for (let a = since; a < count; a++) {
+		const answer = page.locator(SELECTORS.response).nth(a);
+		const big = await answer
+			.locator("img")
+			.evaluateAll((imgs) =>
+				imgs.flatMap((img, i) =>
+					img.complete && img.naturalWidth >= 512 ? [i] : [],
+				),
+			);
+		for (const i of big) {
+			await step();
+			const take = await downloadImage(
+				page,
+				answer.locator("img").nth(i),
+				`${base}-${takes.length + 1}`,
+			);
+			takes.push(take);
+			images.push(take);
+		}
+		// SVG code Gemini wrote instead of (or before) drawing, a take of its own.
+		const svg = answer.getByRole("button", { name: SELECTORS.svg });
+		for (let i = 0; i < (await svg.count()); i++) {
+			const file = await saveDownload(page, () =>
+				svg.nth(i).click({ timeout: 10_000 }),
+			);
+			if (file) {
+				const path = `${base}-${takes.length + 1}.svg`;
+				await file.saveAs(path);
+				takes.push({ path, full: true });
+			}
+		}
+	}
+	const final = images.at(-1);
+	if (!final) return { takes };
+	const path = join(item.out, `${item.file}${extname(final.path)}`);
+	copyFileSync(final.path, path);
+	dropOthers(path, item);
+	return { takes, original: { path, full: final.full } };
 }
 
-async function download(page, index, item) {
-	const { id, out } = item;
-	const name = item.file;
-	const answer = page.locator(SELECTORS.response).last();
-	const img = answer.locator("img").nth(index);
+/** Clicks what starts a download and returns the download, or undefined. */
+async function saveDownload(page, click) {
+	const event = page.waitForEvent("download", { timeout: 60_000 });
+	// Awaited below; without this a failed click leaves it to crash the run.
+	event.catch(() => {});
+	try {
+		await click();
+		return await event;
+	} catch {
+		return undefined;
+	}
+}
+
+/**
+ * One image at full size through its own download button (in its "more" menu
+ * since December 2026), else the preview in the page, which is smaller.
+ */
+async function downloadImage(page, img, base) {
 	await img.scrollIntoViewIfNeeded();
 	await img.hover();
-	try {
-		const event = page.waitForEvent("download", { timeout: 60_000 });
-		// Awaited below; without this a failed click leaves it to crash the run.
-		event.catch(() => {});
-		const direct = answer
-			.getByRole("button", { name: SELECTORS.download })
-			.first();
-		if (await direct.isVisible().catch(() => false))
-			await direct.click({ timeout: 10_000 });
+	// The image's own frame: the nearest ancestor with buttons in it.
+	const frame = img.locator("xpath=ancestor::*[.//button][1]");
+	const labels = await frame
+		.getByRole("button")
+		.evaluateAll((els) =>
+			els.map(
+				(el) =>
+					`${el.getAttribute("aria-label") ?? ""} ${el.textContent ?? ""}`,
+			),
+		)
+		.catch(() => []);
+	const own = labels.findIndex(
+		(l) => SELECTORS.download.test(l) && !SELECTORS.svg.test(l),
+	);
+	const file = await saveDownload(page, async () => {
+		if (own >= 0)
+			await frame.getByRole("button").nth(own).click({ timeout: 10_000 });
 		else {
-			// Since December 2026 the download sits in the image's "more" menu.
-			await answer
+			await frame
 				.getByRole("button", { name: SELECTORS.more })
 				.first()
 				.click({ timeout: 10_000 });
@@ -502,29 +688,23 @@ async function download(page, index, item) {
 				.first()
 				.click({ timeout: 10_000 });
 		}
-		const file = await event;
-		const ext = extname(file.suggestedFilename()) || ".png";
-		const path = join(out, `${name}${ext}`);
+	});
+	if (file) {
+		const path = `${base}${extname(file.suggestedFilename()) || ".png"}`;
 		await file.saveAs(path);
-		keepRaw(path, id);
-		dropOthers(path, item);
 		return { path, full: true };
-	} catch {
-		// The preview in the page, smaller than the full-size download.
-		const { b64, type } = await img.evaluate(async (el) => {
-			const blob = await (await fetch(el.src)).blob();
-			const buf = new Uint8Array(await blob.arrayBuffer());
-			let s = "";
-			for (const b of buf) s += String.fromCharCode(b);
-			return { b64: btoa(s), type: blob.type };
-		});
-		const ext = type === "image/jpeg" ? ".jpg" : ".png";
-		const path = join(out, `${name}${ext}`);
-		writeFileSync(path, Buffer.from(b64, "base64"));
-		keepRaw(path, id);
-		dropOthers(path, item);
-		return { path, full: false };
 	}
+	await page.keyboard.press("Escape").catch(() => {});
+	const { b64, type } = await img.evaluate(async (el) => {
+		const blob = await (await fetch(el.src)).blob();
+		const buf = new Uint8Array(await blob.arrayBuffer());
+		let s = "";
+		for (const b of buf) s += String.fromCharCode(b);
+		return { b64: btoa(s), type: blob.type };
+	});
+	const path = `${base}${type === "image/jpeg" ? ".jpg" : ".png"}`;
+	writeFileSync(path, Buffer.from(b64, "base64"));
+	return { path, full: false };
 }
 
 const launch = {
@@ -572,36 +752,56 @@ for (const [n, badge] of batch.entries()) {
 		await step();
 		let before = await page.locator(SELECTORS.response).count();
 		await send(page, editor, badge.prompt());
-		console.log(`  sent; waiting up to ${opts.timeout} s for the image`);
-		let result = await waitForImage(page, Number(opts.timeout), before);
+		console.log(
+			`  sent; waiting for the answer (${IDLE} s without a change, ${MAX_WAIT} s in all)`,
+		);
+		// Every answer from here on is the badge's, also ones to a message
+		// typed into the chat by hand while the script waits.
+		const since = before;
+		// A wait that ran out still counts when a picture came meanwhile.
+		const answered = (before) =>
+			waitForAnswer(page, before).catch(async (error) => {
+				if ((await imagesSince(page, since)) > 0) return { images: 1 };
+				throw error;
+			});
+		let result = await answered(before);
 		for (let retry = 1; result.busy && retry <= RETRIES; retry++) {
-			const seconds = pick(BUSY);
+			const seconds = pick(result.error ? AGAIN : BUSY);
 			console.log(
-				`  Gemini is busy; asking again in ${Math.round(seconds)} s (${retry}/${RETRIES}, until ${new Date(Date.now() + seconds * 1000).toLocaleTimeString()})`,
+				`  Gemini ${result.error ? "answered with an error" : "is busy"}; asking again in ${Math.round(seconds)} s (${retry}/${RETRIES}, until ${new Date(Date.now() + seconds * 1000).toLocaleTimeString()})`,
 			);
 			await sleep(seconds);
+			// A picture came meanwhile, e.g. to a message typed by hand.
+			if ((await imagesSince(page, since)) > 0) {
+				result = { images: 1 };
+				break;
+			}
 			before = await page.locator(SELECTORS.response).count();
 			await send(page, editor, SELECTORS.again);
-			result = await waitForImage(page, Number(opts.timeout), before);
+			result = await answered(before);
 		}
-		if (result.busy) throw new Error(`Gemini still busy after ${RETRIES} asks`);
+		if (result.busy)
+			throw new Error(
+				result.error
+					? `Gemini answered without a picture ${RETRIES + 1} times: ${result.text}`
+					: `Gemini still busy after ${RETRIES} asks`,
+			);
 		if (result.limit) {
 			console.error("Gemini's usage limit reached; stopping. Run again later.");
 			failed.push(badge.id);
 			break;
 		}
 		await step();
-		const old = existing(badge);
-		const saved = await download(page, result.index, badge);
-		if (
-			old &&
-			join(badge.out, old) !== saved.path &&
-			existsSync(join(badge.out, old))
-		)
-			console.log(`  note: ${old} is still there, remove it`);
-		console.log(
-			`  saved ${saved.path}${saved.full ? "" : " (preview size: the full-size download failed)"}`,
-		);
+		const { takes, original } = await downloadAll(page, badge, since);
+		for (const take of takes)
+			console.log(
+				`  take ${take.path}${take.full ? "" : " (preview size: the full-size download failed)"}`,
+			);
+		if (!original)
+			throw new Error(
+				`Gemini answered without a picture: ${result.text || "(no text)"}`,
+			);
+		console.log(`  saved ${original.path}`);
 		ok = true;
 	} catch (error) {
 		const shot = join(DEBUG, `${badge.id.replaceAll("/", "-")}.png`);
