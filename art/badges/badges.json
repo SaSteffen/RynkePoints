@@ -1117,7 +1117,7 @@
 			"group": "personal",
 			"category": "tour_de_paris",
 			"threshold": 1,
-			"scene": "Hamburg, the start of the tour: the Hamburg Rathaus seen across its wide grey cobbled square, a big sandstone-coloured town hall with a long, richly decorated front, its tall central clock tower with a green copper spire and green copper roofs. In front, a small team of four characters sets off across the square in a tidy double line, the character himself at the front. A red flag with a white three-towered castle on a tall pole, a few grey pigeons on the cobbles. Light blue sky. {{bike}}",
+			"scene": "Hamburg, the start of the tour: the Hamburg Rathaus seen across its wide grey square, a big sandstone-coloured neo-Renaissance town hall with a long, richly decorated front, its tall central clock tower with a green copper spire and green copper roofs. In front on the square, four yellow road bikes lean side by side against a low black railing, ready to go, nobody on them. The red Hamburg flag with a white three-towered castle on a tall pole. Light blue sky. {{bike}}",
 			"prompt": "prompt-tour.txt"
 		},
 		{
@@ -1125,21 +1125,23 @@
 			"group": "personal",
 			"category": "tour_de_paris",
 			"threshold": 2,
-			"scene": "A Münsterland moated castle: a red-brick manor house with white window frames and a round corner tower with a dark grey slate bell-shaped roof, standing in a light blue moat. The character rides over the little red-brick bridge across the moat; two brown ducks paddle below, a grey heron stands in the reeds at the bank looking unimpressed. Green trees and meadow behind, light blue sky. {{bike}}"
+			"scene": "Münsterland: a moated castle of red brick and pale sandstone with a round corner tower and curved Baroque gables, reflected in its moat, a little stone bridge leading over the water to the gate. Four yellow road bikes lean against the bridge's low wall, nobody on them; two ducks on the moat, a grey heron on the bank. Green trees, light blue sky. {{bike}}",
+			"prompt": "prompt-tour.txt"
 		},
 		{
 			"id": "tour-de-paris-3",
 			"group": "personal",
 			"category": "tour_de_paris",
 			"threshold": 3,
-			"scene": "The Bergisches Land: a house clad all over in dark grey slate tiles, with white window frames and bright green wooden shutters, a shiny grey pewter coffee pot with a little tap standing on the windowsill. The character climbs the steep grey road past it out of the saddle, a few light blue sweat drops flying, green wooded hills behind. {{bike}}"
+			"scene": "Bergisches Land: a typical Bergisch house at the top of a hill road, its walls clad in black-grey slate, white window frames, green wooden shutters and a green front door, a white coffee pot on a windowsill, green hills and trees behind. Four yellow road bikes lean against the low garden wall in front, nobody on them. Light blue sky. {{bike}}",
+			"prompt": "prompt-tour.txt"
 		},
 		{
 			"id": "tour-de-paris-4",
 			"group": "personal",
 			"category": "tour_de_paris",
 			"threshold": 4,
-			"scene": "Trier: the Porta Nigra, the huge Roman city gate of weathered dark grey, almost black sandstone blocks, with two big round archways at street level, three floors of round-arched windows above and a taller tower part on one side, seen slightly from the side. A small team of four characters rides past it on the grey cobbled street in a tidy double line, the character at the front. A few green trees, light blue sky. {{bike}}",
+			"scene": "Trier: the Porta Nigra, the huge Roman city gate of weathered dark grey, almost black sandstone blocks, with two big round archways at street level, three floors of round-arched windows above and a taller tower part on one side, seen slightly from the side. In front, four yellow road bikes lean side by side against a low stone wall, nobody on them. A few green trees, light blue sky. {{bike}}",
 			"prompt": "prompt-tour.txt"
 		},
 		{
@@ -1147,14 +1149,15 @@
 			"group": "personal",
 			"category": "tour_de_paris",
 			"threshold": 5,
-			"scene": "The border bridge over the Moselle into Luxembourg: the character rides across a light grey road bridge; below, the light blue river with a small white riverboat; steep green vineyard slopes in neat rows on both banks with little white villages and a church spire; a German flag (black, red, gold stripes) on a pole at the near end of the bridge and a Luxembourg flag (red, white, light blue stripes) at the far end. {{bike}}"
+			"scene": "Wasserbillig on the Moselle: the road bridge over the wide river into Luxembourg, steep green vineyards in rows on the hills on both banks, a little church tower in the village. At the near end of the bridge the German flag (black, red, gold) on a pole, at the far end the Luxembourg flag (red, white, light blue). Four yellow road bikes lean against the bridge railing, nobody on them. Light blue sky and river. {{bike}}",
+			"prompt": "prompt-tour.txt"
 		},
 		{
 			"id": "tour-de-paris-6",
 			"group": "personal",
 			"category": "tour_de_paris",
 			"threshold": 6,
-			"scene": "Champagne: the basilica of Notre-Dame de l'Épine, a big ornate late-Gothic church of pale cream stone with two tall openwork spires and a round rose window over the portal, standing alone at the edge of a small village among wide flat fields of green and gold. A small team of four characters rides along the straight grey country road in front of it in a tidy double line, the character at the front. Light blue sky. {{bike}}",
+			"scene": "Champagne: the basilica of Notre-Dame de l'Épine, a big ornate late-Gothic church of pale cream stone with two tall openwork spires and a round rose window over the portal, standing alone at the edge of a small village among wide flat fields of green and gold. In front, beside the straight grey country road, four yellow road bikes lie together in the grass at the edge of a field, nobody on them. Light blue sky. {{bike}}",
 			"prompt": "prompt-tour.txt"
 		},
 		{
@@ -1162,7 +1165,8 @@
 			"group": "personal",
 			"category": "tour_de_paris",
 			"threshold": 7,
-			"scene": "Crécy-la-Chapelle, the little Venice of the Brie: narrow light blue canals lined with small old wash-houses of brown wood with red-brown tiled roofs hanging over the water, a green weeping willow; the character rides over a small brown wooden footbridge while a white duck paddles below and follows him. {{bike}}"
+			"scene": "Crécy-la-Chapelle, the 'Venice of Brie': little old wash-houses with red-tiled roofs standing over narrow green canals, weeping willows, a small arched wooden footbridge over the water. Four yellow road bikes lean against the footbridge railing, nobody on them; a duck swims below. Light blue sky. {{bike}}",
+			"prompt": "prompt-tour.txt"
 		},
 		{
 			"id": "tour-de-paris-8",

@@ -98,9 +98,14 @@ const SELECTORS = {
 		'[data-test-id*="file-preview"]',
 		".file-preview-container img",
 		'input-area-v2 img[src^="blob:"]',
+		// Newer markup: any local picture in a fresh chat is the attachment.
+		'img[src^="blob:"]',
+		'img[src^="data:image"]',
 	],
 	send: /^(send message|send|nachricht senden|senden)$/i,
-	response: "model-response",
+	// Gemini's answers: the old element, or since December 2026 a section
+	// with data-turn-status, "settled" once the answer is done.
+	response: 'model-response, [data-test-id="model-response"]',
 	download:
 		/download full[- ]size|herunterladen|in originalgröße|in voller größe|download/i,
 	// The image's own menu, which holds the download.
@@ -113,13 +118,13 @@ const SELECTORS = {
 	working:
 		/wird mit .{0,40} erstellt|bild wird erstellt|is being (created|generated)|(creating|generating) (your )?image/i,
 	limit:
-		/(reached|hit) your (daily )?limit|limit (for|on) (image|images)|limit erreicht|kontingent/i,
+		/(reached|hit) your (daily )?limit|limit resets|limit (zurückgesetzt|wieder verfügbar)|limit (for|on) (image|images)|limit erreicht|kontingent/i,
 	// Not a limit: Gemini is busy right now and asks to be asked again.
 	busy: /ask me again later|more images than usual|später (noch )?(einmal|mal) (fragen|versuchen)|mehr bilder als (sonst|üblich)/i,
 	// An answer that ends without a picture on an error or a vague refusal:
 	// asked again later in the same chat it often works.
 	error:
-		/hard time fulfilling|encounter(ing|ed) an error|could you try again|something went wrong|(nur|just|only) (ein|a) (sprachmodell|language model)|kann dabei nicht helfen|can't help with that|ein fehler ist aufgetreten|versuch(e|en sie) es (noch einmal|später)/i,
+		/hard time fulfilling|(not|wasn't) able to (generate|create)|(konnte|kann) .{0,30}nicht (erstellen|generieren)|encounter(ing|ed) an error|could you try again|something went wrong|(nur|just|only) (ein|a) (sprachmodell|language model)|kann dabei nicht helfen|can't help with that|ein fehler ist aufgetreten|versuch(e|en sie) es (noch einmal|später)/i,
 	again: "Please try again.",
 };
 
@@ -516,11 +521,14 @@ async function waitForAnswer(page, before) {
 				if (answers.length <= before) return { started: false };
 				const answer = answers[answers.length - 1];
 				const text = answer.textContent ?? "";
-				const stopping = [...document.querySelectorAll("button")].some((b) =>
-					new RegExp(stop.source, stop.flags).test(
-						(b.getAttribute("aria-label") ?? b.textContent ?? "").trim(),
-					),
-				);
+				const status = answer.getAttribute("data-turn-status");
+				const stopping =
+					(status !== null && status !== "settled") ||
+					[...document.querySelectorAll("button")].some((b) =>
+						new RegExp(stop.source, stop.flags).test(
+							(b.getAttribute("aria-label") ?? b.textContent ?? "").trim(),
+						),
+					);
 				return {
 					started: true,
 					limit: new RegExp(limit.source, limit.flags).test(text),
@@ -642,7 +650,8 @@ async function downloadAll(page, item, since) {
 
 /** Clicks what starts a download and returns the download, or undefined. */
 async function saveDownload(page, click) {
-	const event = page.waitForEvent("download", { timeout: 60_000 });
+	// Gemini prepares the full-size file first, which can take a while.
+	const event = page.waitForEvent("download", { timeout: 180_000 });
 	// Awaited below; without this a failed click leaves it to crash the run.
 	event.catch(() => {});
 	try {
@@ -682,9 +691,11 @@ async function downloadImage(page, img, base) {
 				.getByRole("button", { name: SELECTORS.more })
 				.first()
 				.click({ timeout: 10_000 });
+			// The open menu's item: a page-wide button would also find an
+			// earlier answer's download (its SVG code, say).
 			await page
 				.getByRole("menuitem", { name: SELECTORS.download })
-				.or(page.getByRole("button", { name: SELECTORS.download }))
+				.filter({ visible: true })
 				.first()
 				.click({ timeout: 10_000 });
 		}
@@ -695,15 +706,23 @@ async function downloadImage(page, img, base) {
 		return { path, full: true };
 	}
 	await page.keyboard.press("Escape").catch(() => {});
-	const { b64, type } = await img.evaluate(async (el) => {
-		const blob = await (await fetch(el.src)).blob();
-		const buf = new Uint8Array(await blob.arrayBuffer());
-		let s = "";
-		for (const b of buf) s += String.fromCharCode(b);
-		return { b64: btoa(s), type: blob.type };
-	});
-	const path = `${base}${type === "image/jpeg" ? ".jpg" : ".png"}`;
-	writeFileSync(path, Buffer.from(b64, "base64"));
+	const preview = await img
+		.evaluate(async (el) => {
+			const blob = await (await fetch(el.src)).blob();
+			const buf = new Uint8Array(await blob.arrayBuffer());
+			let s = "";
+			for (const b of buf) s += String.fromCharCode(b);
+			return { b64: btoa(s), type: blob.type };
+		})
+		.catch(() => undefined);
+	if (preview) {
+		const path = `${base}${preview.type === "image/jpeg" ? ".jpg" : ".png"}`;
+		writeFileSync(path, Buffer.from(preview.b64, "base64"));
+		return { path, full: false };
+	}
+	// Its address may refuse a fetch from the page: then what the page shows.
+	const path = `${base}.png`;
+	await img.screenshot({ path });
 	return { path, full: false };
 }
 
