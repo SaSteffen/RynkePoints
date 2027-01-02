@@ -489,9 +489,7 @@ describe("coins", () => {
 		);
 		expect(after).not.toContain("rynke-deadline-count");
 		// Not qualified then: a calm picture and a plain sentence.
-		expect(after).toContain(
-			en.t("rynke.deadline.notReached").replace("'", "&#39;"),
-		);
+		expect(after).toContain(escapeHtml(en.t("rynke.deadline.notReached")));
 		expect(after).toContain("status_on_track_neutral");
 	});
 
