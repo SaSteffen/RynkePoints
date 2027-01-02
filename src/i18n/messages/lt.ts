@@ -197,7 +197,7 @@ export const lt: Catalog = {
 	"rynke.reason.pause.moving":
 		"Per ilgos pertraukos: {paused} pertraukų per {moving} judėjimo laiko; pertraukos negali būti ilgesnės už judėjimą.",
 	"rynke.reason.pause.longRide":
-		"Nuo {km} km pertraukos gali trukti iki {factor} karto judėjimo laiko, jei vidutinis greitis judant yra bent {speed}; kiekvieni {climb} m įkalnės skaičiuojami kaip 1 km.",
+		"Ilgi važiavimai nuo {km} km gali turėti ilgesnę pertrauką, jei važiuojama geru tempu.",
 	"rynke.reason.pause.share":
 		"Per ilgos pertraukos: {paused} pertraukų per {moving} judėjimo laiko; daugiau nei {share} neleidžiama.",
 	"rynke.reason.pause.noLimit":

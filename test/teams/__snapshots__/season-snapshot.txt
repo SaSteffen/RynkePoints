@@ -2969,7 +2969,7 @@ Gezählte Höhenmeter
 0 m
 Ride on 2026-10-03 at 07:00 View on Strava
 Radfahrt · 200 m
-Warum? Zu lange Pause: 1 h 50 min Pause bei 1 h 30 min Bewegungszeit; mehr Pause als Bewegung ist nicht erlaubt. Ab 60 km darf die Pause bis zum 1,5-Fachen der Bewegungszeit dauern, wenn die Fahrt in Bewegung im Schnitt mindestens 20 km/h hat; je 100 Höhenmeter zählen dabei wie 1 km.
+Warum? Zu lange Pause: 1 h 50 min Pause bei 1 h 30 min Bewegungszeit; mehr Pause als Bewegung ist nicht erlaubt. Lange Touren ab 60 km dürfen länger pausieren, wenn sie zügig gefahren werden.
 Du kannst die Fahrt auf Strava korrigieren oder dich an die Orga wenden.
 So geht&#39;s Korrigiere die Fahrt auf Strava: Schneide ab, was nicht dazugehört, etwa die lange Pause, eine Strecke mit Bahn oder Auto oder eine Aufzeichnung, die nach der Fahrt weiterlief.
 Danach musst du nichts weiter tun. Die App schaut regelmäßig bei Strava nach und übernimmt die Änderung von selbst, meist nach ein paar Stunden, spätestens nach 24 Stunden. Tut sich dann nichts, wende dich an die Orga.

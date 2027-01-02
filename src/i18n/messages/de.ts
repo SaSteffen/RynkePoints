@@ -202,7 +202,7 @@ export const de = {
 	"rynke.reason.pause.moving":
 		"Zu lange Pause: {paused} Pause bei {moving} Bewegungszeit; mehr Pause als Bewegung ist nicht erlaubt.",
 	"rynke.reason.pause.longRide":
-		"Ab {km} km darf die Pause bis zum {factor}-Fachen der Bewegungszeit dauern, wenn die Fahrt in Bewegung im Schnitt mindestens {speed} hat; je {climb} Höhenmeter zählen dabei wie 1 km.",
+		"Lange Touren ab {km} km dürfen länger pausieren, wenn sie zügig gefahren werden.",
 	"rynke.reason.pause.share":
 		"Zu lange Pause: {paused} Pause bei {moving} Bewegungszeit; mehr als {share} ist nicht erlaubt.",
 	"rynke.reason.pause.noLimit":

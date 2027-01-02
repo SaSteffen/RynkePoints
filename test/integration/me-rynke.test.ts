@@ -740,7 +740,7 @@ describe("GET /me/rides ride reasons (US4)", () => {
 		await seedPause();
 		const [pause] = await details();
 		expect(pause?.reasons).toEqual([
-			"Zu lange Pause: 7 h 0 min Pause bei 4 h 0 min Bewegungszeit; mehr Pause als Bewegung ist nicht erlaubt. Ab 60 km darf die Pause bis zum 1,5-Fachen der Bewegungszeit dauern, wenn die Fahrt in Bewegung im Schnitt mindestens 20 km/h hat; je 100 Höhenmeter zählen dabei wie 1 km.",
+			"Zu lange Pause: 7 h 0 min Pause bei 4 h 0 min Bewegungszeit; mehr Pause als Bewegung ist nicht erlaubt. Lange Touren ab 60 km dürfen länger pausieren, wenn sie zügig gefahren werden.",
 		]);
 	});
 
@@ -947,7 +947,7 @@ describe("GET /me/rides ride reasons (US4)", () => {
 			"Recorded twice: your ride of 06/10/2026, 08:00, 80.0 km counts instead.",
 		]);
 		expect(pause?.reasons).toEqual([
-			"Paused too long: 7 h 0 min paused for 4 h 0 min moving time; pausing longer than moving is not allowed. From 60 km, a ride may pause up to 1.5 times its moving time if it averages at least 20 km/h while moving; every 100 m climbed counts as 1 km.",
+			"Paused too long: 7 h 0 min paused for 4 h 0 min moving time; pausing longer than moving is not allowed. Long tours from 60 km may pause longer if ridden at a good pace.",
 		]);
 	});
 });

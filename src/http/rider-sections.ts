@@ -641,15 +641,7 @@ function reasonText(i18n: I18n, reason: ReasonLine): string {
 							});
 			const tier = reason.longRide;
 			if (!tier) return line;
-			const factor = tier.maxPausedShare.num / tier.maxPausedShare.den;
-			return `${line} ${i18n.t("rynke.reason.pause.longRide", {
-				km: tier.minKm,
-				factor: i18n.formatNumber(factor, {
-					fractionDigits: Number.isInteger(factor) ? 0 : 1,
-				}),
-				speed: kmh(i18n, tier.minKmh, 0),
-				climb: tier.climbMPerKm,
-			})}`;
+			return `${line} ${i18n.t("rynke.reason.pause.longRide", { km: tier.minKm })}`;
 		}
 		case "too_slow":
 		case "too_fast": {

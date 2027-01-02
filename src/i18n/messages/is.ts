@@ -196,7 +196,7 @@ export const is: Catalog = {
 	"rynke.reason.pause.moving":
 		"Of langt hlé: {paused} hlé á móti {moving} hreyfitíma; lengra hlé en hreyfing er ekki leyft.",
 	"rynke.reason.pause.longRide":
-		"Frá {km} km má hlé vara allt að {factor} sinnum hreyfitímann ef meðalhraði á hreyfingu er að minnsta kosti {speed}; hverjir {climb} m hækkunar teljast sem 1 km.",
+		"Langar ferðir frá {km} km mega gera lengra hlé ef þær eru hjólaðar á góðum hraða.",
 	"rynke.reason.pause.share":
 		"Of langt hlé: {paused} hlé á móti {moving} hreyfitíma; meira en {share} er ekki leyft.",
 	"rynke.reason.pause.noLimit":

@@ -192,7 +192,7 @@ export const sv: Catalog = {
 	"rynke.reason.pause.moving":
 		"För lång paus: {paused} paus på {moving} rörelsetid; längre paus än rörelse är inte tillåtet.",
 	"rynke.reason.pause.longRide":
-		"Från {km} km får en tur pausa upp till {factor} gånger rörelsetiden om snittet i rörelse är minst {speed}; varje {climb} höjdmeter räknas som 1 km.",
+		"Långa turer från {km} km får pausa längre om de cyklas i bra tempo.",
 	"rynke.reason.pause.share":
 		"För lång paus: {paused} paus på {moving} rörelsetid; mer än {share} är inte tillåtet.",
 	"rynke.reason.pause.noLimit":
