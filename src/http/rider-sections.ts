@@ -630,13 +630,18 @@ function reasonText(i18n: I18n, reason: ReasonLine): string {
 			};
 			if (!reason.share) return i18n.t("rynke.reason.pause.noLimit", times);
 			const { num, den } = reason.share;
-			if (num === den) return i18n.t("rynke.reason.pause.moving", times);
-			return num * 2 === den
-				? i18n.t("rynke.reason.pause", times)
-				: i18n.t("rynke.reason.pause.share", {
-						...times,
-						share: `${num}/${den}`,
-					});
+			const line =
+				num === den
+					? i18n.t("rynke.reason.pause.moving", times)
+					: num * 2 === den
+						? i18n.t("rynke.reason.pause", times)
+						: i18n.t("rynke.reason.pause.share", {
+								...times,
+								share: `${num}/${den}`,
+							});
+			const tier = reason.longRide;
+			if (!tier) return line;
+			return `${line} ${i18n.t("rynke.reason.pause.longRide", { km: tier.minKm })}`;
 		}
 		case "too_slow":
 		case "too_fast": {

@@ -102,6 +102,20 @@ algorithm that derives these two numbers." Rules as given by the team (sheet
   with 5 h does not. Like every rule change, it applies retroactively to the
   whole season.
 
+### Session 2027-01-02
+
+- Q (raised by the project owner): A touring day of a charity ride, 88 km
+  with long stops, paused 4 h 37 min for 3 h 34 min moving and earned nothing.
+  Can the pause rule let such rides in without letting in several short stints
+  or a commute stored as one recording? → A: Yes, with a second chance for long
+  rides, Hamburg only (rules version 5). The pause rule stays as it is; a ride
+  it rejects still counts when it is at least 60 km long, paused at most one
+  and a half times its moving time, and averaged at least 20 km/h while moving,
+  each 100 m climbed counting as one more kilometre. Of the 75 rides either
+  team had ever rejected for pausing, it lets in only those touring days; the
+  commutes with the workday in them, a session left open after the ride and
+  every shorter recording stay out. Europe keeps the pause rule alone.
+
 ## User Scenarios & Testing *(mandatory)*
 
 Terms: **Training Rynke** (German label "Trainingsrynke") reward riding volume;
@@ -525,6 +539,17 @@ re-evaluation, and check the correction is still applied exactly once.
   to rules version 2) is a rule value (FR-012). There MUST be no other limit
   on a ride's duration, and a ride spanning several calendar days MUST NOT be
   excluded for that reason alone.
+- **FR-005a-1**: A team's rules MAY give long rides a second chance under
+  FR-005a (Hamburg from rules version 5, Session 2027-01-02): a ride paused
+  longer than FR-005a allows still counts when all of these hold: it is at
+  least the minimum distance (60 km), it paused at most the larger share of its
+  moving time (3/2), and its average speed over its moving time is at least the
+  lowest average (20 km/h), with each climbing step (100 m of elevation gain)
+  counted as one more kilometre of distance. An exact hit of each limit counts.
+  The four are rule values (FR-012); a team without them keeps FR-005a alone. A
+  ride without moving time or without elapsed time is judged by FR-005a only.
+  The reason a rider sees for a paused ride names this second chance whenever
+  the result's rules version has one.
 - **FR-005g**: A ride that Strava has flagged (Strava then keeps it out of club
   leaderboards, segment records and the like) MUST earn no Training Rynke,
   neither from distance nor from elevation gain, whatever the reason for the

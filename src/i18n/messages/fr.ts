@@ -200,6 +200,8 @@ export const fr: Catalog = {
 		"Pause trop longue\u00a0: {paused} de pause pour {moving} en mouvement\u00a0; plus de la moitié n'est pas permis.",
 	"rynke.reason.pause.moving":
 		"Pause trop longue\u00a0: {paused} de pause pour {moving} en mouvement\u00a0; une pause plus longue que le mouvement n'est pas permise.",
+	"rynke.reason.pause.longRide":
+		"Les longues sorties à partir de {km}\u00a0km peuvent faire une pause plus longue si elles sont roulées à bonne allure.",
 	"rynke.reason.pause.share":
 		"Pause trop longue\u00a0: {paused} de pause pour {moving} en mouvement\u00a0; plus de {share} n'est pas permis.",
 	"rynke.reason.pause.noLimit":

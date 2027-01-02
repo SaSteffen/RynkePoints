@@ -195,6 +195,8 @@ export const nl: Catalog = {
 		"Te lang gepauzeerd: {paused} pauze bij {moving} bewegingstijd; meer dan de helft mag niet.",
 	"rynke.reason.pause.moving":
 		"Te lang gepauzeerd: {paused} pauze bij {moving} bewegingstijd; langer pauzeren dan bewegen mag niet.",
+	"rynke.reason.pause.longRide":
+		"Lange tochten vanaf {km} km mogen langer pauzeren als ze in een goed tempo worden gereden.",
 	"rynke.reason.pause.share":
 		"Te lang gepauzeerd: {paused} pauze bij {moving} bewegingstijd; meer dan {share} mag niet.",
 	"rynke.reason.pause.noLimit":

@@ -191,6 +191,8 @@ export const sv: Catalog = {
 		"För lång paus: {paused} paus på {moving} rörelsetid; mer än hälften är inte tillåtet.",
 	"rynke.reason.pause.moving":
 		"För lång paus: {paused} paus på {moving} rörelsetid; längre paus än rörelse är inte tillåtet.",
+	"rynke.reason.pause.longRide":
+		"Långa turer från {km} km får pausa längre om de cyklas i bra tempo.",
 	"rynke.reason.pause.share":
 		"För lång paus: {paused} paus på {moving} rörelsetid; mer än {share} är inte tillåtet.",
 	"rynke.reason.pause.noLimit":

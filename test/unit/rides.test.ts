@@ -221,10 +221,11 @@ describe("pause rule (FR-005a)", () => {
 		expect(training(riding)).toBe(15);
 	});
 
-	it("US2-9: 100 km paused for 5 h on 4 h moving earns nothing", () => {
-		const { results } = evaluate([
-			makeRide({ id: "1", km: 100, movingH: 4, pausedH: 5 }),
-		]);
+	it("US2-9: 100 km paused for 5 h on 4 h moving earns nothing under version 4", () => {
+		const { results } = evaluate(
+			[makeRide({ id: "1", km: 100, movingH: 4, pausedH: 5 })],
+			rulesForVersion(4) ?? CURRENT_RULES,
+		);
 		expect(resultFor(results, "1").reasons).toEqual(["pause"]);
 	});
 
@@ -292,6 +293,104 @@ describe("pause rule (FR-005a)", () => {
 			expect(resultFor(results, "1").reasons).toEqual(["pause"]);
 		},
 	);
+});
+
+// Hamburg's version 5: a second chance for a long ride that paused longer
+// than it moved, at least 60 km, paused at most 1.5 times its moving time and
+// averaging at least 20 km/h while moving, each 100 m climbed one more km.
+describe("second chance for long rides (Hamburg version 5)", () => {
+	it("counts a touring day of 88.3 km paused 4 h 37 min for 3 h 34 min moving", () => {
+		const { results, riding } = evaluate([
+			makeRide({
+				id: "1",
+				km: 88.3,
+				movingH: 3 + 34 / 60,
+				pausedH: 4 + 37 / 60,
+				elevationM: 693,
+			}),
+		]);
+		expect(resultFor(results, "1").counts).toBe(true);
+		expect(training(riding)).toBe(8);
+	});
+
+	it("allows pausing exactly 1.5 times the moving time, a second more doesn't", () => {
+		const { results } = evaluate([
+			makeRide({ id: "1", km: 100, movingH: 4, pausedH: 6, start: day(1) }),
+			makeRide({
+				id: "2",
+				km: 100,
+				movingH: 4,
+				pausedH: 6 + 1 / 3600,
+				start: day(2),
+			}),
+		]);
+		expect(resultFor(results, "1").counts).toBe(true);
+		expect(resultFor(results, "2").reasons).toEqual(["pause"]);
+	});
+
+	it("needs 60 km", () => {
+		const { results } = evaluate([
+			makeRide({ id: "1", km: 60, movingH: 2.5, pausedH: 3, start: day(1) }),
+			makeRide({
+				id: "2",
+				km: 59.99,
+				movingH: 2.5,
+				pausedH: 3,
+				start: day(2),
+			}),
+		]);
+		expect(resultFor(results, "1").counts).toBe(true);
+		expect(resultFor(results, "2").reasons).toEqual(["pause"]);
+	});
+
+	it("needs 20 km/h while moving, each 100 m climbed counting as 1 km", () => {
+		const { results } = evaluate([
+			makeRide({ id: "1", km: 76, movingH: 4, pausedH: 5, start: day(1) }),
+			makeRide({
+				id: "2",
+				km: 76,
+				movingH: 4,
+				pausedH: 5,
+				elevationM: 400,
+				start: day(2),
+			}),
+			makeRide({
+				id: "3",
+				km: 76,
+				movingH: 4,
+				pausedH: 5,
+				elevationM: 399,
+				start: day(3),
+			}),
+		]);
+		expect(resultFor(results, "1").reasons).toEqual(["pause"]);
+		expect(resultFor(results, "2").counts).toBe(true);
+		expect(resultFor(results, "3").reasons).toEqual(["pause"]);
+	});
+
+	it("keeps out seven 9 km stints between 9:00 and 17:00 stored as one recording", () => {
+		const { results } = evaluate([
+			makeRide({ id: "1", km: 63, movingH: 3, pausedH: 5 }),
+		]);
+		expect(resultFor(results, "1").reasons).toEqual(["pause"]);
+	});
+
+	it("keeps out a 60 km commute with the workday in it", () => {
+		const { results } = evaluate([
+			makeRide({ id: "1", km: 60, movingH: 2.4, pausedH: 8.6 }),
+		]);
+		expect(resultFor(results, "1").reasons).toEqual(["pause"]);
+	});
+
+	it("is Hamburg's from version 5 only", () => {
+		expect(rulesForVersion(4)?.longRidePause).toBeUndefined();
+		expect(CURRENT_RULES.longRidePause).toEqual({
+			minKm: 60,
+			minKmh: 20,
+			climbMPerKm: 100,
+			maxPausedShare: { num: 3, den: 2 },
+		});
+	});
 });
 
 describe("plausibility, manual, sport type and flagged (FR-005b, c, e, g)", () => {

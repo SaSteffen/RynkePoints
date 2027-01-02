@@ -254,6 +254,8 @@ export type ReasonLine =
 			pausedS: number | null;
 			movingS: number;
 			share: Share | null;
+			/** The result's version's second chance for long rides, if any. */
+			longRide: NonNullable<RynkeRules["longRidePause"]> | null;
 	  }
 	/** Speed in tenths of km/h: rounded down when too slow, up when too fast. */
 	| {
@@ -609,6 +611,7 @@ function reasonLines(
 							: ride.elapsedS - ride.movingS,
 					movingS: ride.movingS,
 					share: rules?.maxPausedShare ?? null,
+					longRide: rules?.longRidePause ?? null,
 				};
 			case "too_short":
 				return {

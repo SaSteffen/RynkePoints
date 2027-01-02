@@ -53,6 +53,7 @@ Filled by every activity write and by the one-time re-read that
 | `distanceStepKm`, `distanceStepRynke` | 10, 1 | FR-004 |
 | `elevationStepM`, `elevationStepRynke` | 1000, 5 | FR-004a |
 | `maxPausedShare` | `{ num: 1, den: 1 }` (`{ num: 1, den: 2 }` up to version 2) | FR-005a |
+| `longRidePause` | `{ minKm: 60, minKmh: 20, climbMPerKm: 100, maxPausedShare: { num: 3, den: 2 } }` from Hamburg's version 5; absent before and for Europe | FR-005a-1 |
 | `minSpeedKmh`, `maxSpeedKmh` | 10, 45 | FR-005c |
 | `maxClimbMPerH` | 1500 | FR-005c |
 | `excludedSportTypes` | `EBikeRide`, `EMountainBikeRide` | FR-005e |

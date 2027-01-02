@@ -225,6 +225,7 @@ const CONTRACT_IDS = [
 	"rynke.reason.pause",
 	"rynke.reason.pause.moving",
 	"rynke.reason.pause.share",
+	"rynke.reason.pause.longRide",
 	"rynke.reason.pause.noLimit",
 	"rynke.reason.pause.noMovingTime",
 	"rynke.reason.manual",

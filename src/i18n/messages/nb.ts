@@ -192,6 +192,8 @@ export const nb: Catalog = {
 		"For lang pause: {paused} pause for {moving} bevegelsestid; mer enn halvparten er ikke tillatt.",
 	"rynke.reason.pause.moving":
 		"For lang pause: {paused} pause for {moving} bevegelsestid; lengre pause enn bevegelse er ikke tillatt.",
+	"rynke.reason.pause.longRide":
+		"Lange turer fra {km} km kan ha lengre pause hvis de sykles i godt tempo.",
 	"rynke.reason.pause.share":
 		"For lang pause: {paused} pause for {moving} bevegelsestid; mer enn {share} er ikke tillatt.",
 	"rynke.reason.pause.noLimit":

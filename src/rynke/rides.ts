@@ -242,7 +242,11 @@ function reasonsFor(
 		return reasons;
 	}
 	const { num, den } = rules.maxPausedShare;
-	if (ride.elapsedS !== null && (ride.elapsedS - moving) * den > moving * num) {
+	if (
+		ride.elapsedS !== null &&
+		(ride.elapsedS - moving) * den > moving * num &&
+		!passesLongRidePause(ride, ride.elapsedS, elevationDm, rules)
+	) {
 		reasons.push("pause");
 	}
 	const speed = ride.distanceM * 3600;
@@ -257,6 +261,30 @@ function reasonsFor(
 		reasons.push("climbing_rate");
 	}
 	return reasons;
+}
+
+/**
+ * The second chance of `rules.longRidePause` for a ride that paused too long:
+ * long enough, paused at most its share, and fast enough over its moving time
+ * with climbing counted as distance (metres plus `elevationDm * 100 /
+ * climbMPerKm`, multiplied out to stay in whole numbers).
+ */
+function passesLongRidePause(
+	ride: Ride,
+	elapsedS: number,
+	elevationDm: number,
+	rules: RynkeRules,
+): boolean {
+	const tier = rules.longRidePause;
+	if (!tier) return false;
+	const moving = ride.movingS;
+	const { num, den } = tier.maxPausedShare;
+	return (
+		ride.distanceM >= tier.minKm * 1000 &&
+		(elapsedS - moving) * den <= moving * num &&
+		(ride.distanceM * tier.climbMPerKm + elevationDm * 100) * 3600 >=
+			tier.minKmh * 1000 * moving * tier.climbMPerKm
+	);
 }
 
 /** Half-open intervals on the UTC start, so rides that only touch don't overlap. */

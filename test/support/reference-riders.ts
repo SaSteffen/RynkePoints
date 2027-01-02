@@ -104,12 +104,13 @@ export const RIDERS: Rider[] = [
 		training: 4,
 		qualified: false,
 	},
-	// Paused exactly the 2 h moving → counts (4); 4 h + 1 s on 4 h → pause (0).
+	// Paused exactly the 2 h moving → counts (4); 4 h + 1 s on 4 h → pause (0),
+	// at 15 km/h too slow for the second chance of long rides.
 	{
 		name: "pause limit",
 		rides: [
 			{ id: "1", km: 40, movingH: 2, pausedH: 2 },
-			{ id: "2", km: 100, movingH: 4, pausedH: 4 + 1 / 3600, start: DAY2 },
+			{ id: "2", km: 60, movingH: 4, pausedH: 4 + 1 / 3600, start: DAY2 },
 		],
 		training: 4,
 		qualified: false,
@@ -256,7 +257,7 @@ export const RIDERS: Rider[] = [
 	{
 		name: "overlap with a ride that doesn't count",
 		rides: [
-			{ id: "1", km: 100, movingH: 4, pausedH: 5 },
+			{ id: "1", km: 100, movingH: 4, pausedH: 7 },
 			{ id: "2", km: 60, movingH: 3, start: "2026-05-01T09:00:00Z" },
 		],
 		training: 6,

@@ -14,6 +14,10 @@ plain English for the administrators, without formatting or links, and name no
 team, place or rider: every team shows the same list.
 -->
 
+## 1.13.0
+
+- [Rules]: Long tours at a good pace may pause longer, where the team's rules allow it.
+
 ## 1.12.0
 
 - [Rules]: The solstice badge counts on either solstice (a ride on the shortest day earns it too).
