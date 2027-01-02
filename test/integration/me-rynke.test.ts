@@ -723,7 +723,7 @@ describe("GET /me/rides ride reasons (US4)", () => {
 			id: "8100003",
 			distance_m: 100000,
 			moving_time_s: 14400,
-			elapsed_time_s: 32400,
+			elapsed_time_s: 39600,
 			result: { counts: false, reasons: ["pause"] },
 		});
 	}
@@ -740,7 +740,7 @@ describe("GET /me/rides ride reasons (US4)", () => {
 		await seedPause();
 		const [pause] = await details();
 		expect(pause?.reasons).toEqual([
-			"Zu lange Pause: 5 h 0 min Pause bei 4 h 0 min Bewegungszeit; mehr Pause als Bewegung ist nicht erlaubt.",
+			"Zu lange Pause: 7 h 0 min Pause bei 4 h 0 min Bewegungszeit; mehr Pause als Bewegung ist nicht erlaubt. Ab 60 km darf die Pause bis zum 1,5-Fachen der Bewegungszeit dauern, wenn die Fahrt in Bewegung im Schnitt mindestens 20 km/h hat; je 100 Höhenmeter zählen dabei wie 1 km.",
 		]);
 	});
 
@@ -947,7 +947,7 @@ describe("GET /me/rides ride reasons (US4)", () => {
 			"Recorded twice: your ride of 06/10/2026, 08:00, 80.0 km counts instead.",
 		]);
 		expect(pause?.reasons).toEqual([
-			"Paused too long: 5 h 0 min paused for 4 h 0 min moving time; pausing longer than moving is not allowed.",
+			"Paused too long: 7 h 0 min paused for 4 h 0 min moving time; pausing longer than moving is not allowed. From 60 km, a ride may pause up to 1.5 times its moving time if it averages at least 20 km/h while moving; every 100 m climbed counts as 1 km.",
 		]);
 	});
 });
@@ -1277,14 +1277,14 @@ async function rulesAndNotice(athleteId = ATHLETE_A, acceptLanguage?: string) {
 const VERSION = CURRENT_RULES.version;
 const NEXT = VERSION + 1;
 
-const UPDATING = "Seit dem 09.12.2026 gelten neue Regeln.";
+const UPDATING = "Seit dem 02.01.2027 gelten neue Regeln.";
 
 describe("GET /me rules and notices (US6)", () => {
 	it("S6-1: names the rules version, the window and the handout", async () => {
 		await seedBalance(ATHLETE_A);
 		const { html, rulesRow, notice, rules } = await rulesAndNotice();
 		expect(rules).toContain(
-			`Regel-Version ${VERSION}, gültig seit dem 09.12.2026.`,
+			`Regel-Version ${VERSION}, gültig seit dem 02.01.2027.`,
 		);
 		expect(rules).toContain(
 			"Es zählt alles vom 01.09.2026 bis zum 30.06.2027.",

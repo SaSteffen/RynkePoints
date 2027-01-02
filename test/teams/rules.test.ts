@@ -111,9 +111,9 @@ describe(`${team.id}'s own rules (US3)`, () => {
 // Hamburg's history stays versions 1–3 without a minimum; Europe's shares
 // those three objects and adds its own version 4.
 describe("Hamburg's and Europe's rule histories side by side", () => {
-	it("keeps Hamburg on version 4 without a minimum ride length", () => {
+	it("keeps Hamburg on version 5 without a minimum ride length", () => {
 		const inEffect = currentRules(hamburg.rules);
-		expect(inEffect.version).toBe(4);
+		expect(inEffect.version).toBe(5);
 		for (const rules of hamburg.rules) {
 			expect("minRideKm" in rules).toBe(false);
 		}
@@ -136,6 +136,10 @@ describe("Hamburg's and Europe's rule histories side by side", () => {
 		expect(inEffect.minSpeedKmh).toBe(10);
 		// Hamburg's version 4 is its own: Europe shares only versions 1 to 3.
 		expect(europe.rules[3]).not.toBe(hamburg.rules[3]);
+		// The second chance for long rides is Hamburg's version 5 only.
+		for (const rules of europe.rules) {
+			expect("longRidePause" in rules).toBe(false);
+		}
 		for (const rules of hamburg.rules) {
 			expect("virtualMaxSpeedKmh" in rules).toBe(false);
 			expect("virtualMinSpeedKmh" in rules).toBe(false);
@@ -192,7 +196,7 @@ const DATES_OF_VERSION: Record<
 	{ version: number; dates: Record<string, string> }
 > = {
 	hamburg: {
-		version: 4,
+		version: 5,
 		dates: {
 			SEASON_START_DATE: "2026-09-01",
 			QUALIFICATION_START_DATE: "2026-09-01",

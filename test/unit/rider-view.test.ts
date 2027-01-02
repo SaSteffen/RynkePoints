@@ -656,6 +656,7 @@ describe("buildRiderView ride reasons", () => {
 				pausedS: 18000,
 				movingS: 14400,
 				share: { num: 1, den: 1 },
+				longRide: CURRENT_RULES.longRidePause,
 			},
 		]);
 	});
@@ -673,7 +674,13 @@ describe("buildRiderView ride reasons", () => {
 
 	it("has no paused time without moving time", () => {
 		expect(lineOf(["pause"], { movingS: 0, elapsedS: 3600 }).reasons).toEqual([
-			{ code: "pause", pausedS: null, movingS: 0, share: { num: 1, den: 1 } },
+			{
+				code: "pause",
+				pausedS: null,
+				movingS: 0,
+				share: { num: 1, den: 1 },
+				longRide: CURRENT_RULES.longRidePause,
+			},
 		]);
 	});
 
@@ -793,7 +800,13 @@ describe("buildRiderView ride reasons", () => {
 			{ result: { rulesVersion: 99 } },
 		);
 		expect(line.reasons).toEqual([
-			{ code: "pause", pausedS: 7200, movingS: 7200, share: null },
+			{
+				code: "pause",
+				pausedS: 7200,
+				movingS: 7200,
+				share: null,
+				longRide: null,
+			},
 			{ code: "too_slow", kmhTenths: 75, limitKmh: null },
 			{ code: "too_fast", kmhTenths: 75, limitKmh: null },
 			{ code: "climbing_rate", mPerH: 500, limitMPerH: null },

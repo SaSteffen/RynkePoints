@@ -192,6 +192,8 @@ export const fi: Catalog = {
 		"Liian pitkä tauko: {paused} taukoa, {moving} liikkumisaikaa; yli puolet ei ole sallittu.",
 	"rynke.reason.pause.moving":
 		"Liian pitkä tauko: {paused} taukoa, {moving} liikkumisaikaa; liikkumista pidempi tauko ei ole sallittu.",
+	"rynke.reason.pause.longRide":
+		"Vähintään {km} km:n ajossa tauko saa kestää enintään {factor} kertaa liikkumisajan, jos keskinopeus liikkeellä on vähintään {speed}; jokainen {climb} nousumetriä lasketaan 1 km:ksi.",
 	"rynke.reason.pause.share":
 		"Liian pitkä tauko: {paused} taukoa, {moving} liikkumisaikaa; yli {share} ei ole sallittu.",
 	"rynke.reason.pause.noLimit":

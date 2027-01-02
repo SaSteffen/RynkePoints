@@ -71,6 +71,24 @@ const RULES_V4: RynkeRules = {
 	excludedOutdoorsOnly: true,
 };
 
+// Version 5 (2027-01-02): a second chance for long rides that pause longer
+// than they move. A touring day of 60 km or more may pause up to one and a
+// half times its moving time when it averaged at least 20 km/h while moving,
+// each 100 m climbed counting as one more kilometre. Several short stints
+// during a day stored as one recording, or a commute with the workday in it,
+// still don't count.
+const RULES_V5: RynkeRules = {
+	...RULES_V4,
+	version: 5,
+	effectiveDate: "2027-01-02",
+	longRidePause: {
+		minKm: 60,
+		minKmh: 20,
+		climbMPerKm: 100,
+		maxPausedShare: { num: 3, den: 2 },
+	},
+};
+
 /** The founding team: German by default, its own German phrases and badge names. */
 export const hamburg: TeamData = {
 	id: "hamburg",
@@ -78,7 +96,7 @@ export const hamburg: TeamData = {
 	shortName: "RynkePoints",
 	defaultLocale: "de",
 	foreignLocale: "en",
-	rules: [RULES_V1, RULES_V2, RULES_V3, RULES_V4],
+	rules: [RULES_V1, RULES_V2, RULES_V3, RULES_V4, RULES_V5],
 	// Every kind of src/rynke/team-events.ts, the Tour de Paris among them.
 	eventKinds: [
 		"team_training",

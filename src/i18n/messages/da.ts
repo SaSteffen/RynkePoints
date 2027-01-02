@@ -194,6 +194,8 @@ export const da: Catalog = {
 		"For lang pause: {paused} pause for {moving} bevægelsestid; mere end halvdelen er ikke tilladt.",
 	"rynke.reason.pause.moving":
 		"For lang pause: {paused} pause for {moving} bevægelsestid; længere pause end bevægelse er ikke tilladt.",
+	"rynke.reason.pause.longRide":
+		"Fra {km} km må en tur holde pause op til {factor} gange bevægelsestiden, hvis gennemsnittet i bevægelse er mindst {speed}; hver {climb} højdemeter tæller som 1 km.",
 	"rynke.reason.pause.share":
 		"For lang pause: {paused} pause for {moving} bevægelsestid; mere end {share} er ikke tilladt.",
 	"rynke.reason.pause.noLimit":

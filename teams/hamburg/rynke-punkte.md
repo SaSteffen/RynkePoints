@@ -2,7 +2,7 @@
 title: "Rynke-Punkte"
 subtitle: "So sammelst du deine Rynke für die Tour de Paris"
 author: "Team Rynkeby Hamburg"
-date: "Regelversion 4, Stand: 9. Dezember 2026"
+date: "Regelversion 5, Stand: 2. Januar 2027"
 lang: de
 ---
 
@@ -114,15 +114,30 @@ Kilometer noch für Höhenmeter Rynke, und ihre Höhenmeter zählen auch nicht z
 deiner Saisonsumme. Wer 4 Stunden fährt, darf also höchstens 4 Stunden Pause
 machen.
 
+**Ausnahme für lange Touren:** Eine Fahrt ab **60 km** darf bis zum
+**Anderthalbfachen** ihrer Fahrzeit pausieren, wenn du in Bewegung im Schnitt
+mindestens **20 km/h** fährst. Für diesen Schnitt zählen je 100 Höhenmeter wie
+ein zusätzlicher Kilometer, damit ein Tag in den Bergen nicht benachteiligt ist.
+So zählt auch ein Tourentag mit langer Mittagspause. Mehrere kurze Fahrten über
+den Tag verteilt in einer Aufzeichnung zählen dagegen weiterhin nicht.
+
 | Aufzeichnung                                        | Fahrzeit | Pause | Trainingsrynke |
 |-----------------------------------------------------|---------:|------:|---------------:|
 | 150 km mit Kaffee- und Mittagspause                 |      6 h |   2 h |             15 |
 | 100 km mit langer Café-Pause                        |      4 h |   3 h |             10 |
 | 150 km, Pause genau so lang wie die Fahrzeit        |      6 h |   6 h |             15 |
-| 100 km mit sehr langer Café-Pause                   |      4 h |   5 h |              0 |
+| 100 km Tour mit langer Mittagspause (25 km/h)       |      4 h |   5 h |             10 |
+| 100 km Tour, Pause fast doppelt so lang wie Fahrzeit |     4 h |   7 h |              0 |
+| 80 km gemütlich mit langer Pause (18 km/h)          |  4 h 27 |   5 h |              0 |
+| 70 km mit 1000 Höhenmetern, lange Pause             |      4 h |   5 h |             12 |
+| 50 km mit sehr langer Café-Pause (unter 60 km)      |      2 h |   3 h |              0 |
 | 600 km über Nacht                                   |     24 h |   6 h |             60 |
 | Weg zur Arbeit und zurück, 40 km, eine Aufzeichnung |      2 h |   7 h |              0 |
+| sieben Runden à 9 km über den Tag, eine Aufzeichnung |     3 h |   5 h |              0 |
 | alle Fahrten einer Woche als eine Aufzeichnung      |     10 h | 150 h |              0 |
+
+Bei den 70 km mit 1000 Höhenmetern zählen für den Schnitt 80 km, also genau
+20 km/h; es gibt 7 Rynke für die Kilometer und 5 für die Höhenmeter.
 
 Wie lange eine Fahrt insgesamt dauert, spielt keine Rolle: Auch Fahrten über
 Nacht zählen, solange die Pausen kurz genug sind.

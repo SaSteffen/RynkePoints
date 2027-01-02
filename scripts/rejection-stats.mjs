@@ -196,6 +196,7 @@ async function main() {
 				virtualMinSpeedKmh: current.virtualMinSpeedKmh ?? null,
 				maxClimbMPerH: current.maxClimbMPerH,
 				maxPausedShare: current.maxPausedShare,
+				longRidePause: current.longRidePause ?? null,
 				minRideKm: current.minRideKm ?? null,
 				excludedSportTypes: current.excludedSportTypes,
 			},

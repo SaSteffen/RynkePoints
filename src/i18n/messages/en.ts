@@ -193,6 +193,8 @@ export const en: Catalog = {
 		"Paused too long: {paused} paused for {moving} moving time; more than half is not allowed.",
 	"rynke.reason.pause.moving":
 		"Paused too long: {paused} paused for {moving} moving time; pausing longer than moving is not allowed.",
+	"rynke.reason.pause.longRide":
+		"From {km} km, a ride may pause up to {factor} times its moving time if it averages at least {speed} while moving; every {climb} m climbed counts as 1 km.",
 	"rynke.reason.pause.share":
 		"Paused too long: {paused} paused for {moving} moving time; more than {share} is not allowed.",
 	"rynke.reason.pause.noLimit":

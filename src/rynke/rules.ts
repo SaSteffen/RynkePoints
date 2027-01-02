@@ -30,6 +30,22 @@ export interface RynkeRules {
 	elevationStepM: number;
 	elevationStepRynke: number;
 	maxPausedShare: Share;
+	/**
+	 * A second chance for a long ride that paused longer than `maxPausedShare`
+	 * allows (Hamburg's version 5, 2027-01-02): a touring day with long stops
+	 * still counts when it is at least `minKm` long, paused at most
+	 * `maxPausedShare` of its moving time (more than 1 allowed), and averaged at
+	 * least `minKmh` over its moving time, each `climbMPerKm` metres climbed
+	 * counting as one more kilometre. Several short stints stored as one
+	 * recording stay out. Absent means no second chance, so a team without one
+	 * keeps its rule objects and fingerprints.
+	 */
+	longRidePause?: {
+		minKm: number;
+		minKmh: number;
+		climbMPerKm: number;
+		maxPausedShare: Share;
+	};
 	minSpeedKmh: number;
 	maxSpeedKmh: number;
 	/**
@@ -333,6 +349,21 @@ export function assertValidRules(rules: RynkeRules): void {
 		throw new Error(
 			"rules.maxPausedShare must be a share 0 ≤ num ≤ den, den > 0",
 		);
+	}
+	if (rules.longRidePause !== undefined) {
+		const tier = rules.longRidePause;
+		const share = tier.maxPausedShare;
+		if (
+			![tier.minKm, tier.minKmh, tier.climbMPerKm, share.num, share.den].every(
+				(value) => Number.isInteger(value) && value > 0,
+			) ||
+			share.num * rules.maxPausedShare.den <=
+				rules.maxPausedShare.num * share.den
+		) {
+			throw new Error(
+				"rules.longRidePause must be positive whole numbers, its share above rules.maxPausedShare, when set",
+			);
+		}
 	}
 	if (
 		!Number.isInteger(rules.minOutsideTraining) ||
