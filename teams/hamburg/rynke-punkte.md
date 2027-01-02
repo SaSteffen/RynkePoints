@@ -114,12 +114,9 @@ Kilometer noch für Höhenmeter Rynke, und ihre Höhenmeter zählen auch nicht z
 deiner Saisonsumme. Wer 4 Stunden fährt, darf also höchstens 4 Stunden Pause
 machen.
 
-**Ausnahme für lange Touren:** Eine Fahrt ab **60 km** darf bis zum
-**Anderthalbfachen** ihrer Fahrzeit pausieren, wenn du in Bewegung im Schnitt
-mindestens **20 km/h** fährst. Für diesen Schnitt zählen je 100 Höhenmeter wie
-ein zusätzlicher Kilometer, damit ein Tag in den Bergen nicht benachteiligt ist.
-So zählt auch ein Tourentag mit langer Mittagspause. Mehrere kurze Fahrten über
-den Tag verteilt in einer Aufzeichnung zählen dagegen weiterhin nicht.
+**Ausnahme für lange Touren:** Ab **60 km** darf die Pause bis zum
+**Anderthalbfachen** der Fahrzeit dauern, wenn du im Schnitt mindestens
+**20 km/h** fährst (100 Höhenmeter zählen wie 1 km).
 
 | Aufzeichnung                                        | Fahrzeit | Pause | Trainingsrynke |
 |-----------------------------------------------------|---------:|------:|---------------:|
